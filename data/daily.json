@@ -1,1 +1,2116 @@
-{}
+{
+  "date": "2026-12-14",
+  "difficulty": {
+    "level": 1,
+    "label": "Monday Breeze",
+    "multiplier": 1.0
+  },
+  "wordsmith": {
+    "answer": "FRUIT",
+    "validWords": [
+      "ABIDE",
+      "ACORN",
+      "ADAPT",
+      "ADMIT",
+      "AGILE",
+      "ALARM",
+      "ALBUM",
+      "ALERT",
+      "ALIEN",
+      "ALIGN",
+      "ALOFT",
+      "AMBER",
+      "AMPLE",
+      "ANGEL",
+      "ANGLE",
+      "ANKLE",
+      "APPLE",
+      "APRON",
+      "ARENA",
+      "ARGUE",
+      "ARISE",
+      "ARMOR",
+      "AROMA",
+      "ARROW",
+      "ASSET",
+      "ATLAS",
+      "ATONE",
+      "AUDIO",
+      "AUDIT",
+      "AVOID",
+      "AWAKE",
+      "AWARD",
+      "AWARE",
+      "BADGE",
+      "BAKER",
+      "BASIC",
+      "BASIN",
+      "BATCH",
+      "BEACH",
+      "BEARD",
+      "BEAST",
+      "BEGIN",
+      "BEING",
+      "BENCH",
+      "BERRY",
+      "BIRTH",
+      "BLACK",
+      "BLADE",
+      "BLAME",
+      "BLANK",
+      "BLAST",
+      "BLAZE",
+      "BLEND",
+      "BLESS",
+      "BLIND",
+      "BLOCK",
+      "BLOOM",
+      "BLOWN",
+      "BOARD",
+      "BOAST",
+      "BONUS",
+      "BOOST",
+      "BOUND",
+      "BRAIN",
+      "BRAKE",
+      "BRAND",
+      "BRAVE",
+      "BREAD",
+      "BREAK",
+      "BREED",
+      "BRICK",
+      "BRIDE",
+      "BRIEF",
+      "BRING",
+      "BRISK",
+      "BROAD",
+      "BROKE",
+      "BROOK",
+      "BROWN",
+      "BRUSH",
+      "BUILD",
+      "BUILT",
+      "BURST",
+      "CABIN",
+      "CABLE",
+      "CAMEL",
+      "CANAL",
+      "CANDY",
+      "CARGO",
+      "CARRY",
+      "CARVE",
+      "CATCH",
+      "CAUSE",
+      "CEDAR",
+      "CHAIN",
+      "CHAIR",
+      "CHALK",
+      "CHAMP",
+      "CHANT",
+      "CHARM",
+      "CHART",
+      "CHASE",
+      "CHEAP",
+      "CHECK",
+      "CHEEK",
+      "CHESS",
+      "CHEST",
+      "CHIEF",
+      "CHILD",
+      "CHILL",
+      "CHOIR",
+      "CHORD",
+      "CIVIC",
+      "CLAIM",
+      "CLASH",
+      "CLASS",
+      "CLEAN",
+      "CLEAR",
+      "CLERK",
+      "CLICK",
+      "CLIFF",
+      "CLIMB",
+      "CLOCK",
+      "CLOSE",
+      "CLOTH",
+      "CLOUD",
+      "COACH",
+      "COAST",
+      "COMET",
+      "CORAL",
+      "COUCH",
+      "COUNT",
+      "COURT",
+      "COVER",
+      "CRAFT",
+      "CRANE",
+      "CRASH",
+      "CRAVE",
+      "CREAM",
+      "CREEK",
+      "CREST",
+      "CRISP",
+      "CROSS",
+      "CROWD",
+      "CROWN",
+      "CRUSH",
+      "CURVE",
+      "CYCLE",
+      "DAILY",
+      "DANCE",
+      "DEALT",
+      "DEBUG",
+      "DECAY",
+      "DECOR",
+      "DELAY",
+      "DELTA",
+      "DENSE",
+      "DEPTH",
+      "DERBY",
+      "DIGIT",
+      "DINER",
+      "DITCH",
+      "DIVER",
+      "DODGE",
+      "DOUBT",
+      "DOUGH",
+      "DRAFT",
+      "DRAIN",
+      "DRAMA",
+      "DRANK",
+      "DRAWN",
+      "DREAM",
+      "DRESS",
+      "DRIFT",
+      "DRILL",
+      "DRINK",
+      "DRIVE",
+      "DROVE",
+      "DYING",
+      "EAGER",
+      "EAGLE",
+      "EARLY",
+      "EARTH",
+      "EIGHT",
+      "ELBOW",
+      "ELDER",
+      "ELECT",
+      "ELITE",
+      "EMBER",
+      "EMPTY",
+      "ENEMY",
+      "ENJOY",
+      "ENTER",
+      "ENTRY",
+      "EQUAL",
+      "EQUIP",
+      "ERASE",
+      "ERROR",
+      "EVENT",
+      "EVERY",
+      "EXACT",
+      "EXILE",
+      "EXIST",
+      "EXTRA",
+      "FABLE",
+      "FAINT",
+      "FAITH",
+      "FALSE",
+      "FANCY",
+      "FAULT",
+      "FAVOR",
+      "FEAST",
+      "FENCE",
+      "FERRY",
+      "FEVER",
+      "FIBER",
+      "FIELD",
+      "FIFTH",
+      "FIGHT",
+      "FINAL",
+      "FIRST",
+      "FLAME",
+      "FLASH",
+      "FLEET",
+      "FLESH",
+      "FLINT",
+      "FLOAT",
+      "FLOCK",
+      "FLOOD",
+      "FLOOR",
+      "FLORA",
+      "FLOUR",
+      "FLUID",
+      "FLUSH",
+      "FOCAL",
+      "FOCUS",
+      "FORCE",
+      "FORGE",
+      "FORTH",
+      "FOUND",
+      "FRAME",
+      "FRANK",
+      "FRAUD",
+      "FRESH",
+      "FRONT",
+      "FROST",
+      "FRUIT",
+      "FULLY",
+      "FUNGI",
+      "GAUGE",
+      "GHOST",
+      "GIANT",
+      "GIVEN",
+      "GLADE",
+      "GLASS",
+      "GLEAM",
+      "GLIDE",
+      "GLOBE",
+      "GLOOM",
+      "GLORY",
+      "GLOVE",
+      "GRACE",
+      "GRADE",
+      "GRAIN",
+      "GRAND",
+      "GRANT",
+      "GRAPE",
+      "GRAPH",
+      "GRASP",
+      "GRASS",
+      "GRAVE",
+      "GREAT",
+      "GREEN",
+      "GREET",
+      "GRIEF",
+      "GRILL",
+      "GRIND",
+      "GROAN",
+      "GROOM",
+      "GROUP",
+      "GROVE",
+      "GROWN",
+      "GUARD",
+      "GUESS",
+      "GUEST",
+      "GUIDE",
+      "GUILD",
+      "HABIT",
+      "HANDY",
+      "HAPPY",
+      "HARSH",
+      "HASTE",
+      "HAVEN",
+      "HEART",
+      "HEAVY",
+      "HEDGE",
+      "HELLO",
+      "HENCE",
+      "HOBBY",
+      "HONEY",
+      "HONOR",
+      "HORSE",
+      "HOTEL",
+      "HOUSE",
+      "HUMAN",
+      "HUMOR",
+      "IDEAL",
+      "IMAGE",
+      "INDEX",
+      "INNER",
+      "INPUT",
+      "IRONY",
+      "ISSUE",
+      "IVORY",
+      "JELLY",
+      "JEWEL",
+      "JOINT",
+      "JUDGE",
+      "JUICE",
+      "KNIFE",
+      "KNOCK",
+      "KNOWN",
+      "LABEL",
+      "LABOR",
+      "LANCE",
+      "LARGE",
+      "LASER",
+      "LATER",
+      "LAUGH",
+      "LAYER",
+      "LEARN",
+      "LEASE",
+      "LEAST",
+      "LEAVE",
+      "LEGAL",
+      "LEMON",
+      "LEVEL",
+      "LIGHT",
+      "LIMIT",
+      "LINEN",
+      "LIVER",
+      "LOCAL",
+      "LODGE",
+      "LOGIC",
+      "LOOSE",
+      "LOVER",
+      "LOWER",
+      "LOYAL",
+      "LUCKY",
+      "LUNAR",
+      "LUNCH",
+      "MAGIC",
+      "MAJOR",
+      "MAKER",
+      "MANOR",
+      "MAPLE",
+      "MARCH",
+      "MATCH",
+      "MAYOR",
+      "MEDAL",
+      "MEDIA",
+      "MERCY",
+      "MERGE",
+      "MERIT",
+      "METAL",
+      "METER",
+      "MIDST",
+      "MIGHT",
+      "MINOR",
+      "MINUS",
+      "MIXED",
+      "MODEL",
+      "MODEM",
+      "MONEY",
+      "MONTH",
+      "MORAL",
+      "MOTOR",
+      "MOUNT",
+      "MOUSE",
+      "MOUTH",
+      "MOVIE",
+      "MUSIC",
+      "NAVAL",
+      "NERVE",
+      "NEVER",
+      "NIGHT",
+      "NOBLE",
+      "NOISE",
+      "NORTH",
+      "NOTCH",
+      "NOVEL",
+      "NURSE",
+      "OCEAN",
+      "OFFER",
+      "OFTEN",
+      "OLIVE",
+      "ONION",
+      "OPERA",
+      "ORBIT",
+      "ORDER",
+      "ORGAN",
+      "OTHER",
+      "OUGHT",
+      "OUTER",
+      "OWNER",
+      "OXIDE",
+      "PAINT",
+      "PANEL",
+      "PANIC",
+      "PAPER",
+      "PARTY",
+      "PASTA",
+      "PATCH",
+      "PAUSE",
+      "PEACE",
+      "PEACH",
+      "PEARL",
+      "PEDAL",
+      "PHASE",
+      "PHONE",
+      "PHOTO",
+      "PIANO",
+      "PIECE",
+      "PILOT",
+      "PITCH",
+      "PIVOT",
+      "PLACE",
+      "PLAIN",
+      "PLANE",
+      "PLANT",
+      "PLATE",
+      "PLAZA",
+      "PLEAD",
+      "PLUCK",
+      "POINT",
+      "POLAR",
+      "POUND",
+      "POWER",
+      "PRESS",
+      "PRICE",
+      "PRIDE",
+      "PRIME",
+      "PRINT",
+      "PRIOR",
+      "PRIZE",
+      "PROBE",
+      "PRONE",
+      "PROOF",
+      "PROUD",
+      "PROVE",
+      "PULSE",
+      "PUNCH",
+      "PUPIL",
+      "QUEEN",
+      "QUERY",
+      "QUEST",
+      "QUEUE",
+      "QUICK",
+      "QUIET",
+      "QUILT",
+      "QUOTA",
+      "QUOTE",
+      "RADAR",
+      "RADIO",
+      "RAISE",
+      "RALLY",
+      "RANCH",
+      "RANGE",
+      "RAPID",
+      "RATIO",
+      "REACH",
+      "REACT",
+      "READY",
+      "REALM",
+      "REBEL",
+      "REFER",
+      "REIGN",
+      "RELAX",
+      "RELAY",
+      "RELIC",
+      "RENEW",
+      "REPLY",
+      "RIDER",
+      "RIDGE",
+      "RIFLE",
+      "RIGHT",
+      "RIGID",
+      "RIVAL",
+      "RIVER",
+      "ROAST",
+      "ROBOT",
+      "ROCKY",
+      "ROUGE",
+      "ROUGH",
+      "ROUND",
+      "ROUTE",
+      "ROYAL",
+      "RURAL",
+      "SAINT",
+      "SALAD",
+      "SCALE",
+      "SCARE",
+      "SCENE",
+      "SCENT",
+      "SCOPE",
+      "SCORE",
+      "SCOUT",
+      "SCRAP",
+      "SEIZE",
+      "SENSE",
+      "SERVE",
+      "SEVEN",
+      "SHADE",
+      "SHAKE",
+      "SHALL",
+      "SHAME",
+      "SHAPE",
+      "SHARE",
+      "SHARK",
+      "SHARP",
+      "SHEEP",
+      "SHEER",
+      "SHEET",
+      "SHELF",
+      "SHELL",
+      "SHIFT",
+      "SHINE",
+      "SHIRT",
+      "SHOCK",
+      "SHOOT",
+      "SHORE",
+      "SHORT",
+      "SHOUT",
+      "SHOWN",
+      "SIGHT",
+      "SINCE",
+      "SKILL",
+      "SLATE",
+      "SLICE",
+      "SLIDE",
+      "SLOPE",
+      "SMALL",
+      "SMART",
+      "SMILE",
+      "SMOKE",
+      "SOLAR",
+      "SOLID",
+      "SOLVE",
+      "SOUND",
+      "SOUTH",
+      "SPACE",
+      "SPARE",
+      "SPARK",
+      "SPEAK",
+      "SPEED",
+      "SPELL",
+      "SPEND",
+      "SPICE",
+      "SPIKE",
+      "SPINE",
+      "SPLIT",
+      "SPOKE",
+      "SPORT",
+      "SPRAY",
+      "SQUAD",
+      "STACK",
+      "STAFF",
+      "STAGE",
+      "STAIN",
+      "STAKE",
+      "STAMP",
+      "STAND",
+      "STARE",
+      "START",
+      "STATE",
+      "STEAM",
+      "STEEL",
+      "STEEP",
+      "STEER",
+      "STERN",
+      "STICK",
+      "STILL",
+      "STOCK",
+      "STONE",
+      "STOOD",
+      "STORE",
+      "STORM",
+      "STORY",
+      "STOVE",
+      "STRAP",
+      "STRAW",
+      "STRIP",
+      "STUCK",
+      "STUDY",
+      "STUFF",
+      "STYLE",
+      "SUGAR",
+      "SUITE",
+      "SUNNY",
+      "SUPER",
+      "SURGE",
+      "SWAMP",
+      "SWEAR",
+      "SWEET",
+      "SWIFT",
+      "SWING",
+      "SWORD",
+      "TABLE",
+      "TASTE",
+      "TEACH",
+      "TEMPO",
+      "THANK",
+      "THEFT",
+      "THEME",
+      "THERE",
+      "THICK",
+      "THING",
+      "THINK",
+      "THIRD",
+      "THORN",
+      "THREE",
+      "THROW",
+      "THUMB",
+      "TIGER",
+      "TIGHT",
+      "TIMER",
+      "TITLE",
+      "TODAY",
+      "TOKEN",
+      "TOPIC",
+      "TOTAL",
+      "TOUCH",
+      "TOUGH",
+      "TOWER",
+      "TRACE",
+      "TRACK",
+      "TRADE",
+      "TRAIL",
+      "TRAIN",
+      "TRAIT",
+      "TREAT",
+      "TREND",
+      "TRIAL",
+      "TRIBE",
+      "TRICK",
+      "TROOP",
+      "TRUCK",
+      "TRULY",
+      "TRUNK",
+      "TRUST",
+      "TRUTH",
+      "TWICE",
+      "UNCLE",
+      "UNDER",
+      "UNION",
+      "UNITE",
+      "UNITY",
+      "UNTIL",
+      "UPPER",
+      "UPSET",
+      "URBAN",
+      "USAGE",
+      "USUAL",
+      "VALID",
+      "VALUE",
+      "VALVE",
+      "VAULT",
+      "VENUE",
+      "VERSE",
+      "VIDEO",
+      "VIGOR",
+      "VIRAL",
+      "VISIT",
+      "VITAL",
+      "VIVID",
+      "VOCAL",
+      "VOICE",
+      "VOTER",
+      "WAGON",
+      "WATCH",
+      "WATER",
+      "WEAVE",
+      "WHEEL",
+      "WHERE",
+      "WHICH",
+      "WHILE",
+      "WHITE",
+      "WHOLE",
+      "WHOSE",
+      "WIDEN",
+      "WIDTH",
+      "WORLD",
+      "WORRY",
+      "WORSE",
+      "WORST",
+      "WORTH",
+      "WOULD",
+      "WOUND",
+      "WRITE",
+      "WRONG",
+      "YIELD",
+      "YOUNG",
+      "YOUTH",
+      "ZEBRA"
+    ]
+  },
+  "links": {
+    "categories": [
+      {
+        "level": 1,
+        "title": "CHESS PIECES",
+        "words": [
+          "ROOK",
+          "BISHOP",
+          "KNIGHT",
+          "PAWN"
+        ]
+      },
+      {
+        "level": 1,
+        "title": "SHADES OF BLUE",
+        "words": [
+          "NAVY",
+          "COBALT",
+          "TEAL",
+          "INDIGO"
+        ]
+      },
+      {
+        "level": 2,
+        "title": "THINGS WITH TEETH",
+        "words": [
+          "COMB",
+          "SAW",
+          "ZIPPER",
+          "GEAR"
+        ]
+      },
+      {
+        "level": 3,
+        "title": "WORDS AFTER 'COLD'",
+        "words": [
+          "TURKEY",
+          "SHOULDER",
+          "CASE",
+          "FRONT"
+        ]
+      }
+    ]
+  },
+  "crosswords": {
+    "mini": {
+      "size": 5,
+      "grid": [
+        "##CAT",
+        "#SOLO",
+        "SCALE",
+        "EASY#",
+        "ART##"
+      ],
+      "across": [
+        {
+          "num": 1,
+          "row": 0,
+          "col": 2,
+          "answer": "CAT",
+          "clue": "Feline"
+        },
+        {
+          "num": 4,
+          "row": 1,
+          "col": 1,
+          "answer": "SOLO",
+          "clue": "Alone"
+        },
+        {
+          "num": 5,
+          "row": 2,
+          "col": 0,
+          "answer": "SCALE",
+          "clue": "Weight measure"
+        },
+        {
+          "num": 6,
+          "row": 3,
+          "col": 0,
+          "answer": "EASY",
+          "clue": "Simple"
+        },
+        {
+          "num": 7,
+          "row": 4,
+          "col": 0,
+          "answer": "ART",
+          "clue": "Gallery work"
+        }
+      ],
+      "down": [
+        {
+          "num": 1,
+          "row": 0,
+          "col": 2,
+          "answer": "COAST",
+          "clue": "5-letter word (C__A_)"
+        },
+        {
+          "num": 2,
+          "row": 0,
+          "col": 3,
+          "answer": "ALLY",
+          "clue": "Partner"
+        },
+        {
+          "num": 3,
+          "row": 0,
+          "col": 4,
+          "answer": "TOE",
+          "clue": "Foot digit"
+        },
+        {
+          "num": 4,
+          "row": 1,
+          "col": 1,
+          "answer": "SCAR",
+          "clue": "Healed mark"
+        },
+        {
+          "num": 5,
+          "row": 2,
+          "col": 0,
+          "answer": "SEA",
+          "clue": "Ocean"
+        }
+      ]
+    },
+    "midi": {
+      "size": 9,
+      "grid": [
+        "SLOT#THUS",
+        "HOPE#HIRE",
+        "EVEN#EDGE",
+        "DEN##FEED",
+        "###JET###",
+        "FILE##FAR",
+        "IDOL#CARE",
+        "REAL#OMEN",
+        "MANY#BEAT"
+      ],
+      "across": [
+        {
+          "num": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "SLOT",
+          "clue": "Coin opening"
+        },
+        {
+          "num": 5,
+          "row": 0,
+          "col": 5,
+          "answer": "THUS",
+          "clue": "Therefore"
+        },
+        {
+          "num": 9,
+          "row": 1,
+          "col": 0,
+          "answer": "HOPE",
+          "clue": "Optimism"
+        },
+        {
+          "num": 10,
+          "row": 1,
+          "col": 5,
+          "answer": "HIRE",
+          "clue": "Employ"
+        },
+        {
+          "num": 11,
+          "row": 2,
+          "col": 0,
+          "answer": "EVEN",
+          "clue": "Level"
+        },
+        {
+          "num": 12,
+          "row": 2,
+          "col": 5,
+          "answer": "EDGE",
+          "clue": "Border"
+        },
+        {
+          "num": 13,
+          "row": 3,
+          "col": 0,
+          "answer": "DEN",
+          "clue": "Fox home"
+        },
+        {
+          "num": 14,
+          "row": 3,
+          "col": 5,
+          "answer": "FEED",
+          "clue": "Nourish"
+        },
+        {
+          "num": 15,
+          "row": 4,
+          "col": 3,
+          "answer": "JET",
+          "clue": "Fast plane"
+        },
+        {
+          "num": 16,
+          "row": 5,
+          "col": 0,
+          "answer": "FILE",
+          "clue": "Folder item"
+        },
+        {
+          "num": 19,
+          "row": 5,
+          "col": 6,
+          "answer": "FAR",
+          "clue": "Distant"
+        },
+        {
+          "num": 22,
+          "row": 6,
+          "col": 0,
+          "answer": "IDOL",
+          "clue": "Pop star"
+        },
+        {
+          "num": 23,
+          "row": 6,
+          "col": 5,
+          "answer": "CARE",
+          "clue": "Tend to"
+        },
+        {
+          "num": 24,
+          "row": 7,
+          "col": 0,
+          "answer": "REAL",
+          "clue": "Authentic"
+        },
+        {
+          "num": 25,
+          "row": 7,
+          "col": 5,
+          "answer": "OMEN",
+          "clue": "Sign"
+        },
+        {
+          "num": 26,
+          "row": 8,
+          "col": 0,
+          "answer": "MANY",
+          "clue": "Numerous"
+        },
+        {
+          "num": 27,
+          "row": 8,
+          "col": 5,
+          "answer": "BEAT",
+          "clue": "Rhythm"
+        }
+      ],
+      "down": [
+        {
+          "num": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "SHED",
+          "clue": "Garden storage"
+        },
+        {
+          "num": 2,
+          "row": 0,
+          "col": 1,
+          "answer": "LOVE",
+          "clue": "Adore"
+        },
+        {
+          "num": 3,
+          "row": 0,
+          "col": 2,
+          "answer": "OPEN",
+          "clue": "Unlocked"
+        },
+        {
+          "num": 4,
+          "row": 0,
+          "col": 3,
+          "answer": "TEN",
+          "clue": "Decade count"
+        },
+        {
+          "num": 5,
+          "row": 0,
+          "col": 5,
+          "answer": "THEFT",
+          "clue": "5-letter word (T__E_)"
+        },
+        {
+          "num": 6,
+          "row": 0,
+          "col": 6,
+          "answer": "HIDE",
+          "clue": "Conceal"
+        },
+        {
+          "num": 7,
+          "row": 0,
+          "col": 7,
+          "answer": "URGE",
+          "clue": "Impulse"
+        },
+        {
+          "num": 8,
+          "row": 0,
+          "col": 8,
+          "answer": "SEED",
+          "clue": "Plant starter"
+        },
+        {
+          "num": 15,
+          "row": 4,
+          "col": 3,
+          "answer": "JELLY",
+          "clue": "5-letter word (J__L_)"
+        },
+        {
+          "num": 16,
+          "row": 5,
+          "col": 0,
+          "answer": "FIRM",
+          "clue": "Company"
+        },
+        {
+          "num": 17,
+          "row": 5,
+          "col": 1,
+          "answer": "IDEA",
+          "clue": "Concept"
+        },
+        {
+          "num": 18,
+          "row": 5,
+          "col": 2,
+          "answer": "LOAN",
+          "clue": "Bank advance"
+        },
+        {
+          "num": 19,
+          "row": 5,
+          "col": 6,
+          "answer": "FAME",
+          "clue": "Celebrity"
+        },
+        {
+          "num": 20,
+          "row": 5,
+          "col": 7,
+          "answer": "AREA",
+          "clue": "Zone"
+        },
+        {
+          "num": 21,
+          "row": 5,
+          "col": 8,
+          "answer": "RENT",
+          "clue": "Lease payment"
+        },
+        {
+          "num": 23,
+          "row": 6,
+          "col": 5,
+          "answer": "COB",
+          "clue": "Corn core"
+        }
+      ]
+    },
+    "daily": {
+      "size": 13,
+      "grid": [
+        "DAM#SPLIT#HOP",
+        "ERA#CLOTH#ORE",
+        "SIP#EAGER#TAR",
+        "KD##NN#MO##LK",
+        "###LE###WS###",
+        "LIP##ANT##APE",
+        "ACE#PROOF#SEA",
+        "WET##CRY##HAT",
+        "###EH###PR###",
+        "SM##AD#WA##NA",
+        "LOT#REFER#JOG",
+        "EVE#SMART#ATE",
+        "DEN#HONEY#RED"
+      ],
+      "across": [
+        {
+          "num": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "DAM",
+          "clue": "River barrier"
+        },
+        {
+          "num": 4,
+          "row": 0,
+          "col": 4,
+          "answer": "SPLIT",
+          "clue": "5-letter word (S__L_)"
+        },
+        {
+          "num": 9,
+          "row": 0,
+          "col": 10,
+          "answer": "HOP",
+          "clue": "Jump"
+        },
+        {
+          "num": 12,
+          "row": 1,
+          "col": 0,
+          "answer": "ERA",
+          "clue": "Historical period"
+        },
+        {
+          "num": 13,
+          "row": 1,
+          "col": 4,
+          "answer": "CLOTH",
+          "clue": "5-letter word (C__O_)"
+        },
+        {
+          "num": 14,
+          "row": 1,
+          "col": 10,
+          "answer": "ORE",
+          "clue": "Raw metal"
+        },
+        {
+          "num": 15,
+          "row": 2,
+          "col": 0,
+          "answer": "SIP",
+          "clue": "Drink slowly"
+        },
+        {
+          "num": 16,
+          "row": 2,
+          "col": 4,
+          "answer": "EAGER",
+          "clue": "5-letter word (E__G_)"
+        },
+        {
+          "num": 17,
+          "row": 2,
+          "col": 10,
+          "answer": "TAR",
+          "clue": "Asphalt"
+        },
+        {
+          "num": 24,
+          "row": 5,
+          "col": 0,
+          "answer": "LIP",
+          "clue": "Rim"
+        },
+        {
+          "num": 27,
+          "row": 5,
+          "col": 5,
+          "answer": "ANT",
+          "clue": "Colony insect"
+        },
+        {
+          "num": 30,
+          "row": 5,
+          "col": 10,
+          "answer": "APE",
+          "clue": "Primate"
+        },
+        {
+          "num": 33,
+          "row": 6,
+          "col": 0,
+          "answer": "ACE",
+          "clue": "Top card"
+        },
+        {
+          "num": 34,
+          "row": 6,
+          "col": 4,
+          "answer": "PROOF",
+          "clue": "5-letter word (P__O_)"
+        },
+        {
+          "num": 35,
+          "row": 6,
+          "col": 10,
+          "answer": "SEA",
+          "clue": "Ocean"
+        },
+        {
+          "num": 36,
+          "row": 7,
+          "col": 0,
+          "answer": "WET",
+          "clue": "Damp"
+        },
+        {
+          "num": 37,
+          "row": 7,
+          "col": 5,
+          "answer": "CRY",
+          "clue": "Weep"
+        },
+        {
+          "num": 38,
+          "row": 7,
+          "col": 10,
+          "answer": "HAT",
+          "clue": "Cap"
+        },
+        {
+          "num": 49,
+          "row": 10,
+          "col": 0,
+          "answer": "LOT",
+          "clue": "Parking area"
+        },
+        {
+          "num": 51,
+          "row": 10,
+          "col": 4,
+          "answer": "REFER",
+          "clue": "5-letter word (R__F_)"
+        },
+        {
+          "num": 53,
+          "row": 10,
+          "col": 10,
+          "answer": "JOG",
+          "clue": "Light run"
+        },
+        {
+          "num": 54,
+          "row": 11,
+          "col": 0,
+          "answer": "EVE",
+          "clue": "Night before"
+        },
+        {
+          "num": 55,
+          "row": 11,
+          "col": 4,
+          "answer": "SMART",
+          "clue": "5-letter word (S__A_)"
+        },
+        {
+          "num": 56,
+          "row": 11,
+          "col": 10,
+          "answer": "ATE",
+          "clue": "Dined"
+        },
+        {
+          "num": 57,
+          "row": 12,
+          "col": 0,
+          "answer": "DEN",
+          "clue": "Fox home"
+        },
+        {
+          "num": 58,
+          "row": 12,
+          "col": 4,
+          "answer": "HONEY",
+          "clue": "5-letter word (H__N_)"
+        },
+        {
+          "num": 59,
+          "row": 12,
+          "col": 10,
+          "answer": "RED",
+          "clue": "Crimson"
+        }
+      ],
+      "down": [
+        {
+          "num": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "DESK",
+          "clue": "Office table"
+        },
+        {
+          "num": 2,
+          "row": 0,
+          "col": 1,
+          "answer": "ARID",
+          "clue": "Desert-like"
+        },
+        {
+          "num": 3,
+          "row": 0,
+          "col": 2,
+          "answer": "MAP",
+          "clue": "Atlas page"
+        },
+        {
+          "num": 4,
+          "row": 0,
+          "col": 4,
+          "answer": "SCENE",
+          "clue": "5-letter word (S__E_)"
+        },
+        {
+          "num": 5,
+          "row": 0,
+          "col": 5,
+          "answer": "PLAN",
+          "clue": "Blueprint"
+        },
+        {
+          "num": 6,
+          "row": 0,
+          "col": 6,
+          "answer": "LOG",
+          "clue": "Timber piece"
+        },
+        {
+          "num": 7,
+          "row": 0,
+          "col": 7,
+          "answer": "ITEM",
+          "clue": "List entry"
+        },
+        {
+          "num": 8,
+          "row": 0,
+          "col": 8,
+          "answer": "THROW",
+          "clue": "5-letter word (T__R_)"
+        },
+        {
+          "num": 9,
+          "row": 0,
+          "col": 10,
+          "answer": "HOT",
+          "clue": "Scorching"
+        },
+        {
+          "num": 10,
+          "row": 0,
+          "col": 11,
+          "answer": "ORAL",
+          "clue": "Spoken"
+        },
+        {
+          "num": 11,
+          "row": 0,
+          "col": 12,
+          "answer": "PERK",
+          "clue": "Job benefit"
+        },
+        {
+          "num": 24,
+          "row": 5,
+          "col": 0,
+          "answer": "LAW",
+          "clue": "Statute"
+        },
+        {
+          "num": 25,
+          "row": 5,
+          "col": 1,
+          "answer": "ICE",
+          "clue": "Frozen water"
+        },
+        {
+          "num": 26,
+          "row": 5,
+          "col": 2,
+          "answer": "PET",
+          "clue": "Companion animal"
+        },
+        {
+          "num": 27,
+          "row": 5,
+          "col": 5,
+          "answer": "ARC",
+          "clue": "Curved path"
+        },
+        {
+          "num": 28,
+          "row": 5,
+          "col": 6,
+          "answer": "NOR",
+          "clue": "Neither's partner"
+        },
+        {
+          "num": 29,
+          "row": 5,
+          "col": 7,
+          "answer": "TOY",
+          "clue": "Plaything"
+        },
+        {
+          "num": 30,
+          "row": 5,
+          "col": 10,
+          "answer": "ASH",
+          "clue": "Fireplace residue"
+        },
+        {
+          "num": 31,
+          "row": 5,
+          "col": 11,
+          "answer": "PEA",
+          "clue": "Green pod veggie"
+        },
+        {
+          "num": 32,
+          "row": 5,
+          "col": 12,
+          "answer": "EAT",
+          "clue": "Consume"
+        },
+        {
+          "num": 40,
+          "row": 8,
+          "col": 4,
+          "answer": "HARSH",
+          "clue": "5-letter word (H__R_)"
+        },
+        {
+          "num": 41,
+          "row": 8,
+          "col": 8,
+          "answer": "PARTY",
+          "clue": "5-letter word (P__R_)"
+        },
+        {
+          "num": 42,
+          "row": 9,
+          "col": 0,
+          "answer": "SLED",
+          "clue": "Snow glider"
+        },
+        {
+          "num": 43,
+          "row": 9,
+          "col": 1,
+          "answer": "MOVE",
+          "clue": "Relocate"
+        },
+        {
+          "num": 45,
+          "row": 9,
+          "col": 5,
+          "answer": "DEMO",
+          "clue": "Trial version"
+        },
+        {
+          "num": 46,
+          "row": 9,
+          "col": 7,
+          "answer": "WERE",
+          "clue": "Existed"
+        },
+        {
+          "num": 47,
+          "row": 9,
+          "col": 11,
+          "answer": "NOTE",
+          "clue": "Memo"
+        },
+        {
+          "num": 48,
+          "row": 9,
+          "col": 12,
+          "answer": "AGED",
+          "clue": "Matured"
+        },
+        {
+          "num": 50,
+          "row": 10,
+          "col": 2,
+          "answer": "TEN",
+          "clue": "Decade count"
+        },
+        {
+          "num": 52,
+          "row": 10,
+          "col": 6,
+          "answer": "FAN",
+          "clue": "Admirer"
+        },
+        {
+          "num": 53,
+          "row": 10,
+          "col": 10,
+          "answer": "JAR",
+          "clue": "Mason container"
+        }
+      ]
+    }
+  },
+  "atlas": {
+    "target": {
+      "code": "ITA",
+      "name": "Italy",
+      "lat": 41.8,
+      "lon": 12.5,
+      "tier": 1
+    },
+    "countries": [
+      {
+        "code": "USA",
+        "name": "United States",
+        "lat": 39.8,
+        "lon": -98.5,
+        "tier": 1
+      },
+      {
+        "code": "CAN",
+        "name": "Canada",
+        "lat": 56.1,
+        "lon": -106.3,
+        "tier": 1
+      },
+      {
+        "code": "MEX",
+        "name": "Mexico",
+        "lat": 23.6,
+        "lon": -102.5,
+        "tier": 1
+      },
+      {
+        "code": "BRA",
+        "name": "Brazil",
+        "lat": -14.2,
+        "lon": -51.9,
+        "tier": 1
+      },
+      {
+        "code": "ARG",
+        "name": "Argentina",
+        "lat": -38.4,
+        "lon": -63.6,
+        "tier": 2
+      },
+      {
+        "code": "CHL",
+        "name": "Chile",
+        "lat": -35.6,
+        "lon": -71.5,
+        "tier": 2
+      },
+      {
+        "code": "PER",
+        "name": "Peru",
+        "lat": -9.1,
+        "lon": -75.0,
+        "tier": 2
+      },
+      {
+        "code": "COL",
+        "name": "Colombia",
+        "lat": 4.5,
+        "lon": -74.2,
+        "tier": 2
+      },
+      {
+        "code": "GBR",
+        "name": "United Kingdom",
+        "lat": 55.3,
+        "lon": -3.4,
+        "tier": 1
+      },
+      {
+        "code": "FRA",
+        "name": "France",
+        "lat": 46.2,
+        "lon": 2.2,
+        "tier": 1
+      },
+      {
+        "code": "DEU",
+        "name": "Germany",
+        "lat": 51.1,
+        "lon": 10.4,
+        "tier": 1
+      },
+      {
+        "code": "ITA",
+        "name": "Italy",
+        "lat": 41.8,
+        "lon": 12.5,
+        "tier": 1
+      },
+      {
+        "code": "ESP",
+        "name": "Spain",
+        "lat": 40.4,
+        "lon": -3.7,
+        "tier": 1
+      },
+      {
+        "code": "PRT",
+        "name": "Portugal",
+        "lat": 39.3,
+        "lon": -8.2,
+        "tier": 2
+      },
+      {
+        "code": "NLD",
+        "name": "Netherlands",
+        "lat": 52.1,
+        "lon": 5.2,
+        "tier": 2
+      },
+      {
+        "code": "BEL",
+        "name": "Belgium",
+        "lat": 50.5,
+        "lon": 4.4,
+        "tier": 3
+      },
+      {
+        "code": "CHE",
+        "name": "Switzerland",
+        "lat": 46.8,
+        "lon": 8.2,
+        "tier": 2
+      },
+      {
+        "code": "AUT",
+        "name": "Austria",
+        "lat": 47.5,
+        "lon": 14.5,
+        "tier": 3
+      },
+      {
+        "code": "POL",
+        "name": "Poland",
+        "lat": 51.9,
+        "lon": 19.1,
+        "tier": 2
+      },
+      {
+        "code": "SWE",
+        "name": "Sweden",
+        "lat": 60.1,
+        "lon": 18.6,
+        "tier": 2
+      },
+      {
+        "code": "NOR",
+        "name": "Norway",
+        "lat": 60.4,
+        "lon": 8.4,
+        "tier": 2
+      },
+      {
+        "code": "FIN",
+        "name": "Finland",
+        "lat": 61.9,
+        "lon": 25.7,
+        "tier": 2
+      },
+      {
+        "code": "ISL",
+        "name": "Iceland",
+        "lat": 64.9,
+        "lon": -19.0,
+        "tier": 2
+      },
+      {
+        "code": "IRL",
+        "name": "Ireland",
+        "lat": 53.4,
+        "lon": -8.2,
+        "tier": 2
+      },
+      {
+        "code": "GRC",
+        "name": "Greece",
+        "lat": 39.0,
+        "lon": 21.8,
+        "tier": 2
+      },
+      {
+        "code": "TUR",
+        "name": "Turkey",
+        "lat": 38.9,
+        "lon": 35.2,
+        "tier": 2
+      },
+      {
+        "code": "UKR",
+        "name": "Ukraine",
+        "lat": 48.3,
+        "lon": 31.1,
+        "tier": 2
+      },
+      {
+        "code": "ROU",
+        "name": "Romania",
+        "lat": 45.9,
+        "lon": 24.9,
+        "tier": 3
+      },
+      {
+        "code": "CZE",
+        "name": "Czechia",
+        "lat": 49.8,
+        "lon": 15.4,
+        "tier": 3
+      },
+      {
+        "code": "HUN",
+        "name": "Hungary",
+        "lat": 47.1,
+        "lon": 19.5,
+        "tier": 3
+      },
+      {
+        "code": "EGY",
+        "name": "Egypt",
+        "lat": 26.8,
+        "lon": 30.8,
+        "tier": 1
+      },
+      {
+        "code": "MAR",
+        "name": "Morocco",
+        "lat": 31.7,
+        "lon": -7.0,
+        "tier": 2
+      },
+      {
+        "code": "NGA",
+        "name": "Nigeria",
+        "lat": 9.0,
+        "lon": 8.6,
+        "tier": 2
+      },
+      {
+        "code": "KEN",
+        "name": "Kenya",
+        "lat": -0.02,
+        "lon": 37.9,
+        "tier": 2
+      },
+      {
+        "code": "ZAF",
+        "name": "South Africa",
+        "lat": -30.5,
+        "lon": 22.9,
+        "tier": 1
+      },
+      {
+        "code": "ETH",
+        "name": "Ethiopia",
+        "lat": 9.1,
+        "lon": 40.4,
+        "tier": 3
+      },
+      {
+        "code": "GHA",
+        "name": "Ghana",
+        "lat": 7.9,
+        "lon": -1.0,
+        "tier": 4
+      },
+      {
+        "code": "TZA",
+        "name": "Tanzania",
+        "lat": -6.3,
+        "lon": 34.8,
+        "tier": 3
+      },
+      {
+        "code": "SAU",
+        "name": "Saudi Arabia",
+        "lat": 23.8,
+        "lon": 45.0,
+        "tier": 2
+      },
+      {
+        "code": "ARE",
+        "name": "United Arab Emirates",
+        "lat": 23.4,
+        "lon": 53.8,
+        "tier": 3
+      },
+      {
+        "code": "ISR",
+        "name": "Israel",
+        "lat": 31.0,
+        "lon": 34.8,
+        "tier": 3
+      },
+      {
+        "code": "JOR",
+        "name": "Jordan",
+        "lat": 30.5,
+        "lon": 36.2,
+        "tier": 4
+      },
+      {
+        "code": "IND",
+        "name": "India",
+        "lat": 20.5,
+        "lon": 78.9,
+        "tier": 1
+      },
+      {
+        "code": "CHN",
+        "name": "China",
+        "lat": 35.8,
+        "lon": 104.1,
+        "tier": 1
+      },
+      {
+        "code": "JPN",
+        "name": "Japan",
+        "lat": 36.2,
+        "lon": 138.2,
+        "tier": 1
+      },
+      {
+        "code": "KOR",
+        "name": "South Korea",
+        "lat": 35.9,
+        "lon": 127.7,
+        "tier": 2
+      },
+      {
+        "code": "THA",
+        "name": "Thailand",
+        "lat": 15.8,
+        "lon": 100.9,
+        "tier": 2
+      },
+      {
+        "code": "VNM",
+        "name": "Vietnam",
+        "lat": 14.0,
+        "lon": 108.2,
+        "tier": 2
+      },
+      {
+        "code": "IDN",
+        "name": "Indonesia",
+        "lat": -0.7,
+        "lon": 113.9,
+        "tier": 2
+      },
+      {
+        "code": "MYS",
+        "name": "Malaysia",
+        "lat": 4.2,
+        "lon": 101.9,
+        "tier": 3
+      },
+      {
+        "code": "PHL",
+        "name": "Philippines",
+        "lat": 12.8,
+        "lon": 121.7,
+        "tier": 2
+      },
+      {
+        "code": "PAK",
+        "name": "Pakistan",
+        "lat": 30.3,
+        "lon": 69.3,
+        "tier": 2
+      },
+      {
+        "code": "AUS",
+        "name": "Australia",
+        "lat": -25.2,
+        "lon": 133.7,
+        "tier": 1
+      },
+      {
+        "code": "NZL",
+        "name": "New Zealand",
+        "lat": -40.9,
+        "lon": 174.8,
+        "tier": 2
+      },
+      {
+        "code": "CUB",
+        "name": "Cuba",
+        "lat": 21.5,
+        "lon": -77.7,
+        "tier": 2
+      },
+      {
+        "code": "CRI",
+        "name": "Costa Rica",
+        "lat": 9.7,
+        "lon": -83.7,
+        "tier": 3
+      },
+      {
+        "code": "PAN",
+        "name": "Panama",
+        "lat": 8.5,
+        "lon": -80.7,
+        "tier": 3
+      },
+      {
+        "code": "VEN",
+        "name": "Venezuela",
+        "lat": 6.4,
+        "lon": -66.5,
+        "tier": 3
+      },
+      {
+        "code": "ECU",
+        "name": "Ecuador",
+        "lat": -1.8,
+        "lon": -78.1,
+        "tier": 3
+      },
+      {
+        "code": "BOL",
+        "name": "Bolivia",
+        "lat": -16.2,
+        "lon": -63.5,
+        "tier": 4
+      },
+      {
+        "code": "URY",
+        "name": "Uruguay",
+        "lat": -32.5,
+        "lon": -55.7,
+        "tier": 4
+      },
+      {
+        "code": "DNK",
+        "name": "Denmark",
+        "lat": 56.2,
+        "lon": 9.5,
+        "tier": 3
+      },
+      {
+        "code": "HRV",
+        "name": "Croatia",
+        "lat": 45.1,
+        "lon": 15.2,
+        "tier": 4
+      },
+      {
+        "code": "SRB",
+        "name": "Serbia",
+        "lat": 44.0,
+        "lon": 21.0,
+        "tier": 4
+      },
+      {
+        "code": "BGR",
+        "name": "Bulgaria",
+        "lat": 42.7,
+        "lon": 25.4,
+        "tier": 4
+      },
+      {
+        "code": "SVK",
+        "name": "Slovakia",
+        "lat": 48.6,
+        "lon": 19.6,
+        "tier": 5
+      },
+      {
+        "code": "LTU",
+        "name": "Lithuania",
+        "lat": 55.1,
+        "lon": 23.8,
+        "tier": 5
+      },
+      {
+        "code": "LVA",
+        "name": "Latvia",
+        "lat": 56.8,
+        "lon": 24.6,
+        "tier": 5
+      },
+      {
+        "code": "EST",
+        "name": "Estonia",
+        "lat": 58.5,
+        "lon": 25.0,
+        "tier": 5
+      },
+      {
+        "code": "KAZ",
+        "name": "Kazakhstan",
+        "lat": 48.0,
+        "lon": 66.9,
+        "tier": 3
+      },
+      {
+        "code": "MNG",
+        "name": "Mongolia",
+        "lat": 46.8,
+        "lon": 103.8,
+        "tier": 3
+      },
+      {
+        "code": "NPL",
+        "name": "Nepal",
+        "lat": 28.3,
+        "lon": 84.1,
+        "tier": 3
+      },
+      {
+        "code": "LKA",
+        "name": "Sri Lanka",
+        "lat": 7.8,
+        "lon": 80.7,
+        "tier": 4
+      },
+      {
+        "code": "SGP",
+        "name": "Singapore",
+        "lat": 1.3,
+        "lon": 103.8,
+        "tier": 4
+      },
+      {
+        "code": "TWN",
+        "name": "Taiwan",
+        "lat": 23.6,
+        "lon": 120.9,
+        "tier": 3
+      },
+      {
+        "code": "DZA",
+        "name": "Algeria",
+        "lat": 28.0,
+        "lon": 1.6,
+        "tier": 3
+      },
+      {
+        "code": "TUN",
+        "name": "Tunisia",
+        "lat": 33.8,
+        "lon": 9.5,
+        "tier": 4
+      },
+      {
+        "code": "SEN",
+        "name": "Senegal",
+        "lat": 14.4,
+        "lon": -14.4,
+        "tier": 5
+      },
+      {
+        "code": "UGA",
+        "name": "Uganda",
+        "lat": 1.3,
+        "lon": 32.2,
+        "tier": 4
+      },
+      {
+        "code": "ZWE",
+        "name": "Zimbabwe",
+        "lat": -19.0,
+        "lon": 29.1,
+        "tier": 4
+      },
+      {
+        "code": "NAM",
+        "name": "Namibia",
+        "lat": -22.9,
+        "lon": 18.4,
+        "tier": 5
+      },
+      {
+        "code": "BWA",
+        "name": "Botswana",
+        "lat": -22.3,
+        "lon": 24.6,
+        "tier": 5
+      },
+      {
+        "code": "MDG",
+        "name": "Madagascar",
+        "lat": -18.7,
+        "lon": 46.8,
+        "tier": 3
+      }
+    ]
+  }
+}
