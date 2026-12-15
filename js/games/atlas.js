@@ -1,5 +1,5 @@
-import { recordGameResult, getSavedResults, showToast, shareResultText, shareMyScorecard, saveGameState, reportGameStorageError } from "../app.js?v=20261215-18";
-import { atlasGuessGrid, cleanShareGrid } from "../share-cards.js?v=20261215-18";
+import { recordGameResult, getSavedResults, showToast, shareResultText, shareMyScorecard, saveGameState, reportGameStorageError } from "../app.js?v=20261215-19";
+import { atlasGuessGrid, cleanShareGrid } from "../share-cards.js?v=20261215-19";
 
 function haversineKm(lat1, lon1, lat2, lon2) {
   const R = 6371;
@@ -77,44 +77,48 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
         </div>
       </div>
       <div id="atlas-hint-box" class="hint-banner ${state.hintShown ? "" : "hidden"}"></div>
-      <div class="atlas-map-card">
-        <svg id="atlas-map" viewBox="0 0 960 548" role="img" aria-label="World map showing Atlas locations">
-          <defs>
-            <linearGradient id="atlas-ocean" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#b9e3f7" />
-              <stop offset="100%" stop-color="#d8eff8" />
-            </linearGradient>
-          </defs>
-          <rect class="atlas-ocean" width="960" height="548" rx="22" />
-          <g class="atlas-graticule" id="atlas-graticule" aria-hidden="true"></g>
-          <g class="atlas-boundaries" id="atlas-boundaries" aria-label="Country boundaries"></g>
-        </svg>
-        <div class="atlas-zoom-controls" role="group" aria-label="Map zoom controls">
-          <button type="button" class="btn-glass" id="atlas-zoom-in" aria-label="Zoom in">+</button>
-          <button type="button" class="btn-glass" id="atlas-zoom-out" aria-label="Zoom out">−</button>
-          <button type="button" class="btn-glass" id="atlas-zoom-reset">Reset</button>
+      <div class="atlas-layout">
+        <div class="atlas-map-card">
+          <svg id="atlas-map" viewBox="0 0 960 548" role="img" aria-label="World map showing Atlas locations">
+            <defs>
+              <linearGradient id="atlas-ocean" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#b9e3f7" />
+                <stop offset="100%" stop-color="#d8eff8" />
+              </linearGradient>
+            </defs>
+            <rect class="atlas-ocean" width="960" height="548" rx="22" />
+            <g class="atlas-graticule" id="atlas-graticule" aria-hidden="true"></g>
+            <g class="atlas-boundaries" id="atlas-boundaries" aria-label="Country boundaries"></g>
+          </svg>
+          <div class="atlas-zoom-controls" role="group" aria-label="Map zoom controls">
+            <button type="button" class="btn-glass" id="atlas-zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" class="btn-glass" id="atlas-zoom-out" aria-label="Zoom out">−</button>
+            <button type="button" class="btn-glass" id="atlas-zoom-reset">Reset</button>
+          </div>
+          <div class="atlas-map-legend" aria-label="Map legend">
+            <span>Click or tap a country to guess · Scroll or pinch to zoom</span>
+            <span>Distances are approximate between reference points. Land neighbors are marked as bordering.</span>
+            <span class="atlas-accessible-key">Map outlines: dashed = guessed · dotted = close · solid = target</span>
+          </div>
         </div>
-        <div class="atlas-map-legend" aria-label="Map legend">
-          <span>Click or tap a country to guess · Scroll or pinch to zoom</span>
-          <span>Distances are approximate between reference points. Land neighbors are marked as bordering.</span>
-          <span class="atlas-accessible-key">Map outlines: dashed = guessed · dotted = close · solid = target</span>
+        <div class="atlas-play">
+          <form id="atlas-form" class="atlas-form">
+            <input
+              type="text"
+              id="atlas-input"
+              list="atlas-datalist"
+              placeholder="Type a country or island..."
+              autocomplete="off"
+              ${state.solved ? "disabled" : ""}
+            />
+            <datalist id="atlas-datalist">
+            </datalist>
+            <button type="submit" id="atlas-submit" class="btn-primary" ${state.solved ? "disabled" : ""}>Guess</button>
+          </form>
+          <div id="atlas-status" class="game-status"></div>
+          <div id="atlas-list" class="atlas-list"></div>
         </div>
       </div>
-      <form id="atlas-form" class="atlas-form">
-        <input
-          type="text"
-          id="atlas-input"
-          list="atlas-datalist"
-          placeholder="Type a country or island..."
-          autocomplete="off"
-          ${state.solved ? "disabled" : ""}
-        />
-        <datalist id="atlas-datalist">
-        </datalist>
-        <button type="submit" id="atlas-submit" class="btn-primary" ${state.solved ? "disabled" : ""}>Guess</button>
-      </form>
-      <div id="atlas-status" class="game-status"></div>
-      <div id="atlas-list" class="atlas-list"></div>
     </div>
   `;
 
@@ -350,7 +354,7 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
 
   async function loadBoundaries() {
     try {
-      const response = await fetch("data/atlas/country-boundaries.json?v=20261215-18", { signal });
+      const response = await fetch("data/atlas/country-boundaries.json?v=20261215-19", { signal });
       if (!response.ok) throw new Error(`Map data request failed (${response.status}).`);
       const mapData = await response.json();
       if (signal.aborted) return;
