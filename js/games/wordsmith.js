@@ -82,6 +82,45 @@ export function initWordsmith(container, data, dateStr) {
   const kb = container.querySelector("#ws-kb");
   const shareBar = container.querySelector("#ws-share-bar");
 
+  // Build 6x5 tiles once
+  const tileMatrix = [];
+  for (let r = 0; r < 6; r++) {
+    const rowEl = document.createElement("div");
+    rowEl.className = "ws-row";
+    const rowTiles = [];
+    for (let c = 0; c < 5; c++) {
+      const tile = document.createElement("div");
+      tile.className = "ws-tile";
+      rowEl.appendChild(tile);
+      rowTiles.push(tile);
+    }
+    board.appendChild(rowEl);
+    tileMatrix.push(rowTiles);
+  }
+
+  // Build keyboard buttons once
+  const keyButtons = new Map();
+  ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"].forEach((letters, idx) => {
+    const rEl = document.createElement("div");
+    rEl.className = "kb-row";
+    if (idx === 2) rEl.appendChild(makeKey("ENTER", "wide"));
+    for (const ch of letters) {
+      const btn = makeKey(ch);
+      keyButtons.set(ch, btn);
+      rEl.appendChild(btn);
+    }
+    if (idx === 2) rEl.appendChild(makeKey("⌫", "wide"));
+    kb.appendChild(rEl);
+  });
+
+  function makeKey(label, extraClass = "") {
+    const btn = document.createElement("button");
+    btn.className = `kb-key ${extraClass}`;
+    btn.textContent = label;
+    btn.onclick = () => handleInput(label);
+    return btn;
+  }
+
   function save() { localStorage.setItem(storageKey, JSON.stringify(state)); }
 
   function scoreGuess(guess) {
@@ -121,55 +160,37 @@ export function initWordsmith(container, data, dateStr) {
   }
 
   function render() {
-    board.innerHTML = "";
     const keyColors = {};
     for (let r = 0; r < 6; r++) {
-      const rowEl = document.createElement("div");
-      rowEl.className = "ws-row";
       const isCurrentRow = r === state.guesses.length && !state.done;
       const word = state.guesses[r] || (isCurrentRow ? current : "");
       const colors = state.guesses[r] ? scoreGuess(state.guesses[r]) : [];
       for (let c = 0; c < 5; c++) {
-        const tile = document.createElement("div");
+        const tile = tileMatrix[r][c];
+        const ch = word[c] || "";
+        if (tile.textContent !== ch) tile.textContent = ch;
+
         tile.className = "ws-tile";
-        tile.textContent = word[c] || "";
-        if (word[c] && !colors[c]) tile.classList.add("filled");
+        tile.style.animationDelay = "";
+        if (ch && !colors[c]) tile.classList.add("filled");
         if (colors[c]) {
           tile.classList.add(colors[c]);
           if (r === lastRevealedRow) {
             tile.classList.add("reveal");
             tile.style.animationDelay = `${c * 65}ms`;
           }
-          const ch = word[c];
           if (colors[c] === "correct" || (colors[c] === "present" && keyColors[ch] !== "correct") || !keyColors[ch]) {
             keyColors[ch] = colors[c];
           }
         }
-        rowEl.appendChild(tile);
       }
-      board.appendChild(rowEl);
     }
 
-    const rows = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
-    kb.innerHTML = "";
-    rows.forEach((letters, idx) => {
-      const rEl = document.createElement("div");
-      rEl.className = "kb-row";
-      if (idx === 2) rEl.appendChild(makeKey("ENTER", "wide"));
-      for (const ch of letters) rEl.appendChild(makeKey(ch, keyColors[ch]));
-      if (idx === 2) rEl.appendChild(makeKey("⌫", "wide"));
-      kb.appendChild(rEl);
-    });
+    for (const [ch, btn] of keyButtons) {
+      btn.className = `kb-key ${keyColors[ch] || ""}`;
+    }
 
     if (state.done) shareBar.classList.remove("hidden");
-  }
-
-  function makeKey(label, extraClass = "") {
-    const btn = document.createElement("button");
-    btn.className = `kb-key ${extraClass}`;
-    btn.textContent = label;
-    btn.onclick = () => handleInput(label);
-    return btn;
   }
 
   async function handleInput(key) {
