@@ -344,6 +344,46 @@ class EditionIntegrityTests(unittest.TestCase):
         finally:
             random.setstate(random_state)
 
+    def test_existing_archive_recovers_missing_stale_or_invalid_daily_without_regeneration(self):
+        import scripts.generate_daily as generator
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            archive = root / "archive"
+            archive.mkdir()
+            today = "2026-12-15"
+            original = load_json(ROOT / "data/archive" / f"{today}.json")
+            archive_path = archive / f"{today}.json"
+            archive_path.write_text(json.dumps(original), encoding="utf-8")
+            daily = root / "daily.json"
+            with mock.patch.multiple(generator, DATA_DIR=root, ARCHIVE_DIR=archive, TODAY=today), \
+                    mock.patch.dict(os.environ, {"FORCE_REGEN": ""}), contextlib.redirect_stdout(io.StringIO()):
+                for existing in (None, '{"date":"2026-12-14"}', 'not json'):
+                    if existing is None:
+                        daily.unlink(missing_ok=True)
+                    else:
+                        daily.write_text(existing, encoding="utf-8")
+                    generator.main()
+                    self.assertEqual(load_json(daily), original)
+                daily.write_text('{"date":"2026-12-16"}', encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "future"):
+                    generator.main()
+                self.assertEqual(load_json(daily)["date"], "2026-12-16")
+                archive_path.write_text('{"date":"2026-12-14"}', encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "incorrect date"):
+                    generator.main()
+
+    def test_daily_validator_rejects_stale_or_broken_editions(self):
+        from scripts.check_daily import validate_edition
+
+        edition = load_json(ROOT / "data/archive/2026-12-15.json")
+        validate_edition(edition, "2026-12-15")
+        with self.assertRaisesRegex(ValueError, "date"):
+            validate_edition(edition, "2026-12-16")
+        edition["crosswords"]["mini"]["across"][0]["answer"] = "ZZZZZZZZZZZZ"
+        with self.assertRaisesRegex(ValueError, "placement"):
+            validate_edition(edition, "2026-12-15")
+
 
 if __name__ == "__main__":
     unittest.main()

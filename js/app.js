@@ -1,21 +1,22 @@
-import { initWordsmith } from "./games/wordsmith.js?v=20261215-7";
-import { initLinks } from "./games/links.js?v=20261215-7";
-import { initCrossword } from "./games/crosswords.js?v=20261215-7";
-import { initAtlas } from "./games/atlas.js?v=20261215-7";
-import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261215-7";
+import { initWordsmith } from "./games/wordsmith.js?v=20261215-8";
+import { initLinks } from "./games/links.js?v=20261215-8";
+import { initCrossword } from "./games/crosswords.js?v=20261215-8";
+import { initAtlas } from "./games/atlas.js?v=20261215-8";
+import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261215-8";
+import { clearLocalGameData } from "./local-data.js?v=20261215-8";
 
 let firebaseServices;
 let firebaseLoadTimer;
 try {
   firebaseServices = await Promise.race([
-    import("./firebase.js?v=20261215-7"),
+    import("./firebase.js?v=20261215-8"),
     new Promise((_, reject) => {
       firebaseLoadTimer = setTimeout(() => reject(new Error("Firebase SDK timed out.")), 8000);
     })
   ]);
 } catch (error) {
   console.error("Firebase SDK unavailable; using local-only mode:", error);
-  firebaseServices = await import("./firebase-fallback.js?v=20261215-7");
+  firebaseServices = await import("./firebase-fallback.js?v=20261215-8");
 } finally {
   clearTimeout(firebaseLoadTimer);
 }
@@ -660,6 +661,16 @@ function closeModalSafe(dialogEl) {
 const settingsModal = document.getElementById("modal-settings");
 document.getElementById("btn-settings").addEventListener("click", () => openModalSafe(settingsModal));
 document.getElementById("close-settings").addEventListener("click", () => closeModalSafe(settingsModal));
+document.getElementById("btn-clear-local-data").addEventListener("click", () => {
+  if (!confirm("Clear game saves, scores, names and settings on this device? This cannot be undone. Your Firebase account and cloud leaderboard entries will not be deleted.")) return;
+  try {
+    clearLocalGameData(localStorage);
+    location.reload();
+  } catch (error) {
+    console.error("Could not clear local game data:", error);
+    showToast("Could not clear all local data. Check your browser storage settings.");
+  }
+});
 const statsModal = document.getElementById("modal-stats");
 document.getElementById("close-stats").addEventListener("click", () => closeModalSafe(statsModal));
 document.getElementById("btn-stats").addEventListener("click", () => {

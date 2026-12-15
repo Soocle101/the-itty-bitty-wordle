@@ -299,7 +299,12 @@ body.dark .diff-5 { color: #e9d5ff; }
 .header-center-actions button { white-space: nowrap; }
 .island-controls .glass-chip { padding: 7px 9px; }
 .settings-list { display: grid; gap: 8px; }
-.settings-list button { justify-content: flex-start; min-height: 44px; padding: 10px 14px; }
+.settings-list button, .settings-list .settings-link { justify-content: flex-start; min-height: 44px; padding: 10px 14px; }
+.settings-link { display: flex; align-items: center; text-decoration: none; }
+.info-page { width: min(720px, calc(100% - 32px)); margin: 32px auto; padding: 24px; background: var(--glass-solid); border-radius: 20px; }
+.info-page h1, .info-page h2 { margin: 20px 0 8px; }
+.info-page p { margin: 8px 0; }
+.info-page a { color: #0756b2; }
 
 .glass-chip, button {
   font: inherit;

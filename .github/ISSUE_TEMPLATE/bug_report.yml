@@ -1,0 +1,21 @@
+name: Bug report
+description: Report a non-sensitive problem with the games
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: This report is public. Do not include passwords, email addresses, account IDs, or other personal information.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Include the game, steps to reproduce, and what you expected.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Device and browser
+      placeholder: e.g. Android phone, Chrome
+    validations:
+      required: true

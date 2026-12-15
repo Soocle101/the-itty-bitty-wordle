@@ -653,7 +653,22 @@ def main():
     force = os.environ.get("FORCE_REGEN", "").strip().lower() in ("1", "true", "yes")
     today_archive = ARCHIVE_DIR / f"{TODAY}.json"
     if today_archive.exists() and not force:
-        print(f"Archive for {TODAY} already exists; skipping generation.")
+        archive = json.loads(today_archive.read_text(encoding="utf-8"))
+        if archive.get("date") != TODAY:
+            raise ValueError(f"Archive {today_archive} has an incorrect date")
+        daily_path = DATA_DIR / "daily.json"
+        try:
+            daily = json.loads(daily_path.read_text(encoding="utf-8")) if daily_path.exists() else None
+        except json.JSONDecodeError:
+            print("Daily edition is invalid JSON; restoring it from the archive.")
+            daily = None
+        if daily and daily.get("date", "") > TODAY:
+            raise ValueError("Refusing to replace a future daily edition")
+        if daily != archive:
+            daily_path.write_text(json.dumps(archive, indent=2), encoding="utf-8")
+            print(f"Restored {TODAY} daily edition from its archive.")
+        else:
+            print(f"Archive for {TODAY} already exists; skipping generation.")
         return
 
     wordsmith_pool = load_json_pool("wordsmith_pool.json")

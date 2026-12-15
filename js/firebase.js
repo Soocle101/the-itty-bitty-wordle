@@ -1,5 +1,4 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
 import {
   getAuth,
   onIdTokenChanged,
@@ -49,13 +48,6 @@ const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 export const firebaseAvailable = true;
-export let analytics = null;
-
-isSupported()
-  .then((ok) => {
-    if (ok) analytics = getAnalytics(app);
-  })
-  .catch(() => {});
 
 const PLAYER_NAME_KEY = "dc_player_name_v1";
 const PLAYER_ID_KEY = "dc_player_id_v1";

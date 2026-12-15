@@ -2,21 +2,28 @@ name: Nightly Daily Puzzles
 
 on:
   schedule:
-    - cron: '5 8 * * *'   # 12:05 AM PST (08:05 UTC)
-    - cron: '5 9 * * *'   # 1:05 AM PST backup catch-up if 08:05 UTC is delayed or dropped
+    - cron: '5 8 * * *'   # 12:05 AM Pacific standard time, 1:05 AM daylight time
+    - cron: '5 9 * * *'   # Backup catch-up
   workflow_dispatch:
     inputs:
       force_regen:
         description: 'Force regenerate even if today already exists'
         required: false
-        default: 'true'
+        default: 'false'
+        type: boolean
+
+concurrency:
+  group: daily-puzzles
+  cancel-in-progress: false
 
 permissions:
   contents: write
+  pages: write
 
 jobs:
   generate:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -28,9 +35,11 @@ jobs:
 
       - name: Generate daily puzzles
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FORCE_REGEN: ${{ github.event.inputs.force_regen || 'false' }}
         run: python3 scripts/generate_daily.py
+
+      - name: Check today's edition and archive
+        run: python3 scripts/check_daily.py
 
       - name: Commit and push daily puzzles
         run: |
@@ -39,3 +48,8 @@ jobs:
           git add data/daily.json data/archive/ scripts/used_history.json
           git diff --staged --quiet || git commit -m "chore: generate daily puzzles $(date -u +%Y-%m-%d)"
           git push
+
+      - name: Request Pages rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"

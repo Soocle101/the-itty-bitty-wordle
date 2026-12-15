@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>the itty bitty</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261215-7" />
+  <link rel="stylesheet" href="css/styles.css?v=20261215-8" />
 </head>
 <body>
   <!-- Maintenance Lock Screen (Shown to visitors when enabled; bypassed when Admin session is unlocked) -->
@@ -130,17 +130,19 @@
         <button id="btn-theme" type="button" class="btn-glass" aria-pressed="false"><span aria-hidden="true">🌓</span> Dark theme</button>
         <button id="btn-colorblind" type="button" class="btn-glass" aria-pressed="false"><span aria-hidden="true">👁️</span> Colorblind colors</button>
         <button id="btn-perf" type="button" class="btn-glass" aria-pressed="false"><span aria-hidden="true">⚡</span> Performance mode</button>
+        <a class="btn-glass settings-link" href="privacy.html">Privacy and support</a>
+        <button id="btn-clear-local-data" type="button" class="btn-glass">Clear this device's game data</button>
         <button id="btn-admin" type="button" class="btn-glass"><span aria-hidden="true">🛠️</span> Admin tools</button>
       </div>
     </div>
   </dialog>
 
-  <dialog id="modal-welcome" class="modal welcome-modal">
+  <dialog id="modal-welcome" class="modal welcome-modal" aria-labelledby="welcome-heading">
     <div class="welcome-card">
       <div class="welcome-brand">
         <span class="welcome-icon" aria-hidden="true">🐞</span>
         <p class="eyebrow">A little daily fun</p>
-        <h1>the itty bitty</h1>
+        <h1 id="welcome-heading">the itty bitty</h1>
         <p class="welcome-copy">Six small games. A fresh set of puzzles every day.</p>
       </div>
       <form class="welcome-form" id="welcome-form">
@@ -158,17 +160,17 @@
         <p id="welcome-message" class="auth-message" role="status" aria-live="polite"></p>
         <div class="welcome-divider"><span>or</span></div>
         <button type="button" id="welcome-guest" class="btn-guest">Play as guest</button>
-        <p class="welcome-footnote">Sign in to keep your display name across devices.</p>
+        <p class="welcome-footnote">Sign in to keep your display name across devices. <a href="privacy.html">Privacy and support</a></p>
       </form>
     </div>
   </dialog>
 
   <!-- iOS Control Sheet: Stats & Streaks -->
-  <dialog id="modal-stats" class="modal">
+  <dialog id="modal-stats" class="modal" aria-labelledby="stats-heading">
     <div class="modal-card wide">
       <div class="sheet-grabber" aria-hidden="true"></div>
       <div class="modal-header">
-        <h2>🐞 Stats &amp; Streaks</h2>
+        <h2 id="stats-heading">🐞 Stats &amp; Streaks</h2>
         <button id="close-stats" type="button" class="btn-glass icon-only" aria-label="Close">✕</button>
       </div>
       <div class="stats-kpi-grid" id="stats-kpis"></div>
@@ -191,7 +193,7 @@
   </dialog>
 
   <!-- iOS Control Sheet: Profile -->
-  <dialog id="modal-profile" class="modal">
+  <dialog id="modal-profile" class="modal" aria-labelledby="profile-heading">
     <form method="dialog" class="modal-card profile-card">
       <div class="sheet-grabber" aria-hidden="true"></div>
       <div class="modal-header">
@@ -226,11 +228,11 @@
   </dialog>
 
   <!-- iOS Control Sheet: Leaderboard -->
-  <dialog id="modal-leaderboard" class="modal">
+  <dialog id="modal-leaderboard" class="modal" aria-labelledby="leaderboard-heading">
     <div class="modal-card wide">
       <div class="sheet-grabber" aria-hidden="true"></div>
       <div class="modal-header">
-        <h2>🏆 Daily Standings · <span id="lb-date"></span></h2>
+        <h2 id="leaderboard-heading">🏆 Daily Standings · <span id="lb-date"></span></h2>
         <div class="modal-header-actions">
           <button id="btn-share-all" type="button" class="btn-share" title="Copy selected player's scorecard">📤 Share Player</button>
           <button id="close-lb" type="button" class="btn-glass icon-only" aria-label="Close">✕</button>
@@ -260,11 +262,11 @@
   </dialog>
 
   <!-- iOS Control Sheet: Admin Telemetry & Tools -->
-  <dialog id="modal-admin" class="modal">
+  <dialog id="modal-admin" class="modal" aria-labelledby="admin-heading">
     <div class="modal-card wide">
       <div class="sheet-grabber" aria-hidden="true"></div>
       <div class="modal-header">
-        <h2>🛠️ Admin Console</h2>
+        <h2 id="admin-heading">🛠️ Admin Console</h2>
         <div class="modal-header-actions">
           <button id="btn-admin-lock" type="button" class="btn-glass">🔒 Lock</button>
           <button id="btn-admin-refresh" type="button" class="btn-glass">↻ Refresh</button>
@@ -306,6 +308,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="js/app.js?v=20261215-7"></script>
+  <script type="module" src="js/app.js?v=20261215-8"></script>
 </body>
 </html>
