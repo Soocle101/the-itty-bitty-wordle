@@ -2,16 +2,13 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import {
   getAuth,
   onIdTokenChanged,
-  signInAnonymously,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   EmailAuthProvider,
-  linkWithCredential,
   GoogleAuthProvider,
   linkWithPopup,
   signInWithPopup,
   signInWithRedirect,
-  signInWithCredential,
   getRedirectResult,
   updateProfile,
   linkWithRedirect,
@@ -102,8 +99,30 @@ export function setPlayerName(name) {
   return clean;
 }
 
+let unsupportedSignOut;
+
+function isSupportedUser(user) {
+  return Boolean(user && !user.isAnonymous && user.providerData?.some(
+    provider => provider.providerId === "password" || provider.providerId === "google.com"
+  ));
+}
+
+function clearUnsupportedSession() {
+  if (!unsupportedSignOut) {
+    unsupportedSignOut = signOut(auth).finally(() => { unsupportedSignOut = null; });
+  }
+  return unsupportedSignOut;
+}
+
 export function subscribeAuthState(callback) {
-  return onIdTokenChanged(auth, callback);
+  return onIdTokenChanged(auth, user => {
+    if (user && !isSupportedUser(user)) {
+      clearUnsupportedSession().catch(error => console.error("Could not sign out the unsupported session:", error));
+      callback(null);
+    } else {
+      callback(user);
+    }
+  });
 }
 
 export async function getAccountDeletionStatus() {
@@ -210,14 +229,6 @@ export async function deleteProgressBackup(uid, dateStr, expectedRevision) {
 export async function signInEmail(email, password) {
   await waitForInitialAuth();
   const cleanEmail = String(email || "").trim();
-  const current = auth.currentUser;
-  if (current?.isAnonymous) {
-    try {
-      return (await linkWithCredential(current, EmailAuthProvider.credential(cleanEmail, password))).user;
-    } catch (error) {
-      if (error?.code !== "auth/email-already-in-use" && error?.code !== "auth/credential-already-in-use") throw error;
-    }
-  }
   return (await signInWithEmailAndPassword(auth, cleanEmail, password)).user;
 }
 
@@ -225,10 +236,7 @@ export async function signUpEmail(email, password, displayName = "") {
   await waitForInitialAuth();
   const cleanEmail = String(email || "").trim();
   const name = String(displayName || "").trim().slice(0, 20);
-  const current = auth.currentUser;
-  const user = current?.isAnonymous
-    ? (await linkWithCredential(current, EmailAuthProvider.credential(cleanEmail, password))).user
-    : (await createUserWithEmailAndPassword(auth, cleanEmail, password)).user;
+  const user = (await createUserWithEmailAndPassword(auth, cleanEmail, password)).user;
   if (name) await updateProfile(user, { displayName: name });
   return user;
 }
@@ -250,23 +258,6 @@ export async function linkGoogleAccount() {
 
 export async function signInGoogle() {
   await waitForInitialAuth();
-  const current = auth.currentUser;
-  if (current?.isAnonymous) {
-    try {
-      return (await linkWithPopup(current, googleProvider)).user;
-    } catch (error) {
-      if (error?.code === "auth/popup-blocked" || error?.code === "auth/operation-not-supported-in-this-environment") {
-        await linkWithRedirect(current, googleProvider);
-        return;
-      }
-      if (error?.code !== "auth/credential-already-in-use" && error?.code !== "auth/email-already-in-use") {
-        throw error;
-      }
-      const credential = GoogleAuthProvider.credentialFromError(error);
-      if (credential) return (await signInWithCredential(auth, credential)).user;
-      throw error;
-    }
-  }
   try {
     return (await signInWithPopup(auth, googleProvider)).user;
   } catch (error) {
@@ -282,10 +273,9 @@ export async function finishGoogleRedirect() {
   return (await getRedirectResult(auth))?.user || null;
 }
 
-export async function switchToAnonymous() {
+export async function signOutAccount() {
   await waitForInitialAuth();
-  if (auth.currentUser && !auth.currentUser.isAnonymous) await signOut(auth);
-  return (await signInAnonymously(auth)).user;
+  await signOut(auth);
 }
 
 function scoreResultsLocal(gameResults = {}, multiplier = 1.0) {
@@ -321,32 +311,22 @@ function writeLocalLeaderboardEntry(dateStr, entry) {
   } catch (_) {}
 }
 
-let anonymousAuthPromise;
-
 async function waitForInitialAuth() {
   await auth.authStateReady();
-  if (anonymousAuthPromise) await anonymousAuthPromise;
+  if (unsupportedSignOut) await unsupportedSignOut;
+  else if (auth.currentUser && !isSupportedUser(auth.currentUser)) await clearUnsupportedSession();
 }
 
-async function ensureAnonAuth() {
-  await auth.authStateReady();
-  if (auth.currentUser) return auth.currentUser;
-  if (!anonymousAuthPromise) {
-    anonymousAuthPromise = signInAnonymously(auth)
-      .then(credential => credential.user)
-      .catch(error => {
-        console.warn("Anonymous sign-in unavailable:", error);
-        return null;
-      })
-      .finally(() => { anonymousAuthPromise = null; });
-  }
-  return anonymousAuthPromise;
+async function requireAccount() {
+  await waitForInitialAuth();
+  if (!isSupportedUser(auth.currentUser)) throw new Error("Sign in to an account first.");
+  return auth.currentUser;
 }
 
 export async function syncScoreToLeaderboard(dateStr, gameResults = {}, multiplier = 1.0) {
   if (!dateStr || !Object.keys(gameResults).length) return false;
   const startingUser = auth.currentUser;
-  await ensureAnonAuth();
+  await requireAccount();
   if (startingUser && auth.currentUser?.uid !== startingUser.uid) {
     throw new Error("Account changed before the score could be submitted.");
   }
@@ -410,8 +390,7 @@ export async function fetchLeaderboard(dateStr) {
 
   let cloudAvailable = false;
   try {
-    await ensureAnonAuth();
-    if (!auth.currentUser) throw new Error("Firebase authentication is unavailable.");
+    await requireAccount();
     const snap = await getDocsFromServer(collection(db, "dailyLeaderboard", dateStr, "entries"));
     cloudAvailable = true;
     snap.forEach(d => {

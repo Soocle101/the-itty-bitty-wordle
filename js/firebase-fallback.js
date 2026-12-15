@@ -109,8 +109,8 @@ export async function signInGoogle() {
   throw authUnavailable();
 }
 
-export async function switchToAnonymous() {
-  return null;
+export async function signOutAccount() {
+  throw authUnavailable();
 }
 
 export async function syncScoreToLeaderboard(dateStr, gameResults = {}, multiplier = 1) {

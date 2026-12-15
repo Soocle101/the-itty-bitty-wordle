@@ -51,7 +51,6 @@ const storage = new Map();
 let priorResults = {};
 let shared = "";
 let timerTick;
-let scoreShares = 0;
 const recovered = [];
 const localStorage = {
   getItem: key => storage.get(key) || null,
@@ -72,12 +71,11 @@ function event(type, props = {}) {
   await module.link(specifier => specifier.includes("share-cards")
     ? new vm.SourceTextModule(fs.readFileSync("js/share-cards.js", "utf8"), { context })
     : new vm.SyntheticModule(
-    ["showToast", "recordGameResult", "getSavedResults", "shareResultText", "shareMyScorecard", "saveGameState", "reportGameStorageError"],
+    ["showToast", "recordGameResult", "getSavedResults", "shareResultText", "saveGameState", "reportGameStorageError"],
     function () {
       for (const name of ["showToast", "reportGameStorageError"])
         this.setExport(name, () => {});
       this.setExport("recordGameResult", (key, result) => recovered.push({ key, result }));
-      this.setExport("shareMyScorecard", () => { scoreShares++; });
       this.setExport("getSavedResults", () => priorResults);
       this.setExport("saveGameState", (key, state) => localStorage.setItem(key, JSON.stringify(state)));
       this.setExport("shareResultText", text => { shared = text; });
@@ -139,8 +137,7 @@ function event(type, props = {}) {
   nodes.get("#cw-share-mini").onclick();
   assert.match(shared, /🟩🟩🟩\n🟩⬛⬛\n🟩⬛⬛/u);
   assert.doesNotMatch(shared, /CAT|ARE|TEN/);
-  nodes.get("#cw-share-scores-mini").onclick();
-  assert.equal(scoreShares, 1);
+  assert.equal(nodes.has("#cw-share-scores-mini"), false);
   document.dispatchEvent(event("keydown", { key: "x" }));
   assert.equal(storage.has("dc_cw_mini_2026-12-16"), false);
   priorResults = {};

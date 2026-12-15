@@ -105,7 +105,7 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 const assert = require("node:assert/strict");
 const html = fs.readFileSync("index.html", "utf8");
-const match = html.match(/<body>\s*<script>([\s\S]*?)<\/script>/);
+const match = html.match(/<body(?:\s[^>]*)?>\s*<script>([\s\S]*?)<\/script>/);
 assert.ok(match, "Missing early performance preference script");
 for (const [value, expected] of [["1", true], ["0", false], [null, false]]) {
   const classes = new Set();

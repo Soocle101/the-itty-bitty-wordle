@@ -23,11 +23,26 @@ test("deletion locks block own writes without exposing locks or changing other p
   const guest = environment.authenticatedContext("guest", {
     firebase: { sign_in_provider: "anonymous" }
   }).firestore();
+  const google = environment.authenticatedContext("google-user", {
+    firebase: { sign_in_provider: "google.com" }
+  }).firestore();
+  const unsupported = environment.authenticatedContext("other-user", {
+    firebase: { sign_in_provider: "github.com" }
+  }).firestore();
   const profile = db => doc(db, "players/alice/profile/settings");
   const score = db => doc(db, "dailyLeaderboard/2026-12-15/entries/alice");
   const entry = { id: "alice", uid: "alice", name: "Alice", totalScore: 100, multiplier: 1 };
   await assertSucceeds(setDoc(profile(alice), { displayName: "Alice" }));
   await assertSucceeds(setDoc(score(alice), entry));
+  await assertSucceeds(setDoc(doc(google, "players/google-user/profile/settings"), { displayName: "Google" }));
+  await assertFails(setDoc(doc(guest, "players/guest/profile/settings"), { displayName: "Guest" }));
+  await assertFails(setDoc(doc(unsupported, "players/other-user/profile/settings"), { displayName: "Other" }));
+  await assertFails(getDoc(doc(guest, "players/guest/profile/settings")));
+  await assertFails(setDoc(doc(guest, "dailyLeaderboard/2026-12-15/entries/guest"), {
+    ...entry, id: "guest", uid: "guest"
+  }));
+  await assertFails(getDoc(score(guest)));
+  await assertFails(getDoc(score(unsupported)));
   await assertFails(setDoc(profile(bob), { displayName: "Other" }));
   await assertFails(getDoc(doc(alice, "accountDeletionLocks/alice")));
   await environment.withSecurityRulesDisabled(async context => {

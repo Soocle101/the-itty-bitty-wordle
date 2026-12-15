@@ -1,27 +1,27 @@
-import { initWordsmith } from "./games/wordsmith.js?v=20261215-19";
-import { initLinks } from "./games/links.js?v=20261215-19";
-import { initCrossword } from "./games/crosswords.js?v=20261215-19";
-import { initAtlas } from "./games/atlas.js?v=20261215-19";
-import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261215-19";
-import { clearLocalGameData } from "./local-data.js?v=20261215-19";
-import { cleanShareGrid, formatGameScorecards } from "./share-cards.js?v=20261215-19";
+import { initWordsmith } from "./games/wordsmith.js?v=20261215-20";
+import { initLinks } from "./games/links.js?v=20261215-20";
+import { initCrossword } from "./games/crosswords.js?v=20261215-20";
+import { initAtlas } from "./games/atlas.js?v=20261215-20";
+import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261215-20";
+import { clearLocalGameData } from "./local-data.js?v=20261215-20";
+import { cleanShareGrid, formatGameScorecards } from "./share-cards.js?v=20261215-20";
 import {
   playerScope, playerSaveKey, clearPlayerScope, importSaves, resultDates, readEditionSaves,
   validateEditionSaves, restoreEditionSaves
-} from "./player-saves.js?v=20261215-19";
+} from "./player-saves.js?v=20261215-20";
 
 let firebaseServices;
 let firebaseLoadTimer;
 try {
   firebaseServices = await Promise.race([
-    import("./firebase.js?v=20261215-19"),
+    import("./firebase.js?v=20261215-20"),
     new Promise((_, reject) => {
       firebaseLoadTimer = setTimeout(() => reject(new Error("Firebase SDK timed out.")), 8000);
     })
   ]);
 } catch (error) {
   console.error("Firebase SDK unavailable; using local-only mode:", error);
-  firebaseServices = await import("./firebase-fallback.js?v=20261215-19");
+  firebaseServices = await import("./firebase-fallback.js?v=20261215-20");
 } finally {
   clearTimeout(firebaseLoadTimer);
 }
@@ -42,7 +42,7 @@ const {
   linkGoogleAccount,
   signInGoogle,
   finishGoogleRedirect,
-  switchToAnonymous,
+  signOutAccount,
   subscribeAuthState,
   getAccountDisplayName,
   updateAccountDisplayName,
@@ -180,6 +180,9 @@ function applyMaintenanceView() {
     if (child !== screen) child.inert = isEnabled && !unlocked && !authDialogOpen;
   }
   delete document.documentElement.dataset.maintenanceBoot;
+  if (!isEnabled && !identityReady && currentAuthIdentity !== null && !welcomeDialog?.open) {
+    openModalSafe(welcomeDialog);
+  }
 
   if (toggleEl) toggleEl.checked = isEnabled;
   if (pillEl) {
@@ -233,30 +236,44 @@ export function saveGameState(key, state) {
 }
 
 export async function shareResultText(text) {
+  if (navigator.share) {
+    try {
+      await navigator.share({ text });
+      return;
+    } catch (error) {
+      if (error?.name === "AbortError") return;
+      console.warn("Native sharing failed; trying the clipboard:", error);
+    }
+  }
+
   try {
     if (navigator.clipboard && window.isSecureContext) {
       await navigator.clipboard.writeText(text);
       showToast("Scorecard copied to clipboard!");
       return;
     }
-  } catch (_) {}
-
-  if (navigator.share) {
-    try {
-      await navigator.share({ text });
-      return;
-    } catch (_) {}
+  } catch (error) {
+    console.warn("Clipboard access failed; trying the copy fallback:", error);
   }
 
   const ta = document.createElement("textarea");
   ta.value = text;
+  ta.setAttribute("readonly", "");
   ta.style.position = "fixed";
   ta.style.opacity = "0";
+  const previousFocus = document.activeElement;
   document.body.appendChild(ta);
-  ta.select();
-  document.execCommand("copy");
-  document.body.removeChild(ta);
-  showToast("Scorecard copied to clipboard!");
+  try {
+    ta.select();
+    if (!document.execCommand("copy")) throw new Error("Copy command was rejected.");
+    showToast("Scorecard copied to clipboard!");
+  } catch (error) {
+    console.error("Could not copy scorecard:", error);
+    showToast("Could not share or copy the scorecard.");
+  } finally {
+    document.body.removeChild(ta);
+    previousFocus?.focus();
+  }
 }
 
 export function getSavedResults(dateStr) {
@@ -809,7 +826,7 @@ const usernameInput = document.getElementById("input-username");
 const saveProfileBtn = document.getElementById("save-profile");
 const retryProfileBtn = document.getElementById("retry-profile-load");
 const accountFields = document.getElementById("account-fields");
-const guestButton = document.getElementById("btn-guest-login");
+const signOutButton = document.getElementById("btn-sign-out");
 const backupButton = document.getElementById("btn-backup-progress");
 const restoreButton = document.getElementById("btn-restore-progress");
 const deleteBackupButton = document.getElementById("btn-delete-progress");
@@ -822,7 +839,6 @@ const deletePasswordLabel = document.getElementById("delete-password-label");
 const deleteWithPassword = document.getElementById("delete-with-password");
 const deleteWithGoogle = document.getElementById("delete-with-google");
 const deleteAccountStatus = document.getElementById("delete-account-status");
-const GUEST_NAME_KEY = "dc_guest_name_v1";
 let currentAuthUser = null;
 let currentAuthIdentity = null;
 let profileLoadSequence = 0;
@@ -977,7 +993,7 @@ restoreButton.addEventListener("click", () => handleProgressBackup("restore"));
 deleteBackupButton.addEventListener("click", () => handleProgressBackup("delete"));
 
 function setProfileLabel(name) {
-  const label = name && name !== "Anonymous" ? name : "Guest";
+  const label = name && name !== "Anonymous" ? name : "Account";
   document.getElementById("profile-label").textContent = label;
   document.getElementById("btn-profile").setAttribute("aria-label", `Profile and account: ${label}`);
 }
@@ -986,9 +1002,10 @@ function showProfileNameState(state) {
   profileNameState = state;
   const signedIn = Boolean(currentAuthUser && !currentAuthUser.isAnonymous);
   accountFields.classList.toggle("hidden", signedIn);
-  guestButton.classList.toggle("hidden", !signedIn);
+  signOutButton.classList.toggle("hidden", !signedIn);
   deleteAccountSection.classList.toggle("hidden", !signedIn);
-  profileNameSection.classList.remove("hidden");
+  profileNameSection.classList.toggle("hidden", !signedIn);
+  document.getElementById("account-backup-section").classList.toggle("hidden", !signedIn);
   profileHeading.textContent = state === "missing" ? "Choose your display name" : "Profile and account";
   profileNameDescription.textContent = state === "loading"
     ? "Loading your saved display name…"
@@ -1049,7 +1066,7 @@ function showAuthError(error) {
     "auth/cancelled-popup-request": "Another Google sign-in window is already open.",
     "auth/network-request-failed": "Could not reach Firebase. Check your internet connection.",
     "auth/too-many-requests": "Too many attempts. Wait a while and try again.",
-    "firebase-sdk-unavailable": "Firebase could not load. The puzzles still work locally, but sign-in and cloud sync are unavailable."
+    "firebase-sdk-unavailable": "Firebase could not load. Sign-in is required to play; reconnect and reload."
   };
   console.warn("Firebase authentication failed:", error);
   authMessage.textContent = messages[error?.code] || "Sign-in failed. Check your details and try again.";
@@ -1058,8 +1075,8 @@ function showAuthError(error) {
 
 async function runAuthAction(action, successMessage) {
   const buttons = [
-    "btn-email-login", "btn-email-signup", "btn-google-login", "btn-guest-login",
-    "welcome-login", "welcome-signup", "welcome-google", "welcome-guest", "btn-link-google"
+    "btn-email-login", "btn-email-signup", "btn-google-login", "btn-sign-out",
+    "welcome-login", "welcome-signup", "welcome-google", "btn-link-google"
   ]
     .map(id => document.getElementById(id));
   buttons.forEach(button => { button.disabled = true; });
@@ -1076,12 +1093,8 @@ async function runAuthAction(action, successMessage) {
     }
     welcomeMessage.textContent = successMessage;
     welcomeMessage.classList.remove("error");
-    try {
-      localStorage.setItem("dc_welcome_done_v1", "1");
-    } catch (_) {}
     passwordInput.value = "";
     welcomePasswordInput.value = "";
-    closeModalSafe(welcomeModal);
     if (profileModal.open && latestMaintenance?.enabled) {
       if (isMaintenanceOwner(user)) {
         closeModalSafe(profileModal);
@@ -1101,7 +1114,10 @@ async function runAuthAction(action, successMessage) {
 }
 
 subscribeAuthState(user => {
-  const identity = user ? `${user.uid}:${user.isAnonymous ? "guest" : "account"}` : "none";
+  document.getElementById("auth-boot-status").classList.add("hidden");
+  const signedIn = Boolean(user && !user.isAnonymous);
+  const identity = signedIn ? `${user.uid}:account` : "none";
+  document.documentElement.toggleAttribute("data-account-ready", signedIn);
   document.getElementById("btn-admin").classList.toggle("hidden", !isMaintenanceOwner(user));
   if (identity === currentAuthIdentity) {
     currentAuthUser = user;
@@ -1117,21 +1133,20 @@ subscribeAuthState(user => {
   deletePassword.value = "";
   deleteAccountStatus.textContent = "";
   const nextScope = playerScope(user);
-  const mustRefresh = !identityReady || nextScope !== saveScope;
+  const mustRefresh = identityReady !== signedIn || nextScope !== saveScope;
   saveScope = nextScope;
-  identityReady = true;
+  identityReady = signedIn;
   if (mustRefresh) refreshPlayerGames();
-  const signedIn = Boolean(user && !user.isAnonymous);
   try {
     const identityAlert = document.getElementById("identity-alert");
     if (firebaseAvailable) {
-      localStorage.setItem("dc_last_identity_v1", signedIn ? "account" : "guest");
+      if (signedIn) localStorage.setItem("dc_last_identity_v1", "account");
       identityAlert.classList.add("hidden");
     } else {
       const lastIdentity = localStorage.getItem("dc_last_identity_v1");
       const hasAccountSaves = lastIdentity === null && Object.keys(localStorage).some(key => key.startsWith("dc_save_v1:account:"));
       if (lastIdentity === "account" || hasAccountSaves) {
-        identityAlert.textContent = "Sign-in is unavailable, so only guest saves are shown. Account saves on this device are separate; reconnect and reload to access them.";
+        identityAlert.textContent = "Sign-in is unavailable. Reconnect and reload to access your account saves.";
         identityAlert.classList.remove("hidden");
       }
     }
@@ -1145,43 +1160,30 @@ subscribeAuthState(user => {
   }
   authStatus.textContent = signedIn
     ? `Signed in as ${user.email || "your account"}`
-    : "Playing as Guest. Sign in to keep the same account across devices.";
+    : "Sign in to play.";
   passwordInput.value = "";
   welcomePasswordInput.value = "";
   authMessage.textContent = "";
   authMessage.classList.remove("error");
   if (signedIn) {
-    if (previousIdentity?.endsWith(":guest")) {
-      try {
-        if (!localStorage.getItem(GUEST_NAME_KEY)) localStorage.setItem(GUEST_NAME_KEY, getPlayerName());
-      } catch (_) {}
-    }
     setPlayerName("Anonymous");
     setProfileLabel("Account");
     loadAccountName(user);
   } else {
     ++profileLoadSequence;
-    if (previousIdentity?.endsWith(":account")) {
-      let guestName = "";
-      try { guestName = localStorage.getItem(GUEST_NAME_KEY) || ""; } catch (_) {}
-      setPlayerName(guestName || "Anonymous");
-    }
     const name = getPlayerName();
     setProfileLabel(name);
     usernameInput.value = name === "Anonymous" ? "" : name;
     showProfileNameState("guest");
   }
-  if (user) {
-    try {
-      localStorage.setItem("dc_welcome_done_v1", "1");
-    } catch (_) {}
+  if (signedIn) {
     closeModalSafe(welcomeModal);
   } else {
-    let completed = false;
-    try {
-      completed = localStorage.getItem("dc_welcome_done_v1") === "1";
-    } catch (_) {}
-    if (!completed && !latestMaintenance?.enabled) openModalSafe(welcomeModal);
+    if (!firebaseAvailable) {
+      welcomeMessage.textContent = "Firebase could not load. Sign-in is required to play; reconnect and reload.";
+      welcomeMessage.classList.add("error");
+    }
+    if (!latestMaintenance?.enabled) openModalSafe(welcomeModal);
   }
 });
 
@@ -1212,10 +1214,6 @@ document.getElementById("welcome-signup").addEventListener("click", () => {
 document.getElementById("welcome-google").addEventListener("click", () => {
   runAuthAction(() => signInGoogle(), "Signed in with Google.");
 });
-document.getElementById("welcome-guest").addEventListener("click", () => {
-  runAuthAction(() => switchToAnonymous(), "Playing as Guest.");
-});
-
 document.getElementById("btn-profile").addEventListener("click", () => {
   updateCloudStatus();
   if (profileNameState !== "error") {
@@ -1234,20 +1232,20 @@ document.getElementById("save-profile").addEventListener("click", async () => {
     return;
   }
   const user = currentAuthUser;
-  const signedIn = Boolean(user && !user.isAnonymous);
+  if (!user || user.isAnonymous) {
+    authMessage.textContent = "Sign in before saving a display name.";
+    authMessage.classList.add("error");
+    return;
+  }
   saveProfileBtn.disabled = true;
   authMessage.textContent = "Saving your name…";
   authMessage.classList.remove("error");
   try {
-    if (signedIn) {
-      await updateAccountDisplayName(cleanName);
-      if (currentAuthUser?.uid !== user.uid) throw new Error("The signed-in account changed.");
-    } else {
-      localStorage.setItem(GUEST_NAME_KEY, cleanName);
-    }
+    await updateAccountDisplayName(cleanName);
+    if (currentAuthUser?.uid !== user.uid) throw new Error("The signed-in account changed.");
     setPlayerName(cleanName);
     setProfileLabel(cleanName);
-    showProfileNameState(signedIn ? "ready" : "guest");
+    showProfileNameState("ready");
     const mult = puzzleData?.difficulty?.multiplier || 1.0;
     const results = getSavedResults(activeDate);
     if (Object.keys(results).length && !await syncScoreToLeaderboard(activeDate, results, mult)) {
@@ -1258,9 +1256,7 @@ document.getElementById("save-profile").addEventListener("click", async () => {
     showToast("Display name saved");
   } catch (error) {
     console.error("Could not save the display name:", error);
-    authMessage.textContent = signedIn
-      ? "Could not save your name to your account. Check your connection and try again."
-      : "Could not save your guest name on this device.";
+    authMessage.textContent = "Could not save your name to your account. Check your connection and try again.";
     authMessage.classList.add("error");
   } finally {
     saveProfileBtn.disabled = profileNameState === "loading" || profileNameState === "error";
@@ -1294,8 +1290,14 @@ document.getElementById("btn-link-google").addEventListener("click", () => {
 document.getElementById("btn-google-login").addEventListener("click", () => {
   runAuthAction(() => signInGoogle(), "Signed in with Google.");
 });
-document.getElementById("btn-guest-login").addEventListener("click", () => {
-  runAuthAction(() => switchToAnonymous(), "Switched to Guest mode.");
+signOutButton.addEventListener("click", async () => {
+  closeModalSafe(profileModal);
+  try {
+    await signOutAccount();
+  } catch (error) {
+    console.error("Could not sign out:", error);
+    showToast("Could not sign out. Please try again.");
+  }
 });
 
 // Leaderboard Modal (Per-Player Scorecard Share)

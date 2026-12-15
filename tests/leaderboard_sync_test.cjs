@@ -3,7 +3,7 @@ const vm = require("node:vm");
 const assert = require("node:assert/strict");
 
 (async () => {
-  const auth = { currentUser: { uid: "alice", isAnonymous: false }, authStateReady: async () => {} };
+  const auth = { currentUser: { uid: "alice", isAnonymous: false, providerData: [{ providerId: "password" }] }, authStateReady: async () => {} };
   const cache = new Map();
   global.localStorage = {
     getItem: key => cache.get(key) || null,

@@ -1,18 +1,23 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function isOwner() {
+    function isSupportedAccount() {
       return request.auth != null
+        && request.auth.token.firebase.sign_in_provider in ['password', 'google.com'];
+    }
+
+    function isOwner() {
+      return isSupportedAccount()
         && request.auth.uid == "LOmSHmx5p7bj4vAA0fzedGX1O6C2";
     }
 
     function mayWriteOwnData(uid) {
-      return request.auth != null && request.auth.uid == uid
+      return isSupportedAccount() && request.auth.uid == uid
         && !exists(/databases/$(database)/documents/accountDeletionLocks/$(uid));
     }
 
     match /players/{uid}/{document=**} {
-      allow read: if request.auth != null && request.auth.uid == uid;
+      allow read: if isSupportedAccount() && request.auth.uid == uid;
       allow write: if mayWriteOwnData(uid);
     }
 
@@ -30,13 +35,13 @@ service cloud.firestore {
     }
 
     match /config/accountDeletion {
-      allow read: if request.auth != null && request.auth.token.firebase.sign_in_provider != "anonymous";
+      allow read: if isSupportedAccount();
       allow write: if false;
     }
 
     match /dailyLeaderboard/{dateStr}/entries/{uid} {
-      allow read: if request.auth != null;
-      allow create, update: if request.auth != null
+      allow read: if isSupportedAccount();
+      allow create, update: if isSupportedAccount()
         && mayWriteOwnData(uid)
         && dateStr.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
         && request.auth.uid == uid

@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const { webcrypto } = require("node:crypto");
 
 (async () => {
-  const auth = { currentUser: { uid: "alice", isAnonymous: false }, authStateReady: async () => {} };
+  const auth = { currentUser: { uid: "alice", isAnonymous: false, providerData: [{ providerId: "password" }] }, authStateReady: async () => {} };
   let cloud = null;
   let linkedUser = null;
   const deletionCalls = [];
@@ -82,7 +82,7 @@ const { webcrypto } = require("node:crypto");
   assert.equal(cloud, null);
   await api.linkGoogleAccount();
   assert.equal(linkedUser.uid, "alice");
-  auth.currentUser = { uid: "alice", email: "alice@example.test", isAnonymous: false,
+  auth.currentUser = { uid: "alice", email: "alice@example.test", isAnonymous: false, providerData: [{ providerId: "password" }],
     getIdToken: async force => { assert.equal(force, true); deletionCalls.push(["refresh"]); } };
   assert.equal(await api.getAccountDeletionStatus(), true);
   await api.deleteOwnAccount("password", "password", "alice");

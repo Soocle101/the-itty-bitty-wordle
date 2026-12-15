@@ -11,7 +11,7 @@ class Element extends EventTarget {
     this.textContent = "";
     this.nodes = new Map();
   }
-  set innerHTML(value) { this.children = []; this.nodes.clear(); }
+  set innerHTML(value) { this.html = value; this.children = []; this.nodes.clear(); }
   querySelector(selector) {
     if (!this.nodes.has(selector)) this.nodes.set(selector, new Element());
     return this.nodes.get(selector);
@@ -36,7 +36,6 @@ container.contains = target => target === ownButton;
 const storage = new Map();
 let priorResults = {};
 let shared = "";
-let scoreShares = 0;
 const recovered = [];
 const localStorage = {
   getItem: key => storage.get(key) || null,
@@ -57,10 +56,9 @@ function keydown(key) {
     }, { context })
     : specifier.includes("share-cards")
       ? new vm.SourceTextModule(fs.readFileSync("js/share-cards.js", "utf8"), { context })
-    : new vm.SyntheticModule(["recordGameResult", "getSavedResults", "showToast", "shareResultText", "shareMyScorecard", "saveGameState", "reportGameStorageError"], function () {
+    : new vm.SyntheticModule(["recordGameResult", "getSavedResults", "showToast", "shareResultText", "saveGameState", "reportGameStorageError"], function () {
       this.setExport("getSavedResults", () => priorResults);
       this.setExport("shareResultText", text => { shared = text; });
-      this.setExport("shareMyScorecard", () => { scoreShares++; });
       this.setExport("recordGameResult", (key, result) => recovered.push({ key, result }));
       this.setExport("saveGameState", (key, state) => localStorage.setItem(key, JSON.stringify(state)));
       for (const name of ["showToast", "reportGameStorageError"])
@@ -109,8 +107,8 @@ function keydown(key) {
   container.querySelector("#ws-share-btn").dispatchEvent(new Event("click"));
   assert.match(shared, /⬛🟨🟩🟨⬛\n🟩🟩🟩🟩🟩/u);
   assert.doesNotMatch(shared, /ALLEY|HELLO/);
-  container.querySelector("#ws-share-scores-btn").dispatchEvent(new Event("click"));
-  assert.equal(scoreShares, 1);
+  assert.match(container.html, /Share result/);
+  assert.doesNotMatch(container.html, /Share My Scores/);
   priorResults = { wordsmith: { solved: true, guesses: 2 } };
   module.namespace.initWordsmith(container, { answer: "HELLO" }, "2026-12-17");
   assert.equal(recovered.length, 1);
