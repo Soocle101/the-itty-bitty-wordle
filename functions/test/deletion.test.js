@@ -124,7 +124,7 @@ test("disabled, guest, stale and revoked requests cannot modify data", async () 
   assert.equal(f.events.some(event => event[0] === "lock"), false);
 });
 
-test("deletes only the authenticated player's current and legacy data before authentication", async () => {
+test("deletes only the authenticated player's account-linked current and legacy data before authentication", async () => {
   const f = fixture();
   assert.deepEqual(await f.run(f.request), { deleted: true });
   assert.deepEqual(f.events[0], ["verify", "token", true]);
