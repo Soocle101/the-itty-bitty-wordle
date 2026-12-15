@@ -19,6 +19,7 @@ test("deletion locks block own writes without exposing locks or changing other p
   }).firestore();
   const alice = signedIn("alice");
   const bob = signedIn("bob");
+  const owner = signedIn("LOmSHmx5p7bj4vAA0fzedGX1O6C2");
   const guest = environment.authenticatedContext("guest", {
     firebase: { sign_in_provider: "anonymous" }
   }).firestore();
@@ -40,4 +41,10 @@ test("deletion locks block own writes without exposing locks or changing other p
   await assertSucceeds(getDoc(doc(alice, "config/accountDeletion")));
   await assertFails(getDoc(doc(guest, "config/accountDeletion")));
   await assertFails(setDoc(doc(alice, "config/accountDeletion"), { enabled: false }));
+  await assertFails(setDoc(doc(bob, "config/maintenance"), {
+    enabled: true, message: "Testing", updatedBy: "bob"
+  }));
+  await assertSucceeds(setDoc(doc(owner, "config/maintenance"), {
+    enabled: true, message: "Testing", updatedBy: "LOmSHmx5p7bj4vAA0fzedGX1O6C2"
+  }));
 });

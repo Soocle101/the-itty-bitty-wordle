@@ -4,14 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>the itty bitty</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261215-17" />
+  <link rel="stylesheet" href="css/styles.css?v=20261215-18" />
 </head>
 <body>
   <script>
     try {
       if (localStorage.getItem("dc_perf") === "1") document.body.classList.add("perf-mode");
+      if (localStorage.getItem("dc_dark") === "1") document.body.classList.add("dark");
+      if (localStorage.getItem("dc_cb") === "1") document.body.classList.add("colorblind");
+      const palette = localStorage.getItem("dc_palette");
+      if (["ocean", "sage", "lavender"].includes(palette)) document.body.dataset.palette = palette;
     } catch (error) {
-      console.warn("Could not read the performance preference:", error);
+      console.warn("Could not read appearance preferences:", error);
     }
   </script>
   <!-- Maintenance Lock Screen (Shown to visitors when enabled; bypassed when Admin session is unlocked) -->
@@ -59,6 +63,7 @@
         <span class="app-icon" role="img" aria-label="Ladybug logo">🐞</span>
         <div class="island-titles">
           <h1>the itty bitty</h1>
+          <p>Daily puzzles, little wins.</p>
         </div>
       </div>
 
@@ -94,12 +99,12 @@
     <!-- Floating Glass Segmented Dock -->
     <nav class="ios-dock-wrap" aria-label="Puzzle selection">
       <div class="ios-dock" id="game-tabs">
-        <button class="tab active" type="button" data-game="wordsmith">Wordsmith <span class="badge" id="badge-wordsmith"></span></button>
-        <button class="tab" type="button" data-game="links">Links <span class="badge" id="badge-links"></span></button>
-        <button class="tab" type="button" data-game="mini">The Mini <span class="badge" id="badge-mini"></span></button>
-        <button class="tab" type="button" data-game="midi">The Midi <span class="badge" id="badge-midi"></span></button>
-        <button class="tab" type="button" data-game="daily">Daily <span class="badge" id="badge-daily"></span></button>
-        <button class="tab" type="button" data-game="atlas">Atlas <span class="badge" id="badge-atlas"></span></button>
+        <button class="tab active" type="button" data-game="wordsmith" aria-controls="view-wordsmith" aria-pressed="true">Wordsmith <span class="badge" id="badge-wordsmith"></span></button>
+        <button class="tab" type="button" data-game="links" aria-controls="view-links" aria-pressed="false">Links <span class="badge" id="badge-links"></span></button>
+        <button class="tab" type="button" data-game="mini" aria-controls="view-mini" aria-pressed="false">The Mini <span class="badge" id="badge-mini"></span></button>
+        <button class="tab" type="button" data-game="midi" aria-controls="view-midi" aria-pressed="false">The Midi <span class="badge" id="badge-midi"></span></button>
+        <button class="tab" type="button" data-game="daily" aria-controls="view-daily" aria-pressed="false">Daily <span class="badge" id="badge-daily"></span></button>
+        <button class="tab" type="button" data-game="atlas" aria-controls="view-atlas" aria-pressed="false">Atlas <span class="badge" id="badge-atlas"></span></button>
       </div>
     </nav>
     <label class="game-picker-mobile">
@@ -136,15 +141,32 @@
         <button id="close-settings" type="button" class="btn-glass icon-only" aria-label="Close settings">✕</button>
       </div>
       <div class="settings-list">
-        <button id="btn-theme" type="button" class="btn-glass" aria-pressed="false"><span aria-hidden="true">🌓</span> Dark theme</button>
-        <button id="btn-colorblind" type="button" class="btn-glass" aria-pressed="false"><span aria-hidden="true">👁️</span> Colorblind colors</button>
-        <button id="btn-perf" type="button" class="btn-glass" aria-pressed="false"><span aria-hidden="true">⚡</span> Performance mode</button>
-        <a id="report-game" class="btn-glass settings-link" href="mailto:soocledevcorp@googlegroups.com">Report a game problem (opens email)</a>
-        <a class="btn-glass settings-link" href="privacy.html">Privacy and support</a>
-        <button id="btn-import-legacy" type="button" class="btn-glass">Import older device saves</button>
-        <button id="btn-import-guest" type="button" class="btn-glass">Import guest saves into account</button>
-        <button id="btn-clear-local-data" type="button" class="btn-glass">Clear this device's game data</button>
-        <button id="btn-admin" type="button" class="btn-glass"><span aria-hidden="true">🛠️</span> Admin tools</button>
+        <section class="settings-section" aria-labelledby="settings-appearance">
+          <h3 id="settings-appearance">Appearance &amp; accessibility</h3>
+          <label class="field-label">Color palette
+            <select id="color-palette">
+              <option value="ladybug">Ladybug</option>
+              <option value="ocean">Ocean</option>
+              <option value="sage">Sage</option>
+              <option value="lavender">Lavender</option>
+            </select>
+          </label>
+          <button id="btn-theme" type="button" class="btn-glass" aria-pressed="false"><span aria-hidden="true">🌓</span> Dark theme</button>
+          <button id="btn-colorblind" type="button" class="btn-glass" aria-pressed="false"><span aria-hidden="true">👁️</span> Colorblind colors</button>
+          <button id="btn-perf" type="button" class="btn-glass" aria-pressed="false"><span aria-hidden="true">⚡</span> Performance mode</button>
+        </section>
+        <section class="settings-section" aria-labelledby="settings-data">
+          <h3 id="settings-data">Your game data</h3>
+          <button id="btn-import-legacy" type="button" class="btn-glass">Import older device saves</button>
+          <button id="btn-import-guest" type="button" class="btn-glass">Import guest saves into account</button>
+          <button id="btn-clear-local-data" type="button" class="btn-glass">Clear this device's game data</button>
+        </section>
+        <section class="settings-section" aria-labelledby="settings-help">
+          <h3 id="settings-help">Help &amp; tools</h3>
+          <a id="report-game" class="btn-glass settings-link" href="mailto:soocledevcorp@googlegroups.com">Report a game problem (opens email)</a>
+          <a class="btn-glass settings-link" href="privacy.html">Privacy and support</a>
+          <button id="btn-admin" type="button" class="btn-glass hidden"><span aria-hidden="true">🛠️</span> Admin tools</button>
+        </section>
       </div>
     </div>
   </dialog>
@@ -343,6 +365,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="js/app.js?v=20261215-17"></script>
+  <script type="module" src="js/app.js?v=20261215-18"></script>
 </body>
 </html>

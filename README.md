@@ -42,6 +42,8 @@ If the Firebase SDK cannot load, puzzle play and local scores remain available, 
 
 Settings offers a game-report email draft addressed to `soocledevcorp@googlegroups.com`, prefilled with the selected game and edition. The player must have an email app and send the draft; the website does not send email automatically. Configure the Google Group to accept messages from players and test delivery from an outside account.
 
+Settings also offers light and dark themes, manually selected palettes, and colorblind mode. Colorblind mode adds symbols to Wordsmith, patterned group borders to Links, and patterned map outlines to Atlas. Crossword errors are underlined as well as colored. These preferences are stored on the device; palettes do not automatically follow the device wallpaper.
+
 ## Maintenance access
 
 Maintenance state is stored in Firestore at `config/maintenance`. The admin panel requires the configured owner account to be signed in, and `firestore.rules` restricts maintenance writes to that account's UID while allowing visitors to read the status. The same rules limit leaderboard writes to each authenticated user's own entry.

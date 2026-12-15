@@ -1,5 +1,5 @@
-import { recordGameResult, getSavedResults, showToast, shareResultText, shareMyScorecard, saveGameState, reportGameStorageError } from "../app.js?v=20261215-17";
-import { cleanShareGrid, linksGuessRow } from "../share-cards.js?v=20261215-17";
+import { recordGameResult, getSavedResults, showToast, shareResultText, shareMyScorecard, saveGameState, reportGameStorageError } from "../app.js?v=20261215-18";
+import { cleanShareGrid, linksGuessRow } from "../share-cards.js?v=20261215-18";
 
 const MAX_MISTAKES = 4;
 
@@ -86,7 +86,7 @@ export function initLinks(container, puzzle, dateStr, storageKey = `dc_links_${d
   container.innerHTML = `
     <div class="game-card links-card">
       <div class="game-toolbar">
-        <h2>Links</h2>
+        <div class="game-heading"><h2>Links</h2><p class="game-intro">Find four groups of four related words.</p></div>
         <div class="toolbar-actions">
           <button type="button" id="links-hint-btn" class="btn-secondary">💡 Hint</button>
           <button type="button" id="links-shuffle-btn" class="btn-secondary">🔀 Shuffle</button>

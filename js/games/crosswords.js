@@ -1,5 +1,5 @@
-import { showToast, recordGameResult, getSavedResults, shareResultText, shareMyScorecard, saveGameState, reportGameStorageError } from "../app.js?v=20261215-17";
-import { crosswordShareGrid } from "../share-cards.js?v=20261215-17";
+import { showToast, recordGameResult, getSavedResults, shareResultText, shareMyScorecard, saveGameState, reportGameStorageError } from "../app.js?v=20261215-18";
+import { crosswordShareGrid } from "../share-cards.js?v=20261215-18";
 
 const MODE_LABELS = {
   mini: "The Mini",
@@ -74,6 +74,7 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
 
   container.innerHTML = `
     <div class="cw-shell">
+      <div class="game-heading cw-heading"><h2>${MODE_LABELS[modeKey] || "Crossword"}</h2><p class="game-intro">Fill the grid using the clues.</p></div>
       <input type="text" class="cw-mobile-input" id="cw-kb-proxy-${modeKey}" aria-label="Type crossword letters" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" />
       <div class="cw-toolbar">
         <span class="cw-timer-pill" id="cw-timer-${modeKey}">${formatTime(state.seconds)}</span>

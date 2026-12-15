@@ -1,5 +1,5 @@
-import { recordGameResult, getSavedResults, showToast, shareResultText, shareMyScorecard, saveGameState, reportGameStorageError } from "../app.js?v=20261215-17";
-import { atlasGuessGrid, cleanShareGrid } from "../share-cards.js?v=20261215-17";
+import { recordGameResult, getSavedResults, showToast, shareResultText, shareMyScorecard, saveGameState, reportGameStorageError } from "../app.js?v=20261215-18";
+import { atlasGuessGrid, cleanShareGrid } from "../share-cards.js?v=20261215-18";
 
 function haversineKm(lat1, lon1, lat2, lon2) {
   const R = 6371;
@@ -69,7 +69,7 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
   container.innerHTML = `
     <div class="game-card atlas-card">
       <div class="game-toolbar">
-        <h2>Atlas</h2>
+        <div class="game-heading"><h2>Atlas</h2><p class="game-intro">Find the location using distance and direction.</p></div>
         <div class="toolbar-actions">
           <button type="button" id="atlas-hint-btn" class="btn-secondary">💡 Hint</button>
           <button type="button" id="atlas-share-btn" class="btn-secondary hidden">📤 Share</button>
@@ -97,6 +97,7 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
         <div class="atlas-map-legend" aria-label="Map legend">
           <span>Click or tap a country to guess · Scroll or pinch to zoom</span>
           <span>Distances are approximate between reference points. Land neighbors are marked as bordering.</span>
+          <span class="atlas-accessible-key">Map outlines: dashed = guessed · dotted = close · solid = target</span>
         </div>
       </div>
       <form id="atlas-form" class="atlas-form">
@@ -323,7 +324,7 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
       path.setAttribute("class", guess
         ? guess.code === target?.code ? "atlas-country atlas-country-target" : isBordering(guess.code) || guess.km < 1500 ? "atlas-country atlas-country-close" : "atlas-country atlas-country-guessed"
         : "atlas-country");
-      path.setAttribute("aria-label", feature.name);
+      path.setAttribute("aria-label", feature.name + (guess ? ` · ${guessDescription(guess)}` : ""));
       if (playableByCode.has(feature.code) && !state.solved && !guess) {
         path.setAttribute("tabindex", "0");
         path.setAttribute("role", "button");
@@ -349,7 +350,7 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
 
   async function loadBoundaries() {
     try {
-      const response = await fetch("data/atlas/country-boundaries.json?v=20261215-17", { signal });
+      const response = await fetch("data/atlas/country-boundaries.json?v=20261215-18", { signal });
       if (!response.ok) throw new Error(`Map data request failed (${response.status}).`);
       const mapData = await response.json();
       if (signal.aborted) return;

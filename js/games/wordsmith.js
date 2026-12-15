@@ -1,6 +1,6 @@
-import { recordGameResult, getSavedResults, showToast, shareResultText, shareMyScorecard, saveGameState, reportGameStorageError } from "../app.js?v=20261215-17";
-import { cleanShareGrid } from "../share-cards.js?v=20261215-17";
-import { loadWordsmithDictionary } from "../wordsmith-dictionary.js?v=20261215-17";
+import { recordGameResult, getSavedResults, showToast, shareResultText, shareMyScorecard, saveGameState, reportGameStorageError } from "../app.js?v=20261215-18";
+import { cleanShareGrid } from "../share-cards.js?v=20261215-18";
+import { loadWordsmithDictionary } from "../wordsmith-dictionary.js?v=20261215-18";
 
 const MAX_GUESSES = 6;
 const WORD_LEN = 5;
@@ -73,7 +73,7 @@ export function initWordsmith(container, puzzle, dateStr, storageKey = `dc_ws_${
   container.innerHTML = `
     <div class="game-card wordsmith-card">
       <div class="game-toolbar">
-        <h2>Wordsmith</h2>
+        <div class="game-heading"><h2>Wordsmith</h2><p class="game-intro">Guess the five-letter word in six tries.</p><p class="game-intro colorblind-key">★ Correct position · ◆ In the word, wrong position</p></div>
         <div class="toolbar-actions">
           <button type="button" id="ws-share-btn" class="btn-secondary hidden">📤 Share</button>
           <button type="button" id="ws-share-scores-btn" class="btn-secondary hidden">📤 Share My Scores</button>

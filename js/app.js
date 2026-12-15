@@ -1,27 +1,27 @@
-import { initWordsmith } from "./games/wordsmith.js?v=20261215-17";
-import { initLinks } from "./games/links.js?v=20261215-17";
-import { initCrossword } from "./games/crosswords.js?v=20261215-17";
-import { initAtlas } from "./games/atlas.js?v=20261215-17";
-import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261215-17";
-import { clearLocalGameData } from "./local-data.js?v=20261215-17";
-import { cleanShareGrid, formatGameScorecards } from "./share-cards.js?v=20261215-17";
+import { initWordsmith } from "./games/wordsmith.js?v=20261215-18";
+import { initLinks } from "./games/links.js?v=20261215-18";
+import { initCrossword } from "./games/crosswords.js?v=20261215-18";
+import { initAtlas } from "./games/atlas.js?v=20261215-18";
+import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261215-18";
+import { clearLocalGameData } from "./local-data.js?v=20261215-18";
+import { cleanShareGrid, formatGameScorecards } from "./share-cards.js?v=20261215-18";
 import {
   playerScope, playerSaveKey, clearPlayerScope, importSaves, resultDates, readEditionSaves,
   validateEditionSaves, restoreEditionSaves
-} from "./player-saves.js?v=20261215-17";
+} from "./player-saves.js?v=20261215-18";
 
 let firebaseServices;
 let firebaseLoadTimer;
 try {
   firebaseServices = await Promise.race([
-    import("./firebase.js?v=20261215-17"),
+    import("./firebase.js?v=20261215-18"),
     new Promise((_, reject) => {
       firebaseLoadTimer = setTimeout(() => reject(new Error("Firebase SDK timed out.")), 8000);
     })
   ]);
 } catch (error) {
   console.error("Firebase SDK unavailable; using local-only mode:", error);
-  firebaseServices = await import("./firebase-fallback.js?v=20261215-17");
+  firebaseServices = await import("./firebase-fallback.js?v=20261215-18");
 } finally {
   clearTimeout(firebaseLoadTimer);
 }
@@ -128,7 +128,7 @@ async function sha256Hex(input) {
 
 function isAdminSessionUnlocked() {
   try {
-    return sessionStorage.getItem(ADMIN_SESSION_KEY) === ADMIN_PASSCODE_SHA256;
+    return isMaintenanceOwner() && sessionStorage.getItem(ADMIN_SESSION_KEY) === ADMIN_PASSCODE_SHA256;
   } catch (_) {
     return false;
   }
@@ -630,7 +630,9 @@ function activateGame(gameKey) {
   if (!GAME_KEYS.includes(gameKey)) return;
   activeTab = gameKey;
   document.querySelectorAll(".tab").forEach(tab => {
-    tab.classList.toggle("active", tab.dataset.game === activeTab);
+    const active = tab.dataset.game === activeTab;
+    tab.classList.toggle("active", active);
+    tab.setAttribute("aria-pressed", active ? "true" : "false");
   });
   document.querySelectorAll(".game-view").forEach(view => {
     view.classList.toggle("active", view.id === `view-${activeTab}`);
@@ -645,6 +647,22 @@ document.getElementById("game-tabs").addEventListener("click", (e) => {
   activateGame(btn.dataset.game);
 });
 gamePicker?.addEventListener("change", () => activateGame(gamePicker.value));
+
+const palettePicker = document.getElementById("color-palette");
+const paletteOptions = new Set(["ladybug", "ocean", "sage", "lavender"]);
+const savedPalette = document.body.dataset.palette || "ladybug";
+palettePicker.value = paletteOptions.has(savedPalette) ? savedPalette : "ladybug";
+palettePicker.addEventListener("change", () => {
+  const palette = paletteOptions.has(palettePicker.value) ? palettePicker.value : "ladybug";
+  if (palette === "ladybug") delete document.body.dataset.palette;
+  else document.body.dataset.palette = palette;
+  try {
+    localStorage.setItem("dc_palette", palette);
+  } catch (error) {
+    console.error("Could not save the color palette:", error);
+    showToast("Color palette could not be saved on this device.");
+  }
+});
 
 // Theme Toggle
 const themeBtn = document.getElementById("btn-theme");
@@ -1084,6 +1102,7 @@ async function runAuthAction(action, successMessage) {
 
 subscribeAuthState(user => {
   const identity = user ? `${user.uid}:${user.isAnonymous ? "guest" : "account"}` : "none";
+  document.getElementById("btn-admin").classList.toggle("hidden", !isMaintenanceOwner(user));
   if (identity === currentAuthIdentity) {
     currentAuthUser = user;
     document.getElementById("btn-link-google").classList.toggle(
@@ -1120,7 +1139,7 @@ subscribeAuthState(user => {
     reportGameStorageError(error);
   }
   document.getElementById("btn-link-google").classList.toggle("hidden", !signedIn || user.providerData?.some(provider => provider.providerId === "google.com"));
-  if (!isMaintenanceOwner(user) && isAdminSessionUnlocked()) {
+  if (!isMaintenanceOwner(user) || (previousIdentity !== null && previousIdentity !== identity)) {
     setAdminSessionUnlocked(false);
     closeModalSafe(document.getElementById("modal-admin"));
   }
@@ -1468,6 +1487,12 @@ async function requestAdminAccess() {
   if (entered === null) return;
 
   const hash = await sha256Hex(entered);
+  if (!isMaintenanceOwner()) {
+    setAdminSessionUnlocked(false);
+    closeModalSafe(adminModal);
+    reportAdminStatus("Sign in with the owner account to access admin tools.");
+    return;
+  }
   if (hash === ADMIN_PASSCODE_SHA256) {
     setAdminLockState({ fails: 0, until: 0 });
     setAdminSessionUnlocked(true);

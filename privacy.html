@@ -4,9 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy and support - the itty bitty</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261215-17" />
+  <link rel="stylesheet" href="css/styles.css?v=20261215-18" />
 </head>
 <body>
+  <script>
+    try {
+      if (localStorage.getItem("dc_dark") === "1") document.body.classList.add("dark");
+      const palette = localStorage.getItem("dc_palette");
+      if (["ocean", "sage", "lavender"].includes(palette)) document.body.dataset.palette = palette;
+    } catch (error) {
+      console.warn("Could not read appearance preferences:", error);
+    }
+  </script>
   <main class="info-page">
     <a href="./">Back to the games</a>
     <h1>Privacy and support</h1>
