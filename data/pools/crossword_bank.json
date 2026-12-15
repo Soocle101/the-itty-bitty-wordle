@@ -1,0 +1,6020 @@
+{
+  "3": [
+    [
+      "ACE",
+      "Top playing card or expert pilot"
+    ],
+    [
+      "ACT",
+      "Stage play division or take action"
+    ],
+    [
+      "AGE",
+      "Historical era or years lived"
+    ],
+    [
+      "AID",
+      "Help or emergency relief"
+    ],
+    [
+      "AIR",
+      "Breathable atmosphere"
+    ],
+    [
+      "ANT",
+      "Colony insect"
+    ],
+    [
+      "APE",
+      "Tailless primate"
+    ],
+    [
+      "ARC",
+      "Curved path or circle segment"
+    ],
+    [
+      "ARM",
+      "Upper limb or weapon"
+    ],
+    [
+      "ART",
+      "Gallery painting or sculpture"
+    ],
+    [
+      "ASH",
+      "Fireplace powder or tree"
+    ],
+    [
+      "ASK",
+      "Pose a question"
+    ],
+    [
+      "ATE",
+      "Finished a meal"
+    ],
+    [
+      "AWE",
+      "Reverent wonder"
+    ],
+    [
+      "BAD",
+      "Naughty or spoiled"
+    ],
+    [
+      "BAG",
+      "Tote or sack"
+    ],
+    [
+      "BAR",
+      "Pub or metal rod"
+    ],
+    [
+      "BAT",
+      "Nocturnal flyer or baseball club"
+    ],
+    [
+      "BED",
+      "Mattress frame or garden plot"
+    ],
+    [
+      "BEE",
+      "Honey-making pollinator"
+    ],
+    [
+      "BET",
+      "Wager"
+    ],
+    [
+      "BIT",
+      "Tiny piece or binary digit"
+    ],
+    [
+      "BOX",
+      "Cardboard carton or spar"
+    ],
+    [
+      "BUS",
+      "City transit vehicle"
+    ],
+    [
+      "CAB",
+      "Taxi or truck compartment"
+    ],
+    [
+      "CAN",
+      "Tin container or be able"
+    ],
+    [
+      "CAP",
+      "Brimmed hat or bottle lid"
+    ],
+    [
+      "CAR",
+      "Sedan or coupe"
+    ],
+    [
+      "CAT",
+      "Purring feline"
+    ],
+    [
+      "COB",
+      "Corn kernel core"
+    ],
+    [
+      "COD",
+      "North Atlantic fish"
+    ],
+    [
+      "COG",
+      "Gearwheel tooth"
+    ],
+    [
+      "COP",
+      "Police officer"
+    ],
+    [
+      "COW",
+      "Dairy farm animal"
+    ],
+    [
+      "CRY",
+      "Shed tears"
+    ],
+    [
+      "CUP",
+      "Coffee mug or trophy"
+    ],
+    [
+      "CUT",
+      "Slice with a blade"
+    ],
+    [
+      "DAM",
+      "River barrier"
+    ],
+    [
+      "DAY",
+      "24-hour span"
+    ],
+    [
+      "DEN",
+      "Fox burrow or cozy study"
+    ],
+    [
+      "DEW",
+      "Morning grass moisture"
+    ],
+    [
+      "DIG",
+      "Excavate soil"
+    ],
+    [
+      "DIM",
+      "Faintly lit"
+    ],
+    [
+      "DOG",
+      "Loyal canine"
+    ],
+    [
+      "DOT",
+      "Tiny round spot"
+    ],
+    [
+      "DRY",
+      "Arid or free of moisture"
+    ],
+    [
+      "DUE",
+      "Owed or expected"
+    ],
+    [
+      "EAR",
+      "Hearing organ or corn cob"
+    ],
+    [
+      "EAT",
+      "Consume food"
+    ],
+    [
+      "EEL",
+      "Snake-like fish"
+    ],
+    [
+      "EGG",
+      "Omelet starter"
+    ],
+    [
+      "ELK",
+      "Large antlered deer"
+    ],
+    [
+      "ELM",
+      "Shade street tree"
+    ],
+    [
+      "END",
+      "Finish line"
+    ],
+    [
+      "ERA",
+      "Major historical period"
+    ],
+    [
+      "EVE",
+      "Night before a holiday"
+    ],
+    [
+      "EYE",
+      "Organ of sight"
+    ],
+    [
+      "FAN",
+      "Cooling blades or sports admirer"
+    ],
+    [
+      "FAR",
+      "Distant"
+    ],
+    [
+      "FIG",
+      "Sweet Mediterranean fruit"
+    ],
+    [
+      "FIN",
+      "Shark stabilizer"
+    ],
+    [
+      "FIR",
+      "Evergreen needle tree"
+    ],
+    [
+      "FIT",
+      "In good shape or proper size"
+    ],
+    [
+      "FLY",
+      "Soar through air"
+    ],
+    [
+      "FOG",
+      "Thick ground mist"
+    ],
+    [
+      "FOX",
+      "Bushy-tailed cunning canine"
+    ],
+    [
+      "FRY",
+      "Cook in hot oil"
+    ],
+    [
+      "FUN",
+      "Playful enjoyment"
+    ],
+    [
+      "FUR",
+      "Soft animal coat"
+    ],
+    [
+      "GAP",
+      "Opening or mountain pass"
+    ],
+    [
+      "GAS",
+      "Fuel or vapor"
+    ],
+    [
+      "GEM",
+      "Cut precious stone"
+    ],
+    [
+      "GUM",
+      "Chewing treat or tooth tissue"
+    ],
+    [
+      "GYM",
+      "Fitness workout hall"
+    ],
+    [
+      "HAM",
+      "Cured pork cut"
+    ],
+    [
+      "HAT",
+      "Headwear"
+    ],
+    [
+      "HEN",
+      "Egg-laying chicken"
+    ],
+    [
+      "HIP",
+      "Pelvic joint or trendy"
+    ],
+    [
+      "HIT",
+      "Strike or chart-topper"
+    ],
+    [
+      "HOG",
+      "Barnyard pig"
+    ],
+    [
+      "HOP",
+      "Short jump"
+    ],
+    [
+      "HOT",
+      "High temperature"
+    ],
+    [
+      "HUB",
+      "Wheel center or transit core"
+    ],
+    [
+      "HUG",
+      "Warm embrace"
+    ],
+    [
+      "HUT",
+      "Simple small shelter"
+    ],
+    [
+      "ICE",
+      "Frozen water"
+    ],
+    [
+      "ICY",
+      "Frosty and slick"
+    ],
+    [
+      "INK",
+      "Pen or printer fluid"
+    ],
+    [
+      "INN",
+      "Cozy roadside lodge"
+    ],
+    [
+      "ION",
+      "Electrically charged atom"
+    ],
+    [
+      "IVY",
+      "Climbing wall vine"
+    ],
+    [
+      "JAM",
+      "Fruit spread or traffic snarl"
+    ],
+    [
+      "JAR",
+      "Mason glass container"
+    ],
+    [
+      "JAW",
+      "Mandible bone"
+    ],
+    [
+      "JET",
+      "Fast turbine aircraft"
+    ],
+    [
+      "JOB",
+      "Paid occupation"
+    ],
+    [
+      "JOG",
+      "Easy-paced run"
+    ],
+    [
+      "JOY",
+      "Deep happiness"
+    ],
+    [
+      "KEY",
+      "Lock opener or map legend"
+    ],
+    [
+      "KID",
+      "Child or young goat"
+    ],
+    [
+      "KIT",
+      "Set of tools or gear"
+    ],
+    [
+      "LAB",
+      "Science testing room"
+    ],
+    [
+      "LAP",
+      "One circuit of a track"
+    ],
+    [
+      "LAW",
+      "Enforced statute"
+    ],
+    [
+      "LEG",
+      "Walking limb or table support"
+    ],
+    [
+      "LID",
+      "Pot cover"
+    ],
+    [
+      "LIP",
+      "Mouth edge or cup rim"
+    ],
+    [
+      "LOG",
+      "Cut timber or ship record"
+    ],
+    [
+      "LOT",
+      "Parking parcel or auction group"
+    ],
+    [
+      "LOW",
+      "Close to ground"
+    ],
+    [
+      "MAP",
+      "Chart of roads or terrain"
+    ],
+    [
+      "MAT",
+      "Doorway floor pad"
+    ],
+    [
+      "MIX",
+      "Blend together"
+    ],
+    [
+      "MOB",
+      "Rowdy crowd"
+    ],
+    [
+      "MOD",
+      "Game modification"
+    ],
+    [
+      "MOP",
+      "Floor-washing swab"
+    ],
+    [
+      "MUD",
+      "Wet earth"
+    ],
+    [
+      "MUG",
+      "Handled coffee cup"
+    ],
+    [
+      "NAP",
+      "Short daytime sleep"
+    ],
+    [
+      "NET",
+      "Mesh trap or profit after costs"
+    ],
+    [
+      "NEW",
+      "Fresh and unused"
+    ],
+    [
+      "NOD",
+      "Head-dip agreement"
+    ],
+    [
+      "NOR",
+      "Neither's partner"
+    ],
+    [
+      "NUT",
+      "Almond, pecan, or hex fastener"
+    ],
+    [
+      "OAK",
+      "Acorn-bearing hardwood"
+    ],
+    [
+      "OAR",
+      "Rowboat paddle"
+    ],
+    [
+      "OAT",
+      "Porridge grain"
+    ],
+    [
+      "ODD",
+      "Peculiar or not divisible by two"
+    ],
+    [
+      "OIL",
+      "Engine lubricant or olive press"
+    ],
+    [
+      "OLD",
+      "Aged or antique"
+    ],
+    [
+      "ONE",
+      "Single unit"
+    ],
+    [
+      "ORB",
+      "Glowing sphere"
+    ],
+    [
+      "ORE",
+      "Metal-bearing rock"
+    ],
+    [
+      "OWL",
+      "Nocturnal bird of prey"
+    ],
+    [
+      "PAD",
+      "Writing block or launch base"
+    ],
+    [
+      "PAN",
+      "Skillet"
+    ],
+    [
+      "PAW",
+      "Dog or cat foot"
+    ],
+    [
+      "PEA",
+      "Green pod seed"
+    ],
+    [
+      "PEN",
+      "Ink writing tool"
+    ],
+    [
+      "PET",
+      "Companion animal"
+    ],
+    [
+      "PIE",
+      "Baked crust dessert"
+    ],
+    [
+      "PIG",
+      "Snorting farm animal"
+    ],
+    [
+      "PIN",
+      "Bowling target or sewing needle"
+    ],
+    [
+      "PIT",
+      "Peach stone or repair bay"
+    ],
+    [
+      "POD",
+      "Pea shell or whale group"
+    ],
+    [
+      "POT",
+      "Soup cooking vessel"
+    ],
+    [
+      "PRO",
+      "Seasoned expert"
+    ],
+    [
+      "PUB",
+      "Neighborhood tavern"
+    ],
+    [
+      "PUG",
+      "Flat-faced toy dog"
+    ],
+    [
+      "PUN",
+      "Clever play on words"
+    ],
+    [
+      "PUP",
+      "Young dog or seal"
+    ],
+    [
+      "RAG",
+      "Cleaning cloth"
+    ],
+    [
+      "RAM",
+      "Male sheep or computer memory"
+    ],
+    [
+      "RAN",
+      "Sprinted"
+    ],
+    [
+      "RAT",
+      "Long-tailed rodent"
+    ],
+    [
+      "RAW",
+      "Uncooked"
+    ],
+    [
+      "RAY",
+      "Sunbeam or flat sea fish"
+    ],
+    [
+      "RED",
+      "Crimson hue"
+    ],
+    [
+      "RIB",
+      "Chest cage bone"
+    ],
+    [
+      "RIM",
+      "Wheel outer edge"
+    ],
+    [
+      "ROD",
+      "Fishing pole"
+    ],
+    [
+      "ROW",
+      "Line of seats or oar stroke"
+    ],
+    [
+      "RUG",
+      "Woven floor carpet"
+    ],
+    [
+      "RUN",
+      "Sprint or execute code"
+    ],
+    [
+      "RYE",
+      "Hearty bread grain"
+    ],
+    [
+      "SAD",
+      "Melancholy"
+    ],
+    [
+      "SAP",
+      "Tree fluid"
+    ],
+    [
+      "SAT",
+      "Rested in a chair"
+    ],
+    [
+      "SAW",
+      "Toothed cutting blade"
+    ],
+    [
+      "SEA",
+      "Saltwater body"
+    ],
+    [
+      "SET",
+      "Collection or harden"
+    ],
+    [
+      "SEW",
+      "Stitch with needle and thread"
+    ],
+    [
+      "SHY",
+      "Bashful"
+    ],
+    [
+      "SIP",
+      "Drink slowly"
+    ],
+    [
+      "SKI",
+      "Snow gliding runner"
+    ],
+    [
+      "SKY",
+      "Atmosphere overhead"
+    ],
+    [
+      "SOB",
+      "Weep aloud"
+    ],
+    [
+      "SOD",
+      "Rolled lawn turf"
+    ],
+    [
+      "SON",
+      "Male child"
+    ],
+    [
+      "SOY",
+      "Tofu bean"
+    ],
+    [
+      "SPA",
+      "Relaxation resort"
+    ],
+    [
+      "SPY",
+      "Secret intelligence agent"
+    ],
+    [
+      "SUB",
+      "Hoagie sandwich or underwater boat"
+    ],
+    [
+      "SUM",
+      "Addition total"
+    ],
+    [
+      "SUN",
+      "Our daytime star"
+    ],
+    [
+      "TAB",
+      "Browser page or bar bill"
+    ],
+    [
+      "TAG",
+      "Price label or chase game"
+    ],
+    [
+      "TAN",
+      "Sun-bronzed"
+    ],
+    [
+      "TAP",
+      "Water faucet or light knock"
+    ],
+    [
+      "TAR",
+      "Dark road pitch"
+    ],
+    [
+      "TEA",
+      "Steeped leaf drink"
+    ],
+    [
+      "TEN",
+      "Decade count"
+    ],
+    [
+      "TIE",
+      "Neckwear or even score"
+    ],
+    [
+      "TIN",
+      "Silvery metal can"
+    ],
+    [
+      "TIP",
+      "Gratuity or pointed end"
+    ],
+    [
+      "TOE",
+      "Foot digit"
+    ],
+    [
+      "TON",
+      "2,000 pounds"
+    ],
+    [
+      "TOP",
+      "Highest point or spinning toy"
+    ],
+    [
+      "TOW",
+      "Haul behind a vehicle"
+    ],
+    [
+      "TOY",
+      "Child's plaything"
+    ],
+    [
+      "TUB",
+      "Soaking bath"
+    ],
+    [
+      "TUG",
+      "Pull hard or harbor boat"
+    ],
+    [
+      "TWO",
+      "Pair"
+    ],
+    [
+      "URN",
+      "Pedestal vase or coffee dispenser"
+    ],
+    [
+      "USE",
+      "Put to work"
+    ],
+    [
+      "VAN",
+      "Cargo or camper vehicle"
+    ],
+    [
+      "VAT",
+      "Large brewing tank"
+    ],
+    [
+      "VET",
+      "Animal doctor"
+    ],
+    [
+      "VIA",
+      "By way of"
+    ],
+    [
+      "VOW",
+      "Solemn oath"
+    ],
+    [
+      "WAG",
+      "Dog tail motion"
+    ],
+    [
+      "WAR",
+      "Armed conflict"
+    ],
+    [
+      "WAX",
+      "Candle material or polish"
+    ],
+    [
+      "WEB",
+      "Spider snare or internet"
+    ],
+    [
+      "WET",
+      "Soaked with water"
+    ],
+    [
+      "WIG",
+      "Artificial hairpiece"
+    ],
+    [
+      "WIN",
+      "Take first place"
+    ],
+    [
+      "WIT",
+      "Quick clever humor"
+    ],
+    [
+      "WOE",
+      "Deep sorrow"
+    ],
+    [
+      "WOK",
+      "Round-bottom stir-fry pan"
+    ],
+    [
+      "WON",
+      "Came out victorious"
+    ],
+    [
+      "YAK",
+      "Shaggy Tibetan ox"
+    ],
+    [
+      "YAM",
+      "Sweet orange tuber"
+    ],
+    [
+      "YAW",
+      "Side-to-side aircraft turn"
+    ],
+    [
+      "YES",
+      "Affirmative reply"
+    ],
+    [
+      "YET",
+      "Up to now"
+    ],
+    [
+      "ZAP",
+      "Hit with electric spark"
+    ],
+    [
+      "ZEN",
+      "Calm mindful state"
+    ],
+    [
+      "ZIP",
+      "Fasten jacket or move fast"
+    ],
+    [
+      "ZOO",
+      "Wildlife park"
+    ]
+  ],
+  "4": [
+    [
+      "ABLE",
+      "Capable and skilled"
+    ],
+    [
+      "ACID",
+      "pH below 7"
+    ],
+    [
+      "ACRE",
+      "43,560 square feet of land"
+    ],
+    [
+      "AGED",
+      "Matured over time"
+    ],
+    [
+      "AIDE",
+      "Trusted assistant"
+    ],
+    [
+      "ALLY",
+      "Friendly partner"
+    ],
+    [
+      "ALOE",
+      "Soothing succulent gel"
+    ],
+    [
+      "ALSO",
+      "In addition"
+    ],
+    [
+      "ALTO",
+      "Lower female choir voice"
+    ],
+    [
+      "AMID",
+      "Surrounded by"
+    ],
+    [
+      "ANEW",
+      "All over again"
+    ],
+    [
+      "ARCH",
+      "Curved bridge span"
+    ],
+    [
+      "AREA",
+      "Region or length times width"
+    ],
+    [
+      "ARID",
+      "Desert-dry"
+    ],
+    [
+      "ARMY",
+      "Ground military force"
+    ],
+    [
+      "ARTS",
+      "Fine ___"
+    ],
+    [
+      "ATOM",
+      "Basic chemical building block"
+    ],
+    [
+      "AUNT",
+      "Parent's sister"
+    ],
+    [
+      "AUTO",
+      "Motor car"
+    ],
+    [
+      "AVID",
+      "Enthusiastic"
+    ],
+    [
+      "AXIS",
+      "Graph coordinate line"
+    ],
+    [
+      "BABY",
+      "Newborn infant"
+    ],
+    [
+      "BACK",
+      "Rear side"
+    ],
+    [
+      "BAKE",
+      "Cook in an oven"
+    ],
+    [
+      "BALD",
+      "Without hair"
+    ],
+    [
+      "BALL",
+      "Spherical sports object"
+    ],
+    [
+      "BAND",
+      "Music group or ring"
+    ],
+    [
+      "BANK",
+      "Vault institution or river edge"
+    ],
+    [
+      "BARK",
+      "Tree outer layer or dog sound"
+    ],
+    [
+      "BARN",
+      "Red farm building"
+    ],
+    [
+      "BASE",
+      "Foundation or military post"
+    ],
+    [
+      "BATH",
+      "Tub soak"
+    ],
+    [
+      "BEAM",
+      "Laser ray or ceiling timber"
+    ],
+    [
+      "BEAN",
+      "Coffee or kidney seed"
+    ],
+    [
+      "BEAR",
+      "Grizzly or polar mammal"
+    ],
+    [
+      "BEAT",
+      "Musical pulse"
+    ],
+    [
+      "BELL",
+      "Ringing chime"
+    ],
+    [
+      "BELT",
+      "Waist strap or asteroid zone"
+    ],
+    [
+      "BEND",
+      "Curve smoothly"
+    ],
+    [
+      "BEST",
+      "Highest-rated"
+    ],
+    [
+      "BIKE",
+      "Two-wheeled cycle"
+    ],
+    [
+      "BIRD",
+      "Feathered flyer"
+    ],
+    [
+      "BITE",
+      "Chomp"
+    ],
+    [
+      "BLUE",
+      "Clear sky hue"
+    ],
+    [
+      "BOAT",
+      "Watercraft"
+    ],
+    [
+      "BODY",
+      "Physical torso"
+    ],
+    [
+      "BOLD",
+      "Daring and confident"
+    ],
+    [
+      "BOLT",
+      "Lightning flash or threaded fastener"
+    ],
+    [
+      "BOND",
+      "Strong tie or debt note"
+    ],
+    [
+      "BONE",
+      "Skeleton piece"
+    ],
+    [
+      "BOOK",
+      "Bound novel"
+    ],
+    [
+      "BOOT",
+      "Ankle footwear or trunk"
+    ],
+    [
+      "BORN",
+      "Brought into the world"
+    ],
+    [
+      "BOSS",
+      "Workplace manager"
+    ],
+    [
+      "BOWL",
+      "Deep soup dish"
+    ],
+    [
+      "BULB",
+      "Glass lamp globe or tulip root"
+    ],
+    [
+      "BURN",
+      "Scorch with heat"
+    ],
+    [
+      "BUSY",
+      "Occupied with tasks"
+    ],
+    [
+      "CAFE",
+      "Sidewalk bistro"
+    ],
+    [
+      "CAGE",
+      "Bird enclosure"
+    ],
+    [
+      "CAKE",
+      "Frosted birthday dessert"
+    ],
+    [
+      "CALM",
+      "Peaceful and still"
+    ],
+    [
+      "CAMP",
+      "Tent site"
+    ],
+    [
+      "CARD",
+      "Ace, king, or greeting note"
+    ],
+    [
+      "CARE",
+      "Tend with kindness"
+    ],
+    [
+      "CART",
+      "Rolling grocery trolley"
+    ],
+    [
+      "CASE",
+      "Suitcase or detective mystery"
+    ],
+    [
+      "CASH",
+      "Paper bills and coins"
+    ],
+    [
+      "CAST",
+      "Actors in a play or plaster wrap"
+    ],
+    [
+      "CAVE",
+      "Underground cavern"
+    ],
+    [
+      "CELL",
+      "Battery unit or living block"
+    ],
+    [
+      "CHAT",
+      "Friendly talk"
+    ],
+    [
+      "CHEF",
+      "Head kitchen cook"
+    ],
+    [
+      "CHIP",
+      "Silicon wafer or salsa dipper"
+    ],
+    [
+      "CITY",
+      "Large metropolis"
+    ],
+    [
+      "CLAM",
+      "Hinged-shell mollusk"
+    ],
+    [
+      "CLAY",
+      "Sculpting earth"
+    ],
+    [
+      "CLIP",
+      "Short video excerpt"
+    ],
+    [
+      "CLUB",
+      "Golf iron or social group"
+    ],
+    [
+      "CLUE",
+      "Detective's hint"
+    ],
+    [
+      "COAL",
+      "Black fossil fuel"
+    ],
+    [
+      "COAT",
+      "Winter outerwear"
+    ],
+    [
+      "CODE",
+      "Programming script"
+    ],
+    [
+      "COIN",
+      "Minted quarter or dime"
+    ],
+    [
+      "COLD",
+      "Chilly temperature"
+    ],
+    [
+      "CONE",
+      "Ice cream holder or pine seed"
+    ],
+    [
+      "COOK",
+      "Prepare a meal"
+    ],
+    [
+      "COOL",
+      "Moderately cold or stylish"
+    ],
+    [
+      "COPY",
+      "Exact duplicate"
+    ],
+    [
+      "CORD",
+      "Power cable or stacked wood"
+    ],
+    [
+      "CORE",
+      "Apple center or CPU heart"
+    ],
+    [
+      "CORN",
+      "Sweet yellow cob grain"
+    ],
+    [
+      "COST",
+      "Purchase price"
+    ],
+    [
+      "COZY",
+      "Warm and snug"
+    ],
+    [
+      "CRAB",
+      "Sideways-walking crustacean"
+    ],
+    [
+      "CREW",
+      "Ship or film team"
+    ],
+    [
+      "CROP",
+      "Harvested grain"
+    ],
+    [
+      "CROW",
+      "Clever black bird"
+    ],
+    [
+      "CUBE",
+      "Six-sided equal box"
+    ],
+    [
+      "CURE",
+      "Medical remedy"
+    ],
+    [
+      "CUTE",
+      "Charmingly adorable"
+    ],
+    [
+      "DAMP",
+      "Slightly moist"
+    ],
+    [
+      "DARE",
+      "Bold challenge"
+    ],
+    [
+      "DARK",
+      "Unlit"
+    ],
+    [
+      "DASH",
+      "100-meter sprint or punctuation"
+    ],
+    [
+      "DATA",
+      "Analytics facts and figures"
+    ],
+    [
+      "DATE",
+      "Calendar day or sweet palm fruit"
+    ],
+    [
+      "DAWN",
+      "Daybreak"
+    ],
+    [
+      "DEAL",
+      "Bargain or card hand"
+    ],
+    [
+      "DEAR",
+      "Cherished"
+    ],
+    [
+      "DECK",
+      "Ship floor or 52 cards"
+    ],
+    [
+      "DEEP",
+      "Extending far down"
+    ],
+    [
+      "DEER",
+      "Antlered woodland mammal"
+    ],
+    [
+      "DEMO",
+      "Trial preview"
+    ],
+    [
+      "DESK",
+      "Office work table"
+    ],
+    [
+      "DIAL",
+      "Clock face or rotary knob"
+    ],
+    [
+      "DICE",
+      "Numbered game cubes"
+    ],
+    [
+      "DIET",
+      "Daily eating plan"
+    ],
+    [
+      "DIME",
+      "Ten-cent coin"
+    ],
+    [
+      "DINE",
+      "Eat dinner"
+    ],
+    [
+      "DIRT",
+      "Garden soil"
+    ],
+    [
+      "DISC",
+      "Frisbee or brake rotor"
+    ],
+    [
+      "DISH",
+      "Serving plate"
+    ],
+    [
+      "DIVE",
+      "Headfirst plunge"
+    ],
+    [
+      "DOCK",
+      "Boat pier"
+    ],
+    [
+      "DOLL",
+      "Toy figure"
+    ],
+    [
+      "DOME",
+      "Capitol roof"
+    ],
+    [
+      "DOOR",
+      "Hinged room entry"
+    ],
+    [
+      "DOSE",
+      "Measured medicine"
+    ],
+    [
+      "DOWN",
+      "Soft feathers or lower direction"
+    ],
+    [
+      "DRAW",
+      "Sketch with pencil"
+    ],
+    [
+      "DROP",
+      "Fall or liquid bead"
+    ],
+    [
+      "DRUM",
+      "Percussion instrument"
+    ],
+    [
+      "DUCK",
+      "Pond waterfowl"
+    ],
+    [
+      "DUEL",
+      "One-on-one contest"
+    ],
+    [
+      "DUET",
+      "Song for two"
+    ],
+    [
+      "DUNE",
+      "Wind-sculpted sand hill"
+    ],
+    [
+      "DUSK",
+      "Evening twilight"
+    ],
+    [
+      "DUST",
+      "Fine shelf powder"
+    ],
+    [
+      "DUTY",
+      "Moral or work obligation"
+    ],
+    [
+      "EACH",
+      "Every single one"
+    ],
+    [
+      "EARN",
+      "Make income"
+    ],
+    [
+      "EASE",
+      "Comfort and simplicity"
+    ],
+    [
+      "EAST",
+      "Sunrise direction"
+    ],
+    [
+      "EASY",
+      "Effortless"
+    ],
+    [
+      "ECHO",
+      "Canyon sound bounce"
+    ],
+    [
+      "EDGE",
+      "Outer rim"
+    ],
+    [
+      "EDIT",
+      "Revise and polish text"
+    ],
+    [
+      "ELSE",
+      "Otherwise"
+    ],
+    [
+      "EMIT",
+      "Give off light or gas"
+    ],
+    [
+      "EPIC",
+      "Grand heroic tale"
+    ],
+    [
+      "EVEN",
+      "Flat or divisible by two"
+    ],
+    [
+      "EVER",
+      "At any time"
+    ],
+    [
+      "EXAM",
+      "Final test"
+    ],
+    [
+      "EXIT",
+      "Way out"
+    ],
+    [
+      "FACE",
+      "Visage or clock front"
+    ],
+    [
+      "FACT",
+      "Verified truth"
+    ],
+    [
+      "FADE",
+      "Dim gradually"
+    ],
+    [
+      "FAIL",
+      "Fall short"
+    ],
+    [
+      "FAIR",
+      "Just or county carnival"
+    ],
+    [
+      "FAKE",
+      "Counterfeit"
+    ],
+    [
+      "FALL",
+      "Autumn season"
+    ],
+    [
+      "FAME",
+      "Public renown"
+    ],
+    [
+      "FARM",
+      "Crop and livestock land"
+    ],
+    [
+      "FAST",
+      "High-speed"
+    ],
+    [
+      "FATE",
+      "Destiny"
+    ],
+    [
+      "FEAR",
+      "Fright"
+    ],
+    [
+      "FEED",
+      "Nourish"
+    ],
+    [
+      "FEEL",
+      "Touch or emotion"
+    ],
+    [
+      "FEET",
+      "12-inch units"
+    ],
+    [
+      "FELT",
+      "Pressed craft fabric"
+    ],
+    [
+      "FERN",
+      "Fronded shade plant"
+    ],
+    [
+      "FILE",
+      "Folder document or metal rasp"
+    ],
+    [
+      "FILL",
+      "Top off"
+    ],
+    [
+      "FILM",
+      "Cinema movie"
+    ],
+    [
+      "FIND",
+      "Discover"
+    ],
+    [
+      "FINE",
+      "Penalty fee or delicate"
+    ],
+    [
+      "FIRE",
+      "Blazing flames"
+    ],
+    [
+      "FIRM",
+      "Solid or law company"
+    ],
+    [
+      "FISH",
+      "Trout or salmon"
+    ],
+    [
+      "FIVE",
+      "Quintet count"
+    ],
+    [
+      "FLAG",
+      "National banner"
+    ],
+    [
+      "FLAT",
+      "Level or London apartment"
+    ],
+    [
+      "FLEW",
+      "Soared through sky"
+    ],
+    [
+      "FLIP",
+      "Toss a coin"
+    ],
+    [
+      "FLOW",
+      "Smooth current"
+    ],
+    [
+      "FOAM",
+      "Sea froth or latte top"
+    ],
+    [
+      "FOLD",
+      "Crease paper"
+    ],
+    [
+      "FOLK",
+      "Traditional music or people"
+    ],
+    [
+      "FONT",
+      "Typeface style"
+    ],
+    [
+      "FOOD",
+      "Nourishment"
+    ],
+    [
+      "FOOT",
+      "Ankle's end"
+    ],
+    [
+      "FORD",
+      "Shallow river crossing"
+    ],
+    [
+      "FORK",
+      "Four-pronged utensil or road split"
+    ],
+    [
+      "FORM",
+      "Shape or application sheet"
+    ],
+    [
+      "FORT",
+      "Defensive stronghold"
+    ],
+    [
+      "FOUR",
+      "Quartet count"
+    ],
+    [
+      "FREE",
+      "Zero cost"
+    ],
+    [
+      "FROG",
+      "Leaping amphibian"
+    ],
+    [
+      "FROM",
+      "Starting at"
+    ],
+    [
+      "FUEL",
+      "Gasoline or jet propellant"
+    ],
+    [
+      "FULL",
+      "Filled to capacity"
+    ],
+    [
+      "FUND",
+      "Finance pool"
+    ],
+    [
+      "FUSE",
+      "Electrical safety link"
+    ],
+    [
+      "GAIN",
+      "Profit or increase"
+    ],
+    [
+      "GAME",
+      "Chess, poker, or Roblox"
+    ],
+    [
+      "GATE",
+      "Fence entry"
+    ],
+    [
+      "GEAR",
+      "Toothed cog or equipment"
+    ],
+    [
+      "GENE",
+      "DNA heredity unit"
+    ],
+    [
+      "GIFT",
+      "Wrapped present"
+    ],
+    [
+      "GLAD",
+      "Pleased"
+    ],
+    [
+      "GLOW",
+      "Warm steady light"
+    ],
+    [
+      "GLUE",
+      "Strong adhesive"
+    ],
+    [
+      "GOAL",
+      "Soccer net or ambition"
+    ],
+    [
+      "GOAT",
+      "Sure-footed mountain climber"
+    ],
+    [
+      "GOLD",
+      "24-karat precious metal"
+    ],
+    [
+      "GOLF",
+      "18-hole links sport"
+    ],
+    [
+      "GONE",
+      "Departed"
+    ],
+    [
+      "GOOD",
+      "Virtuous"
+    ],
+    [
+      "GRAB",
+      "Snatch quickly"
+    ],
+    [
+      "GRAY",
+      "Polymetal metallic shade"
+    ],
+    [
+      "GREW",
+      "Expanded in size"
+    ],
+    [
+      "GRID",
+      "Crossword matrix"
+    ],
+    [
+      "GRIN",
+      "Broad smile"
+    ],
+    [
+      "GRIP",
+      "Firm hold"
+    ],
+    [
+      "GROW",
+      "Cultivate"
+    ],
+    [
+      "GULF",
+      "Large ocean bay"
+    ],
+    [
+      "GUST",
+      "Sudden wind burst"
+    ],
+    [
+      "HAIR",
+      "Styled locks"
+    ],
+    [
+      "HALF",
+      "Fifty percent"
+    ],
+    [
+      "HALL",
+      "Corridor"
+    ],
+    [
+      "HALT",
+      "Come to a stop"
+    ],
+    [
+      "HAND",
+      "Palm and five fingers"
+    ],
+    [
+      "HANG",
+      "Suspend on a wall"
+    ],
+    [
+      "HARD",
+      "Solid or challenging"
+    ],
+    [
+      "HARM",
+      "Injury"
+    ],
+    [
+      "HARP",
+      "Plucked string instrument"
+    ],
+    [
+      "HATE",
+      "Intense dislike"
+    ],
+    [
+      "HAUL",
+      "Tow heavy freight"
+    ],
+    [
+      "HAVE",
+      "Possess"
+    ],
+    [
+      "HAWK",
+      "Sharp-eyed raptor"
+    ],
+    [
+      "HEAD",
+      "Cranium or leader"
+    ],
+    [
+      "HEAL",
+      "Recover health"
+    ],
+    [
+      "HEAR",
+      "Perceive sound"
+    ],
+    [
+      "HEAT",
+      "Warmth"
+    ],
+    [
+      "HEEL",
+      "Back of shoe"
+    ],
+    [
+      "HELD",
+      "Grasped tightly"
+    ],
+    [
+      "HELP",
+      "Lend a hand"
+    ],
+    [
+      "HERB",
+      "Basil, thyme, or rosemary"
+    ],
+    [
+      "HERD",
+      "Cattle group"
+    ],
+    [
+      "HERE",
+      "In this spot"
+    ],
+    [
+      "HERO",
+      "Brave champion"
+    ],
+    [
+      "HIDE",
+      "Conceal from view"
+    ],
+    [
+      "HIGH",
+      "Elevated"
+    ],
+    [
+      "HIKE",
+      "Mountain trail walk"
+    ],
+    [
+      "HILL",
+      "Rounded knoll"
+    ],
+    [
+      "HINT",
+      "Subtle clue"
+    ],
+    [
+      "HIRE",
+      "Bring onto payroll"
+    ],
+    [
+      "HOLD",
+      "Clutch"
+    ],
+    [
+      "HOLE",
+      "Hollow opening"
+    ],
+    [
+      "HOME",
+      "Residence"
+    ],
+    [
+      "HOOD",
+      "Car engine cover"
+    ],
+    [
+      "HOOK",
+      "Curved catch"
+    ],
+    [
+      "HOPE",
+      "Optimism"
+    ],
+    [
+      "HORN",
+      "Car honker or brass instrument"
+    ],
+    [
+      "HOST",
+      "Party organizer"
+    ],
+    [
+      "HOUR",
+      "Sixty minutes"
+    ],
+    [
+      "HUGE",
+      "Colossal"
+    ],
+    [
+      "HULL",
+      "Boat body"
+    ],
+    [
+      "HUNT",
+      "Search for"
+    ],
+    [
+      "HURT",
+      "Ache"
+    ],
+    [
+      "ICON",
+      "App screen symbol"
+    ],
+    [
+      "IDEA",
+      "Bright concept"
+    ],
+    [
+      "IDLE",
+      "Engine running in neutral"
+    ],
+    [
+      "IDOL",
+      "Adored star"
+    ],
+    [
+      "INCH",
+      "2.54 centimeters"
+    ],
+    [
+      "INFO",
+      "Helpful details"
+    ],
+    [
+      "INTO",
+      "Inside"
+    ],
+    [
+      "IRON",
+      "Clothes presser or heavy metal"
+    ],
+    [
+      "ISLE",
+      "Small island"
+    ],
+    [
+      "ITEM",
+      "List entry"
+    ],
+    [
+      "JADE",
+      "Green gemstone"
+    ],
+    [
+      "JAZZ",
+      "Improvised swing music"
+    ],
+    [
+      "JEEP",
+      "4x4 trail vehicle"
+    ],
+    [
+      "JOIN",
+      "Connect together"
+    ],
+    [
+      "JOKE",
+      "Punchline setup"
+    ],
+    [
+      "JUMP",
+      "Leap upward"
+    ],
+    [
+      "JUNE",
+      "Sixth calendar month"
+    ],
+    [
+      "JURY",
+      "Courtroom panel"
+    ],
+    [
+      "JUST",
+      "Fair and impartial"
+    ],
+    [
+      "KEEN",
+      "Eager and sharp"
+    ],
+    [
+      "KEEP",
+      "Hold onto"
+    ],
+    [
+      "KICK",
+      "Boot strike"
+    ],
+    [
+      "KIND",
+      "Generous"
+    ],
+    [
+      "KING",
+      "Monarch or top chess piece"
+    ],
+    [
+      "KITE",
+      "String-flown wind toy"
+    ],
+    [
+      "KNEE",
+      "Leg hinge joint"
+    ],
+    [
+      "KNEW",
+      "Was aware of"
+    ],
+    [
+      "KNOT",
+      "Tied rope loop or nautical speed"
+    ],
+    [
+      "KNOW",
+      "Understand"
+    ],
+    [
+      "LACE",
+      "Sneaker string"
+    ],
+    [
+      "LACK",
+      "Shortage"
+    ],
+    [
+      "LAKE",
+      "Freshwater basin"
+    ],
+    [
+      "LAMB",
+      "Young sheep"
+    ],
+    [
+      "LAMP",
+      "Desk light"
+    ],
+    [
+      "LAND",
+      "Touch down on runway"
+    ],
+    [
+      "LANE",
+      "Highway strip"
+    ],
+    [
+      "LAST",
+      "Final"
+    ],
+    [
+      "LATE",
+      "Past due"
+    ],
+    [
+      "LAVA",
+      "Molten volcanic flow"
+    ],
+    [
+      "LAWN",
+      "Front grass yard"
+    ],
+    [
+      "LEAD",
+      "Guide the way"
+    ],
+    [
+      "LEAF",
+      "Autumn foliage"
+    ],
+    [
+      "LEAN",
+      "Tilt slightly"
+    ],
+    [
+      "LEAP",
+      "Bound forward"
+    ],
+    [
+      "LEFT",
+      "Port side"
+    ],
+    [
+      "LEND",
+      "Loan temporarily"
+    ],
+    [
+      "LENS",
+      "Camera glass"
+    ],
+    [
+      "LESS",
+      "Smaller amount"
+    ],
+    [
+      "LIFE",
+      "Living existence"
+    ],
+    [
+      "LIFT",
+      "Elevate"
+    ],
+    [
+      "LIKE",
+      "Enjoy"
+    ],
+    [
+      "LIME",
+      "Tart green citrus"
+    ],
+    [
+      "LINE",
+      "Queue or geometry segment"
+    ],
+    [
+      "LINK",
+      "Web hyperlink"
+    ],
+    [
+      "LION",
+      "Savanna big cat"
+    ],
+    [
+      "LIST",
+      "Itemized roster"
+    ],
+    [
+      "LIVE",
+      "Broadcast in real time"
+    ],
+    [
+      "LOAD",
+      "Cargo freight"
+    ],
+    [
+      "LOAN",
+      "Bank advance"
+    ],
+    [
+      "LOCK",
+      "Deadbolt"
+    ],
+    [
+      "LOFT",
+      "Open upper apartment"
+    ],
+    [
+      "LOGO",
+      "Brand emblem"
+    ],
+    [
+      "LONE",
+      "Solitary"
+    ],
+    [
+      "LONG",
+      "Extended length"
+    ],
+    [
+      "LOOK",
+      "Gaze"
+    ],
+    [
+      "LOOP",
+      "Closed circuit"
+    ],
+    [
+      "LORD",
+      "Feudal nobleman"
+    ],
+    [
+      "LOSE",
+      "Misplace"
+    ],
+    [
+      "LOSS",
+      "Defeat"
+    ],
+    [
+      "LOST",
+      "Off the map"
+    ],
+    [
+      "LOUD",
+      "High volume"
+    ],
+    [
+      "LOVE",
+      "Deep affection"
+    ],
+    [
+      "LUCK",
+      "Good fortune"
+    ],
+    [
+      "LUNG",
+      "Breathing organ"
+    ],
+    [
+      "LURE",
+      "Fishing bait"
+    ],
+    [
+      "MADE",
+      "Crafted"
+    ],
+    [
+      "MAIL",
+      "Postal letters"
+    ],
+    [
+      "MAIN",
+      "Primary"
+    ],
+    [
+      "MAKE",
+      "Create"
+    ],
+    [
+      "MALL",
+      "Shopping plaza"
+    ],
+    [
+      "MANY",
+      "Numerous"
+    ],
+    [
+      "MARK",
+      "Target or grade"
+    ],
+    [
+      "MASK",
+      "Disguise"
+    ],
+    [
+      "MASS",
+      "Physics quantity"
+    ],
+    [
+      "MATE",
+      "Partner or checkmate"
+    ],
+    [
+      "MATH",
+      "Algebra and statistics"
+    ],
+    [
+      "MAZE",
+      "Labyrinth"
+    ],
+    [
+      "MEAL",
+      "Dinner or lunch"
+    ],
+    [
+      "MEAN",
+      "Statistical average"
+    ],
+    [
+      "MEAT",
+      "Savory protein"
+    ],
+    [
+      "MEET",
+      "Gather together"
+    ],
+    [
+      "MELT",
+      "Thaw into liquid"
+    ],
+    [
+      "MEMO",
+      "Office note"
+    ],
+    [
+      "MENU",
+      "Restaurant list"
+    ],
+    [
+      "MESH",
+      "Woven netting"
+    ],
+    [
+      "MILD",
+      "Gentle"
+    ],
+    [
+      "MILE",
+      "5,280 feet"
+    ],
+    [
+      "MILK",
+      "Dairy staple"
+    ],
+    [
+      "MILL",
+      "Grain grinder"
+    ],
+    [
+      "MIND",
+      "Brain and intellect"
+    ],
+    [
+      "MINE",
+      "Excavation shaft"
+    ],
+    [
+      "MINT",
+      "Mojito herb or coin factory"
+    ],
+    [
+      "MISS",
+      "Fail to hit"
+    ],
+    [
+      "MIST",
+      "Fine water spray"
+    ],
+    [
+      "MODE",
+      "Operating setting"
+    ],
+    [
+      "MOLD",
+      "Shaping form"
+    ],
+    [
+      "MOOD",
+      "Emotional vibe"
+    ],
+    [
+      "MOON",
+      "Earth's natural satellite"
+    ],
+    [
+      "MORE",
+      "Additional"
+    ],
+    [
+      "MOST",
+      "Majority"
+    ],
+    [
+      "MOTH",
+      "Nocturnal winged insect"
+    ],
+    [
+      "MOVE",
+      "Relocate"
+    ],
+    [
+      "MUCH",
+      "A great deal"
+    ],
+    [
+      "MUSE",
+      "Creative inspiration"
+    ],
+    [
+      "MUST",
+      "Obligation"
+    ],
+    [
+      "MYTH",
+      "Ancient legend"
+    ],
+    [
+      "NAIL",
+      "Hammer target"
+    ],
+    [
+      "NAME",
+      "Title"
+    ],
+    [
+      "NAVY",
+      "Seagoing military branch"
+    ],
+    [
+      "NEAR",
+      "Close by"
+    ],
+    [
+      "NEAT",
+      "Tidy and organized"
+    ],
+    [
+      "NECK",
+      "Giraffe feature"
+    ],
+    [
+      "NEED",
+      "Require"
+    ],
+    [
+      "NEST",
+      "Bird home"
+    ],
+    [
+      "NEWS",
+      "Daily headlines"
+    ],
+    [
+      "NEXT",
+      "Following"
+    ],
+    [
+      "NICE",
+      "Pleasant"
+    ],
+    [
+      "NINE",
+      "Baseball team count"
+    ],
+    [
+      "NODE",
+      "Network connection point"
+    ],
+    [
+      "NONE",
+      "Zero"
+    ],
+    [
+      "NOON",
+      "12:00 PM"
+    ],
+    [
+      "NORM",
+      "Standard rule"
+    ],
+    [
+      "NOSE",
+      "Aircraft radome or snout"
+    ],
+    [
+      "NOTE",
+      "Sticky reminder"
+    ],
+    [
+      "NOUN",
+      "Person, place, or thing"
+    ],
+    [
+      "NOVA",
+      "Bright exploding star"
+    ],
+    [
+      "NUMB",
+      "Without sensation"
+    ],
+    [
+      "OATH",
+      "Solemn pledge"
+    ],
+    [
+      "OBEY",
+      "Follow orders"
+    ],
+    [
+      "ODDS",
+      "Probability ratio"
+    ],
+    [
+      "OILY",
+      "Greasy"
+    ],
+    [
+      "OKAY",
+      "All right"
+    ],
+    [
+      "OMEN",
+      "Prophetic sign"
+    ],
+    [
+      "ONCE",
+      "One single time"
+    ],
+    [
+      "ONLY",
+      "Solely"
+    ],
+    [
+      "ONTO",
+      "Upon"
+    ],
+    [
+      "OPEN",
+      "Unlocked"
+    ],
+    [
+      "ORAL",
+      "Spoken"
+    ],
+    [
+      "OVEN",
+      "Baking chamber"
+    ],
+    [
+      "OVER",
+      "Finished"
+    ],
+    [
+      "PACE",
+      "Running speed"
+    ],
+    [
+      "PACK",
+      "Hiking backpack"
+    ],
+    [
+      "PAGE",
+      "Book leaf"
+    ],
+    [
+      "PAID",
+      "Settled"
+    ],
+    [
+      "PAIN",
+      "Ache"
+    ],
+    [
+      "PAIR",
+      "Matched duo"
+    ],
+    [
+      "PALE",
+      "Light-toned"
+    ],
+    [
+      "PALM",
+      "Tropical coastal tree"
+    ],
+    [
+      "PANE",
+      "Window glass"
+    ],
+    [
+      "PARK",
+      "Green reserve"
+    ],
+    [
+      "PART",
+      "Component"
+    ],
+    [
+      "PASS",
+      "Overtake on highway"
+    ],
+    [
+      "PAST",
+      "History"
+    ],
+    [
+      "PATH",
+      "Hiking trail"
+    ],
+    [
+      "PEAK",
+      "Mountain summit"
+    ],
+    [
+      "PEAR",
+      "Orchard fruit"
+    ],
+    [
+      "PEEL",
+      "Banana skin"
+    ],
+    [
+      "PEER",
+      "Equal"
+    ],
+    [
+      "PERK",
+      "Job benefit"
+    ],
+    [
+      "PEST",
+      "Garden nuisance"
+    ],
+    [
+      "PICK",
+      "Select"
+    ],
+    [
+      "PIER",
+      "Harbor boardwalk"
+    ],
+    [
+      "PILE",
+      "Neat stack"
+    ],
+    [
+      "PINE",
+      "Evergreen tree"
+    ],
+    [
+      "PINK",
+      "Rosy hue"
+    ],
+    [
+      "PIPE",
+      "Plumbing tube"
+    ],
+    [
+      "PLAN",
+      "Blueprint"
+    ],
+    [
+      "PLAY",
+      "Stage drama"
+    ],
+    [
+      "PLOT",
+      "Story arc"
+    ],
+    [
+      "PLUG",
+      "Wall outlet prong"
+    ],
+    [
+      "PLUS",
+      "Addition symbol"
+    ],
+    [
+      "POEM",
+      "Rhyming verse"
+    ],
+    [
+      "POET",
+      "Verse writer"
+    ],
+    [
+      "POLE",
+      "North or South"
+    ],
+    [
+      "POLL",
+      "Public survey"
+    ],
+    [
+      "POND",
+      "Small lake"
+    ],
+    [
+      "POOL",
+      "Swimming basin"
+    ],
+    [
+      "POOR",
+      "Low-income"
+    ],
+    [
+      "PORT",
+      "Harbor city"
+    ],
+    [
+      "POSE",
+      "Camera stance"
+    ],
+    [
+      "POST",
+      "Fence stake"
+    ],
+    [
+      "POUR",
+      "Decant liquid"
+    ],
+    [
+      "PRAY",
+      "Hope devoutly"
+    ],
+    [
+      "PREY",
+      "Hunted quarry"
+    ],
+    [
+      "PULL",
+      "Tug toward"
+    ],
+    [
+      "PUMP",
+      "Fluid extractor"
+    ],
+    [
+      "PURE",
+      "Unmixed"
+    ],
+    [
+      "PUSH",
+      "Shove forward"
+    ],
+    [
+      "QUIT",
+      "Step down"
+    ],
+    [
+      "QUIZ",
+      "Pop test"
+    ],
+    [
+      "RACE",
+      "Speed contest"
+    ],
+    [
+      "RACK",
+      "Storage shelf"
+    ],
+    [
+      "RAFT",
+      "Inflatable boat"
+    ],
+    [
+      "RAGE",
+      "Fury"
+    ],
+    [
+      "RAIL",
+      "Train track"
+    ],
+    [
+      "RAIN",
+      "Downpour"
+    ],
+    [
+      "RAKE",
+      "Leaf gatherer"
+    ],
+    [
+      "RANG",
+      "Chiming bell"
+    ],
+    [
+      "RANK",
+      "Military grade"
+    ],
+    [
+      "RARE",
+      "Uncommon"
+    ],
+    [
+      "RATE",
+      "Speed or fee"
+    ],
+    [
+      "READ",
+      "Peruse a book"
+    ],
+    [
+      "REAL",
+      "Authentic"
+    ],
+    [
+      "REAR",
+      "Back end"
+    ],
+    [
+      "REED",
+      "Marsh grass"
+    ],
+    [
+      "REEF",
+      "Coral ridge"
+    ],
+    [
+      "REEL",
+      "Fishing spool"
+    ],
+    [
+      "RELY",
+      "Depend on"
+    ],
+    [
+      "RENT",
+      "Apartment lease"
+    ],
+    [
+      "REST",
+      "Relax"
+    ],
+    [
+      "RICE",
+      "Sushi grain"
+    ],
+    [
+      "RICH",
+      "Wealthy"
+    ],
+    [
+      "RIDE",
+      "Commute"
+    ],
+    [
+      "RING",
+      "Gold band"
+    ],
+    [
+      "RIPE",
+      "Ready to harvest"
+    ],
+    [
+      "RISE",
+      "Ascend"
+    ],
+    [
+      "RISK",
+      "Calculated gamble"
+    ],
+    [
+      "ROAD",
+      "Paved highway"
+    ],
+    [
+      "ROAR",
+      "Lion sound"
+    ],
+    [
+      "ROBE",
+      "Lounge garment"
+    ],
+    [
+      "ROCK",
+      "Granite boulder"
+    ],
+    [
+      "ROLE",
+      "Discord badge or actor part"
+    ],
+    [
+      "ROLL",
+      "Dinner bread"
+    ],
+    [
+      "ROOF",
+      "House top"
+    ],
+    [
+      "ROOM",
+      "Chamber"
+    ],
+    [
+      "ROOT",
+      "Tree anchor"
+    ],
+    [
+      "ROPE",
+      "Braided cordage"
+    ],
+    [
+      "ROSE",
+      "Thorny bloom"
+    ],
+    [
+      "RULE",
+      "Regulation"
+    ],
+    [
+      "RUSH",
+      "Hurry"
+    ],
+    [
+      "RUST",
+      "Iron oxidation"
+    ],
+    [
+      "SAFE",
+      "Combination vault"
+    ],
+    [
+      "SAGE",
+      "Wise herb"
+    ],
+    [
+      "SAID",
+      "Spoke aloud"
+    ],
+    [
+      "SAIL",
+      "Boat canvas"
+    ],
+    [
+      "SALE",
+      "Discount event"
+    ],
+    [
+      "SALT",
+      "Sodium chloride"
+    ],
+    [
+      "SAME",
+      "Identical"
+    ],
+    [
+      "SAND",
+      "Beach grains"
+    ],
+    [
+      "SANG",
+      "Vocalized"
+    ],
+    [
+      "SAVE",
+      "Rescue or write to disk"
+    ],
+    [
+      "SCAN",
+      "Digitize"
+    ],
+    [
+      "SCAR",
+      "Healed mark"
+    ],
+    [
+      "SEAL",
+      "Arctic marine mammal"
+    ],
+    [
+      "SEAT",
+      "Chair"
+    ],
+    [
+      "SEED",
+      "Plant starter"
+    ],
+    [
+      "SEEK",
+      "Search for"
+    ],
+    [
+      "SEEM",
+      "Appear"
+    ],
+    [
+      "SEEN",
+      "Observed"
+    ],
+    [
+      "SELF",
+      "Ego"
+    ],
+    [
+      "SELL",
+      "Vend"
+    ],
+    [
+      "SEND",
+      "Dispatch"
+    ],
+    [
+      "SENT",
+      "Mailed"
+    ],
+    [
+      "SHED",
+      "Backyard storage"
+    ],
+    [
+      "SHIP",
+      "Ocean vessel"
+    ],
+    [
+      "SHOE",
+      "Sneaker"
+    ],
+    [
+      "SHOP",
+      "Retail store"
+    ],
+    [
+      "SHOT",
+      "Camera frame"
+    ],
+    [
+      "SHOW",
+      "Display"
+    ],
+    [
+      "SHUT",
+      "Close tightly"
+    ],
+    [
+      "SICK",
+      "Under the weather"
+    ],
+    [
+      "SIDE",
+      "Flank"
+    ],
+    [
+      "SIGN",
+      "Street billboard"
+    ],
+    [
+      "SILK",
+      "Smooth fabric"
+    ],
+    [
+      "SING",
+      "Croon"
+    ],
+    [
+      "SINK",
+      "Kitchen basin"
+    ],
+    [
+      "SITE",
+      "Web location"
+    ],
+    [
+      "SIZE",
+      "Dimensions"
+    ],
+    [
+      "SKIN",
+      "Epidermis"
+    ],
+    [
+      "SKIP",
+      "Hop over"
+    ],
+    [
+      "SLAB",
+      "Thick stone slice"
+    ],
+    [
+      "SLAM",
+      "Shut loudly"
+    ],
+    [
+      "SLAP",
+      "Open-hand smack"
+    ],
+    [
+      "SLED",
+      "Snow glider"
+    ],
+    [
+      "SLID",
+      "Glided smoothly"
+    ],
+    [
+      "SLIM",
+      "Slender"
+    ],
+    [
+      "SLIP",
+      "Slide"
+    ],
+    [
+      "SLOT",
+      "Coin opening"
+    ],
+    [
+      "SLOW",
+      "Unrushed"
+    ],
+    [
+      "SNAP",
+      "Break sharply"
+    ],
+    [
+      "SNOW",
+      "Winter flakes"
+    ],
+    [
+      "SOAK",
+      "Drench"
+    ],
+    [
+      "SOAP",
+      "Cleanser bar"
+    ],
+    [
+      "SOAR",
+      "Fly high"
+    ],
+    [
+      "SOCK",
+      "Foot warmer"
+    ],
+    [
+      "SOFA",
+      "Living room couch"
+    ],
+    [
+      "SOFT",
+      "Plush"
+    ],
+    [
+      "SOIL",
+      "Potting dirt"
+    ],
+    [
+      "SOLD",
+      "Auctioned off"
+    ],
+    [
+      "SOLE",
+      "Shoe bottom"
+    ],
+    [
+      "SOLO",
+      "Flying alone"
+    ],
+    [
+      "SOME",
+      "A handful"
+    ],
+    [
+      "SONG",
+      "Spotify track"
+    ],
+    [
+      "SOON",
+      "Shortly"
+    ],
+    [
+      "SORE",
+      "Aching"
+    ],
+    [
+      "SORT",
+      "Categorize"
+    ],
+    [
+      "SOUL",
+      "Inner spirit"
+    ],
+    [
+      "SOUP",
+      "Miso or chowder"
+    ],
+    [
+      "SOUR",
+      "Tart citrus taste"
+    ],
+    [
+      "SPAN",
+      "Bridge length"
+    ],
+    [
+      "SPIN",
+      "Rotate rapidly"
+    ],
+    [
+      "SPOT",
+      "Exact location"
+    ],
+    [
+      "STAR",
+      "Celestial sun"
+    ],
+    [
+      "STAY",
+      "Remain"
+    ],
+    [
+      "STEM",
+      "Flower stalk"
+    ],
+    [
+      "STEP",
+      "Stair tread"
+    ],
+    [
+      "STEW",
+      "Hearty slow-cooked dish"
+    ],
+    [
+      "STIR",
+      "Mix with spoon"
+    ],
+    [
+      "STOP",
+      "Halt"
+    ],
+    [
+      "SUCH",
+      "Of that kind"
+    ],
+    [
+      "SUIT",
+      "Tailored attire"
+    ],
+    [
+      "SURE",
+      "Certain"
+    ],
+    [
+      "SURF",
+      "Ride ocean waves"
+    ],
+    [
+      "SWAN",
+      "Graceful white bird"
+    ],
+    [
+      "SWIM",
+      "Pool lap"
+    ],
+    [
+      "SYNC",
+      "Align cloud data"
+    ],
+    [
+      "TAIL",
+      "Aircraft empennage or dog wagger"
+    ],
+    [
+      "TAKE",
+      "Grab"
+    ],
+    [
+      "TALE",
+      "Story"
+    ],
+    [
+      "TALK",
+      "Converse"
+    ],
+    [
+      "TALL",
+      "Towering"
+    ],
+    [
+      "TANK",
+      "Fuel reservoir"
+    ],
+    [
+      "TAPE",
+      "Adhesive strip"
+    ],
+    [
+      "TASK",
+      "Action item"
+    ],
+    [
+      "TEAM",
+      "Squadron"
+    ],
+    [
+      "TEAR",
+      "Rip"
+    ],
+    [
+      "TECH",
+      "Hardware and software"
+    ],
+    [
+      "TELL",
+      "Inform"
+    ],
+    [
+      "TEND",
+      "Care for"
+    ],
+    [
+      "TENT",
+      "Camping shelter"
+    ],
+    [
+      "TERM",
+      "Semester"
+    ],
+    [
+      "TEST",
+      "Exam"
+    ],
+    [
+      "TEXT",
+      "SMS message"
+    ],
+    [
+      "THAN",
+      "Comparison word"
+    ],
+    [
+      "THAT",
+      "Demonstrative"
+    ],
+    [
+      "THEM",
+      "Those folks"
+    ],
+    [
+      "THEN",
+      "Next in sequence"
+    ],
+    [
+      "THEY",
+      "Pronoun"
+    ],
+    [
+      "THIN",
+      "Slender"
+    ],
+    [
+      "THIS",
+      "Right here"
+    ],
+    [
+      "THUS",
+      "Therefore"
+    ],
+    [
+      "TIDE",
+      "Ocean rise and fall"
+    ],
+    [
+      "TIDY",
+      "Neat"
+    ],
+    [
+      "TIER",
+      "Difficulty level"
+    ],
+    [
+      "TILE",
+      "Floor square"
+    ],
+    [
+      "TILL",
+      "Cash drawer"
+    ],
+    [
+      "TIME",
+      "Clock reading"
+    ],
+    [
+      "TINY",
+      "Itty bitty"
+    ],
+    [
+      "TIRE",
+      "Rubber wheel tread"
+    ],
+    [
+      "TOAD",
+      "Warty amphibian"
+    ],
+    [
+      "TOLD",
+      "Informed"
+    ],
+    [
+      "TOLL",
+      "Bridge fee"
+    ],
+    [
+      "TOMB",
+      "Stone crypt"
+    ],
+    [
+      "TONE",
+      "Musical pitch"
+    ],
+    [
+      "TOOL",
+      "Wrench or socket"
+    ],
+    [
+      "TORN",
+      "Ripped"
+    ],
+    [
+      "TOSS",
+      "Throw lightly"
+    ],
+    [
+      "TOUR",
+      "Sightseeing trip"
+    ],
+    [
+      "TOWN",
+      "Small municipality"
+    ],
+    [
+      "TRAP",
+      "Snare"
+    ],
+    [
+      "TRAY",
+      "Cafeteria carrier"
+    ],
+    [
+      "TREE",
+      "Oak or pine"
+    ],
+    [
+      "TRIM",
+      "Haircut fade"
+    ],
+    [
+      "TRIP",
+      "Road journey"
+    ],
+    [
+      "TRUE",
+      "Factually accurate"
+    ],
+    [
+      "TUBE",
+      "Hollow cylinder"
+    ],
+    [
+      "TUNE",
+      "Melody"
+    ],
+    [
+      "TURN",
+      "Rotate"
+    ],
+    [
+      "TWIN",
+      "Identical sibling"
+    ],
+    [
+      "TYPE",
+      "Keyboard entry"
+    ],
+    [
+      "UNIT",
+      "Module"
+    ],
+    [
+      "UPON",
+      "On top of"
+    ],
+    [
+      "URGE",
+      "Strong impulse"
+    ],
+    [
+      "USED",
+      "Pre-owned"
+    ],
+    [
+      "USER",
+      "Account holder"
+    ],
+    [
+      "VAIN",
+      "Overly proud"
+    ],
+    [
+      "VAST",
+      "Immense"
+    ],
+    [
+      "VEIL",
+      "Bridal covering"
+    ],
+    [
+      "VEIN",
+      "Blood vessel"
+    ],
+    [
+      "VENT",
+      "Air duct"
+    ],
+    [
+      "VERB",
+      "Action word"
+    ],
+    [
+      "VERY",
+      "Extremely"
+    ],
+    [
+      "VEST",
+      "Sleeveless jacket"
+    ],
+    [
+      "VIEW",
+      "Scenic vista"
+    ],
+    [
+      "VINE",
+      "Climbing grape plant"
+    ],
+    [
+      "VOID",
+      "Empty vacuum"
+    ],
+    [
+      "VOTE",
+      "Ballot choice"
+    ],
+    [
+      "WADE",
+      "Walk in shallow water"
+    ],
+    [
+      "WAGE",
+      "Hourly pay"
+    ],
+    [
+      "WAIT",
+      "Pause"
+    ],
+    [
+      "WAKE",
+      "Rouse from sleep"
+    ],
+    [
+      "WALK",
+      "Evening stroll"
+    ],
+    [
+      "WALL",
+      "Partition"
+    ],
+    [
+      "WANT",
+      "Desire"
+    ],
+    [
+      "WARM",
+      "Toasty"
+    ],
+    [
+      "WARN",
+      "Alert"
+    ],
+    [
+      "WASH",
+      "Cleanse"
+    ],
+    [
+      "WAVE",
+      "Ocean swell"
+    ],
+    [
+      "WEAK",
+      "Frail"
+    ],
+    [
+      "WEAR",
+      "Put on"
+    ],
+    [
+      "WEEK",
+      "Seven days"
+    ],
+    [
+      "WELL",
+      "Healthy"
+    ],
+    [
+      "WENT",
+      "Departed"
+    ],
+    [
+      "WERE",
+      "Existed"
+    ],
+    [
+      "WEST",
+      "Sunset direction"
+    ],
+    [
+      "WHAT",
+      "Question word"
+    ],
+    [
+      "WHEN",
+      "At what time"
+    ],
+    [
+      "WHOM",
+      "Objective pronoun"
+    ],
+    [
+      "WIDE",
+      "Broad"
+    ],
+    [
+      "WIFE",
+      "Spouse"
+    ],
+    [
+      "WILD",
+      "Untamed"
+    ],
+    [
+      "WILL",
+      "Determination"
+    ],
+    [
+      "WIND",
+      "Breeze"
+    ],
+    [
+      "WINE",
+      "Vineyard vintage"
+    ],
+    [
+      "WING",
+      "Aircraft airfoil"
+    ],
+    [
+      "WIPE",
+      "Clean off"
+    ],
+    [
+      "WIRE",
+      "Copper conductor"
+    ],
+    [
+      "WISE",
+      "Sage"
+    ],
+    [
+      "WISH",
+      "Desire"
+    ],
+    [
+      "WITH",
+      "Accompanied by"
+    ],
+    [
+      "WOOD",
+      "Lumber"
+    ],
+    [
+      "WOOL",
+      "Sheep fleece"
+    ],
+    [
+      "WORD",
+      "Vocabulary unit"
+    ],
+    [
+      "WORE",
+      "Had on"
+    ],
+    [
+      "WORK",
+      "Labor"
+    ],
+    [
+      "WORM",
+      "Earth crawler"
+    ],
+    [
+      "WORN",
+      "Weathered"
+    ],
+    [
+      "WRAP",
+      "Tortilla roll"
+    ],
+    [
+      "YARD",
+      "36 inches"
+    ],
+    [
+      "YEAR",
+      "365 days"
+    ],
+    [
+      "YELL",
+      "Shout"
+    ],
+    [
+      "YOGA",
+      "Mat stretch practice"
+    ],
+    [
+      "YOUR",
+      "Belonging to you"
+    ],
+    [
+      "ZERO",
+      "Nil"
+    ],
+    [
+      "ZONE",
+      "Sector"
+    ],
+    [
+      "ZOOM",
+      "Magnify"
+    ]
+  ],
+  "5": [
+    [
+      "ABYSS",
+      "Bottomless chasm or deep void"
+    ],
+    [
+      "ACORN",
+      "Oak tree seed cap-to-tip"
+    ],
+    [
+      "ACUTE",
+      "Sharp, severe, or under 90 degrees"
+    ],
+    [
+      "ADIEU",
+      "Parting word or farewell"
+    ],
+    [
+      "AEGIS",
+      "Protective shield or sponsorship"
+    ],
+    [
+      "AGATE",
+      "Banded quartz gemstone"
+    ],
+    [
+      "AGAVE",
+      "Desert succulent behind tequila"
+    ],
+    [
+      "ALIBI",
+      "Proof of being elsewhere"
+    ],
+    [
+      "ALOOF",
+      "Coolly distant or reserved"
+    ],
+    [
+      "AMBER",
+      "Warm golden hue or fossilized resin"
+    ],
+    [
+      "AMPLE",
+      "Plentiful and more than enough"
+    ],
+    [
+      "ANGEL",
+      "Winged messenger or kind soul"
+    ],
+    [
+      "ANGLE",
+      "Corner geometry or fresh perspective"
+    ],
+    [
+      "ANKLE",
+      "Joint connecting foot to leg"
+    ],
+    [
+      "APRON",
+      "Kitchen protector or airport tarmac"
+    ],
+    [
+      "ATLAS",
+      "Book of maps or Titan holding sky"
+    ],
+    [
+      "BACON",
+      "Crispy cured pork strips"
+    ],
+    [
+      "BADGE",
+      "Emblem of rank, duty, or achievement"
+    ],
+    [
+      "BAGEL",
+      "Boiled-and-baked ring roll"
+    ],
+    [
+      "BAKER",
+      "Pastry and bread craftsman"
+    ],
+    [
+      "BALMY",
+      "Gently warm and soothing breeze"
+    ],
+    [
+      "BANJO",
+      "Twangy open-back string instrument"
+    ],
+    [
+      "BARGE",
+      "Flat-bottomed canal or river boat"
+    ],
+    [
+      "BARON",
+      "Noble title or business tycoon"
+    ],
+    [
+      "BASAL",
+      "Forming the base or foundation"
+    ],
+    [
+      "BASIC",
+      "Essential, simple, or early code"
+    ],
+    [
+      "BASIL",
+      "Sweet culinary herb in pesto"
+    ],
+    [
+      "BASIN",
+      "Sink bowl or river drainage valley"
+    ],
+    [
+      "BATCH",
+      "Single baked or brewed group"
+    ],
+    [
+      "BATON",
+      "Conductor stick or relay rod"
+    ],
+    [
+      "BAYOU",
+      "Slow marshy Southern waterway"
+    ],
+    [
+      "BEACH",
+      "Sandy or pebbly shoreline"
+    ],
+    [
+      "BEARD",
+      "Facial hair along chin and jaw"
+    ],
+    [
+      "BEAST",
+      "Large wild animal or tough grind"
+    ],
+    [
+      "CABAL",
+      "Secretive plotting group"
+    ],
+    [
+      "CACHE",
+      "Hidden stash of goods or fast data"
+    ],
+    [
+      "CAIRN",
+      "Stacked stone trail marker"
+    ],
+    [
+      "CAMEO",
+      "Carved gem or brief star appearance"
+    ],
+    [
+      "CANAL",
+      "Artificial waterway for boats"
+    ],
+    [
+      "CANDY",
+      "Sweet sugar confection"
+    ],
+    [
+      "CANNY",
+      "Shrewd and quick-witted"
+    ],
+    [
+      "CANON",
+      "Accepted rules or core works"
+    ],
+    [
+      "CAPER",
+      "Playful prank or brined flower bud"
+    ],
+    [
+      "CARAT",
+      "Gem weight unit (200 mg)"
+    ],
+    [
+      "CARGO",
+      "Freight carried by ship or plane"
+    ],
+    [
+      "CAROL",
+      "Festive seasonal song"
+    ],
+    [
+      "CARVE",
+      "Cut or shape wood, stone, or roast"
+    ],
+    [
+      "CASTE",
+      "Hereditary social class"
+    ],
+    [
+      "CAULK",
+      "Seal seams against water or air"
+    ],
+    [
+      "CEDAR",
+      "Fragrant reddish evergreen wood"
+    ],
+    [
+      "CHAFE",
+      "Rub sore by friction"
+    ],
+    [
+      "CHAOS",
+      "Utter disorder"
+    ],
+    [
+      "DACHA",
+      "Russian country cottage"
+    ],
+    [
+      "DAFFY",
+      "Silly or zany"
+    ],
+    [
+      "DAILY",
+      "Happening every day"
+    ],
+    [
+      "DAIRY",
+      "Milk, butter, and cheese foods"
+    ],
+    [
+      "DAISY",
+      "White-petaled meadow flower"
+    ],
+    [
+      "DALLY",
+      "Dawdle or linger playfully"
+    ],
+    [
+      "DANCE",
+      "Move rhythmically to music"
+    ],
+    [
+      "DANDY",
+      "Fine, neat, or stylish"
+    ],
+    [
+      "DAUNT",
+      "Intimidate or discourage"
+    ],
+    [
+      "DEALT",
+      "Handled or passed out cards"
+    ],
+    [
+      "DEBUG",
+      "Hunt down and fix code bugs"
+    ],
+    [
+      "DEBUT",
+      "First public appearance"
+    ],
+    [
+      "DECAL",
+      "Transfer sticker graphic"
+    ],
+    [
+      "DECAY",
+      "Rot or gradual decline"
+    ],
+    [
+      "DECOR",
+      "Room styling and furnishings"
+    ],
+    [
+      "DELTA",
+      "River mouth fan or math symbol"
+    ],
+    [
+      "EAGER",
+      "Keen and enthusiastic"
+    ],
+    [
+      "EAGLE",
+      "Large soaring bird of prey"
+    ],
+    [
+      "EARLY",
+      "Ahead of schedule or dawn"
+    ],
+    [
+      "EARTH",
+      "Our planet or fertile soil"
+    ],
+    [
+      "EASEL",
+      "Artist's upright canvas stand"
+    ],
+    [
+      "EBONY",
+      "Jet-black dense hardwood"
+    ],
+    [
+      "ECLAT",
+      "Brilliant success or flair"
+    ],
+    [
+      "EDICT",
+      "Formal official command"
+    ],
+    [
+      "EERIE",
+      "Spooky and uncanny"
+    ],
+    [
+      "EGRET",
+      "White heron-like wading bird"
+    ],
+    [
+      "EIGHT",
+      "Number after seven"
+    ],
+    [
+      "EJECT",
+      "Push out or pop a disc"
+    ],
+    [
+      "ELATE",
+      "Lift spirits with joy"
+    ],
+    [
+      "ELBOW",
+      "Arm hinge joint"
+    ],
+    [
+      "ELDER",
+      "Senior member or flowering shrub"
+    ],
+    [
+      "FABLE",
+      "Short tale with a moral"
+    ],
+    [
+      "FACET",
+      "Cut gem surface or side of a topic"
+    ],
+    [
+      "FAINT",
+      "Dizzy, dim, or barely audible"
+    ],
+    [
+      "FAITH",
+      "Deep trust or religious belief"
+    ],
+    [
+      "FANCY",
+      "Ornate or imagine"
+    ],
+    [
+      "FARCE",
+      "Broadly comic play or absurdity"
+    ],
+    [
+      "FAULT",
+      "Flaw, blame, or rock fracture"
+    ],
+    [
+      "FAUNA",
+      "Animals native to a region"
+    ],
+    [
+      "FAVOR",
+      "Kind deed or preference"
+    ],
+    [
+      "FEAST",
+      "Large festive meal"
+    ],
+    [
+      "FEIGN",
+      "Pretend or fake an emotion"
+    ],
+    [
+      "FEINT",
+      "Fake move meant to mislead"
+    ],
+    [
+      "FEMUR",
+      "Longest bone in the human leg"
+    ],
+    [
+      "FERAL",
+      "Wild and untamed"
+    ],
+    [
+      "FERRY",
+      "Boat carrying travelers across water"
+    ],
+    [
+      "GABLE",
+      "Triangular wall end of a roof"
+    ],
+    [
+      "GAFFE",
+      "Awkward social slip"
+    ],
+    [
+      "GAMMA",
+      "Third Greek letter or ray type"
+    ],
+    [
+      "GAMUT",
+      "Complete range or scale"
+    ],
+    [
+      "GAUDY",
+      "Flashy and over-the-top"
+    ],
+    [
+      "GAUGE",
+      "Measuring instrument or thickness"
+    ],
+    [
+      "GAUNT",
+      "Thin and haggard"
+    ],
+    [
+      "GAUZE",
+      "Thin open-weave cloth"
+    ],
+    [
+      "GAVEL",
+      "Judge's wooden mallet"
+    ],
+    [
+      "GECKO",
+      "Small chirping tropical lizard"
+    ],
+    [
+      "GENIE",
+      "Bottle-dwelling wish spirit"
+    ],
+    [
+      "GENRE",
+      "Category of art, music, or film"
+    ],
+    [
+      "GHOST",
+      "Apparition or shadow of former self"
+    ],
+    [
+      "GHOUL",
+      "Grave-robbing myth monster"
+    ],
+    [
+      "GIANT",
+      "Colossal being or huge in scale"
+    ],
+    [
+      "HABIT",
+      "Routine or hard-to-break custom"
+    ],
+    [
+      "HADES",
+      "Greek underworld realm"
+    ],
+    [
+      "HALAL",
+      "Permissible under Islamic law"
+    ],
+    [
+      "HALVE",
+      "Split into two equal parts"
+    ],
+    [
+      "HANDY",
+      "Convenient or skilled with tools"
+    ],
+    [
+      "HAPPY",
+      "Full of joy and content"
+    ],
+    [
+      "HARDY",
+      "Tough and able to survive harsh weather"
+    ],
+    [
+      "HAREM",
+      "Secluded household quarters"
+    ],
+    [
+      "HARPY",
+      "Fierce myth creature or scold"
+    ],
+    [
+      "HARSH",
+      "Rough, severe, or glaring"
+    ],
+    [
+      "HASTE",
+      "Rushing without care"
+    ],
+    [
+      "HASTY",
+      "Done too quickly"
+    ],
+    [
+      "HATCH",
+      "Break from an egg or deck door"
+    ],
+    [
+      "HAUNT",
+      "Visit often or linger in mind"
+    ],
+    [
+      "HAVEN",
+      "Safe refuge or calm harbor"
+    ],
+    [
+      "ICILY",
+      "In a cold or frosty manner"
+    ],
+    [
+      "ICING",
+      "Sweet cake frosting"
+    ],
+    [
+      "IDEAL",
+      "Standard of perfection"
+    ],
+    [
+      "IDIOM",
+      "Phrase whose meaning isn't literal"
+    ],
+    [
+      "IDLER",
+      "Person who avoids work"
+    ],
+    [
+      "IDYLL",
+      "Peaceful, charming scene"
+    ],
+    [
+      "IGLOO",
+      "Dome shelter built of snow blocks"
+    ],
+    [
+      "IMAGE",
+      "Picture or mental impression"
+    ],
+    [
+      "IMBUE",
+      "Permeate or fill deeply"
+    ],
+    [
+      "IMPEL",
+      "Drive or urge onward"
+    ],
+    [
+      "IMPLY",
+      "Suggest without saying outright"
+    ],
+    [
+      "INANE",
+      "Silly and empty-headed"
+    ],
+    [
+      "JADED",
+      "Worn out or cynical from overexposure"
+    ],
+    [
+      "JAPED",
+      "Joked or teased"
+    ],
+    [
+      "JAUNT",
+      "Short lively outing"
+    ],
+    [
+      "JAZZY",
+      "Lively, flashy, or jazz-flavored"
+    ],
+    [
+      "JEANS",
+      "Classic denim pants"
+    ],
+    [
+      "JEERS",
+      "Taunting shouts or mocks"
+    ],
+    [
+      "JELLY",
+      "Fruit spread or wobbly dessert"
+    ],
+    [
+      "JERKY",
+      "Dried spiced meat or uneven motion"
+    ],
+    [
+      "JETTY",
+      "Pier or stone breakwall"
+    ],
+    [
+      "JEWEL",
+      "Cut gemstone or prized treasure"
+    ],
+    [
+      "JIFFY",
+      "Very brief moment"
+    ],
+    [
+      "JINGO",
+      "Aggressive warlike patriot"
+    ],
+    [
+      "KABOB",
+      "Skewered grilled meat and veggies"
+    ],
+    [
+      "KARAT",
+      "Gold purity unit (1/24 part)"
+    ],
+    [
+      "KARMA",
+      "Moral cause and effect"
+    ],
+    [
+      "KAYAK",
+      "Narrow covered canoe with double blade"
+    ],
+    [
+      "KEBAB",
+      "Skewered roasted meat"
+    ],
+    [
+      "KHAKI",
+      "Earth-tan twill fabric"
+    ],
+    [
+      "KIOSK",
+      "Small open booth or stand"
+    ],
+    [
+      "KNACK",
+      "Natural talent or trick"
+    ],
+    [
+      "KNAVE",
+      "Dishonest rogue or jack in cards"
+    ],
+    [
+      "KNEAD",
+      "Press and fold bread dough"
+    ],
+    [
+      "KNEEL",
+      "Drop onto one or both knees"
+    ],
+    [
+      "KNELL",
+      "Slow bell toll or sign of ending"
+    ],
+    [
+      "LABEL",
+      "Name tag or classify"
+    ],
+    [
+      "LABOR",
+      "Hard physical or mental work"
+    ],
+    [
+      "LADLE",
+      "Deep-bowled soup spoon"
+    ],
+    [
+      "LANCE",
+      "Long thrusting spear"
+    ],
+    [
+      "LAPEL",
+      "Folded front edge of a coat"
+    ],
+    [
+      "LAPSE",
+      "Brief slip or passage of time"
+    ],
+    [
+      "LARGE",
+      "Big in size or scope"
+    ],
+    [
+      "LARVA",
+      "Caterpillar or grub stage"
+    ],
+    [
+      "LASER",
+      "Focused beam of coherent light"
+    ],
+    [
+      "LATCH",
+      "Door or gate catch"
+    ],
+    [
+      "LATER",
+      "After a while"
+    ],
+    [
+      "LATEX",
+      "Sap used to make natural rubber"
+    ],
+    [
+      "LATHE",
+      "Machine tool for turning wood/metal"
+    ],
+    [
+      "LATTE",
+      "Espresso with steamed milk"
+    ],
+    [
+      "LAUGH",
+      "Express amusement out loud"
+    ],
+    [
+      "LAYER",
+      "Single sheet or level"
+    ],
+    [
+      "MACAW",
+      "Brightly colored tropical parrot"
+    ],
+    [
+      "MACHO",
+      "Boastfully manly"
+    ],
+    [
+      "MACRO",
+      "Large-scale or automated shortcut"
+    ],
+    [
+      "MADAM",
+      "Polite form of address for a woman"
+    ],
+    [
+      "MAGMA",
+      "Molten rock beneath the crust"
+    ],
+    [
+      "MAIZE",
+      "Corn"
+    ],
+    [
+      "MAJOR",
+      "Greater, military rank, or main study"
+    ],
+    [
+      "MAKER",
+      "Creator or builder"
+    ],
+    [
+      "MAMBA",
+      "Fast venomous African snake"
+    ],
+    [
+      "MANGA",
+      "Japanese comic book art"
+    ],
+    [
+      "MANGO",
+      "Sweet tropical stone fruit"
+    ],
+    [
+      "MANIA",
+      "Intense craze or obsession"
+    ],
+    [
+      "MANIC",
+      "Frenzied or hyperactive"
+    ],
+    [
+      "MANNA",
+      "Unexpected blessing or food"
+    ],
+    [
+      "MANOR",
+      "Large country estate"
+    ],
+    [
+      "MAPLE",
+      "Syrup-giving tree with lobed leaves"
+    ],
+    [
+      "NACRE",
+      "Iridescent mother-of-pearl"
+    ],
+    [
+      "NADIR",
+      "Lowest point or rock bottom"
+    ],
+    [
+      "NAIVE",
+      "Innocent or trusting"
+    ],
+    [
+      "NAKED",
+      "Unclothed or uncovered"
+    ],
+    [
+      "NANNY",
+      "Child caregiver"
+    ],
+    [
+      "NASTY",
+      "Mean, foul, or unpleasant"
+    ],
+    [
+      "NATAL",
+      "Relating to birth"
+    ],
+    [
+      "NAVAL",
+      "Of a navy or warships"
+    ],
+    [
+      "NAVEL",
+      "Belly button"
+    ],
+    [
+      "NEIGH",
+      "Horse whinny"
+    ],
+    [
+      "NEONS",
+      "Bright glowing gas tubes"
+    ],
+    [
+      "NEWTS",
+      "Small aquatic salamanders"
+    ],
+    [
+      "NEXUS",
+      "Central link or connection"
+    ],
+    [
+      "NICHE",
+      "Specialized role or wall recess"
+    ],
+    [
+      "OASIS",
+      "Fertile spot in a desert"
+    ],
+    [
+      "OBESE",
+      "Very overweight"
+    ],
+    [
+      "OCCUR",
+      "Take place or come to mind"
+    ],
+    [
+      "OCEAN",
+      "Vast salt-water sea"
+    ],
+    [
+      "OCHRE",
+      "Warm yellow-brown earth pigment"
+    ],
+    [
+      "OCTET",
+      "Group of eight voices or items"
+    ],
+    [
+      "OFTEN",
+      "Frequently"
+    ],
+    [
+      "OLIVE",
+      "Mediterranean fruit or muted green"
+    ],
+    [
+      "OMEGA",
+      "Last Greek letter or final end"
+    ],
+    [
+      "ONION",
+      "Layered pungent bulb vegetable"
+    ],
+    [
+      "ONSET",
+      "Beginning, often of trouble"
+    ],
+    [
+      "OPALS",
+      "Iridescent gemstones"
+    ],
+    [
+      "PACED",
+      "Walked at a steady step"
+    ],
+    [
+      "PADDY",
+      "Flooded rice field"
+    ],
+    [
+      "PAGAN",
+      "Non-Abrahamic or nature worshipper"
+    ],
+    [
+      "PAINT",
+      "Pigment coating or depict"
+    ],
+    [
+      "PALMY",
+      "Prosperous or palm-shaded"
+    ],
+    [
+      "PANDA",
+      "Bamboo-eating bear or red panda"
+    ],
+    [
+      "PANEL",
+      "Flat section or judges' group"
+    ],
+    [
+      "PANIC",
+      "Sudden overwhelming fear"
+    ],
+    [
+      "PANSY",
+      "Garden flower or timid person"
+    ],
+    [
+      "PANTS",
+      "Trousers"
+    ],
+    [
+      "PAPAL",
+      "Of the pope"
+    ],
+    [
+      "PAPER",
+      "Thin writing or wrapping sheet"
+    ],
+    [
+      "PARKA",
+      "Hooded winter coat"
+    ],
+    [
+      "PARRY",
+      "Deflect or ward off a blow"
+    ],
+    [
+      "PARSE",
+      "Break down grammar or syntax"
+    ],
+    [
+      "PARTY",
+      "Celebration or political group"
+    ],
+    [
+      "QUACK",
+      "Duck call or fake doctor"
+    ],
+    [
+      "QUAFF",
+      "Drink deeply and heartily"
+    ],
+    [
+      "QUAIL",
+      "Small game bird or flinch in fear"
+    ],
+    [
+      "QUAKE",
+      "Tremble or shake like the ground"
+    ],
+    [
+      "QUALM",
+      "Uneasy twinge of conscience"
+    ],
+    [
+      "QUARK",
+      "Subatomic particle or soft cheese"
+    ],
+    [
+      "QUART",
+      "Two pints or 1/4 gallon"
+    ],
+    [
+      "QUASH",
+      "Crush or throw out legally"
+    ],
+    [
+      "RABBI",
+      "Jewish scholar and spiritual leader"
+    ],
+    [
+      "RABID",
+      "Extreme, fanatical, or having rabies"
+    ],
+    [
+      "RACER",
+      "Speed competitor or vehicle"
+    ],
+    [
+      "RADAR",
+      "Radio-wave detection system"
+    ],
+    [
+      "RADIO",
+      "Wireless audio broadcast or set"
+    ],
+    [
+      "RALLY",
+      "Come together or rebound"
+    ],
+    [
+      "RANCH",
+      "Large livestock farm"
+    ],
+    [
+      "RANGE",
+      "Span, variety, or mountain chain"
+    ],
+    [
+      "RANGY",
+      "Tall and lanky"
+    ],
+    [
+      "RAPID",
+      "Very fast"
+    ],
+    [
+      "RAVEN",
+      "Large glossy black bird"
+    ],
+    [
+      "SABLE",
+      "Dark marten fur or heraldic black"
+    ],
+    [
+      "SABRE",
+      "Cavalry curved sword"
+    ],
+    [
+      "SAINT",
+      "Person of great holiness"
+    ],
+    [
+      "SALAD",
+      "Tossed greens or cold mix"
+    ],
+    [
+      "SALON",
+      "Stylish studio or salon gathering"
+    ],
+    [
+      "SALSA",
+      "Spicy sauce or Latin dance"
+    ],
+    [
+      "SALTY",
+      "Briny, sharp, or witty"
+    ],
+    [
+      "SALVE",
+      "Soothing balm or remedy"
+    ],
+    [
+      "SALVO",
+      "Simultaneous burst of shots or applause"
+    ],
+    [
+      "SAMBA",
+      "Lively Brazilian dance and rhythm"
+    ],
+    [
+      "SANDY",
+      "Gritty with sand or pale tan"
+    ],
+    [
+      "SATED",
+      "Fully satisfied with food or drink"
+    ],
+    [
+      "SATIN",
+      "Smooth glossy woven fabric"
+    ],
+    [
+      "SATYR",
+      "Goat-legged myth woodland spirit"
+    ],
+    [
+      "SAUCE",
+      "Savory liquid or condiment"
+    ],
+    [
+      "SAUNA",
+      "Dry or steam heat bath"
+    ],
+    [
+      "SAUTE",
+      "Pan-fry quickly in a little fat"
+    ],
+    [
+      "TABBY",
+      "Striped or mottled cat"
+    ],
+    [
+      "TABLE",
+      "Flat-topped furniture or grid"
+    ],
+    [
+      "TABOO",
+      "Culturally forbidden"
+    ],
+    [
+      "TACIT",
+      "Understood without words"
+    ],
+    [
+      "TACKY",
+      "Slightly sticky or cheap-looking"
+    ],
+    [
+      "TANGO",
+      "Dramatic Argentine dance"
+    ],
+    [
+      "TANGY",
+      "Sharp, zesty flavor or scent"
+    ],
+    [
+      "TAPER",
+      "Narrow toward one end or thin candle"
+    ],
+    [
+      "TAPIR",
+      "Forest mammal with short snout"
+    ],
+    [
+      "TARDY",
+      "Late"
+    ],
+    [
+      "TAROT",
+      "Fortune-telling card deck"
+    ],
+    [
+      "TARRY",
+      "Linger or delay"
+    ],
+    [
+      "UDDER",
+      "Milk gland of cow or goat"
+    ],
+    [
+      "ULCER",
+      "Open sore on skin or lining"
+    ],
+    [
+      "ULTRA",
+      "Extreme or beyond"
+    ],
+    [
+      "UMBER",
+      "Dark brown earth pigment"
+    ],
+    [
+      "UMBRA",
+      "Darkest central shadow cone"
+    ],
+    [
+      "UNAPT",
+      "Unfit or unsuitable"
+    ],
+    [
+      "UNARM",
+      "Disarm"
+    ],
+    [
+      "UNBAR",
+      "Unbolt or unlock"
+    ],
+    [
+      "UNCLE",
+      "Parent's brother"
+    ],
+    [
+      "UNDER",
+      "Below or beneath"
+    ],
+    [
+      "VAGUE",
+      "Unclear or fuzzy"
+    ],
+    [
+      "VALET",
+      "Attendant or car-parking helper"
+    ],
+    [
+      "VALID",
+      "Sound, logical, or legally good"
+    ],
+    [
+      "VALOR",
+      "Courage in battle"
+    ],
+    [
+      "VALUE",
+      "Worth or numeric quantity"
+    ],
+    [
+      "VALVE",
+      "Flow-controlling gate or heart flap"
+    ],
+    [
+      "VAPID",
+      "Dull and flat"
+    ],
+    [
+      "VAPOR",
+      "Mist, steam, or gas"
+    ],
+    [
+      "VAULT",
+      "Arched ceiling, safe, or leap"
+    ],
+    [
+      "WAFER",
+      "Thin crisp biscuit or chip slice"
+    ],
+    [
+      "WAGER",
+      "Bet"
+    ],
+    [
+      "WAGON",
+      "Four-wheeled hauling cart"
+    ],
+    [
+      "WAIST",
+      "Narrow middle of the torso"
+    ],
+    [
+      "WAIVE",
+      "Give up a right or fee"
+    ],
+    [
+      "WAKEN",
+      "Wake up"
+    ],
+    [
+      "WALTZ",
+      "3/4-time ballroom dance"
+    ],
+    [
+      "XENON",
+      "Heavy noble gas used in lamps (Xe)"
+    ],
+    [
+      "XERIC",
+      "Adapted to very dry conditions"
+    ],
+    [
+      "XEROX",
+      "Photocopy"
+    ],
+    [
+      "XYLEM",
+      "Plant tissue carrying water up"
+    ],
+    [
+      "YACHT",
+      "Sleek sailing or motor vessel"
+    ],
+    [
+      "YAHOO",
+      "Rowdy person or myth brute"
+    ],
+    [
+      "YEARN",
+      "Long deeply for"
+    ],
+    [
+      "YEAST",
+      "Fermenting fungus in dough or beer"
+    ],
+    [
+      "YIELD",
+      "Produce, give way, or return"
+    ],
+    [
+      "YODEL",
+      "Sing with quick voice breaks"
+    ],
+    [
+      "YUCCA",
+      "Desert plant with sword leaves"
+    ],
+    [
+      "ZEBRA",
+      "Striped African equine"
+    ],
+    [
+      "ZESTY",
+      "Tangy and full of pep"
+    ],
+    [
+      "ZLOTY",
+      "Polish currency unit"
+    ],
+    [
+      "ABHOR",
+      "Detest or shrink from with disgust"
+    ],
+    [
+      "ABIDE",
+      "Accept, endure, or live by"
+    ],
+    [
+      "ABODE",
+      "Home or dwelling place"
+    ],
+    [
+      "ABORT",
+      "End early or stop a launch"
+    ],
+    [
+      "ABOUT",
+      "Roughly or concerning"
+    ],
+    [
+      "ABOVE",
+      "Higher than or overhead"
+    ],
+    [
+      "ABUSE",
+      "Misuse or harsh treatment"
+    ],
+    [
+      "ACTOR",
+      "Stage or screen performer"
+    ],
+    [
+      "ADAPT",
+      "Adjust to new conditions"
+    ],
+    [
+      "ADMIT",
+      "Confess or allow entry"
+    ],
+    [
+      "ADOPT",
+      "Take in as one's own or embrace"
+    ],
+    [
+      "ADULT",
+      "Fully grown person"
+    ],
+    [
+      "AFTER",
+      "Later in time or behind"
+    ],
+    [
+      "AGAIN",
+      "Once more"
+    ],
+    [
+      "AGENT",
+      "Representative or secret operative"
+    ],
+    [
+      "AGREE",
+      "Share the same view"
+    ],
+    [
+      "AHEAD",
+      "In front or further along"
+    ],
+    [
+      "AISLE",
+      "Passage between rows"
+    ],
+    [
+      "ALARM",
+      "Warning bell or sudden fear"
+    ],
+    [
+      "ALBUM",
+      "Photo book or music record"
+    ],
+    [
+      "ALERT",
+      "Watchful and quick"
+    ],
+    [
+      "ALIEN",
+      "Extraterrestrial or unfamiliar"
+    ],
+    [
+      "ALIGN",
+      "Line up straight or coordinate"
+    ],
+    [
+      "ALIKE",
+      "Similar in way or look"
+    ],
+    [
+      "ALIVE",
+      "Living or full of energy"
+    ],
+    [
+      "ALLEY",
+      "Narrow lane or bowling strip"
+    ],
+    [
+      "ALLOY",
+      "Metal mixture like brass or steel"
+    ],
+    [
+      "ALOFT",
+      "High up in the air"
+    ],
+    [
+      "ALONG",
+      "Moving forward on a path"
+    ],
+    [
+      "ALPHA",
+      "First Greek letter or top leader"
+    ],
+    [
+      "ALTER",
+      "Change or modify"
+    ],
+    [
+      "AMONG",
+      "Surrounded by or in the middle of"
+    ],
+    [
+      "ANGER",
+      "Strong feeling of wrath"
+    ],
+    [
+      "ANGRY",
+      "Feeling or showing anger"
+    ],
+    [
+      "APART",
+      "Separated in space or time"
+    ],
+    [
+      "APNEA",
+      "Temporary pause in breathing"
+    ],
+    [
+      "APPLE",
+      "Crisp orchard fruit"
+    ],
+    [
+      "ARBOR",
+      "Shaded garden structure"
+    ],
+    [
+      "ARGUE",
+      "Debate or reason a point"
+    ],
+    [
+      "ARISE",
+      "Get up or come into being"
+    ],
+    [
+      "ARMOR",
+      "Protective battle gear"
+    ],
+    [
+      "AROSE",
+      "Came up or originated"
+    ],
+    [
+      "ARRAY",
+      "Ordered display or lineup"
+    ],
+    [
+      "ARROW",
+      "Pointed projectile or pointer"
+    ],
+    [
+      "ARTSY",
+      "Pretentiously artistic"
+    ],
+    [
+      "ASCOT",
+      "Wide neck tie or horse course"
+    ],
+    [
+      "ASHEN",
+      "Pale gray like wood ash"
+    ],
+    [
+      "ASIDE",
+      "To one side or secret remark"
+    ],
+    [
+      "ASKED",
+      "Put a question to"
+    ],
+    [
+      "ASSET",
+      "Valuable resource or strength"
+    ],
+    [
+      "ASTER",
+      "Star-shaped autumn flower"
+    ],
+    [
+      "ATTIC",
+      "Top room under a roof"
+    ],
+    [
+      "AUNTY",
+      "Aunt (informal)"
+    ],
+    [
+      "AVAIL",
+      "Usefulness or help"
+    ],
+    [
+      "AVERT",
+      "Turn away eyes or prevent harm"
+    ],
+    [
+      "AVOID",
+      "Stay clear of"
+    ],
+    [
+      "AWAIT",
+      "Wait for"
+    ],
+    [
+      "AWAKE",
+      "Not sleeping or alert"
+    ],
+    [
+      "AWARD",
+      "Prize or honor given"
+    ],
+    [
+      "AWARE",
+      "Conscious or informed"
+    ],
+    [
+      "AWFUL",
+      "Terrible or inspiring awe"
+    ],
+    [
+      "AXIAL",
+      "Along or around an axis"
+    ],
+    [
+      "AXIOM",
+      "Self-evident truth or rule"
+    ],
+    [
+      "BADLY",
+      "Poorly or severely"
+    ],
+    [
+      "BALDY",
+      "Somewhat bald"
+    ],
+    [
+      "BALER",
+      "Hay or scrap bundling machine"
+    ],
+    [
+      "BEEFY",
+      "Brawny or full of meat"
+    ],
+    [
+      "BEGAN",
+      "Started"
+    ],
+    [
+      "BEGIN",
+      "Start"
+    ],
+    [
+      "BEGUN",
+      "Started"
+    ],
+    [
+      "BEING",
+      "Existence or living creature"
+    ],
+    [
+      "BELCH",
+      "Burp or erupt smoke"
+    ],
+    [
+      "BELIE",
+      "Give a false impression of"
+    ],
+    [
+      "BELLE",
+      "Popular or attractive woman"
+    ],
+    [
+      "BELOW",
+      "Under or lower in rank"
+    ],
+    [
+      "BENCH",
+      "Long seat or workshop table"
+    ],
+    [
+      "BERET",
+      "Soft round flat cap"
+    ],
+    [
+      "BERRY",
+      "Small juicy fruit"
+    ],
+    [
+      "BERTH",
+      "Ship bed or docking space"
+    ],
+    [
+      "BESET",
+      "Trouble or surround persistently"
+    ],
+    [
+      "BETEL",
+      "Chewed leaf in South or SE Asia"
+    ],
+    [
+      "BEVEL",
+      "Sloped edge or angle tool"
+    ],
+    [
+      "BICEP",
+      "Front upper arm muscle"
+    ],
+    [
+      "BIDDY",
+      "Older woman or hen"
+    ],
+    [
+      "BIGOT",
+      "Narrow-minded prejudiced person"
+    ],
+    [
+      "BILGE",
+      "Lowest ship hull part or nonsense"
+    ],
+    [
+      "BILLS",
+      "Invoices, beaks, or bank notes"
+    ],
+    [
+      "BILLY",
+      "Club or name"
+    ],
+    [
+      "BINGE",
+      "Go on an excess spree"
+    ],
+    [
+      "BINGO",
+      "Number-card game"
+    ],
+    [
+      "BIOME",
+      "Major ecological region"
+    ],
+    [
+      "BIRCH",
+      "White-barked tree"
+    ],
+    [
+      "BIRDS",
+      "Feathered vertebrates"
+    ],
+    [
+      "BIRTH",
+      "Coming into life or origin"
+    ],
+    [
+      "BISON",
+      "Large shaggy North American bovine"
+    ],
+    [
+      "BITER",
+      "One that bites"
+    ],
+    [
+      "BITES",
+      "Cuts with teeth"
+    ],
+    [
+      "BITTY",
+      "Tiny ('the itty bitty')"
+    ],
+    [
+      "BLACK",
+      "Darkest shade or night color"
+    ],
+    [
+      "BLADE",
+      "Cutting edge, grass leaf, or fan fin"
+    ],
+    [
+      "BLAME",
+      "Assign fault for"
+    ],
+    [
+      "BLAND",
+      "Mild, dull, or lacking spice"
+    ],
+    [
+      "BLANK",
+      "Empty space or expressionless"
+    ],
+    [
+      "BLARE",
+      "Loud harsh sound"
+    ],
+    [
+      "BLAST",
+      "Explosion, gust, or great fun"
+    ],
+    [
+      "BLAZE",
+      "Bright fire or shine strongly"
+    ],
+    [
+      "BLEAK",
+      "Cold, bare, and hopeless"
+    ],
+    [
+      "BLEAT",
+      "Sheep or goat cry"
+    ],
+    [
+      "BLEED",
+      "Lose blood or ooze color"
+    ],
+    [
+      "BLEEP",
+      "Electronic tone or censor sound"
+    ],
+    [
+      "BLEND",
+      "Mix smoothly together"
+    ],
+    [
+      "BLESS",
+      "Confer grace or good wishes on"
+    ],
+    [
+      "BLIMP",
+      "Non-rigid airship"
+    ],
+    [
+      "BLIND",
+      "Sightless or unreasoning"
+    ],
+    [
+      "BLINK",
+      "Shut and open eyes quickly"
+    ],
+    [
+      "BLISS",
+      "Supreme joy"
+    ],
+    [
+      "BLITZ",
+      "Sudden swift attack"
+    ],
+    [
+      "BLOAT",
+      "Swollen puffiness"
+    ],
+    [
+      "BLOCK",
+      "Solid piece or stop progress"
+    ],
+    [
+      "BLOKE",
+      "Guy or fellow (British)"
+    ],
+    [
+      "BLOND",
+      "Fair yellow-haired"
+    ],
+    [
+      "BLOOD",
+      "Red fluid circulating in body"
+    ],
+    [
+      "BLOOM",
+      "Flower blossom or peak glow"
+    ],
+    [
+      "BLOWN",
+      "Pushed by wind or exploded"
+    ],
+    [
+      "BLOWS",
+      "Hits or gusts"
+    ],
+    [
+      "BLUER",
+      "More melancholy or sky-toned"
+    ],
+    [
+      "BLUES",
+      "Sad mood or music genre"
+    ],
+    [
+      "BLUFF",
+      "Deceptive show or steep cliff"
+    ],
+    [
+      "BLUNT",
+      "Dull-edged or plain-spoken"
+    ],
+    [
+      "BLURB",
+      "Short promotional book or film note"
+    ],
+    [
+      "BLURT",
+      "Speak out suddenly"
+    ],
+    [
+      "BLUSH",
+      "Turn red from shyness"
+    ],
+    [
+      "BOARD",
+      "Flat plank, committee, or get on"
+    ],
+    [
+      "BOAST",
+      "Brag proudly"
+    ],
+    [
+      "BOATS",
+      "Watercraft"
+    ],
+    [
+      "BOBBY",
+      "British police officer or bob cut"
+    ],
+    [
+      "BODED",
+      "Portended"
+    ],
+    [
+      "BODES",
+      "Forebodes an omen"
+    ],
+    [
+      "BOGGY",
+      "Swampy and soft"
+    ],
+    [
+      "BOGUS",
+      "Fake or counterfeit"
+    ],
+    [
+      "BOILS",
+      "Bubbles at boiling or skin boils"
+    ],
+    [
+      "BOLTS",
+      "Metal fasteners or dashes off"
+    ],
+    [
+      "BOMBS",
+      "Explosives or big flops"
+    ],
+    [
+      "BONDS",
+      "Ties, glues, or debt notes"
+    ],
+    [
+      "BONED",
+      "Removed bones from meat or fish"
+    ],
+    [
+      "BONES",
+      "Skeleton pieces"
+    ],
+    [
+      "BONEY",
+      "Thin or full of bones"
+    ],
+    [
+      "BONGO",
+      "Pair of small hand drums"
+    ],
+    [
+      "BONUS",
+      "Extra reward"
+    ],
+    [
+      "BOOTH",
+      "Small enclosed stall or box"
+    ],
+    [
+      "BOOTS",
+      "Footwear covering ankle or calf"
+    ],
+    [
+      "BOOTY",
+      "Plunder or slang for rear"
+    ],
+    [
+      "BOOZE",
+      "Alcoholic drink (informal)"
+    ],
+    [
+      "BOOZY",
+      "Tipsy or full of alcohol"
+    ],
+    [
+      "BORAX",
+      "White mineral cleaning compound"
+    ],
+    [
+      "BORED",
+      "Tired and uninterested"
+    ],
+    [
+      "BORER",
+      "Wood-boring insect or drill"
+    ],
+    [
+      "BORNE",
+      "Carried or supported"
+    ],
+    [
+      "BOSOM",
+      "Chest or intimate center"
+    ],
+    [
+      "BOSSY",
+      "Overbearing and commanding"
+    ],
+    [
+      "BOTCH",
+      "Ruined or clumsy job"
+    ],
+    [
+      "BOUGH",
+      "Heavy tree limb"
+    ],
+    [
+      "BOULE",
+      "French bowling game"
+    ],
+    [
+      "BOUND",
+      "Leapt, tied, or heading toward"
+    ],
+    [
+      "BOUTS",
+      "Matches or short spells"
+    ],
+    [
+      "BOWED",
+      "Bent forward or played with bow"
+    ],
+    [
+      "BOWEL",
+      "Intestine"
+    ],
+    [
+      "BOWER",
+      "Shady leafy shelter"
+    ],
+    [
+      "BOWLS",
+      "Round dishes or rolls ball"
+    ],
+    [
+      "BOXED",
+      "Packed in a box"
+    ],
+    [
+      "BOXER",
+      "Fistfighter or dog breed"
+    ],
+    [
+      "BOXES",
+      "Containers"
+    ],
+    [
+      "BRACE",
+      "Support pair or get ready"
+    ],
+    [
+      "BRAID",
+      "Woven hair or cord strands"
+    ],
+    [
+      "BRAIN",
+      "Head organ or smart person"
+    ],
+    [
+      "BRAKE",
+      "Stopping device on vehicle"
+    ],
+    [
+      "BRAND",
+      "Make or burn mark"
+    ],
+    [
+      "BRASH",
+      "Self-assertive and impudent"
+    ],
+    [
+      "BRASS",
+      "Copper-zinc alloy or horn section"
+    ],
+    [
+      "BRAVE",
+      "Courageous"
+    ],
+    [
+      "BRAVO",
+      "Shout of approval for performance"
+    ],
+    [
+      "BRAWL",
+      "Noisy rough fight"
+    ],
+    [
+      "BRAWN",
+      "Physical muscle strength"
+    ],
+    [
+      "BREAD",
+      "Baked flour staple"
+    ],
+    [
+      "BREAK",
+      "Crack, rest pause, or dawn"
+    ],
+    [
+      "BREED",
+      "Produce offspring or variety"
+    ],
+    [
+      "BREVE",
+      "Musical note value or diacritic"
+    ],
+    [
+      "BRIAR",
+      "Thorny bush or pipe wood"
+    ],
+    [
+      "BRIBE",
+      "Pay to corrupt judgment"
+    ],
+    [
+      "BRICK",
+      "Baked clay building block"
+    ],
+    [
+      "BRIDE",
+      "Woman on her wedding day"
+    ],
+    [
+      "BRIEF",
+      "Short in time or summary"
+    ],
+    [
+      "BRIER",
+      "Prickly shrub"
+    ],
+    [
+      "BRIGS",
+      "Two-masted ships or ship jails"
+    ],
+    [
+      "BRILL",
+      "Flat fish like turbot"
+    ],
+    [
+      "BRIMS",
+      "Hat edges or fills to top"
+    ],
+    [
+      "BRINE",
+      "Salt water"
+    ],
+    [
+      "BRING",
+      "Carry or cause to happen"
+    ],
+    [
+      "BRINK",
+      "Edge right before a drop or change"
+    ],
+    [
+      "BRINY",
+      "Salty like sea water"
+    ],
+    [
+      "BROAD",
+      "Wide across or general"
+    ],
+    [
+      "BROIL",
+      "Cook under direct overhead heat"
+    ],
+    [
+      "BROKE",
+      "Penniless or fractured"
+    ],
+    [
+      "BROOD",
+      "Mope over or hatch young"
+    ],
+    [
+      "BROOK",
+      "Small stream or put up with"
+    ],
+    [
+      "BROOM",
+      "Sweeping brush on long handle"
+    ],
+    [
+      "BROTH",
+      "Clear seasoned soup liquid"
+    ],
+    [
+      "BROWN",
+      "Earth or coffee color"
+    ],
+    [
+      "BROWS",
+      "Eyebrows or looks casually"
+    ],
+    [
+      "BRUIN",
+      "Brown bear"
+    ],
+    [
+      "BRUNT",
+      "Main impact force"
+    ],
+    [
+      "BUGLE",
+      "Brass horn"
+    ],
+    [
+      "BULGE",
+      "Swelling outward"
+    ],
+    [
+      "BULKY",
+      "Large and hard to store"
+    ],
+    [
+      "BURLY",
+      "Strong and heavily built"
+    ],
+    [
+      "BUXOM",
+      "Full-figured and lively"
+    ],
+    [
+      "BYLAW",
+      "Organization or town rule"
+    ]
+  ],
+  "gridMasks": {
+    "5": [
+      "##...",
+      "#....",
+      ".....",
+      "....#",
+      "...##"
+    ],
+    "9": [
+      "....#....",
+      "....#....",
+      "....#....",
+      "...##....",
+      "###...###",
+      "....##...",
+      "....#....",
+      "....#....",
+      "....#...."
+    ],
+    "13": [
+      "...#.....#...",
+      "...#.....#...",
+      "...#.....#...",
+      "..##..#..##..",
+      "###..###..###",
+      "...##...##...",
+      "...#.....#...",
+      "...##...##...",
+      "###..###..###",
+      "..##..#..##..",
+      "...#.....#...",
+      "...#.....#...",
+      "...#.....#..."
+    ],
+    "15": [
+      "...#...#...#...",
+      "...#...#...#...",
+      "...#...#...#...",
+      "...#####...#...",
+      "####...#...####",
+      "...#...#####...",
+      "...#...#...#...",
+      "...#...#...#...",
+      "...#...#...#...",
+      "...#####...#...",
+      "####...#...####",
+      "...#...#####...",
+      "...#...#...#...",
+      "...#...#...#...",
+      "...#...#...#..."
+    ]
+  }
+}
