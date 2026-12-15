@@ -1,6 +1,6 @@
-import { recordGameResult, getSavedResults, showToast, shareResultText, shareMyScorecard, saveGameState, reportGameStorageError } from "../app.js?v=20261215-16";
-import { cleanShareGrid } from "../share-cards.js?v=20261215-16";
-import { loadWordsmithDictionary } from "../wordsmith-dictionary.js?v=20261215-16";
+import { recordGameResult, getSavedResults, showToast, shareResultText, shareMyScorecard, saveGameState, reportGameStorageError } from "../app.js?v=20261215-17";
+import { cleanShareGrid } from "../share-cards.js?v=20261215-17";
+import { loadWordsmithDictionary } from "../wordsmith-dictionary.js?v=20261215-17";
 
 const MAX_GUESSES = 6;
 const WORD_LEN = 5;
@@ -277,6 +277,14 @@ export function initWordsmith(container, puzzle, dateStr, storageKey = `dc_ws_${
   window.addEventListener("keydown", onKeyDown, { signal });
 
   render();
+  const lastGuess = state.guesses.at(-1);
+  if (!savedPrior && state.over && lastGuess &&
+      ((state.solved && lastGuess === answer) ||
+       (!state.solved && state.guesses.length === MAX_GUESSES && lastGuess !== answer))) {
+    void recordGameResult("wordsmith", {
+      solved: state.solved, guesses: state.guesses.length, share: shareGrid()
+    });
+  }
   loadWordsmithDictionary().then(words => {
     if (signal.aborted) return;
     words.forEach(word => validSet.add(word));

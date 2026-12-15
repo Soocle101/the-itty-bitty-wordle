@@ -17,6 +17,8 @@ class Element extends EventTarget {
   }
   appendChild(child) { this.children.push(child); }
   append(...children) { this.children.push(...children); }
+  setAttribute() {}
+  replaceChildren(...children) { this.children = children; }
 }
 
 (async () => {
@@ -25,8 +27,14 @@ class Element extends EventTarget {
     getItem: key => data.get(key) ?? null,
     setItem: (key, value) => data.set(key, value)
   };
-  const document = { createElement: () => new Element() };
-  const context = vm.createContext({ document, localStorage });
+  const document = {
+    createElement: () => new Element(),
+    createElementNS: () => new Element(),
+    createDocumentFragment: () => new Element()
+  };
+  const window = new EventTarget();
+  const fetch = async () => ({ ok: true, json: async () => ({ countries: [] }) });
+  const context = vm.createContext({ document, window, localStorage, AbortController, fetch, console });
   const cards = new vm.SourceTextModule(fs.readFileSync("js/share-cards.js", "utf8"), { context });
   await cards.link(() => {});
   await cards.evaluate();
@@ -97,4 +105,59 @@ class Element extends EventTarget {
   container.querySelector("#links-share-btn").dispatchEvent(new Event("click"));
   assert.match(shared, /Guess history unavailable/);
   assert.doesNotMatch(shared, /Secret|W11/);
+  priorResults = {};
+  result = undefined;
+  data.set("dc_links_2026-12-17", JSON.stringify({
+    order: categories.flatMap(category => category.words),
+    solvedTitles: categories.map(category => category.title),
+    mistakes: 1, over: true, lost: false,
+    shareRows: ["🟨🟨🟨🟨"], historyComplete: true
+  }));
+  links.namespace.initLinks(container, { categories }, "2026-12-17");
+  assert.equal(result.solved, true);
+  assert.equal(result.mistakes, 1);
+  assert.equal(result.share, "🟨🟨🟨🟨");
+  result = undefined;
+  priorResults = { links: { solved: true, mistakes: 1 } };
+  links.namespace.initLinks(container, { categories }, "2026-12-17");
+  assert.equal(result, undefined);
+  priorResults = {};
+  data.set("dc_links_2026-12-18", JSON.stringify({
+    order: categories.flatMap(category => category.words),
+    solvedTitles: [], mistakes: 3, over: true, lost: true
+  }));
+  links.namespace.initLinks(container, { categories }, "2026-12-18");
+  assert.equal(result, undefined);
+
+  const atlas = new vm.SourceTextModule(fs.readFileSync("js/games/atlas.js", "utf8"), { context });
+  await atlas.link(specifier => specifier.includes("share-cards") ? cards :
+    new vm.SyntheticModule(["recordGameResult", "getSavedResults", "showToast", "shareResultText", "shareMyScorecard", "saveGameState", "reportGameStorageError"], function () {
+      this.setExport("recordGameResult", (key, value) => { result = value; });
+      this.setExport("getSavedResults", () => priorResults);
+      this.setExport("saveGameState", (key, state) => localStorage.setItem(key, JSON.stringify(state)));
+      for (const name of ["showToast", "shareResultText", "shareMyScorecard", "reportGameStorageError"]) {
+        this.setExport(name, () => {});
+      }
+    }, { context }));
+  await atlas.evaluate();
+  const country = { code: "X", name: "Example", lat: 0, lon: 0 };
+  const atlasPuzzle = { target: country, countries: [country] };
+  data.set("dc_atlas_2026-12-18", JSON.stringify({
+    solved: true, guesses: [{ code: "X", km: 0, dir: "🎯" }]
+  }));
+  priorResults = {};
+  atlas.namespace.initAtlas(new Element(), atlasPuzzle, "2026-12-18");
+  assert.equal(result.solved, true);
+  assert.equal(result.guesses, 1);
+  assert.equal(result.share, "🟩");
+  result = undefined;
+  priorResults = { atlas: { solved: true, guesses: 1 } };
+  atlas.namespace.initAtlas(new Element(), atlasPuzzle, "2026-12-18");
+  assert.equal(result, undefined);
+  priorResults = {};
+  data.set("dc_atlas_2026-12-19", JSON.stringify({
+    solved: true, guesses: []
+  }));
+  atlas.namespace.initAtlas(new Element(), atlasPuzzle, "2026-12-19");
+  assert.equal(result, undefined);
 })().catch(error => { console.error(error); process.exitCode = 1; });

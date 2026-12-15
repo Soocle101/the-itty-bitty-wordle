@@ -52,6 +52,7 @@ let priorResults = {};
 let shared = "";
 let timerTick;
 let scoreShares = 0;
+const recovered = [];
 const localStorage = {
   getItem: key => storage.get(key) || null,
   setItem: (key, value) => storage.set(key, value)
@@ -73,8 +74,9 @@ function event(type, props = {}) {
     : new vm.SyntheticModule(
     ["showToast", "recordGameResult", "getSavedResults", "shareResultText", "shareMyScorecard", "saveGameState", "reportGameStorageError"],
     function () {
-      for (const name of ["showToast", "recordGameResult", "reportGameStorageError"])
+      for (const name of ["showToast", "reportGameStorageError"])
         this.setExport(name, () => {});
+      this.setExport("recordGameResult", (key, result) => recovered.push({ key, result }));
       this.setExport("shareMyScorecard", () => { scoreShares++; });
       this.setExport("getSavedResults", () => priorResults);
       this.setExport("saveGameState", (key, state) => localStorage.setItem(key, JSON.stringify(state)));
@@ -141,4 +143,28 @@ function event(type, props = {}) {
   assert.equal(scoreShares, 1);
   document.dispatchEvent(event("keydown", { key: "x" }));
   assert.equal(storage.has("dc_cw_mini_2026-12-16"), false);
+  priorResults = {};
+  storage.set("dc_cw_mini_2026-12-17", JSON.stringify({
+    entries: { "0,0": "C", "0,1": "A", "0,2": "T", "1,0": "A", "2,0": "T" },
+    pencil: {}, seconds: 42, solved: true, revealed: false
+  }));
+  const puzzle = {
+    size: 3, grid: ["CAT", "ARE", "TEN"],
+    across: [{ row: 0, col: 0, answer: "CAT", num: 1, clue: "First" }],
+    down: [{ row: 0, col: 0, answer: "CAT", num: 1, clue: "Down" }]
+  };
+  module.namespace.initCrossword(container, puzzle, "mini", "2026-12-17");
+  assert.equal(recovered.length, 1);
+  assert.equal(recovered[0].key, "mini");
+  assert.equal(recovered[0].result.seconds, 42);
+  assert.match(recovered[0].result.share, /🟩🟩🟩\n🟩⬛⬛\n🟩⬛⬛/u);
+  priorResults = { mini: { solved: true, seconds: 42 } };
+  module.namespace.initCrossword(container, puzzle, "mini", "2026-12-17");
+  assert.equal(recovered.length, 1);
+  priorResults = {};
+  storage.set("dc_cw_mini_2026-12-18", JSON.stringify({
+    entries: { "0,0": "C" }, seconds: 42, solved: true, revealed: false
+  }));
+  module.namespace.initCrossword(container, puzzle, "mini", "2026-12-18");
+  assert.equal(recovered.length, 1);
 })().catch(error => { console.error(error); process.exitCode = 1; });

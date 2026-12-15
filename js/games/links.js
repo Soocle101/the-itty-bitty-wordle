@@ -1,5 +1,5 @@
-import { recordGameResult, getSavedResults, showToast, shareResultText, shareMyScorecard, saveGameState, reportGameStorageError } from "../app.js?v=20261215-16";
-import { cleanShareGrid, linksGuessRow } from "../share-cards.js?v=20261215-16";
+import { recordGameResult, getSavedResults, showToast, shareResultText, shareMyScorecard, saveGameState, reportGameStorageError } from "../app.js?v=20261215-17";
+import { cleanShareGrid, linksGuessRow } from "../share-cards.js?v=20261215-17";
 
 const MAX_MISTAKES = 4;
 
@@ -298,4 +298,12 @@ export function initLinks(container, puzzle, dateStr, storageKey = `dc_links_${d
   shareScoresBtn.addEventListener("click", shareMyScorecard);
 
   render();
+  if (!savedPrior && categories.length === 4 && state.over &&
+      ((state.lost && state.mistakes === MAX_MISTAKES) ||
+       (!state.lost && state.solvedTitles.length === categories.length))) {
+    void recordGameResult("links", {
+      solved: !state.lost, mistakes: state.mistakes,
+      share: state.historyComplete ? state.shareRows.join("\n") : ""
+    });
+  }
 }

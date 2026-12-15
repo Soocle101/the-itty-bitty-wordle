@@ -1,5 +1,5 @@
-import { showToast, recordGameResult, getSavedResults, shareResultText, shareMyScorecard, saveGameState, reportGameStorageError } from "../app.js?v=20261215-16";
-import { crosswordShareGrid } from "../share-cards.js?v=20261215-16";
+import { showToast, recordGameResult, getSavedResults, shareResultText, shareMyScorecard, saveGameState, reportGameStorageError } from "../app.js?v=20261215-17";
+import { crosswordShareGrid } from "../share-cards.js?v=20261215-17";
 
 const MODE_LABELS = {
   mini: "The Mini",
@@ -425,4 +425,14 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
   }, { signal });
 
   render();
+  if (!savedPrior && state.solved && !state.revealed && playableCells.size > 0 &&
+      [...playableCells].every(key => {
+        const [row, col] = key.split(",").map(Number);
+        return state.entries[key] === cwData.grid[row][col];
+      })) {
+    void recordGameResult(modeKey, {
+      solved: true, revealed: false, seconds: state.seconds,
+      share: crosswordShareGrid(size, playableCells, false)
+    });
+  }
 }

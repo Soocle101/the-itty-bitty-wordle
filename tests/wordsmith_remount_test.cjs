@@ -37,6 +37,7 @@ const storage = new Map();
 let priorResults = {};
 let shared = "";
 let scoreShares = 0;
+const recovered = [];
 const localStorage = {
   getItem: key => storage.get(key) || null,
   setItem: (key, value) => storage.set(key, value)
@@ -60,8 +61,9 @@ function keydown(key) {
       this.setExport("getSavedResults", () => priorResults);
       this.setExport("shareResultText", text => { shared = text; });
       this.setExport("shareMyScorecard", () => { scoreShares++; });
+      this.setExport("recordGameResult", (key, result) => recovered.push({ key, result }));
       this.setExport("saveGameState", (key, state) => localStorage.setItem(key, JSON.stringify(state)));
-      for (const name of ["recordGameResult", "showToast", "reportGameStorageError"])
+      for (const name of ["showToast", "reportGameStorageError"])
         this.setExport(name, () => {});
     }, { context }));
   await module.evaluate();
@@ -99,9 +101,31 @@ function keydown(key) {
     guesses: ["ALLEY", "HELLO"], current: "", solved: true, over: true
   }));
   module.namespace.initWordsmith(container, { answer: "HELLO" }, "2026-12-17");
+  assert.equal(recovered.length, 1);
+  assert.equal(recovered[0].key, "wordsmith");
+  assert.equal(recovered[0].result.solved, true);
+  assert.equal(recovered[0].result.guesses, 2);
+  assert.match(recovered[0].result.share, /🟩🟩🟩🟩🟩/u);
   container.querySelector("#ws-share-btn").dispatchEvent(new Event("click"));
   assert.match(shared, /⬛🟨🟩🟨⬛\n🟩🟩🟩🟩🟩/u);
   assert.doesNotMatch(shared, /ALLEY|HELLO/);
   container.querySelector("#ws-share-scores-btn").dispatchEvent(new Event("click"));
   assert.equal(scoreShares, 1);
+  priorResults = { wordsmith: { solved: true, guesses: 2 } };
+  module.namespace.initWordsmith(container, { answer: "HELLO" }, "2026-12-17");
+  assert.equal(recovered.length, 1);
+  priorResults = {};
+  storage.set("dc_ws_2026-12-18", JSON.stringify({
+    guesses: ["ALLEY"], solved: true, over: true
+  }));
+  module.namespace.initWordsmith(container, { answer: "HELLO" }, "2026-12-18");
+  assert.equal(recovered.length, 1);
+  storage.set("dc_ws_2026-12-19", JSON.stringify({
+    guesses: ["ALLEY", "BREAD", "CRANE", "DREAM", "FLOOD", "GHOST"],
+    solved: false, over: true
+  }));
+  module.namespace.initWordsmith(container, { answer: "HELLO" }, "2026-12-19");
+  assert.equal(recovered.length, 2);
+  assert.equal(recovered[1].result.solved, false);
+  assert.equal(recovered[1].result.guesses, 6);
 })().catch(error => { console.error(error); process.exitCode = 1; });
