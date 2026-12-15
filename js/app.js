@@ -1,4 +1,12 @@
-import { getPlayerName, setPlayerName, syncScoreToLeaderboard, fetchLeaderboard } from "./firebase.js";
+import {
+  getPlayerName,
+  setPlayerName,
+  syncScoreToLeaderboard,
+  fetchLeaderboard,
+  getMaintenanceStatus,
+  subscribeMaintenanceStatus,
+  setMaintenanceMode
+} from "./firebase.js";
 import { initWordsmith } from "./games/wordsmith.js";
 import { initLinks } from "./games/links.js";
 import { initCrossword } from "./games/crosswords.js";
@@ -25,6 +33,7 @@ let puzzleData = null;
 let activeDate = null;
 let activeTab = "wordsmith";
 let selectedLeaderboardRow = null;
+let latestMaintenance = { enabled: false, message: "We're tuning up puzzles and systems. Back shortly!" };
 const mountedTabs = new Set();
 const editionCache = new Map();
 
@@ -47,6 +56,7 @@ function setAdminSessionUnlocked(unlocked) {
     if (unlocked) sessionStorage.setItem(ADMIN_SESSION_KEY, ADMIN_PASSCODE_SHA256);
     else sessionStorage.removeItem(ADMIN_SESSION_KEY);
   } catch (_) {}
+  applyMaintenanceView();
 }
 
 function getAdminLockState() {
@@ -61,6 +71,34 @@ function setAdminLockState(st) {
   try {
     localStorage.setItem(ADMIN_LOCK_KEY, JSON.stringify(st));
   } catch (_) {}
+}
+
+function applyMaintenanceView() {
+  const screen = document.getElementById("maintenance-screen");
+  const msgEl = document.getElementById("maintenance-msg");
+  const toggleEl = document.getElementById("toggle-maintenance-mode");
+  const pillEl = document.getElementById("maint-status-pill");
+  const msgInput = document.getElementById("input-maintenance-msg");
+
+  const isEnabled = Boolean(latestMaintenance?.enabled);
+  const msg = latestMaintenance?.message || "We're tuning up puzzles and systems. Back shortly!";
+  const unlocked = isAdminSessionUnlocked();
+
+  if (msgEl) msgEl.textContent = msg;
+  if (screen) {
+    // Visitors see the maintenance lock screen; an unlocked Admin can still use & toggle the site
+    screen.classList.toggle("hidden", !(isEnabled && !unlocked));
+  }
+  document.body.classList.toggle("maintenance-active", isEnabled && !unlocked);
+
+  if (toggleEl) toggleEl.checked = isEnabled;
+  if (pillEl) {
+    pillEl.textContent = isEnabled ? "ON" : "OFF";
+    pillEl.className = `diff-pill ${isEnabled ? "diff-5" : "diff-1"}`;
+  }
+  if (msgInput && document.activeElement !== msgInput) {
+    msgInput.value = msg;
+  }
 }
 
 function computeSignature(dateStr, gameKey, res) {
@@ -539,10 +577,15 @@ document.getElementById("btn-leaderboard").addEventListener("click", async () =>
   tbody.appendChild(frag);
 });
 
-// Admin Telemetry & Diagnostics Modal (SHA-256 Passcode + Brute-Force Lockout)
+// Admin Telemetry, Maintenance Mode & Diagnostics Modal
 const adminModal = document.getElementById("modal-admin");
+const maintToggleEl = document.getElementById("toggle-maintenance-mode");
+const maintMsgInput = document.getElementById("input-maintenance-msg");
+
 function renderAdminPanel() {
   if (!isAdminSessionUnlocked()) return;
+  applyMaintenanceView();
+
   const metricsEl = document.getElementById("admin-metrics");
   const jsonEl = document.getElementById("admin-json");
   if (!metricsEl || !jsonEl) return;
@@ -571,6 +614,7 @@ function renderAdminPanel() {
     playerName: getPlayerName(),
     activeDate,
     activeTab,
+    maintenance: latestMaintenance,
     difficulty: puzzleData?.difficulty || null,
     cachedEditions: [...editionCache.keys()],
     todayResults: getSavedResults(activeDate)
@@ -614,6 +658,31 @@ async function requestAdminAccess() {
   }
 }
 
+maintToggleEl?.addEventListener("change", () => {
+  const pillEl = document.getElementById("maint-status-pill");
+  if (pillEl) {
+    pillEl.textContent = maintToggleEl.checked ? "ON" : "OFF";
+    pillEl.className = `diff-pill ${maintToggleEl.checked ? "diff-5" : "diff-1"}`;
+  }
+});
+
+document.getElementById("btn-save-maintenance")?.addEventListener("click", async () => {
+  if (!isAdminSessionUnlocked()) return closeModalSafe(adminModal);
+  const enabled = Boolean(maintToggleEl?.checked);
+  const message = (maintMsgInput?.value || "").trim() || "We're tuning up puzzles and systems. Back shortly!";
+  latestMaintenance = await setMaintenanceMode(enabled, message);
+  applyMaintenanceView();
+  renderAdminPanel();
+  showToast(enabled ? "Maintenance mode turned ON" : "Maintenance mode turned OFF");
+});
+
+document.getElementById("btn-admin-lock")?.addEventListener("click", () => {
+  setAdminSessionUnlocked(false);
+  closeModalSafe(adminModal);
+  showToast("Admin session locked");
+});
+
+document.getElementById("btn-maintenance-admin")?.addEventListener("click", requestAdminAccess);
 document.getElementById("close-admin").addEventListener("click", () => closeModalSafe(adminModal));
 document.getElementById("btn-admin").addEventListener("click", requestAdminAccess);
 document.getElementById("btn-admin-refresh").addEventListener("click", () => {
@@ -644,6 +713,21 @@ document.getElementById("btn-admin-clear-cache").addEventListener("click", () =>
   editionCache.clear();
   renderAdminPanel();
   showToast("Cleared dictionary & edition cache");
+});
+
+// Initialize Maintenance Status & Edition
+getMaintenanceStatus().then((st) => {
+  if (st) {
+    latestMaintenance = st;
+    applyMaintenanceView();
+  }
+});
+
+subscribeMaintenanceStatus((st) => {
+  if (st) {
+    latestMaintenance = st;
+    applyMaintenanceView();
+  }
 });
 
 loadEdition();
