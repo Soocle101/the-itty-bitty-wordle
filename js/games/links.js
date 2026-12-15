@@ -1,114 +1,234 @@
-import { showToast, recordGameResult, shareResultText } from "../app.js";
+import { recordGameResult, getSavedResults, showToast, shareResultText } from "../app.js";
 
-const LEVEL_EMOJI = { 1: "🟨", 2: "🟩", 3: "🟦", 4: "🟪" };
+const MAX_MISTAKES = 4;
 
-export function initLinks(container, data, dateStr) {
-  const storageKey = `dc_links_${dateStr}`;
-  const allWords = data.categories.flatMap(c => c.words);
-  const wordToLevel = {};
-  data.categories.forEach(c => c.words.forEach(w => { wordToLevel[w] = c.level; }));
-
-  let state = JSON.parse(localStorage.getItem(storageKey) || "null");
-  if (!state) {
-    state = {
-      remaining: [...allWords].sort(() => Math.random() - 0.5),
-      solved: [],
-      history: [],
-      mistakes: 0,
-      done: false
-    };
+function shuffleArray(items) {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
   }
-  if (!Array.isArray(state.history)) state.history = [];
-  if (state.solved.length === 4 || state.mistakes >= 4) state.done = true;
+  return arr;
+}
 
-  let selected = [];
+export function initLinks(container, puzzle, dateStr) {
+  const categories = Array.isArray(puzzle?.categories) ? puzzle.categories : [];
+  const allWords = categories.flatMap(c => c.words || []);
+  const storageKey = `dc_links_${dateStr}`;
+  const savedPrior = getSavedResults(dateStr)?.links;
 
-  function save() { localStorage.setItem(storageKey, JSON.stringify(state)); }
+  let state = {
+    order: shuffleArray(allWords),
+    selected: [],
+    solvedTitles: [],
+    mistakes: 0,
+    over: false,
+    hintIndex: 0,
+    activeHint: ""
+  };
 
-  function buildShareText() {
-    const won = state.solved.length === 4 && state.mistakes < 4;
-    const rows = state.history.map(guess =>
-      guess.map(w => LEVEL_EMOJI[wordToLevel[w]] || "⬜").join("")
-    ).join("\n");
-    return `The Daily Chronicle — Links (${dateStr}) ${won ? `${4 - state.mistakes}/4 lives` : "X/4"}\n${rows}`;
+  try {
+    const raw = JSON.parse(localStorage.getItem(storageKey) || "null");
+    if (raw && Array.isArray(raw.order)) {
+      state = { ...state, ...raw };
+    }
+  } catch (_) {}
+
+  if (savedPrior?.solved) {
+    state.solvedTitles = categories.map(c => c.title);
+    state.mistakes = savedPrior.mistakes ?? state.mistakes;
+    state.over = true;
+  }
+
+  container.innerHTML = `
+    <div class="game-card links-card">
+      <div class="game-toolbar">
+        <h2>Links</h2>
+        <div class="toolbar-actions">
+          <button type="button" id="links-hint-btn" class="btn-secondary">💡 Hint</button>
+          <button type="button" id="links-shuffle-btn" class="btn-secondary">🔀 Shuffle</button>
+          <button type="button" id="links-share-btn" class="btn-secondary hidden">📤 Share</button>
+        </div>
+      </div>
+      <div id="links-hint-box" class="hint-banner ${state.activeHint ? "" : "hidden"}">${state.activeHint || ""}</div>
+      <div id="links-solved-rows" class="links-solved-rows"></div>
+      <div id="links-grid" class="links-grid"></div>
+      <div id="links-mistakes" class="links-mistakes"></div>
+      <div class="links-actions">
+        <button type="button" id="links-clear-btn" class="btn-secondary">Clear Selection</button>
+        <button type="button" id="links-submit-btn" class="btn-primary">Submit Group</button>
+      </div>
+      <div id="links-status" class="game-status"></div>
+    </div>
+  `;
+
+  const solvedRowsEl = container.querySelector("#links-solved-rows");
+  const gridEl = container.querySelector("#links-grid");
+  const mistakesEl = container.querySelector("#links-mistakes");
+  const statusEl = container.querySelector("#links-status");
+  const hintBtn = container.querySelector("#links-hint-btn");
+  const hintBox = container.querySelector("#links-hint-box");
+  const shuffleBtn = container.querySelector("#links-shuffle-btn");
+  const clearBtn = container.querySelector("#links-clear-btn");
+  const submitBtn = container.querySelector("#links-submit-btn");
+  const shareBtn = container.querySelector("#links-share-btn");
+
+  function persistState() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({
+        order: state.order,
+        selected: state.selected,
+        solvedTitles: state.solvedTitles,
+        mistakes: state.mistakes,
+        over: state.over,
+        hintIndex: state.hintIndex,
+        activeHint: state.activeHint
+      }));
+    } catch (_) {}
+  }
+
+  function buildShareCard() {
+    const livesLeft = Math.max(0, MAX_MISTAKES - state.mistakes);
+    const lines = [`🐞 Links (${dateStr}) — ${state.solvedTitles.length}/4 groups (${livesLeft} lives left)`];
+    categories.forEach(c => {
+      const emoji = c.level === 1 ? "🟨" : c.level === 2 ? "🟩" : c.level === 3 ? "🟦" : "🟪";
+      lines.push(`${emoji.repeat(4)} ${c.title}`);
+    });
+    return lines.join("\n");
   }
 
   function render() {
-    container.innerHTML = `
-      <div class="links-grid" id="links-grid"></div>
-      <div class="links-controls">
-        <span>Mistakes remaining: ${"●".repeat(Math.max(0, 4 - state.mistakes))}${"○".repeat(Math.min(4, state.mistakes))}</span>
-        <button id="lk-shuffle" ${state.done ? "disabled" : ""}>Shuffle</button>
-        <button id="lk-deselect" ${state.done ? "disabled" : ""}>Deselect All</button>
-        <button id="lk-submit" class="btn-primary" ${state.done ? "disabled" : ""}>Submit</button>
-        <button id="lk-share" class="btn-share ${state.done ? "" : "hidden"}">📤 Share</button>
-      </div>
-    `;
-    const grid = container.querySelector("#links-grid");
+    const solvedSet = new Set(state.solvedTitles);
+    solvedRowsEl.innerHTML = "";
+    categories
+      .filter(c => solvedSet.has(c.title))
+      .forEach(c => {
+        const banner = document.createElement("div");
+        banner.className = `links-solved-banner lvl-${c.level || 1}`;
+        banner.innerHTML = `<strong>${c.title}</strong><span>${(c.words || []).join(", ")}</span>`;
+        solvedRowsEl.appendChild(banner);
+      });
 
-    state.solved.forEach(cat => {
-      const banner = document.createElement("div");
-      banner.className = `solved-banner lvl-${cat.level}`;
-      banner.innerHTML = `<div>${cat.title}</div><div style="font-weight:500;font-size:0.84rem;margin-top:2px">${cat.words.join(", ")}</div>`;
-      grid.appendChild(banner);
+    const unsolvedWords = state.order.filter(w => {
+      const owner = categories.find(c => (c.words || []).includes(w));
+      return !owner || !solvedSet.has(owner.title);
     });
 
-    state.remaining.forEach(word => {
-      const card = document.createElement("button");
-      card.className = `link-card ${selected.includes(word) ? "selected" : ""}`;
-      card.textContent = word;
-      card.onclick = () => {
-        if (state.done) return;
-        if (selected.includes(word)) selected = selected.filter(w => w !== word);
-        else if (selected.length < 4) selected.push(word);
+    gridEl.innerHTML = "";
+    unsolvedWords.forEach(w => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "links-tile" + (state.selected.includes(w) ? " selected" : "");
+      btn.textContent = w;
+      btn.disabled = state.over;
+      btn.addEventListener("click", () => {
+        if (state.over) return;
+        if (state.selected.includes(w)) {
+          state.selected = state.selected.filter(x => x !== w);
+        } else if (state.selected.length < 4) {
+          state.selected.push(w);
+        } else {
+          showToast("Select up to 4 words");
+        }
+        persistState();
         render();
-      };
-      grid.appendChild(card);
+      });
+      gridEl.appendChild(btn);
     });
 
-    container.querySelector("#lk-share").onclick = () => shareResultText(buildShareText());
-    container.querySelector("#lk-shuffle").onclick = () => {
-      if (state.done) return;
-      state.remaining.sort(() => Math.random() - 0.5);
-      save();
-      render();
-    };
-    container.querySelector("#lk-deselect").onclick = () => {
-      if (state.done) return;
-      selected = [];
-      render();
-    };
-    container.querySelector("#lk-submit").onclick = async () => {
-      const uniqueSel = [...new Set(selected)];
-      if (state.done || uniqueSel.length !== 4) return;
-      if (!uniqueSel.every(w => state.remaining.includes(w))) return;
+    const remainingLives = Math.max(0, MAX_MISTAKES - state.mistakes);
+    mistakesEl.textContent = `Mistakes remaining: ${"●".repeat(remainingLives)}${"○".repeat(state.mistakes)}`;
 
-      state.history.push([...uniqueSel]);
-      const match = data.categories.find(c => c.words.every(w => uniqueSel.includes(w)));
-      if (match) {
-        state.solved.push(match);
-        state.remaining = state.remaining.filter(w => !match.words.includes(w));
-        selected = [];
-        if (state.solved.length === 4) {
-          state.done = true;
-          showToast("Links solved!");
-          await recordGameResult("links", { solved: true, mistakes: state.mistakes });
-        }
-      } else {
-        const oneAway = data.categories.some(c => c.words.filter(w => uniqueSel.includes(w)).length === 3);
-        state.mistakes++;
-        showToast(oneAway ? "One away!" : "Not quite.");
-        if (state.mistakes >= 4) {
-          state.done = true;
-          state.solved = [...data.categories];
-          state.remaining = [];
-          await recordGameResult("links", { solved: false, mistakes: 4 });
-        }
-      }
-      save();
-      render();
-    };
+    if (state.over) {
+      shareBtn.classList.remove("hidden");
+      submitBtn.disabled = true;
+      clearBtn.disabled = true;
+      shuffleBtn.disabled = true;
+      statusEl.textContent = state.solvedTitles.length === categories.length
+        ? "All 4 connections matched!"
+        : "Out of mistakes — groups revealed above.";
+    } else {
+      shareBtn.classList.add("hidden");
+      submitBtn.disabled = state.selected.length !== 4;
+      clearBtn.disabled = false;
+      shuffleBtn.disabled = false;
+      statusEl.textContent = `Selected ${state.selected.length}/4`;
+    }
   }
+
+  async function handleSubmit() {
+    if (state.over || state.selected.length !== 4) return;
+    const selSet = new Set(state.selected);
+    const matched = categories.find(
+      c => !state.solvedTitles.includes(c.title) &&
+        c.words.length === 4 &&
+        c.words.every(w => selSet.has(w))
+    );
+
+    if (matched) {
+      state.solvedTitles.push(matched.title);
+      state.selected = [];
+      showToast(`Matched: ${matched.title}`);
+      if (state.solvedTitles.length === categories.length) {
+        state.over = true;
+        persistState();
+        render();
+        await recordGameResult("links", { solved: true, mistakes: state.mistakes });
+        return;
+      }
+      persistState();
+      render();
+      return;
+    }
+
+    const oneAway = categories.some(
+      c => !state.solvedTitles.includes(c.title) &&
+        c.words.filter(w => selSet.has(w)).length === 3
+    );
+
+    state.mistakes += 1;
+    state.selected = [];
+    if (state.mistakes >= MAX_MISTAKES) {
+      state.solvedTitles = categories.map(c => c.title);
+      state.over = true;
+      showToast("No mistakes left");
+      persistState();
+      render();
+      await recordGameResult("links", { solved: false, mistakes: state.mistakes });
+    } else {
+      showToast(oneAway ? "One away!" : "Not a match");
+      persistState();
+      render();
+    }
+  }
+
+  hintBtn.addEventListener("click", () => {
+    const unsolved = categories.filter(c => !state.solvedTitles.includes(c.title));
+    const pool = unsolved.length ? unsolved : categories;
+    if (!pool.length) return;
+    const chosen = pool[state.hintIndex % pool.length];
+    state.hintIndex += 1;
+    state.activeHint = chosen.hint || "Look for a shared theme, phrase, or wordplay pattern.";
+    hintBox.textContent = state.activeHint;
+    hintBox.classList.remove("hidden");
+    persistState();
+  });
+
+  shuffleBtn.addEventListener("click", () => {
+    if (state.over) return;
+    state.order = shuffleArray(state.order);
+    persistState();
+    render();
+  });
+
+  clearBtn.addEventListener("click", () => {
+    state.selected = [];
+    persistState();
+    render();
+  });
+
+  submitBtn.addEventListener("click", handleSubmit);
+  shareBtn.addEventListener("click", () => shareResultText(buildShareCard()));
 
   render();
 }
