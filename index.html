@@ -6,39 +6,54 @@
   <title>The Daily Chronicle</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,700;6..72,800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
+  <!-- iOS 28 Liquid Mesh Wallpaper -->
+  <div class="ios-wallpaper" aria-hidden="true">
+    <div class="mesh-blob blob-1"></div>
+    <div class="mesh-blob blob-2"></div>
+    <div class="mesh-blob blob-3"></div>
   </div>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <h1>The Daily Chronicle</h1>
-        <div class="meta-row">
-          <span id="edition-date" class="subtitle">Loading edition...</span>
-          <span id="difficulty-badge" class="diff-pill"></span>
+  <!-- Floating Dynamic Island HUD -->
+  <header class="ios-hud">
+    <div class="dynamic-island">
+      <div class="island-left">
+        <span class="app-icon">📰</span>
+        <div class="island-titles">
+          <h1>Daily Chronicle</h1>
+          <div class="island-meta">
+            <span id="edition-date" class="subtitle">Loading...</span>
+            <span id="difficulty-badge" class="diff-pill"></span>
+          </div>
         </div>
       </div>
-      <div class="header-actions">
-        <input type="date" id="archive-picker" title="Play past edition" aria-label="Archive date" />
-        <button id="btn-leaderboard" class="btn-glass">🏆 Standings</button>
-        <button id="btn-profile" class="btn-glass">👤 <span id="profile-label">Set Name</span></button>
-        <button id="btn-theme" class="btn-glass btn-icon" title="Toggle theme" aria-label="Toggle theme">🌓</button>
+
+      <div class="island-controls">
+        <label class="glass-chip date-chip" title="Play past edition">
+          <span>📅</span>
+          <input type="date" id="archive-picker" aria-label="Archive date" />
+        </label>
+        <button id="btn-leaderboard" class="glass-chip" title="Leaderboard">
+          <span>🏆</span><span class="chip-text">Standings</span>
+        </button>
+        <button id="btn-profile" class="glass-chip" title="Player Profile">
+          <span>👤</span><span id="profile-label" class="chip-text">Set Name</span>
+        </button>
+        <button id="btn-theme" class="glass-chip icon-only" title="Toggle Dark/Light Mode" aria-label="Toggle theme">🌓</button>
       </div>
     </div>
 
-    <nav class="game-tabs-wrap" aria-label="Puzzle selection">
-      <div class="game-tabs" id="game-tabs">
+    <!-- Floating Glass Segmented Dock -->
+    <nav class="ios-dock-wrap" aria-label="Puzzle selection">
+      <div class="ios-dock" id="game-tabs">
         <button class="tab active" data-game="wordsmith">Wordsmith <span class="badge" id="badge-wordsmith"></span></button>
         <button class="tab" data-game="links">Links <span class="badge" id="badge-links"></span></button>
         <button class="tab" data-game="mini">The Mini <span class="badge" id="badge-mini"></span></button>
         <button class="tab" data-game="midi">The Midi <span class="badge" id="badge-midi"></span></button>
-        <button class="tab" data-game="daily">Daily Crossword <span class="badge" id="badge-daily"></span></button>
+        <button class="tab" data-game="daily">Daily <span class="badge" id="badge-daily"></span></button>
         <button class="tab" data-game="atlas">Atlas <span class="badge" id="badge-atlas"></span></button>
       </div>
     </nav>
@@ -55,27 +70,29 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <!-- Profile Modal -->
+  <!-- iOS Control Sheet: Profile -->
   <dialog id="modal-profile" class="modal">
     <form method="dialog" class="modal-card">
+      <div class="sheet-grabber" aria-hidden="true"></div>
       <h2>Player Profile</h2>
-      <p class="muted">Set your display name to sync daily scores across devices.</p>
+      <p class="muted">Set your display name to sync daily standings across devices.</p>
       <label class="field-label">Display Name
         <input type="text" id="input-username" maxlength="20" placeholder="e.g. Jared" required />
       </label>
       <div class="modal-actions">
         <button value="cancel" class="btn-glass">Cancel</button>
-        <button type="button" id="save-profile" class="btn-primary">Save Name</button>
+        <button type="button" id="save-profile" class="btn-primary">Save</button>
       </div>
     </form>
   </dialog>
 
-  <!-- Leaderboard Modal -->
+  <!-- iOS Control Sheet: Leaderboard -->
   <dialog id="modal-leaderboard" class="modal">
     <div class="modal-card wide">
+      <div class="sheet-grabber" aria-hidden="true"></div>
       <div class="modal-header">
-        <h2>🏆 Daily Standings (<span id="lb-date"></span>)</h2>
-        <button id="close-lb" class="btn-glass btn-icon" aria-label="Close">✕</button>
+        <h2>🏆 Daily Standings · <span id="lb-date"></span></h2>
+        <button id="close-lb" class="btn-glass icon-only" aria-label="Close">✕</button>
       </div>
       <div id="lb-status" class="muted"></div>
       <div class="table-scroll">
@@ -84,7 +101,7 @@
             <tr>
               <th>#</th>
               <th>Player</th>
-              <th>Total Pts</th>
+              <th>Points</th>
               <th>Wordsmith</th>
               <th>Links</th>
               <th>Mini</th>
