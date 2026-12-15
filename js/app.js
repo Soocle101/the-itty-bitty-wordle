@@ -17,6 +17,7 @@ const GAME_NAMES = {
 let puzzleData = null;
 let activeDate = null;
 let activeTab = "wordsmith";
+let selectedLeaderboardRow = null;
 const mountedTabs = new Set();
 const editionCache = new Map();
 
@@ -37,6 +38,7 @@ export function isResultAuthentic(dateStr, gameKey, res) {
 
 export function showToast(msg) {
   const el = document.getElementById("toast");
+  if (!el) return;
   el.textContent = msg;
   el.classList.remove("hidden");
   clearTimeout(el._timer);
@@ -71,6 +73,7 @@ export async function shareResultText(text) {
 }
 
 export function getSavedResults(dateStr) {
+  if (!dateStr) return {};
   const raw = JSON.parse(localStorage.getItem(`dc_results_${dateStr}`) || "{}");
   const clean = {};
   for (const [k, v] of Object.entries(raw)) {
@@ -87,6 +90,7 @@ function getAllRecordedDates() {
       dates.add(key.slice("dc_results_".length));
     }
   }
+  if (activeDate) dates.add(activeDate);
   return [...dates].sort();
 }
 
@@ -104,7 +108,7 @@ function computeStatsSummary() {
     perGame[k] = { played: 0, won: 0, streak: 0, bestStreak: 0, bestMetric: null };
   });
 
-  let anySolvedDays = new Set();
+  const anySolvedDays = new Set();
 
   dates.forEach(dStr => {
     const res = getSavedResults(dStr);
@@ -119,14 +123,12 @@ function computeStatsSummary() {
         if (g.streak > g.bestStreak) g.bestStreak = g.streak;
         anySolvedDays.add(dStr);
 
-        if (k === "wordsmith") {
+        if (k === "wordsmith" || k === "atlas") {
           if (g.bestMetric === null || r.guesses < g.bestMetric) g.bestMetric = r.guesses;
         } else if (k === "links") {
           if (g.bestMetric === null || r.mistakes < g.bestMetric) g.bestMetric = r.mistakes;
         } else if (k === "mini" || k === "midi" || k === "daily") {
           if (g.bestMetric === null || r.seconds < g.bestMetric) g.bestMetric = r.seconds;
-        } else if (k === "atlas") {
-          if (g.bestMetric === null || r.guesses < g.bestMetric) g.bestMetric = r.guesses;
         }
       } else {
         g.streak = 0;
@@ -134,7 +136,6 @@ function computeStatsSummary() {
     });
   });
 
-  // Compute overall active daily streak (days with at least one solve)
   let currentDailyStreak = 0;
   let bestDailyStreak = 0;
   let running = 0;
@@ -180,6 +181,7 @@ function renderStatsModal() {
   const summary = computeStatsSummary();
   const kpisEl = document.getElementById("stats-kpis");
   const bodyEl = document.getElementById("stats-body");
+  if (!kpisEl || !bodyEl) return;
 
   kpisEl.innerHTML = `
     <div class="stat-tile"><div class="stat-value">${summary.currentDailyStreak}</div><div class="stat-label">Day Streak</div></div>
@@ -218,9 +220,9 @@ function computeTotalPoints(gameResults, multiplier = 1.0) {
   return Math.round(baseScore * multiplier);
 }
 
-function buildAllDailyShareText(dateStr, diffObj, res) {
+function formatPlayerScorecardText(playerName, totalPts, dateStr, diffObj, res) {
   const mult = diffObj?.multiplier || 1.0;
-  const total = computeTotalPoints(res, mult);
+  const computedPts = typeof totalPts === "number" ? totalPts : computeTotalPoints(res, mult);
   const diffLabel = diffObj?.label ? ` · ${diffObj.label} (${mult}×)` : "";
 
   const wsLine = res.wordsmith
@@ -237,8 +239,8 @@ function buildAllDailyShareText(dateStr, diffObj, res) {
     : "⬜ —";
 
   return [
-    `The Daily Chronicle — ${dateStr}${diffLabel}`,
-    `🏆 Total Points: ${total}`,
+    `🐞 the itty bitty — ${playerName} (${dateStr}${diffLabel})`,
+    `🏆 Total Points: ${computedPts}`,
     `• Wordsmith: ${wsLine}`,
     `• Links: ${lkLine}`,
     `• The Mini: ${miniLine}`,
@@ -362,10 +364,21 @@ document.getElementById("archive-picker").addEventListener("change", (e) => {
 
 // Stats & Streaks Modal
 const statsModal = document.getElementById("modal-stats");
-document.getElementById("close-stats").addEventListener("click", () => statsModal.close());
+function openModalSafe(dialogEl) {
+  if (!dialogEl) return;
+  if (typeof dialogEl.showModal === "function") dialogEl.showModal();
+  else dialogEl.setAttribute("open", "");
+}
+function closeModalSafe(dialogEl) {
+  if (!dialogEl) return;
+  if (typeof dialogEl.close === "function") dialogEl.close();
+  else dialogEl.removeAttribute("open");
+}
+
+document.getElementById("close-stats").addEventListener("click", () => closeModalSafe(statsModal));
 document.getElementById("btn-stats").addEventListener("click", () => {
   renderStatsModal();
-  statsModal.showModal();
+  openModalSafe(statsModal);
 });
 
 // Profile Modal
@@ -373,7 +386,7 @@ const profileModal = document.getElementById("modal-profile");
 document.getElementById("profile-label").textContent = getPlayerName();
 document.getElementById("btn-profile").addEventListener("click", () => {
   document.getElementById("input-username").value = getPlayerName() === "Anonymous" ? "" : getPlayerName();
-  profileModal.showModal();
+  openModalSafe(profileModal);
 });
 document.getElementById("save-profile").addEventListener("click", () => {
   const val = document.getElementById("input-username").value.trim();
@@ -382,35 +395,62 @@ document.getElementById("save-profile").addEventListener("click", () => {
     document.getElementById("profile-label").textContent = val;
     const mult = puzzleData?.difficulty?.multiplier || 1.0;
     syncScoreToLeaderboard(activeDate, getSavedResults(activeDate), mult);
-    profileModal.close();
+    closeModalSafe(profileModal);
     showToast("Profile updated!");
   }
 });
 
-// Leaderboard Modal
+// Leaderboard Modal (Per-Player Scorecard Share)
 const lbModal = document.getElementById("modal-leaderboard");
-document.getElementById("close-lb").addEventListener("click", () => lbModal.close());
-document.getElementById("btn-share-all").addEventListener("click", () => {
+document.getElementById("close-lb").addEventListener("click", () => closeModalSafe(lbModal));
+
+function shareSpecificPlayer(rowObj) {
   if (!activeDate) return;
-  const res = getSavedResults(activeDate);
-  shareResultText(buildAllDailyShareText(activeDate, puzzleData?.difficulty, res));
+  if (rowObj) {
+    shareResultText(formatPlayerScorecardText(
+      rowObj.name || "Anonymous",
+      rowObj.totalScore ?? 0,
+      activeDate,
+      puzzleData?.difficulty,
+      rowObj
+    ));
+    return;
+  }
+  const myRes = getSavedResults(activeDate);
+  const mult = puzzleData?.difficulty?.multiplier || 1.0;
+  shareResultText(formatPlayerScorecardText(
+    getPlayerName(),
+    computeTotalPoints(myRes, mult),
+    activeDate,
+    puzzleData?.difficulty,
+    myRes
+  ));
+}
+
+document.getElementById("btn-share-all").addEventListener("click", () => {
+  shareSpecificPlayer(selectedLeaderboardRow);
 });
+
 document.getElementById("btn-leaderboard").addEventListener("click", async () => {
+  if (!activeDate) return;
+  selectedLeaderboardRow = null;
   document.getElementById("lb-date").textContent = activeDate;
   const tbody = document.getElementById("lb-body");
   const status = document.getElementById("lb-status");
   tbody.innerHTML = "";
   status.textContent = "Loading standings...";
-  lbModal.showModal();
+  openModalSafe(lbModal);
 
   const { rows } = await fetchLeaderboard(activeDate);
-  status.textContent = rows.length ? "" : "No scores recorded yet today. Be the first!";
+  status.textContent = rows.length ? "Click Share on any row to copy that player's scorecard." : "No scores recorded yet today. Be the first!";
+
   const frag = document.createDocumentFragment();
   rows.forEach((r, idx) => {
     const tr = document.createElement("tr");
+    tr.className = "lb-row";
     tr.innerHTML = `
       <td>${idx + 1}</td>
-      <td><strong>${r.name}</strong></td>
+      <td><strong>${r.name || "Anonymous"}</strong></td>
       <td><strong>${r.totalScore || 0}</strong></td>
       <td>${r.wordsmith?.solved ? `${r.wordsmith.guesses}/6` : "—"}</td>
       <td>${r.links?.solved ? `${r.links.mistakes} err` : "—"}</td>
@@ -418,7 +458,20 @@ document.getElementById("btn-leaderboard").addEventListener("click", async () =>
       <td>${r.midi?.solved ? `${r.midi.seconds}s` : "—"}</td>
       <td>${r.daily?.solved ? `${r.daily.seconds}s` : "—"}</td>
       <td>${r.atlas?.solved ? `${r.atlas.guesses} guesses` : "—"}</td>
+      <td><button type="button" class="btn-share-sm" data-row-idx="${idx}">📤 Share</button></td>
     `;
+    tr.querySelector(".btn-share-sm").addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      tbody.querySelectorAll("tr").forEach(el => el.classList.remove("selected-player"));
+      tr.classList.add("selected-player");
+      selectedLeaderboardRow = r;
+      shareSpecificPlayer(r);
+    });
+    tr.addEventListener("click", () => {
+      tbody.querySelectorAll("tr").forEach(el => el.classList.remove("selected-player"));
+      tr.classList.add("selected-player");
+      selectedLeaderboardRow = r;
+    });
     frag.appendChild(tr);
   });
   tbody.appendChild(frag);
