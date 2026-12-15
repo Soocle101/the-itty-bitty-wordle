@@ -18,7 +18,6 @@ export function initCrossword(container, cwData, modeKey, dateStr) {
     checksUsed: 0
   };
 
-  // Build valid cell set strictly from Across and Down clues so zero orphaned blank boxes exist
   const playableCells = new Set();
   cwData.across.forEach(cl => {
     for (let i = 0; i < cl.answer.length; i++) playableCells.add(`${cl.row},${cl.col + i}`);
@@ -43,8 +42,6 @@ export function initCrossword(container, cwData, modeKey, dateStr) {
     const availWidth = Math.min(window.innerWidth - 56, 520);
     return Math.max(20, Math.min(maxAllowed, Math.floor((availWidth - (size + 1)) / size)));
   }
-
-  let cellSize = computeCellSize();
 
   function formatTime(sec) {
     const m = Math.floor(sec / 60);
@@ -77,8 +74,84 @@ export function initCrossword(container, cwData, modeKey, dateStr) {
 
   const proxyInput = container.querySelector(`#cw-kb-proxy-${modeKey}`);
   const shareBtn = container.querySelector(`#cw-share-${modeKey}`);
+  const gridEl = container.querySelector(`#cw-grid-${modeKey}`);
+  const acrossEl = container.querySelector(`#cw-across-${modeKey}`);
+  const downEl = container.querySelector(`#cw-down-${modeKey}`);
+  const barEl = container.querySelector(`#cw-bar-${modeKey}`);
+
   let pencilMode = false;
   let wrongCells = new Set();
+
+  // Build static DOM once, store references for O(1) incremental updates
+  const numMap = {};
+  [...cwData.across, ...cwData.down].forEach(cl => { numMap[`${cl.row},${cl.col}`] = cl.num; });
+
+  const cellNodes = new Map();
+  const gridFrag = document.createDocumentFragment();
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
+      const key = `${r},${c}`;
+      const cell = document.createElement("div");
+      if (isBlock(r, c)) {
+        cell.className = "cw-cell block";
+      } else {
+        cell.className = "cw-cell";
+        if (numMap[key]) {
+          const numSpan = document.createElement("span");
+          numSpan.className = "cw-num";
+          numSpan.textContent = numMap[key];
+          cell.appendChild(numSpan);
+        }
+        const valSpan = document.createElement("span");
+        valSpan.className = "cw-val";
+        cell.appendChild(valSpan);
+
+        cell.onclick = () => {
+          if (activeR === r && activeC === c) dir = dir === "A" ? "D" : "A";
+          else { activeR = r; activeC = c; }
+          if (!state.solved && !state.revealed) proxyInput.focus({ preventScroll: true });
+          render();
+        };
+        cellNodes.set(key, { cell, valSpan });
+      }
+      gridFrag.appendChild(cell);
+    }
+  }
+  gridEl.appendChild(gridFrag);
+
+  const clueNodes = new Map();
+  function buildClueNodes(el, list, d) {
+    const frag = document.createDocumentFragment();
+    list.forEach(cl => {
+      const item = document.createElement("div");
+      item.className = "cw-clue-item";
+      item.textContent = `${cl.num}. ${cl.clue}`;
+      item.onclick = () => {
+        activeR = cl.row;
+        activeC = cl.col;
+        dir = d;
+        if (!state.solved && !state.revealed) proxyInput.focus({ preventScroll: true });
+        render();
+      };
+      clueNodes.set(`${d}:${cl.num}`, item);
+      frag.appendChild(item);
+    });
+    el.appendChild(frag);
+  }
+  buildClueNodes(acrossEl, cwData.across, "A");
+  buildClueNodes(downEl, cwData.down, "D");
+
+  function applySizing() {
+    const cellSize = computeCellSize();
+    const fontSize = `${Math.max(12, Math.floor(cellSize * 0.52))}px`;
+    gridEl.style.gridTemplateColumns = `repeat(${size}, ${cellSize}px)`;
+    for (const child of gridEl.children) {
+      child.style.width = `${cellSize}px`;
+      child.style.height = `${cellSize}px`;
+      child.style.fontSize = fontSize;
+    }
+  }
+  applySizing();
 
   function updateToolbarState() {
     const locked = state.solved || state.revealed;
@@ -133,17 +206,6 @@ export function initCrossword(container, cwData, modeKey, dateStr) {
   }
 
   function render() {
-    cellSize = computeCellSize();
-    const gridEl = container.querySelector(`#cw-grid-${modeKey}`);
-    const acrossEl = container.querySelector(`#cw-across-${modeKey}`);
-    const downEl = container.querySelector(`#cw-down-${modeKey}`);
-    const barEl = container.querySelector(`#cw-bar-${modeKey}`);
-
-    gridEl.style.gridTemplateColumns = `repeat(${size}, ${cellSize}px)`;
-
-    const numMap = {};
-    [...cwData.across, ...cwData.down].forEach(cl => { numMap[`${cl.row},${cl.col}`] = cl.num; });
-
     const activeClue = getActiveClue();
     if (state.revealed) {
       barEl.textContent = "Puzzle Revealed — 0 pts (Board locked)";
@@ -162,54 +224,22 @@ export function initCrossword(container, cwData, modeKey, dateStr) {
       }
     }
 
-    gridEl.innerHTML = "";
-    for (let r = 0; r < size; r++) {
-      for (let c = 0; c < size; c++) {
-        const key = `${r},${c}`;
-        const cell = document.createElement("div");
-        cell.style.width = `${cellSize}px`;
-        cell.style.height = `${cellSize}px`;
-        cell.style.fontSize = `${Math.max(12, Math.floor(cellSize * 0.52))}px`;
-        if (isBlock(r, c)) {
-          cell.className = "cw-cell block";
-        } else {
-          cell.className = "cw-cell";
-          if (inWordSet.has(key)) cell.classList.add("in-word");
-          if (!state.revealed && !state.solved && r === activeR && c === activeC) cell.classList.add("active");
-          if (state.pencil[key]) cell.classList.add("pencil");
-          if (wrongCells.has(key)) cell.classList.add("wrong");
-          if (state.revealed) cell.classList.add("revealed-cell");
-          if (numMap[key]) cell.innerHTML = `<span class="cw-num">${numMap[key]}</span>`;
-          cell.append(state.entries[key] || "");
-          cell.onclick = () => {
-            if (activeR === r && activeC === c) dir = dir === "A" ? "D" : "A";
-            else { activeR = r; activeC = c; }
-            if (!state.solved && !state.revealed) proxyInput.focus({ preventScroll: true });
-            render();
-          };
-        }
-        gridEl.appendChild(cell);
-      }
+    const activeKey = `${activeR},${activeC}`;
+    for (const [key, { cell, valSpan }] of cellNodes) {
+      cell.classList.toggle("in-word", inWordSet.has(key));
+      cell.classList.toggle("active", !state.revealed && !state.solved && key === activeKey);
+      cell.classList.toggle("pencil", Boolean(state.pencil[key]));
+      cell.classList.toggle("wrong", wrongCells.has(key));
+      cell.classList.toggle("revealed-cell", Boolean(state.revealed));
+      const ch = state.entries[key] || "";
+      if (valSpan.textContent !== ch) valSpan.textContent = ch;
     }
 
-    const renderClueList = (el, list, d) => {
-      el.innerHTML = "";
-      list.forEach(cl => {
-        const item = document.createElement("div");
-        item.className = `cw-clue-item ${activeClue === cl && dir === d && !state.revealed && !state.solved ? "active" : ""}`;
-        item.textContent = `${cl.num}. ${cl.clue}`;
-        item.onclick = () => {
-          activeR = cl.row;
-          activeC = cl.col;
-          dir = d;
-          if (!state.solved && !state.revealed) proxyInput.focus({ preventScroll: true });
-          render();
-        };
-        el.appendChild(item);
-      });
-    };
-    renderClueList(acrossEl, cwData.across, "A");
-    renderClueList(downEl, cwData.down, "D");
+    const activeClueKey = activeClue && !state.revealed && !state.solved ? `${dir}:${activeClue.num}` : "";
+    for (const [cKey, item] of clueNodes) {
+      item.classList.toggle("active", cKey === activeClueKey);
+    }
+
     updateToolbarState();
   }
 
@@ -229,7 +259,7 @@ export function initCrossword(container, cwData, modeKey, dateStr) {
     }
     state.solved = true;
     save();
-    updateToolbarState();
+    render();
     showToast(`Solved in ${formatTime(state.seconds)}!`);
     await recordGameResult(modeKey, { solved: true, revealed: false, seconds: state.seconds });
   }
@@ -316,8 +346,10 @@ export function initCrossword(container, cwData, modeKey, dateStr) {
     }
   }, { signal });
 
+  let resizeTimer = null;
   window.addEventListener("resize", () => {
-    if (container.classList.contains("active")) render();
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(applySizing, 100);
   }, { signal });
 
   render();
