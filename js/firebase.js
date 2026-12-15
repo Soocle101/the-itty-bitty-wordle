@@ -228,6 +228,7 @@ export async function syncScoreToLeaderboard(dateStr, gameResults = {}, multipli
 
   const entry = {
     id,
+    uid: id,
     name,
     totalScore,
     multiplier: mult,
