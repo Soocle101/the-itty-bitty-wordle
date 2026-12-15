@@ -29,6 +29,12 @@
           document.getElementById("maintenance-screen").classList.remove("hidden");
         }
       } catch (_) {}
+      document.getElementById("btn-maintenance-admin").addEventListener("click", () => {
+        if (!document.documentElement.dataset.maintenanceReady) {
+          document.getElementById("maintenance-access-status").textContent =
+            "Admin access is still loading. Check your connection and try again.";
+        }
+      });
     </script>
   </div>
 

@@ -28,4 +28,6 @@ If the Firebase SDK cannot load, puzzle play and local scores remain available, 
 
 Maintenance state is stored in Firestore at `config/maintenance`. The admin panel requires the configured owner account to be signed in, and `firestore.rules` restricts maintenance writes to that account's UID while allowing visitors to read the status. The same rules limit leaderboard writes to each authenticated user's own entry.
 
+On the maintenance screen, select **Admin Override** and sign in with the owner account if prompted. Enter the admin passcode, switch off **Maintenance Mode**, and select **Apply Maintenance State**. If Firebase is unavailable, the global setting cannot be changed from the site.
+
 Review the rules and deploy them to the intended Firebase project with `firebase deploy --only firestore:rules --project the-itty-bitty-wordle` (requires the Firebase CLI and an authorized Firebase session). Until these rules are published, the owner check in browser code is not a security boundary. GitHub Pages serves static files publicly, so the maintenance screen is an application lock, not access control for the underlying files.

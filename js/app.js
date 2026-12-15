@@ -118,6 +118,7 @@ function applyMaintenanceView() {
     const authDialogOpen = child.matches?.("dialog#modal-profile[open], dialog#modal-welcome[open]");
     if (child !== screen) child.inert = isEnabled && !unlocked && !authDialogOpen;
   }
+  delete document.documentElement.dataset.maintenanceBoot;
 
   if (toggleEl) toggleEl.checked = isEnabled;
   if (pillEl) {
@@ -671,6 +672,15 @@ async function runAuthAction(action, successMessage) {
       localStorage.setItem("dc_welcome_done_v1", "1");
     } catch (_) {}
     closeModalSafe(welcomeModal);
+    if (profileModal.open && latestMaintenance?.enabled) {
+      if (isMaintenanceOwner(user)) {
+        closeModalSafe(profileModal);
+        await requestAdminAccess();
+      } else {
+        authMessage.textContent = "Signed in, but this is not the owner account.";
+        authMessage.classList.add("error");
+      }
+    }
     const results = getSavedResults(activeDate);
     if (Object.keys(results).length) {
       await syncScoreToLeaderboard(activeDate, results, puzzleData?.difficulty?.multiplier || 1.0);
@@ -1009,6 +1019,7 @@ document.getElementById("btn-admin-lock")?.addEventListener("click", () => {
 });
 
 document.getElementById("btn-maintenance-admin")?.addEventListener("click", requestAdminAccess);
+document.documentElement.dataset.maintenanceReady = "true";
 document.getElementById("close-admin").addEventListener("click", () => closeModalSafe(adminModal));
 document.getElementById("btn-admin").addEventListener("click", requestAdminAccess);
 document.getElementById("btn-admin-refresh").addEventListener("click", () => {
@@ -1042,6 +1053,7 @@ document.getElementById("btn-admin-clear-cache").addEventListener("click", () =>
 });
 
 // Initialize Maintenance Status & Edition
+applyMaintenanceView();
 getMaintenanceStatus().then((st) => {
   if (st) {
     latestMaintenance = st;
