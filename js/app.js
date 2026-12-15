@@ -1,22 +1,23 @@
-import { initWordsmith } from "./games/wordsmith.js?v=20261215-8";
-import { initLinks } from "./games/links.js?v=20261215-8";
-import { initCrossword } from "./games/crosswords.js?v=20261215-8";
-import { initAtlas } from "./games/atlas.js?v=20261215-8";
-import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261215-8";
-import { clearLocalGameData } from "./local-data.js?v=20261215-8";
+import { initWordsmith } from "./games/wordsmith.js?v=20261215-9";
+import { initLinks } from "./games/links.js?v=20261215-9";
+import { initCrossword } from "./games/crosswords.js?v=20261215-9";
+import { initAtlas } from "./games/atlas.js?v=20261215-9";
+import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261215-9";
+import { clearLocalGameData } from "./local-data.js?v=20261215-9";
+import { playerScope, playerSaveKey, importSaves, resultDates } from "./player-saves.js?v=20261215-9";
 
 let firebaseServices;
 let firebaseLoadTimer;
 try {
   firebaseServices = await Promise.race([
-    import("./firebase.js?v=20261215-8"),
+    import("./firebase.js?v=20261215-9"),
     new Promise((_, reject) => {
       firebaseLoadTimer = setTimeout(() => reject(new Error("Firebase SDK timed out.")), 8000);
     })
   ]);
 } catch (error) {
   console.error("Firebase SDK unavailable; using local-only mode:", error);
-  firebaseServices = await import("./firebase-fallback.js?v=20261215-8");
+  firebaseServices = await import("./firebase-fallback.js?v=20261215-9");
 } finally {
   clearTimeout(firebaseLoadTimer);
 }
@@ -96,6 +97,8 @@ const LOCKOUT_MS = 5 * 60 * 1000;
 let puzzleData = null;
 let activeDate = null;
 let activeTab = "wordsmith";
+let saveScope = "guest";
+let identityReady = false;
 let selectedLeaderboardRow = null;
 let latestMaintenance = { enabled: false, message: "We're tuning up puzzles and systems. Back shortly!" };
 const mountedTabs = new Set();
@@ -232,7 +235,7 @@ export function getSavedResults(dateStr) {
   if (!dateStr) return {};
   let raw = {};
   try {
-    raw = JSON.parse(localStorage.getItem(`dc_results_${dateStr}`) || "{}");
+    raw = JSON.parse(localStorage.getItem(playerSaveKey(saveScope, `dc_results_${dateStr}`)) || "{}");
   } catch (_) {
     return {};
   }
@@ -246,12 +249,8 @@ export function getSavedResults(dateStr) {
 
 function getAllRecordedDates() {
   const dates = new Set();
-  for (let i = 0; i < localStorage.length; i++) {
-    const key = localStorage.key(i);
-    if (key && key.startsWith("dc_results_")) {
-      const dateStr = key.slice("dc_results_".length);
-      if (isValidDateString(dateStr)) dates.add(dateStr);
-    }
+  for (const dateStr of resultDates(localStorage, saveScope)) {
+    if (isValidDateString(dateStr)) dates.add(dateStr);
   }
   if (activeDate) dates.add(activeDate);
   return [...dates].sort();
@@ -456,10 +455,17 @@ export async function recordGameResult(gameKey, resultObj) {
 
   const current = getSavedResults(activeDate);
   current[gameKey] = cleanObj;
-  localStorage.setItem(`dc_results_${activeDate}`, JSON.stringify(current));
+  localStorage.setItem(playerSaveKey(saveScope, `dc_results_${activeDate}`), JSON.stringify(current));
   updateBadges();
   const mult = puzzleData?.difficulty?.multiplier || 1.0;
-  await syncScoreToLeaderboard(activeDate, current, mult);
+  try {
+    if (!await syncScoreToLeaderboard(activeDate, current, mult)) {
+      showToast("Score saved on this device only; cloud leaderboard sync failed.");
+    }
+  } catch (error) {
+    console.error("Could not submit score:", error);
+    showToast("Score saved on this device only; account changed before sync.");
+  }
 }
 
 function updateBadges() {
@@ -471,16 +477,30 @@ function updateBadges() {
 }
 
 function mountTab(gameKey) {
-  if (!puzzleData || mountedTabs.has(gameKey)) return;
+  if (!identityReady || !puzzleData || mountedTabs.has(gameKey)) return;
   mountedTabs.add(gameKey);
 
   const el = document.getElementById(`view-${gameKey}`);
-  if (gameKey === "wordsmith") initWordsmith(el, puzzleData.wordsmith, activeDate);
-  else if (gameKey === "links") initLinks(el, puzzleData.links, activeDate);
-  else if (gameKey === "mini") initCrossword(el, puzzleData.crosswords.mini, "mini", activeDate);
-  else if (gameKey === "midi") initCrossword(el, puzzleData.crosswords.midi, "midi", activeDate);
-  else if (gameKey === "daily") initCrossword(el, puzzleData.crosswords.daily, "daily", activeDate);
-  else if (gameKey === "atlas") initAtlas(el, puzzleData.atlas, activeDate);
+  if (gameKey === "wordsmith") initWordsmith(el, puzzleData.wordsmith, activeDate, playerSaveKey(saveScope, `dc_ws_${activeDate}`));
+  else if (gameKey === "links") initLinks(el, puzzleData.links, activeDate, playerSaveKey(saveScope, `dc_links_${activeDate}`));
+  else if (gameKey === "mini") initCrossword(el, puzzleData.crosswords.mini, "mini", activeDate, playerSaveKey(saveScope, `dc_cw_mini_${activeDate}`));
+  else if (gameKey === "midi") initCrossword(el, puzzleData.crosswords.midi, "midi", activeDate, playerSaveKey(saveScope, `dc_cw_midi_${activeDate}`));
+  else if (gameKey === "daily") initCrossword(el, puzzleData.crosswords.daily, "daily", activeDate, playerSaveKey(saveScope, `dc_cw_daily_${activeDate}`));
+  else if (gameKey === "atlas") initAtlas(el, puzzleData.atlas, activeDate, playerSaveKey(saveScope, `dc_atlas_${activeDate}`));
+}
+
+function refreshPlayerGames() {
+  for (const key of GAME_KEYS) {
+    const el = document.getElementById(`view-${key}`);
+    el._wordsmithAbortCtrl?.abort();
+    el._atlasAbortCtrl?.abort();
+    el._abortCtrl?.abort();
+    clearInterval(el._timer);
+    el.replaceChildren();
+  }
+  mountedTabs.clear();
+  updateBadges();
+  mountTab(activeTab);
 }
 
 function isValidDateString(value) {
@@ -661,6 +681,23 @@ function closeModalSafe(dialogEl) {
 const settingsModal = document.getElementById("modal-settings");
 document.getElementById("btn-settings").addEventListener("click", () => openModalSafe(settingsModal));
 document.getElementById("close-settings").addEventListener("click", () => closeModalSafe(settingsModal));
+for (const [id, source] of [["btn-import-legacy", "legacy"], ["btn-import-guest", "guest"]]) {
+  document.getElementById(id).addEventListener("click", () => {
+    if (source === "guest" && saveScope === "guest") {
+      showToast("Sign in to an account before importing guest saves.");
+      return;
+    }
+    if (!confirm("Copy saves from this device into the current profile? Dates with any existing saves are skipped. Older saves can belong to another person on this device.")) return;
+    try {
+      const count = importSaves(localStorage, source, saveScope);
+      refreshPlayerGames();
+      showToast(`Imported ${count} edition${count === 1 ? "" : "s"}; existing editions were left unchanged.`);
+    } catch (error) {
+      console.error("Could not import saves:", error);
+      showToast("Could not import all saves. Existing source saves were not removed.");
+    }
+  });
+}
 document.getElementById("btn-clear-local-data").addEventListener("click", () => {
   if (!confirm("Clear game saves, scores, names and settings on this device? This cannot be undone. Your Firebase account and cloud leaderboard entries will not be deleted.")) return;
   try {
@@ -738,10 +775,6 @@ async function loadAccountName(user) {
       setProfileLabel(name);
       usernameInput.value = name;
       showProfileNameState("ready");
-      const results = getSavedResults(activeDate);
-      if (Object.keys(results).length) {
-        await syncScoreToLeaderboard(activeDate, results, puzzleData?.difficulty?.multiplier || 1.0);
-      }
     } else {
       usernameInput.value = (user.displayName || "").trim().slice(0, 20);
       setProfileLabel("Choose name");
@@ -834,6 +867,11 @@ subscribeAuthState(user => {
   const previousIdentity = currentAuthIdentity;
   currentAuthIdentity = identity;
   currentAuthUser = user;
+  const nextScope = playerScope(user);
+  const mustRefresh = !identityReady || nextScope !== saveScope;
+  saveScope = nextScope;
+  identityReady = true;
+  if (mustRefresh) refreshPlayerGames();
   const signedIn = Boolean(user && !user.isAnonymous);
   if (!isMaintenanceOwner(user) && isAdminSessionUnlocked()) {
     setAdminSessionUnlocked(false);
@@ -948,7 +986,11 @@ document.getElementById("save-profile").addEventListener("click", async () => {
     setProfileLabel(cleanName);
     showProfileNameState(signedIn ? "ready" : "guest");
     const mult = puzzleData?.difficulty?.multiplier || 1.0;
-    syncScoreToLeaderboard(activeDate, getSavedResults(activeDate), mult);
+    const results = getSavedResults(activeDate);
+    if (Object.keys(results).length && !await syncScoreToLeaderboard(activeDate, results, mult)) {
+      showToast("Name saved, but score sync failed; the score remains on this device.");
+      return;
+    }
     closeModalSafe(profileModal);
     showToast("Display name saved");
   } catch (error) {
@@ -1030,8 +1072,10 @@ document.getElementById("btn-leaderboard").addEventListener("click", async () =>
   status.textContent = "Loading standings...";
   openModalSafe(lbModal);
 
-  const { rows } = await fetchLeaderboard(activeDate);
-  status.textContent = rows.length ? "Click Share on any row to copy that player's scorecard." : "No scores recorded yet today. Be the first!";
+  const { rows, cloudAvailable } = await fetchLeaderboard(activeDate);
+  status.textContent = cloudAvailable
+    ? "Cloud standings loaded. Entries marked ‘device only’ have not been confirmed in the cloud."
+    : "Cloud standings unavailable. Showing cached scores on this device only.";
 
   const frag = document.createDocumentFragment();
   rows.forEach((r, idx) => {
@@ -1050,7 +1094,7 @@ document.getElementById("btn-leaderboard").addEventListener("click", async () =>
       tr.appendChild(cell);
     };
     addCell(String(idx + 1));
-    addCell(r.name || "Anonymous", true);
+    addCell(`${r.name || "Anonymous"}${r.localOnly ? " (device only)" : ""}`, true);
     addCell(String(pts), true);
     addCell(r.wordsmith?.solved ? `${r.wordsmith.guesses}/6` : "—");
     addCell(r.links?.solved ? `${r.links.mistakes} err` : "—");
@@ -1313,11 +1357,10 @@ document.getElementById("btn-admin-list-entries").addEventListener("click", asyn
 document.getElementById("btn-admin-clear-today").addEventListener("click", async () => {
   if (!isAdminSessionUnlocked()) return closeModalSafe(adminModal);
   if (!activeDate) return;
-  localStorage.removeItem(`dc_results_${activeDate}`);
-  localStorage.removeItem(`dc_ws_${activeDate}`);
-  localStorage.removeItem(`dc_links_${activeDate}`);
-  localStorage.removeItem(`dc_atlas_${activeDate}`);
-  ["mini", "midi", "daily"].forEach(m => localStorage.removeItem(`dc_cw_${m}_${activeDate}`));
+  for (const key of [`dc_results_${activeDate}`, `dc_ws_${activeDate}`, `dc_links_${activeDate}`, `dc_atlas_${activeDate}`,
+    ...["mini", "midi", "daily"].map(m => `dc_cw_${m}_${activeDate}`)]) {
+    localStorage.removeItem(playerSaveKey(saveScope, key));
+  }
   await loadEdition(activeDate, false);
   renderAdminPanel();
   showToast("Reset today's local puzzle saves");

@@ -1,4 +1,4 @@
-import { recordGameResult, getSavedResults, showToast, shareResultText } from "../app.js?v=20261215-8";
+import { recordGameResult, getSavedResults, showToast, shareResultText } from "../app.js?v=20261215-9";
 
 const MAX_MISTAKES = 4;
 
@@ -11,7 +11,7 @@ function shuffleArray(items) {
   return arr;
 }
 
-export function initLinks(container, puzzle, dateStr) {
+export function initLinks(container, puzzle, dateStr, storageKey = `dc_links_${dateStr}`) {
   const categories = Array.isArray(puzzle?.categories)
     ? puzzle.categories.filter(category =>
       category &&
@@ -22,7 +22,6 @@ export function initLinks(container, puzzle, dateStr) {
     )
     : [];
   const allWords = categories.flatMap(c => c.words || []);
-  const storageKey = `dc_links_${dateStr}`;
   const savedPrior = getSavedResults(dateStr)?.links;
 
   let state = {

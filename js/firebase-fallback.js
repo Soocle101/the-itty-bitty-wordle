@@ -86,7 +86,7 @@ export async function switchToAnonymous() {
 }
 
 export async function syncScoreToLeaderboard(dateStr, gameResults = {}, multiplier = 1) {
-  if (!dateStr) return;
+  if (!dateStr || !Object.keys(gameResults).length) return false;
   const key = `dc_lb_cache_${dateStr}`;
   const entries = readJson(key, {});
   const id = localClientId();
@@ -113,13 +113,14 @@ export async function syncScoreToLeaderboard(dateStr, gameResults = {}, multipli
   try {
     localStorage.setItem(key, JSON.stringify(entries));
   } catch (_) {}
+  return false;
 }
 
 export async function fetchLeaderboard(dateStr) {
   const entries = readJson(`dc_lb_cache_${dateStr}`, {});
-  const rows = Object.values(entries);
+  const rows = Object.values(entries).map(entry => ({ ...entry, localOnly: true }));
   rows.sort((a, b) => (b.totalScore || 0) - (a.totalScore || 0));
-  return { rows };
+  return { rows, cloudAvailable: false };
 }
 
 export async function clearLeaderboardEntries() {

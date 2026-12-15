@@ -7,6 +7,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class LeaderboardAdminTests(unittest.TestCase):
+    def test_sync_preserves_cloud_results_and_identifies_local_fallback(self):
+        result = subprocess.run(
+            ["node", "--no-warnings", "--experimental-vm-modules", "tests/leaderboard_sync_test.cjs"],
+            cwd=ROOT, capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_owner_clear_batches_and_failures(self):
         script = r"""
 const fs = require("node:fs");

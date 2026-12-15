@@ -31,6 +31,7 @@ import {
   query,
   limit,
   writeBatch,
+  runTransaction,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -253,8 +254,15 @@ async function ensureAnonAuth() {
 }
 
 export async function syncScoreToLeaderboard(dateStr, gameResults = {}, multiplier = 1.0) {
-  if (!dateStr) return;
+  if (!dateStr || !Object.keys(gameResults).length) return false;
+  const startingUser = auth.currentUser;
   await ensureAnonAuth();
+  if (startingUser && auth.currentUser?.uid !== startingUser.uid) {
+    throw new Error("Account changed before the score could be submitted.");
+  }
+  if (!startingUser && auth.currentUser && !auth.currentUser.isAnonymous) {
+    throw new Error("Account changed before the score could be submitted.");
+  }
   const id = getClientId();
   const name = getPlayerName();
   const mult = Number(multiplier) || 1.0;
@@ -269,17 +277,32 @@ export async function syncScoreToLeaderboard(dateStr, gameResults = {}, multipli
     ...gameResults,
     updatedAt: Date.now()
   };
+  const uid = auth.currentUser?.uid;
   writeLocalLeaderboardEntry(dateStr, entry);
 
   try {
-    if (!auth.currentUser) throw new Error("Firebase authentication is unavailable.");
+    if (!uid) throw new Error("Firebase authentication is unavailable.");
     const ref = doc(db, "dailyLeaderboard", dateStr, "entries", id);
-    await setDoc(ref, {
-      ...entry,
-      serverUpdatedAt: serverTimestamp()
-    }, { merge: true });
+    const saved = await runTransaction(db, async transaction => {
+      if (auth.currentUser?.uid !== uid) throw new Error("Account changed during score submission.");
+      const snapshot = await transaction.get(ref);
+      const previous = snapshot.exists() ? snapshot.data() : {};
+      const combined = {};
+      for (const game of ["wordsmith", "links", "mini", "midi", "daily", "atlas"]) {
+        const old = previous[game];
+        const current = gameResults[game];
+        if (old?.solved || (!current && old)) combined[game] = old;
+        else if (current) combined[game] = current;
+      }
+      const merged = { ...entry, ...combined, totalScore: scoreResultsLocal(combined, mult) };
+      transaction.set(ref, { ...merged, serverUpdatedAt: serverTimestamp() }, { merge: true });
+      return merged;
+    });
+    writeLocalLeaderboardEntry(dateStr, saved);
+    return true;
   } catch (err) {
     console.warn("Firestore leaderboard sync fallback:", err);
+    return false;
   }
 }
 
@@ -287,21 +310,24 @@ export async function fetchLeaderboard(dateStr) {
   if (!dateStr) return { rows: [] };
   const localRows = readLocalLeaderboard(dateStr);
   const byId = new Map();
-  localRows.forEach(r => byId.set(r.id || r.name, r));
+  localRows.forEach(r => byId.set(r.id || r.name, { ...r, localOnly: true }));
 
+  let cloudAvailable = false;
   try {
     await ensureAnonAuth();
-    const snap = await getDocs(collection(db, "dailyLeaderboard", dateStr, "entries"));
+    if (!auth.currentUser) throw new Error("Firebase authentication is unavailable.");
+    const snap = await getDocsFromServer(collection(db, "dailyLeaderboard", dateStr, "entries"));
+    cloudAvailable = true;
     snap.forEach(d => {
       const data = d.data();
-      byId.set(data.id || d.id, { id: d.id, ...data });
+      byId.set(d.id, { ...data, id: d.id, localOnly: false });
     });
   } catch (err) {
     console.warn("Firestore leaderboard read fallback:", err);
   }
 
   const rows = [...byId.values()].sort((a, b) => (b.totalScore || 0) - (a.totalScore || 0));
-  return { rows };
+  return { rows, cloudAvailable };
 }
 
 export async function checkCloudConnection() {

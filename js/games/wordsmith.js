@@ -1,5 +1,5 @@
-import { recordGameResult, getSavedResults, showToast, shareResultText } from "../app.js?v=20261215-8";
-import { loadWordsmithDictionary } from "../wordsmith-dictionary.js?v=20261215-8";
+import { recordGameResult, getSavedResults, showToast, shareResultText } from "../app.js?v=20261215-9";
+import { loadWordsmithDictionary } from "../wordsmith-dictionary.js?v=20261215-9";
 
 const MAX_GUESSES = 6;
 const WORD_LEN = 5;
@@ -29,7 +29,7 @@ function evaluateGuess(guess, answer) {
   return res;
 }
 
-export function initWordsmith(container, puzzle, dateStr) {
+export function initWordsmith(container, puzzle, dateStr, storageKey = `dc_ws_${dateStr}`) {
   container._wordsmithAbortCtrl?.abort();
   container._wordsmithAbortCtrl = new AbortController();
   const { signal } = container._wordsmithAbortCtrl;
@@ -39,7 +39,6 @@ export function initWordsmith(container, puzzle, dateStr) {
   let dictionaryReady = false;
   let dictionaryFailed = false;
 
-  const storageKey = `dc_ws_${dateStr}`;
   const savedPrior = getSavedResults(dateStr)?.wordsmith;
 
   let state = {

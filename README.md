@@ -26,6 +26,10 @@ Enable **Email/Password**, **Google**, and **Anonymous** under Firebase Authenti
 
 After signing in, players choose a display name. It is saved in Firebase Authentication and in `players/{uid}/profile/settings` in Firestore, and restored for that account on other devices. The Firestore rules in this repository must be deployed for account-name reads and writes to succeed. Guest names remain on the device.
 
+Puzzle saves and results are separated on each device into a guest profile and one profile per signed-in account. Existing unscoped saves are preserved but not automatically assigned to any player. In Settings, **Import older device saves** copies those saves into the active profile; **Import guest saves into account** copies guest saves after signing in. Both skip an entire date if the destination already has any save for it, and leave the source untouched. Old shared-device saves may belong to another person, so import deliberately. These puzzle saves are still local to the browser: they do not sync across devices.
+
+The scoreboard reads `dailyLeaderboard/{YYYY-MM-DD}/entries/{uid}`. The date document is a parent path and may not itself contain fields. If the cloud cannot be read, the scoreboard displays cached entries marked **device only**; saving or seeing a local score does not confirm cloud submission. Submissions use a Firestore transaction to preserve already-solved cloud results when combining results from different devices, but this does not synchronize playable puzzle progress or prevent fabricated scores.
+
 If the Firebase SDK cannot load, puzzle play and local scores remain available, but sign-in, cloud leaderboard sync, and globally shared maintenance mode are unavailable. The UI reports this rather than blocking all games.
 
 ## Maintenance access

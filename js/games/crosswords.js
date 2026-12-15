@@ -1,4 +1,4 @@
-import { showToast, recordGameResult, shareResultText } from "../app.js?v=20261215-8";
+import { showToast, recordGameResult, shareResultText } from "../app.js?v=20261215-9";
 
 const MODE_LABELS = {
   mini: "The Mini",
@@ -6,9 +6,8 @@ const MODE_LABELS = {
   daily: "Daily Crossword"
 };
 
-export function initCrossword(container, cwData, modeKey, dateStr) {
+export function initCrossword(container, cwData, modeKey, dateStr, storageKey = `dc_cw_${modeKey}_${dateStr}`) {
   const size = cwData.size;
-  const storageKey = `dc_cw_${modeKey}_${dateStr}`;
   let state = null;
   try {
     state = JSON.parse(localStorage.getItem(storageKey) || "null");
