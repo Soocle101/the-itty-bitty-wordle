@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "difficulty": {
-    "level": 1,
-    "label": "Monday Breeze",
-    "multiplier": 1.0
+    "level": 3,
+    "label": "Tuesday Workup",
+    "multiplier": 1.25
   },
   "wordsmith": {
-    "answer": "FRUIT",
+    "answer": "JUDGE",
     "validWords": [
       "ABIDE",
       "ACORN",
@@ -718,42 +718,42 @@
     "categories": [
       {
         "level": 1,
-        "title": "CHESS PIECES",
+        "title": "PLANETS",
         "words": [
-          "ROOK",
-          "BISHOP",
-          "KNIGHT",
-          "PAWN"
-        ]
-      },
-      {
-        "level": 1,
-        "title": "SHADES OF BLUE",
-        "words": [
-          "NAVY",
-          "COBALT",
-          "TEAL",
-          "INDIGO"
+          "MARS",
+          "VENUS",
+          "MERCURY",
+          "NEPTUNE"
         ]
       },
       {
         "level": 2,
-        "title": "THINGS WITH TEETH",
+        "title": "THINGS YOU CAN PITCH",
         "words": [
-          "COMB",
-          "SAW",
-          "ZIPPER",
-          "GEAR"
+          "TENT",
+          "IDEA",
+          "BASEBALL",
+          "VOICE"
         ]
       },
       {
         "level": 3,
-        "title": "WORDS AFTER 'COLD'",
+        "title": "WORDS AFTER 'DEAD'",
         "words": [
-          "TURKEY",
-          "SHOULDER",
-          "CASE",
-          "FRONT"
+          "END",
+          "LINE",
+          "LOCK",
+          "PAN"
+        ]
+      },
+      {
+        "level": 4,
+        "title": "GREEK LETTERS",
+        "words": [
+          "ALPHA",
+          "DELTA",
+          "OMEGA",
+          "SIGMA"
         ]
       }
     ]
@@ -762,47 +762,47 @@
     "mini": {
       "size": 5,
       "grid": [
-        "##CAT",
-        "#SOLO",
-        "SCALE",
-        "EASY#",
-        "ART##"
+        "##AGE",
+        "#PRAY",
+        "ELITE",
+        "ROSE#",
+        "ATE##"
       ],
       "across": [
         {
           "num": 1,
           "row": 0,
           "col": 2,
-          "answer": "CAT",
-          "clue": "Feline"
+          "answer": "AGE",
+          "clue": "Era"
         },
         {
           "num": 4,
           "row": 1,
           "col": 1,
-          "answer": "SOLO",
-          "clue": "Alone"
+          "answer": "PRAY",
+          "clue": "Hope devoutly"
         },
         {
           "num": 5,
           "row": 2,
           "col": 0,
-          "answer": "SCALE",
-          "clue": "Weight measure"
+          "answer": "ELITE",
+          "clue": "5-letter word (E__I_)"
         },
         {
           "num": 6,
           "row": 3,
           "col": 0,
-          "answer": "EASY",
-          "clue": "Simple"
+          "answer": "ROSE",
+          "clue": "Thorny flower"
         },
         {
           "num": 7,
           "row": 4,
           "col": 0,
-          "answer": "ART",
-          "clue": "Gallery work"
+          "answer": "ATE",
+          "clue": "Dined"
         }
       ],
       "down": [
@@ -810,150 +810,150 @@
           "num": 1,
           "row": 0,
           "col": 2,
-          "answer": "COAST",
-          "clue": "5-letter word (C__A_)"
+          "answer": "ARISE",
+          "clue": "5-letter word (A__I_)"
         },
         {
           "num": 2,
           "row": 0,
           "col": 3,
-          "answer": "ALLY",
-          "clue": "Partner"
+          "answer": "GATE",
+          "clue": "Fence door"
         },
         {
           "num": 3,
           "row": 0,
           "col": 4,
-          "answer": "TOE",
-          "clue": "Foot digit"
+          "answer": "EYE",
+          "clue": "Vision organ"
         },
         {
           "num": 4,
           "row": 1,
           "col": 1,
-          "answer": "SCAR",
-          "clue": "Healed mark"
+          "answer": "PLOT",
+          "clue": "Storyline"
         },
         {
           "num": 5,
           "row": 2,
           "col": 0,
-          "answer": "SEA",
-          "clue": "Ocean"
+          "answer": "ERA",
+          "clue": "Historical period"
         }
       ]
     },
     "midi": {
       "size": 9,
       "grid": [
-        "SLOT#THUS",
-        "HOPE#HIRE",
-        "EVEN#EDGE",
-        "DEN##FEED",
-        "###JET###",
-        "FILE##FAR",
-        "IDOL#CARE",
-        "REAL#OMEN",
-        "MANY#BEAT"
+        "AREA#ARID",
+        "GEAR#DOSE",
+        "EAST#ABLE",
+        "DRY##PEER",
+        "###BIT###",
+        "WILL##HUG",
+        "IDEA#ROSE",
+        "POND#OMEN",
+        "ELSE#WERE"
       ],
       "across": [
         {
           "num": 1,
           "row": 0,
           "col": 0,
-          "answer": "SLOT",
-          "clue": "Coin opening"
+          "answer": "AREA",
+          "clue": "Zone"
         },
         {
           "num": 5,
           "row": 0,
           "col": 5,
-          "answer": "THUS",
-          "clue": "Therefore"
+          "answer": "ARID",
+          "clue": "Desert-like"
         },
         {
           "num": 9,
           "row": 1,
           "col": 0,
-          "answer": "HOPE",
-          "clue": "Optimism"
+          "answer": "GEAR",
+          "clue": "Cogwheel"
         },
         {
           "num": 10,
           "row": 1,
           "col": 5,
-          "answer": "HIRE",
-          "clue": "Employ"
+          "answer": "DOSE",
+          "clue": "Medicine amount"
         },
         {
           "num": 11,
           "row": 2,
           "col": 0,
-          "answer": "EVEN",
-          "clue": "Level"
+          "answer": "EAST",
+          "clue": "Sunrise direction"
         },
         {
           "num": 12,
           "row": 2,
           "col": 5,
-          "answer": "EDGE",
-          "clue": "Border"
+          "answer": "ABLE",
+          "clue": "Capable"
         },
         {
           "num": 13,
           "row": 3,
           "col": 0,
-          "answer": "DEN",
-          "clue": "Fox home"
+          "answer": "DRY",
+          "clue": "Arid"
         },
         {
           "num": 14,
           "row": 3,
           "col": 5,
-          "answer": "FEED",
-          "clue": "Nourish"
+          "answer": "PEER",
+          "clue": "Equal"
         },
         {
           "num": 15,
           "row": 4,
           "col": 3,
-          "answer": "JET",
-          "clue": "Fast plane"
+          "answer": "BIT",
+          "clue": "Tiny piece"
         },
         {
           "num": 16,
           "row": 5,
           "col": 0,
-          "answer": "FILE",
-          "clue": "Folder item"
+          "answer": "WILL",
+          "clue": "Testament"
         },
         {
           "num": 19,
           "row": 5,
           "col": 6,
-          "answer": "FAR",
-          "clue": "Distant"
+          "answer": "HUG",
+          "clue": "Embrace"
         },
         {
           "num": 22,
           "row": 6,
           "col": 0,
-          "answer": "IDOL",
-          "clue": "Pop star"
+          "answer": "IDEA",
+          "clue": "Concept"
         },
         {
           "num": 23,
           "row": 6,
           "col": 5,
-          "answer": "CARE",
-          "clue": "Tend to"
+          "answer": "ROSE",
+          "clue": "Thorny flower"
         },
         {
           "num": 24,
           "row": 7,
           "col": 0,
-          "answer": "REAL",
-          "clue": "Authentic"
+          "answer": "POND",
+          "clue": "Small lake"
         },
         {
           "num": 25,
@@ -966,15 +966,15 @@
           "num": 26,
           "row": 8,
           "col": 0,
-          "answer": "MANY",
-          "clue": "Numerous"
+          "answer": "ELSE",
+          "clue": "Otherwise"
         },
         {
           "num": 27,
           "row": 8,
           "col": 5,
-          "answer": "BEAT",
-          "clue": "Rhythm"
+          "answer": "WERE",
+          "clue": "Existed"
         }
       ],
       "down": [
@@ -982,322 +982,322 @@
           "num": 1,
           "row": 0,
           "col": 0,
-          "answer": "SHED",
-          "clue": "Garden storage"
+          "answer": "AGED",
+          "clue": "Matured"
         },
         {
           "num": 2,
           "row": 0,
           "col": 1,
-          "answer": "LOVE",
-          "clue": "Adore"
+          "answer": "REAR",
+          "clue": "Back end"
         },
         {
           "num": 3,
           "row": 0,
           "col": 2,
-          "answer": "OPEN",
-          "clue": "Unlocked"
+          "answer": "EASY",
+          "clue": "Simple"
         },
         {
           "num": 4,
           "row": 0,
           "col": 3,
-          "answer": "TEN",
-          "clue": "Decade count"
+          "answer": "ART",
+          "clue": "Gallery work"
         },
         {
           "num": 5,
           "row": 0,
           "col": 5,
-          "answer": "THEFT",
-          "clue": "5-letter word (T__E_)"
+          "answer": "ADAPT",
+          "clue": "5-letter word (A__A_)"
         },
         {
           "num": 6,
           "row": 0,
           "col": 6,
-          "answer": "HIDE",
-          "clue": "Conceal"
+          "answer": "ROBE",
+          "clue": "Bath garment"
         },
         {
           "num": 7,
           "row": 0,
           "col": 7,
-          "answer": "URGE",
-          "clue": "Impulse"
+          "answer": "ISLE",
+          "clue": "Small island"
         },
         {
           "num": 8,
           "row": 0,
           "col": 8,
-          "answer": "SEED",
-          "clue": "Plant starter"
+          "answer": "DEER",
+          "clue": "Venison source"
         },
         {
           "num": 15,
           "row": 4,
           "col": 3,
-          "answer": "JELLY",
-          "clue": "5-letter word (J__L_)"
+          "answer": "BLADE",
+          "clue": "5-letter word (B__A_)"
         },
         {
           "num": 16,
           "row": 5,
           "col": 0,
-          "answer": "FIRM",
-          "clue": "Company"
+          "answer": "WIPE",
+          "clue": "Clean off"
         },
         {
           "num": 17,
           "row": 5,
           "col": 1,
-          "answer": "IDEA",
-          "clue": "Concept"
+          "answer": "IDOL",
+          "clue": "Pop star"
         },
         {
           "num": 18,
           "row": 5,
           "col": 2,
-          "answer": "LOAN",
-          "clue": "Bank advance"
+          "answer": "LENS",
+          "clue": "Camera glass"
         },
         {
           "num": 19,
           "row": 5,
           "col": 6,
-          "answer": "FAME",
-          "clue": "Celebrity"
+          "answer": "HOME",
+          "clue": "Residence"
         },
         {
           "num": 20,
           "row": 5,
           "col": 7,
-          "answer": "AREA",
-          "clue": "Zone"
+          "answer": "USER",
+          "clue": "Account holder"
         },
         {
           "num": 21,
           "row": 5,
           "col": 8,
-          "answer": "RENT",
-          "clue": "Lease payment"
+          "answer": "GENE",
+          "clue": "DNA segment"
         },
         {
           "num": 23,
           "row": 6,
           "col": 5,
-          "answer": "COB",
-          "clue": "Corn core"
+          "answer": "ROW",
+          "clue": "Line of seats"
         }
       ]
     },
     "daily": {
       "size": 13,
       "grid": [
-        "DAM#SPLIT#HOP",
-        "ERA#CLOTH#ORE",
-        "SIP#EAGER#TAR",
-        "KD##NN#MO##LK",
-        "###LE###WS###",
-        "LIP##ANT##APE",
-        "ACE#PROOF#SEA",
-        "WET##CRY##HAT",
-        "###EH###PR###",
-        "SM##AD#WA##NA",
-        "LOT#REFER#JOG",
-        "EVE#SMART#ATE",
-        "DEN#HONEY#RED"
+        "COD#AWARD#LOG",
+        "AIR#LASER#APE",
+        "FLY#ANKLE#PEN",
+        "EY##RT#YA##NE",
+        "###UM###MU###",
+        "POT##CUT##TOE",
+        "ERA#BASIC#WIN",
+        "TEN##BEE##OLD",
+        "###EF###HT###",
+        "AP##OF#IO##CP",
+        "VAN#COAST#OAR",
+        "ICE#UNCLE#AGE",
+        "DEW#STEEL#KEY"
       ],
       "across": [
         {
           "num": 1,
           "row": 0,
           "col": 0,
-          "answer": "DAM",
-          "clue": "River barrier"
+          "answer": "COD",
+          "clue": "Atlantic fish"
         },
         {
           "num": 4,
           "row": 0,
           "col": 4,
-          "answer": "SPLIT",
-          "clue": "5-letter word (S__L_)"
+          "answer": "AWARD",
+          "clue": "5-letter word (A__A_)"
         },
         {
           "num": 9,
           "row": 0,
           "col": 10,
-          "answer": "HOP",
-          "clue": "Jump"
+          "answer": "LOG",
+          "clue": "Timber piece"
         },
         {
           "num": 12,
           "row": 1,
           "col": 0,
-          "answer": "ERA",
-          "clue": "Historical period"
+          "answer": "AIR",
+          "clue": "Atmosphere"
         },
         {
           "num": 13,
           "row": 1,
           "col": 4,
-          "answer": "CLOTH",
-          "clue": "5-letter word (C__O_)"
+          "answer": "LASER",
+          "clue": "Focused light beam"
         },
         {
           "num": 14,
           "row": 1,
           "col": 10,
-          "answer": "ORE",
-          "clue": "Raw metal"
+          "answer": "APE",
+          "clue": "Primate"
         },
         {
           "num": 15,
           "row": 2,
           "col": 0,
-          "answer": "SIP",
-          "clue": "Drink slowly"
+          "answer": "FLY",
+          "clue": "Soar"
         },
         {
           "num": 16,
           "row": 2,
           "col": 4,
-          "answer": "EAGER",
-          "clue": "5-letter word (E__G_)"
+          "answer": "ANKLE",
+          "clue": "5-letter word (A__K_)"
         },
         {
           "num": 17,
           "row": 2,
           "col": 10,
-          "answer": "TAR",
-          "clue": "Asphalt"
+          "answer": "PEN",
+          "clue": "Writing tool"
         },
         {
           "num": 24,
           "row": 5,
           "col": 0,
-          "answer": "LIP",
-          "clue": "Rim"
+          "answer": "POT",
+          "clue": "Soup vessel"
         },
         {
           "num": 27,
           "row": 5,
           "col": 5,
-          "answer": "ANT",
-          "clue": "Colony insect"
+          "answer": "CUT",
+          "clue": "Slice"
         },
         {
           "num": 30,
           "row": 5,
           "col": 10,
-          "answer": "APE",
-          "clue": "Primate"
+          "answer": "TOE",
+          "clue": "Foot digit"
         },
         {
           "num": 33,
           "row": 6,
           "col": 0,
-          "answer": "ACE",
-          "clue": "Top card"
+          "answer": "ERA",
+          "clue": "Historical period"
         },
         {
           "num": 34,
           "row": 6,
           "col": 4,
-          "answer": "PROOF",
-          "clue": "5-letter word (P__O_)"
+          "answer": "BASIC",
+          "clue": "5-letter word (B__S_)"
         },
         {
           "num": 35,
           "row": 6,
           "col": 10,
-          "answer": "SEA",
-          "clue": "Ocean"
+          "answer": "WIN",
+          "clue": "Triumph"
         },
         {
           "num": 36,
           "row": 7,
           "col": 0,
-          "answer": "WET",
-          "clue": "Damp"
+          "answer": "TEN",
+          "clue": "Decade count"
         },
         {
           "num": 37,
           "row": 7,
           "col": 5,
-          "answer": "CRY",
-          "clue": "Weep"
+          "answer": "BEE",
+          "clue": "Honey maker"
         },
         {
           "num": 38,
           "row": 7,
           "col": 10,
-          "answer": "HAT",
-          "clue": "Cap"
+          "answer": "OLD",
+          "clue": "Ancient"
         },
         {
           "num": 49,
           "row": 10,
           "col": 0,
-          "answer": "LOT",
-          "clue": "Parking area"
+          "answer": "VAN",
+          "clue": "Cargo vehicle"
         },
         {
           "num": 51,
           "row": 10,
           "col": 4,
-          "answer": "REFER",
-          "clue": "5-letter word (R__F_)"
+          "answer": "COAST",
+          "clue": "5-letter word (C__A_)"
         },
         {
           "num": 53,
           "row": 10,
           "col": 10,
-          "answer": "JOG",
-          "clue": "Light run"
+          "answer": "OAR",
+          "clue": "Rowing paddle"
         },
         {
           "num": 54,
           "row": 11,
           "col": 0,
-          "answer": "EVE",
-          "clue": "Night before"
+          "answer": "ICE",
+          "clue": "Frozen water"
         },
         {
           "num": 55,
           "row": 11,
           "col": 4,
-          "answer": "SMART",
-          "clue": "5-letter word (S__A_)"
+          "answer": "UNCLE",
+          "clue": "5-letter word (U__C_)"
         },
         {
           "num": 56,
           "row": 11,
           "col": 10,
-          "answer": "ATE",
-          "clue": "Dined"
+          "answer": "AGE",
+          "clue": "Era"
         },
         {
           "num": 57,
           "row": 12,
           "col": 0,
-          "answer": "DEN",
-          "clue": "Fox home"
+          "answer": "DEW",
+          "clue": "Morning moisture"
         },
         {
           "num": 58,
           "row": 12,
           "col": 4,
-          "answer": "HONEY",
-          "clue": "5-letter word (H__N_)"
+          "answer": "STEEL",
+          "clue": "5-letter word (S__E_)"
         },
         {
           "num": 59,
           "row": 12,
           "col": 10,
-          "answer": "RED",
-          "clue": "Crimson"
+          "answer": "KEY",
+          "clue": "Lock opener"
         }
       ],
       "down": [
@@ -1305,229 +1305,229 @@
           "num": 1,
           "row": 0,
           "col": 0,
-          "answer": "DESK",
-          "clue": "Office table"
+          "answer": "CAFE",
+          "clue": "Bistro"
         },
         {
           "num": 2,
           "row": 0,
           "col": 1,
-          "answer": "ARID",
-          "clue": "Desert-like"
+          "answer": "OILY",
+          "clue": "Greasy"
         },
         {
           "num": 3,
           "row": 0,
           "col": 2,
-          "answer": "MAP",
-          "clue": "Atlas page"
+          "answer": "DRY",
+          "clue": "Arid"
         },
         {
           "num": 4,
           "row": 0,
           "col": 4,
-          "answer": "SCENE",
-          "clue": "5-letter word (S__E_)"
+          "answer": "ALARM",
+          "clue": "5-letter word (A__A_)"
         },
         {
           "num": 5,
           "row": 0,
           "col": 5,
-          "answer": "PLAN",
-          "clue": "Blueprint"
+          "answer": "WANT",
+          "clue": "Desire"
         },
         {
           "num": 6,
           "row": 0,
           "col": 6,
-          "answer": "LOG",
-          "clue": "Timber piece"
+          "answer": "ASK",
+          "clue": "Inquire"
         },
         {
           "num": 7,
           "row": 0,
           "col": 7,
-          "answer": "ITEM",
-          "clue": "List entry"
+          "answer": "RELY",
+          "clue": "Depend"
         },
         {
           "num": 8,
           "row": 0,
           "col": 8,
-          "answer": "THROW",
-          "clue": "5-letter word (T__R_)"
+          "answer": "DREAM",
+          "clue": "REM vision"
         },
         {
           "num": 9,
           "row": 0,
           "col": 10,
-          "answer": "HOT",
-          "clue": "Scorching"
+          "answer": "LAP",
+          "clue": "Track circuit"
         },
         {
           "num": 10,
           "row": 0,
           "col": 11,
-          "answer": "ORAL",
-          "clue": "Spoken"
+          "answer": "OPEN",
+          "clue": "Unlocked"
         },
         {
           "num": 11,
           "row": 0,
           "col": 12,
-          "answer": "PERK",
-          "clue": "Job benefit"
+          "answer": "GENE",
+          "clue": "DNA segment"
         },
         {
           "num": 24,
           "row": 5,
           "col": 0,
-          "answer": "LAW",
-          "clue": "Statute"
+          "answer": "PET",
+          "clue": "Companion animal"
         },
         {
           "num": 25,
           "row": 5,
           "col": 1,
-          "answer": "ICE",
-          "clue": "Frozen water"
+          "answer": "ORE",
+          "clue": "Raw metal"
         },
         {
           "num": 26,
           "row": 5,
           "col": 2,
-          "answer": "PET",
-          "clue": "Companion animal"
+          "answer": "TAN",
+          "clue": "Sunbronzed"
         },
         {
           "num": 27,
           "row": 5,
           "col": 5,
-          "answer": "ARC",
-          "clue": "Curved path"
+          "answer": "CAB",
+          "clue": "Taxi"
         },
         {
           "num": 28,
           "row": 5,
           "col": 6,
-          "answer": "NOR",
-          "clue": "Neither's partner"
+          "answer": "USE",
+          "clue": "Employ"
         },
         {
           "num": 29,
           "row": 5,
           "col": 7,
-          "answer": "TOY",
-          "clue": "Plaything"
+          "answer": "TIE",
+          "clue": "Neckwear"
         },
         {
           "num": 30,
           "row": 5,
           "col": 10,
-          "answer": "ASH",
-          "clue": "Fireplace residue"
+          "answer": "TWO",
+          "clue": "Pair"
         },
         {
           "num": 31,
           "row": 5,
           "col": 11,
-          "answer": "PEA",
-          "clue": "Green pod veggie"
+          "answer": "OIL",
+          "clue": "Lubricant"
         },
         {
           "num": 32,
           "row": 5,
           "col": 12,
-          "answer": "EAT",
-          "clue": "Consume"
+          "answer": "END",
+          "clue": "Finish"
         },
         {
           "num": 40,
           "row": 8,
           "col": 4,
-          "answer": "HARSH",
-          "clue": "5-letter word (H__R_)"
+          "answer": "FOCUS",
+          "clue": "5-letter word (F__C_)"
         },
         {
           "num": 41,
           "row": 8,
           "col": 8,
-          "answer": "PARTY",
-          "clue": "5-letter word (P__R_)"
+          "answer": "HOTEL",
+          "clue": "5-letter word (H__T_)"
         },
         {
           "num": 42,
           "row": 9,
           "col": 0,
-          "answer": "SLED",
-          "clue": "Snow glider"
+          "answer": "AVID",
+          "clue": "Enthusiastic"
         },
         {
           "num": 43,
           "row": 9,
           "col": 1,
-          "answer": "MOVE",
-          "clue": "Relocate"
+          "answer": "PACE",
+          "clue": "Speed"
         },
         {
           "num": 45,
           "row": 9,
           "col": 5,
-          "answer": "DEMO",
-          "clue": "Trial version"
+          "answer": "FONT",
+          "clue": "Typeface"
         },
         {
           "num": 46,
           "row": 9,
           "col": 7,
-          "answer": "WERE",
-          "clue": "Existed"
+          "answer": "ISLE",
+          "clue": "Small island"
         },
         {
           "num": 47,
           "row": 9,
           "col": 11,
-          "answer": "NOTE",
-          "clue": "Memo"
+          "answer": "CAGE",
+          "clue": "Bird enclosure"
         },
         {
           "num": 48,
           "row": 9,
           "col": 12,
-          "answer": "AGED",
-          "clue": "Matured"
+          "answer": "PREY",
+          "clue": "Hunted animal"
         },
         {
           "num": 50,
           "row": 10,
           "col": 2,
-          "answer": "TEN",
-          "clue": "Decade count"
+          "answer": "NEW",
+          "clue": "Unused"
         },
         {
           "num": 52,
           "row": 10,
           "col": 6,
-          "answer": "FAN",
-          "clue": "Admirer"
+          "answer": "ACE",
+          "clue": "Top card"
         },
         {
           "num": 53,
           "row": 10,
           "col": 10,
-          "answer": "JAR",
-          "clue": "Mason container"
+          "answer": "OAK",
+          "clue": "Acorn tree"
         }
       ]
     }
   },
   "atlas": {
     "target": {
-      "code": "ITA",
-      "name": "Italy",
-      "lat": 41.8,
-      "lon": 12.5,
-      "tier": 1
+      "code": "NPL",
+      "name": "Nepal",
+      "lat": 28.3,
+      "lon": 84.1,
+      "tier": 3
     },
     "countries": [
       {
