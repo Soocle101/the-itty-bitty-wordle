@@ -1,14 +1,22 @@
-import { initWordsmith } from "./games/wordsmith.js";
-import { initLinks } from "./games/links.js";
-import { initCrossword } from "./games/crosswords.js";
-import { initAtlas } from "./games/atlas.js";
+import { initWordsmith } from "./games/wordsmith.js?v=20261215-2";
+import { initLinks } from "./games/links.js?v=20261215-2";
+import { initCrossword } from "./games/crosswords.js?v=20261215-2";
+import { initAtlas } from "./games/atlas.js?v=20261215-2";
 
 let firebaseServices;
+let firebaseLoadTimer;
 try {
-  firebaseServices = await import("./firebase.js");
+  firebaseServices = await Promise.race([
+    import("./firebase.js"),
+    new Promise((_, reject) => {
+      firebaseLoadTimer = setTimeout(() => reject(new Error("Firebase SDK timed out.")), 8000);
+    })
+  ]);
 } catch (error) {
   console.error("Firebase SDK unavailable; using local-only mode:", error);
   firebaseServices = await import("./firebase-fallback.js");
+} finally {
+  clearTimeout(firebaseLoadTimer);
 }
 const {
   getPlayerName,
@@ -940,10 +948,14 @@ async function requestAdminAccess() {
   };
 
   if (!isMaintenanceOwner()) {
-    authMessage.textContent = "Sign in with the owner account to access admin tools.";
+    authMessage.textContent = firebaseAvailable
+      ? "Sign in with the owner account to access admin tools."
+      : "Firebase could not load. Reload to try again, or turn off maintenance in the Firebase console.";
     authMessage.classList.add("error");
     if (latestMaintenance?.enabled && maintenanceStatus) {
-      maintenanceStatus.textContent = "Sign in with the owner account in the profile dialog, then try again.";
+      maintenanceStatus.textContent = firebaseAvailable
+        ? "Sign in with the owner account in the profile dialog, then try again."
+        : "Firebase could not load. Reload or use the Firebase console to turn off maintenance.";
     }
     openModalSafe(profileModal);
     return;

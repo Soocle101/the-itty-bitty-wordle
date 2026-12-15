@@ -1,4 +1,4 @@
-import { recordGameResult, getSavedResults, showToast, shareResultText } from "../app.js";
+import { recordGameResult, getSavedResults, showToast, shareResultText } from "../app.js?v=20261215-2";
 
 function haversineKm(lat1, lon1, lat2, lon2) {
   const R = 6371;

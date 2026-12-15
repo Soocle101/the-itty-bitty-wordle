@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>the itty bitty</title>
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=20261215-2" />
 </head>
 <body>
   <!-- Maintenance Lock Screen (Shown to visitors when enabled; bypassed when Admin session is unlocked) -->
@@ -32,7 +32,7 @@
       document.getElementById("btn-maintenance-admin").addEventListener("click", () => {
         if (!document.documentElement.dataset.maintenanceReady) {
           document.getElementById("maintenance-access-status").textContent =
-            "Admin access is still loading. Check your connection and try again.";
+            "Admin access has not started yet. Reload the page or use the Firebase console to turn maintenance off.";
         }
       });
     </script>
@@ -288,6 +288,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/app.js?v=20261215-2"></script>
 </body>
 </html>

@@ -30,4 +30,6 @@ Maintenance state is stored in Firestore at `config/maintenance`. The admin pane
 
 On the maintenance screen, select **Admin Override** and sign in with the owner account if prompted. Enter the admin passcode, switch off **Maintenance Mode**, and select **Apply Maintenance State**. If Firebase is unavailable, the global setting cannot be changed from the site.
 
+If the site cannot initialize or authenticate, a Firebase project administrator can open the Firebase console, select **Firestore Database → Data → config → maintenance**, and edit the Boolean `enabled` field to `false`. Keep the other fields unchanged. This disables maintenance globally.
+
 Review the rules and deploy them to the intended Firebase project with `firebase deploy --only firestore:rules --project the-itty-bitty-wordle` (requires the Firebase CLI and an authorized Firebase session). Until these rules are published, the owner check in browser code is not a security boundary. GitHub Pages serves static files publicly, so the maintenance screen is an application lock, not access control for the underlying files.
