@@ -7,21 +7,81 @@ import { initAtlas } from "./games/atlas.js";
 let puzzleData = null;
 let activeDate = null;
 
+function computeSignature(dateStr, gameKey, res) {
+  const payload = `dc_v2|${dateStr}|${gameKey}|${Boolean(res.solved)}|${Boolean(res.revealed)}|${res.guesses ?? ""}|${res.mistakes ?? ""}|${res.seconds ?? ""}`;
+  let h = 2166136261;
+  for (let i = 0; i < payload.length; i++) {
+    h ^= payload.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16);
+}
+
+export function isResultAuthentic(dateStr, gameKey, res) {
+  if (!res || typeof res !== "object") return false;
+  if (res.revealed) return false;
+  return res.sig === computeSignature(dateStr, gameKey, res);
+}
+
 export function showToast(msg) {
   const el = document.getElementById("toast");
   el.textContent = msg;
   el.classList.remove("hidden");
   clearTimeout(el._timer);
-  el._timer = setTimeout(() => el.classList.add("hidden"), 2400);
+  el._timer = setTimeout(() => el.classList.add("hidden"), 2500);
+}
+
+export async function shareResultText(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      showToast("Score copied to clipboard!");
+      return;
+    }
+  } catch (_) {}
+
+  if (navigator.share) {
+    try {
+      await navigator.share({ text });
+      return;
+    } catch (_) {}
+  }
+
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand("copy");
+  document.body.removeChild(ta);
+  showToast("Score copied to clipboard!");
 }
 
 export function getSavedResults(dateStr) {
-  return JSON.parse(localStorage.getItem(`dc_results_${dateStr}`) || "{}");
+  const raw = JSON.parse(localStorage.getItem(`dc_results_${dateStr}`) || "{}");
+  const clean = {};
+  for (const [k, v] of Object.entries(raw)) {
+    if (isResultAuthentic(dateStr, k, v)) {
+      clean[k] = v;
+    }
+  }
+  return clean;
 }
 
 export async function recordGameResult(gameKey, resultObj) {
+  if (resultObj.revealed) return;
+  const cleanObj = {
+    solved: Boolean(resultObj.solved),
+    revealed: false,
+    ...(resultObj.guesses !== undefined ? { guesses: Math.max(1, Math.min(20, Number(resultObj.guesses))) } : {}),
+    ...(resultObj.mistakes !== undefined ? { mistakes: Math.max(0, Math.min(4, Number(resultObj.mistakes))) } : {}),
+    ...(resultObj.seconds !== undefined ? { seconds: Math.max(1, Number(resultObj.seconds)) } : {})
+  };
+  cleanObj.sig = computeSignature(activeDate, gameKey, cleanObj);
+
   const current = getSavedResults(activeDate);
-  current[gameKey] = resultObj;
+  current[gameKey] = cleanObj;
   localStorage.setItem(`dc_results_${activeDate}`, JSON.stringify(current));
   updateBadges();
   const mult = puzzleData?.difficulty?.multiplier || 1.0;
@@ -63,7 +123,7 @@ async function loadEdition(dateOverride = null) {
   initAtlas(document.getElementById("view-atlas"), puzzleData.atlas, activeDate);
 }
 
-// UI Bindings
+// Tab Navigation
 document.getElementById("game-tabs").addEventListener("click", (e) => {
   const btn = e.target.closest(".tab");
   if (!btn) return;
@@ -73,12 +133,30 @@ document.getElementById("game-tabs").addEventListener("click", (e) => {
   document.getElementById(`view-${btn.dataset.game}`).classList.add("active");
 });
 
+// Theme Toggle
 document.getElementById("btn-theme").addEventListener("click", () => {
   document.body.classList.toggle("dark");
   localStorage.setItem("dc_dark", document.body.classList.contains("dark") ? "1" : "0");
 });
 if (localStorage.getItem("dc_dark") === "1") document.body.classList.add("dark");
 
+// Colorblind Mode Toggle
+const cbBtn = document.getElementById("btn-colorblind");
+function applyColorblind(enabled) {
+  document.body.classList.toggle("colorblind", enabled);
+  cbBtn.classList.toggle("active-toggle", enabled);
+  cbBtn.setAttribute("aria-pressed", enabled ? "true" : "false");
+  localStorage.setItem("dc_cb", enabled ? "1" : "0");
+}
+cbBtn.addEventListener("click", () => {
+  const next = !document.body.classList.contains("colorblind");
+  applyColorblind(next);
+  showToast(next ? "Colorblind mode ON" : "Colorblind mode OFF");
+  window.dispatchEvent(new CustomEvent("dc:colorblind-change", { detail: next }));
+});
+if (localStorage.getItem("dc_cb") === "1") applyColorblind(true);
+
+// Archive Picker
 document.getElementById("archive-picker").addEventListener("change", (e) => {
   if (e.target.value) loadEdition(e.target.value);
 });
@@ -113,11 +191,7 @@ document.getElementById("btn-leaderboard").addEventListener("click", async () =>
   status.textContent = "Loading standings...";
   lbModal.showModal();
 
-  const { configured, rows } = await fetchLeaderboard(activeDate);
-  if (!configured) {
-    status.textContent = "Firebase not configured yet. Add your firebaseConfig in js/firebase.js to enable live standings.";
-    return;
-  }
+  const { rows } = await fetchLeaderboard(activeDate);
   status.textContent = rows.length ? "" : "No scores recorded yet today. Be the first!";
   rows.forEach((r, idx) => {
     const tr = document.createElement("tr");
