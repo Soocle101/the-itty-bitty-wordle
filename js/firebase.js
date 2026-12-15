@@ -17,6 +17,7 @@ import {
   doc,
   setDoc,
   getDoc,
+  onSnapshot,
   collection,
   getDocs,
   serverTimestamp
@@ -44,6 +45,8 @@ isSupported()
   .catch(() => {});
 
 const googleProvider = new GoogleAuthProvider();
+const MAINTENANCE_DOC = () => doc(db, "config", "maintenance");
+const LOCAL_MAINT_KEY = "dc_local_maintenance";
 
 export function getPlayerLabel(user = auth.currentUser) {
   if (!user) return "Guest";
@@ -116,6 +119,54 @@ export async function switchToAnonymous() {
   await signOut(auth);
   const cred = await signInAnonymously(auth);
   return cred.user;
+}
+
+export async function getMaintenanceStatus() {
+  try {
+    const snap = await getDoc(MAINTENANCE_DOC());
+    if (snap.exists()) return snap.data();
+  } catch (err) {
+    console.warn("Maintenance read fallback:", err);
+  }
+  try {
+    return JSON.parse(localStorage.getItem(LOCAL_MAINT_KEY) || "null") || { enabled: false, message: "" };
+  } catch (_) {
+    return { enabled: false, message: "" };
+  }
+}
+
+export function subscribeMaintenanceStatus(callback) {
+  if (!auth.currentUser) {
+    getMaintenanceStatus().then(callback);
+    return () => {};
+  }
+  return onSnapshot(
+    MAINTENANCE_DOC(),
+    (snap) => {
+      const data = snap.exists() ? snap.data() : { enabled: false, message: "" };
+      try {
+        localStorage.setItem(LOCAL_MAINT_KEY, JSON.stringify(data));
+      } catch (_) {}
+      if (typeof callback === "function") callback(data);
+    },
+    (err) => {
+      console.warn("Maintenance listener fallback:", err);
+    }
+  );
+}
+
+export async function setMaintenanceMode(enabled, message = "We're tuning up puzzles and systems. Back shortly!") {
+  const payload = {
+    enabled: Boolean(enabled),
+    message: String(message || "").trim() || "We're tuning up puzzles and systems. Back shortly!",
+    updatedBy: auth.currentUser?.uid || "admin",
+    updatedAt: serverTimestamp()
+  };
+  try {
+    localStorage.setItem(LOCAL_MAINT_KEY, JSON.stringify(payload));
+  } catch (_) {}
+  await setDoc(MAINTENANCE_DOC(), payload, { merge: true });
+  return payload;
 }
 
 export async function saveGameResultToCloud(dateStr, gameKey, resultObj) {
