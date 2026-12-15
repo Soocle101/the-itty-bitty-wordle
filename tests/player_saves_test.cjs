@@ -88,8 +88,12 @@ const assert = require("node:assert/strict");
 
   const cacheKey = "dc_lb_cache_2026-12-15";
   data.set(cacheKey, JSON.stringify({ alice: { name: "Alice" }, bob: { name: "Bob" } }));
+  data.set(`dc_auto_backup_v1:${alice}:2026-12-15`, "alice checkpoint");
+  data.set(`dc_auto_backup_v1:${bob}:2026-12-15`, "bob checkpoint");
   clearPlayerScope(storage, alice, "alice");
   assert.equal(data.has(playerSaveKey(alice, word)), false);
+  assert.equal(data.has(`dc_auto_backup_v1:${alice}:2026-12-15`), false);
+  assert.equal(data.get(`dc_auto_backup_v1:${bob}:2026-12-15`), "bob checkpoint");
   assert.equal(data.get(playerSaveKey(bob, word)), "bob progress");
   assert.equal(data.get(playerSaveKey(guest, "dc_links_2026-12-14")), "guest");
   assert.deepEqual(JSON.parse(data.get(cacheKey)), { bob: { name: "Bob" } });

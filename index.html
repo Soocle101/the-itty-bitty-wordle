@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>the itty bitty</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261215-21" />
+  <link rel="stylesheet" href="css/styles.css?v=20261215-22" />
 </head>
 <body class="puzzle-app">
   <script>
@@ -117,6 +117,7 @@
   <main id="game-stage" class="stage">
     <div id="save-alert" class="hint-banner hidden" role="alert"></div>
     <div id="identity-alert" class="hint-banner hidden" role="status"></div>
+    <div id="auto-backup-alert" class="hint-banner hidden" role="status"></div>
     <div id="edition-load-status" class="hint-banner" role="status" aria-live="polite">
       <span id="edition-load-message">Loading puzzles…</span>
       <button id="retry-edition-load" type="button" class="btn-secondary hidden">Try again</button>
@@ -255,7 +256,8 @@
       <button type="button" id="btn-link-google" class="btn-secondary hidden">Link Google to this account</button>
       <div id="account-backup-section" class="profile-name-section">
         <strong>Selected edition cloud backup</strong>
-        <p class="muted">Back up manually after playing, then restore on another device signed in to the same account. Existing local progress is never overwritten.</p>
+        <p class="muted">Progress backs up automatically while connected and restores on another device when that edition has no local progress. Conflicting progress is never overwritten automatically.</p>
+        <p id="auto-backup-status" class="auth-message" role="status" aria-live="polite"></p>
         <button type="button" id="btn-backup-progress" class="btn-secondary">Back up selected edition</button>
         <button type="button" id="btn-restore-progress" class="btn-secondary">Restore selected edition</button>
         <button type="button" id="btn-delete-progress" class="btn-secondary">Delete selected cloud backup</button>
@@ -361,6 +363,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="js/app.js?v=20261215-21"></script>
+  <script type="module" src="js/app.js?v=20261215-22"></script>
 </body>
 </html>

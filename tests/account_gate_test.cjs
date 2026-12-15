@@ -33,6 +33,7 @@ const context = {
   isMaintenanceOwner: () => false,
   playerScope: user => user ? `account:${user.uid}` : "guest",
   refreshPlayerGames: () => refreshes.push(context.identityReady),
+  setAutomaticBackupContext() {},
   reportGameStorageError: error => { throw error; },
   setAdminSessionUnlocked() {}, closeModalSafe: modal => { modal.open = false; },
   openModalSafe: modal => { modal.open = true; },

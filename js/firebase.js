@@ -211,6 +211,7 @@ export async function writeProgressBackup(uid, dateStr, saves, expectedRevision)
     }
     transaction.set(ref, { version: 1, revision, saves, updatedAt: serverTimestamp() });
   });
+  return revision;
 }
 
 export async function deleteProgressBackup(uid, dateStr, expectedRevision) {

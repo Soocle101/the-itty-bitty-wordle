@@ -64,11 +64,14 @@ export function playerSaveKey(scope, key) {
 
 export function clearPlayerScope(storage, scope, uid) {
   const prefix = `${PREFIX}${scope}:`;
+  const backupPrefix = `dc_auto_backup_v1:${scope}:`;
+  const pausedBackupPrefix = `dc_auto_backup_paused_v1:${scope}:`;
   const saves = [];
   const caches = [];
   for (let i = 0; i < storage.length; i++) {
     const key = storage.key(i);
-    if (key?.startsWith(prefix) && LEGACY_KEY.test(key.slice(prefix.length))) saves.push(key);
+    if ((key?.startsWith(prefix) && LEGACY_KEY.test(key.slice(prefix.length))) ||
+        key?.startsWith(backupPrefix) || key?.startsWith(pausedBackupPrefix)) saves.push(key);
     else if (/^dc_lb_cache_\d{4}-\d{2}-\d{2}$/.test(key || "")) caches.push(key);
   }
   for (const key of saves) storage.removeItem(key);

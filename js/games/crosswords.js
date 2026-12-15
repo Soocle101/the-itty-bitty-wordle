@@ -1,5 +1,5 @@
-import { showToast, recordGameResult, getSavedResults, shareResultText, saveGameState, reportGameStorageError } from "../app.js?v=20261215-21";
-import { crosswordShareGrid } from "../share-cards.js?v=20261215-21";
+import { showToast, recordGameResult, getSavedResults, shareResultText, saveGameState, reportGameStorageError } from "../app.js?v=20261215-22";
+import { crosswordShareGrid } from "../share-cards.js?v=20261215-22";
 
 const MODE_LABELS = {
   mini: "The Mini",
@@ -191,12 +191,12 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
     state.seconds++;
     const timerEl = container.querySelector(`#cw-timer-${modeKey}`);
     if (timerEl) timerEl.textContent = formatTime(state.seconds);
-    if (state.seconds % 5 === 0) save();
+    if (state.seconds % 5 === 0 && Object.keys(state.entries).length) save();
   }, 1000);
 
   function save() { saveGameState(storageKey, state); }
   container._flushCrossword = () => {
-    if (state.seconds || Object.keys(state.entries).length || state.solved || state.revealed) save();
+    if (Object.keys(state.entries).length || state.solved || state.revealed) save();
   };
 
   function buildShareText() {

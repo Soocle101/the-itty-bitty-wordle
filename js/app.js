@@ -1,27 +1,28 @@
-import { initWordsmith } from "./games/wordsmith.js?v=20261215-21";
-import { initLinks } from "./games/links.js?v=20261215-21";
-import { initCrossword } from "./games/crosswords.js?v=20261215-21";
-import { initAtlas } from "./games/atlas.js?v=20261215-21";
-import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261215-21";
-import { clearLocalGameData } from "./local-data.js?v=20261215-21";
-import { cleanShareGrid, formatGameScorecards } from "./share-cards.js?v=20261215-21";
+import { initWordsmith } from "./games/wordsmith.js?v=20261215-22";
+import { initLinks } from "./games/links.js?v=20261215-22";
+import { initCrossword } from "./games/crosswords.js?v=20261215-22";
+import { initAtlas } from "./games/atlas.js?v=20261215-22";
+import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261215-22";
+import { clearLocalGameData } from "./local-data.js?v=20261215-22";
+import { cleanShareGrid, formatGameScorecards } from "./share-cards.js?v=20261215-22";
+import { createAutomaticBackup, isSignificantSaveChange } from "./automatic-backup.js?v=20261215-22";
 import {
   playerScope, playerSaveKey, clearPlayerScope, importSaves, resultDates, readEditionSaves,
   validateEditionSaves, restoreEditionSaves
-} from "./player-saves.js?v=20261215-21";
+} from "./player-saves.js?v=20261215-22";
 
 let firebaseServices;
 let firebaseLoadTimer;
 try {
   firebaseServices = await Promise.race([
-    import("./firebase.js?v=20261215-21"),
+    import("./firebase.js?v=20261215-22"),
     new Promise((_, reject) => {
       firebaseLoadTimer = setTimeout(() => reject(new Error("Firebase SDK timed out.")), 8000);
     })
   ]);
 } catch (error) {
   console.error("Firebase SDK unavailable; using local-only mode:", error);
-  firebaseServices = await import("./firebase-fallback.js?v=20261215-21");
+  firebaseServices = await import("./firebase-fallback.js?v=20261215-22");
 } finally {
   clearTimeout(firebaseLoadTimer);
 }
@@ -110,6 +111,7 @@ let activeDate = null;
 let activeTab = "wordsmith";
 let saveScope = "guest";
 let identityReady = false;
+let automaticBackup = null;
 let selectedLeaderboardRow = null;
 let latestMaintenance = { enabled: false, message: "We're tuning up puzzles and systems. Back shortly!" };
 const mountedTabs = new Set();
@@ -228,7 +230,13 @@ export function reportGameStorageError(error) {
 
 export function saveGameState(key, state) {
   try {
-    localStorage.setItem(key, JSON.stringify(state));
+    const previous = localStorage.getItem(key);
+    const value = JSON.stringify(state);
+    localStorage.setItem(key, value);
+    if (identityReady && activeDate && key.startsWith(`dc_save_v1:${saveScope}:`) &&
+        key.endsWith(`_${activeDate}`) && isSignificantSaveChange(key, previous, value)) {
+      automaticBackup?.changed();
+    }
     return true;
   } catch (error) {
     reportGameStorageError(error);
@@ -650,6 +658,11 @@ async function loadEdition(dateOverride = null, forceFresh = false) {
     showEditionLoadError(dateOverride, "This edition is incomplete and cannot be loaded.");
     return;
   }
+  if (activeDate && data.date !== activeDate && identityReady) {
+    flushCrosswords();
+    if (!await flushAutomaticBackup()) showToast("Cloud backup was not confirmed. Previous progress remains on this device.");
+    if (loadSequence !== editionLoadSequence) return;
+  }
   document.getElementById("edition-load-status").classList.add("hidden");
   editionCache.set(cacheKey, data);
   editionCache.set(data.date, data);
@@ -669,6 +682,7 @@ async function loadEdition(dateOverride = null, forceFresh = false) {
   updateBadges();
 
   mountTab(activeTab);
+  setAutomaticBackupContext();
 }
 
 function showEditionLoadError(date, message) {
@@ -816,6 +830,7 @@ for (const [id, source] of [["btn-import-legacy", "legacy"], ["btn-import-guest"
       flushCrosswords();
       const count = importSaves(localStorage, source, saveScope);
       refreshPlayerGames();
+      if (count) automaticBackup?.changed();
       showToast(`Imported saves from ${count} edition${count === 1 ? "" : "s"}; existing game progress was left unchanged.`);
     } catch (error) {
       console.error("Could not import saves:", error);
@@ -882,6 +897,56 @@ let currentAuthUser = null;
 let currentAuthIdentity = null;
 let profileLoadSequence = 0;
 let profileNameState = "guest";
+let automaticBackupState = "empty";
+
+automaticBackup = createAutomaticBackup({
+  storage: localStorage,
+  read: readProgressBackup,
+  write: writeProgressBackup,
+  isOnline: () => navigator.onLine,
+  onRestore: () => {
+    unmountPlayerGames(false);
+    updateBadges();
+    mountTab(activeTab);
+    showToast("Cloud progress restored for this edition.");
+  },
+  onStatus: status => {
+    automaticBackupState = status;
+    const messages = {
+      checking: "Checking cloud progress…",
+      pending: "Changes are waiting to back up.",
+      saved: "Progress is backed up.",
+      empty: "No progress to back up yet.",
+      offline: "Offline: progress is saved on this device and will retry.",
+      error: "Cloud backup failed. Progress remains on this device; retry when connected.",
+      conflict: "Cloud and device progress differ. Automatic backup paused to protect both; review Profile backup options.",
+      paused: "Cloud backup deleted. New progress will be backed up again."
+    };
+    const message = messages[status];
+    document.getElementById("auto-backup-status").textContent = message;
+    const alert = document.getElementById("auto-backup-alert");
+    alert.textContent = message;
+    alert.classList.toggle("hidden", !["offline", "error", "conflict"].includes(status));
+  }
+});
+
+function setAutomaticBackupContext(waitForChange = false) {
+  const user = currentAuthUser;
+  automaticBackup.select(firebaseAvailable && identityReady ? user?.uid : null, saveScope, activeDate, waitForChange);
+}
+window.addEventListener("online", () => automaticBackup.retry());
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && automaticBackupState === "pending") void automaticBackup.flush();
+});
+
+async function flushAutomaticBackup() {
+  let timer;
+  await Promise.race([
+    automaticBackup.flush(),
+    new Promise(resolve => { timer = setTimeout(resolve, 5000); })
+  ]).finally(() => clearTimeout(timer));
+  return ["saved", "empty"].includes(automaticBackupState);
+}
 
 checkAccountDeletionButton.addEventListener("click", async () => {
   const user = currentAuthUser;
@@ -976,7 +1041,19 @@ async function handleProgressBackup(action) {
   restoreButton.disabled = true;
   deleteBackupButton.disabled = true;
   backupStatus.textContent = "Checking cloud backup…";
+  automaticBackup.select(null);
+  let waitForChange = false;
   try {
+    let timer;
+    await Promise.race([
+      automaticBackup.waitForIdle(),
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error("Automatic backup is still running. Try again shortly.")), 5000);
+      })
+    ]).finally(() => clearTimeout(timer));
+    if (currentAuthUser?.uid !== user.uid || activeDate !== date || saveScope !== scope) {
+      throw new Error("Account or selected edition changed. Try again.");
+    }
     flushCrosswords();
     const local = readEditionSaves(localStorage, scope, date);
     if (action === "restore" && Object.keys(local).length) throw new Error("This edition already has local progress. Restore will not overwrite it.");
@@ -993,16 +1070,19 @@ async function handleProgressBackup(action) {
       }
       flushCrosswords();
       restoreEditionSaves(localStorage, scope, date, backup.saves);
-      refreshPlayerGames();
+      unmountPlayerGames(false);
+      updateBadges();
+      mountTab(activeTab);
       backupStatus.textContent = `Restored ${date} to this device.`;
     } else if (action === "delete") {
       if (!backup) throw new Error("No cloud backup exists for this edition.");
-      if (!confirm(`Delete the ${date} cloud backup? Local saves, leaderboard entries and your account will remain.`)) {
+      if (!confirm(`Delete the ${date} cloud backup? Local saves, leaderboard entries and your account will remain. New progress will create another backup.`)) {
         backupStatus.textContent = "Deletion cancelled.";
         return;
       }
       await deleteProgressBackup(user.uid, date, backup.revision);
       backupStatus.textContent = `Deleted the ${date} cloud backup.`;
+      waitForChange = true;
     } else {
       if (backup && !confirm(`Replace the existing ${date} cloud backup with this device's saves? This cannot be undone.`)) {
         backupStatus.textContent = "Backup cancelled.";
@@ -1016,7 +1096,7 @@ async function handleProgressBackup(action) {
       if (currentAuthUser?.uid !== user.uid || activeDate !== date) {
         throw new Error("Account or edition changed while saving. Check the original account before retrying.");
       }
-      backupStatus.textContent = `Backed up ${date}. Repeat after further play; this is not automatic.`;
+      backupStatus.textContent = `Backed up ${date}.`;
     }
   } catch (error) {
     console.error("Could not manage progress backup:", error);
@@ -1025,6 +1105,7 @@ async function handleProgressBackup(action) {
     backupButton.disabled = false;
     restoreButton.disabled = false;
     deleteBackupButton.disabled = false;
+    setAutomaticBackupContext(waitForChange && currentAuthUser?.uid === user.uid && activeDate === date && saveScope === scope);
   }
 }
 backupButton.addEventListener("click", () => handleProgressBackup("backup"));
@@ -1176,6 +1257,7 @@ subscribeAuthState(user => {
   saveScope = nextScope;
   identityReady = signedIn;
   if (mustRefresh) refreshPlayerGames();
+  setAutomaticBackupContext();
   try {
     const identityAlert = document.getElementById("identity-alert");
     if (firebaseAvailable) {
@@ -1332,7 +1414,10 @@ document.getElementById("btn-google-login").addEventListener("click", () => {
 signOutButton.addEventListener("click", async () => {
   closeModalSafe(profileModal);
   try {
+    flushCrosswords();
+    const notBackedUp = !await flushAutomaticBackup();
     await signOutAccount();
+    if (notBackedUp) showToast("Cloud backup was not confirmed. Your progress remains on this device.");
   } catch (error) {
     console.error("Could not sign out:", error);
     showToast("Could not sign out. Please try again.");

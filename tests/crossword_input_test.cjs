@@ -94,7 +94,7 @@ function event(type, props = {}) {
   timerTick();
   assert.equal(storage.has("dc_cw_mini_2026-12-15"), false);
   window.dispatchEvent(event("pagehide"));
-  assert.equal(JSON.parse(storage.get("dc_cw_mini_2026-12-15")).seconds, 1);
+  assert.equal(storage.has("dc_cw_mini_2026-12-15"), false);
 
   document.dispatchEvent(event("keydown", { key: "a" }));
   proxy.value = "a";

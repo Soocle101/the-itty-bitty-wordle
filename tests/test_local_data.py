@@ -18,6 +18,8 @@ const assert = require("node:assert/strict");
   const data = new Map([
     ["dc_ws_2026-12-15", "puzzle"], ["dc_results_2026-12-15", "result"],
     ["dc_dark", "1"], ["dc_last_identity_v1", "account"], ["dc_save_v1:account:alice:dc_ws_2026-12-15", "puzzle"],
+    ["dc_auto_backup_v1:account:alice:2026-12-15", "checkpoint"],
+    ["dc_auto_backup_paused_v1:account:alice:2026-12-15", "1"],
     ["other_app_key", "keep"], ["dc_unrelated_app", "keep"],
     ["dc_local_maintenance", "keep"], ["dc_admin_lock_v1", "keep"]
   ]);

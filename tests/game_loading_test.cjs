@@ -47,7 +47,7 @@ const assert = require("node:assert/strict");
     editionLoadSequence: 0, editionCache: new Map(), failedEdition: null,
     activeTab: "wordsmith", puzzleData: null, activeDate: null,
     fetch: async () => ({ ok: !fetchFails, status: 503, json: async () => ({ date: "2026-12-15" }) }),
-    isValidEdition: () => true, updateBadges() {}, mountTab() {}, showToast() {}
+    isValidEdition: () => true, updateBadges() {}, mountTab() {}, showToast() {}, setAutomaticBackupContext() {}
   });
   const editionStart = source.indexOf("async function loadEdition(");
   const editionEnd = source.indexOf("\n// Tab Navigation", editionStart);
