@@ -108,13 +108,17 @@ body.perf-mode .links-grid,
 body.perf-mode .cw-shell,
 body.perf-mode .game-card,
 body.perf-mode .atlas-list,
-body.perf-mode .modal,
-body.perf-mode .modal::backdrop {
+body.perf-mode .modal {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   background: var(--glass-solid);
 }
+body.perf-mode .modal::backdrop {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
 body.perf-mode .mesh-blob { display: none; }
+body.perf-mode,
 body.perf-mode *,
 body.perf-mode *::before,
 body.perf-mode *::after {

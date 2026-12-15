@@ -4,9 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>the itty bitty</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261215-15" />
+  <link rel="stylesheet" href="css/styles.css?v=20261215-16" />
 </head>
 <body>
+  <script>
+    try {
+      if (localStorage.getItem("dc_perf") === "1") document.body.classList.add("perf-mode");
+    } catch (error) {
+      console.warn("Could not read the performance preference:", error);
+    }
+  </script>
   <!-- Maintenance Lock Screen (Shown to visitors when enabled; bypassed when Admin session is unlocked) -->
   <div id="maintenance-screen" class="maintenance-screen hidden" role="alertdialog" aria-live="assertive">
     <div class="modal-card maintenance-card">
@@ -336,6 +343,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="js/app.js?v=20261215-15"></script>
+  <script type="module" src="js/app.js?v=20261215-16"></script>
 </body>
 </html>

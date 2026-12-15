@@ -8,6 +8,29 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class MaintenanceStartupTests(unittest.TestCase):
+    def test_performance_preference_applies_before_app_module_loads(self):
+        script = r"""
+const fs = require("node:fs");
+const vm = require("node:vm");
+const assert = require("node:assert/strict");
+const html = fs.readFileSync("index.html", "utf8");
+const match = html.match(/<body>\s*<script>([\s\S]*?)<\/script>/);
+assert.ok(match, "Missing early performance preference script");
+for (const [value, expected] of [["1", true], ["0", false], [null, false]]) {
+  const classes = new Set();
+  vm.runInNewContext(match[1], {
+    localStorage: { getItem: () => value },
+    document: { body: { classList: { add: name => classes.add(name) } } },
+    console
+  });
+  assert.equal(classes.has("perf-mode"), expected);
+}
+"""
+        result = subprocess.run(
+            ["node", "-e", script], cwd=ROOT, capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_firebase_module_initializes_and_subscribes(self):
         script = r"""
 const fs = require("node:fs");
