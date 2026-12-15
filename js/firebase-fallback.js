@@ -3,6 +3,10 @@ const PLAYER_ID_KEY = "dc_player_id_v1";
 const LOCAL_MAINT_KEY = "dc_local_maintenance";
 export const firebaseAvailable = false;
 
+export function isMaintenanceOwner() {
+  return false;
+}
+
 function localClientId() {
   try {
     let id = localStorage.getItem(PLAYER_ID_KEY);

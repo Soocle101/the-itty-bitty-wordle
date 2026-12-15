@@ -25,6 +25,7 @@ const {
   switchToAnonymous,
   subscribeAuthState,
   updateAccountDisplayName,
+  isMaintenanceOwner,
   firebaseAvailable
 } = firebaseServices;
 
@@ -653,6 +654,10 @@ async function runAuthAction(action, successMessage) {
 
 subscribeAuthState(user => {
   const label = user?.isAnonymous ? getPlayerName() : getPlayerLabel(user);
+  if (!isMaintenanceOwner(user) && isAdminSessionUnlocked()) {
+    setAdminSessionUnlocked(false);
+    closeModalSafe(document.getElementById("modal-admin"));
+  }
   document.getElementById("profile-label").textContent = label;
   authStatus.textContent = user && !user.isAnonymous
     ? `Signed in as ${user.email || label}`
@@ -844,6 +849,13 @@ function renderAdminPanel() {
 }
 
 async function requestAdminAccess() {
+  if (!isMaintenanceOwner()) {
+    authMessage.textContent = "Sign in with the owner account to access admin tools.";
+    authMessage.classList.add("error");
+    openModalSafe(profileModal);
+    return;
+  }
+
   if (isAdminSessionUnlocked()) {
     renderAdminPanel();
     openModalSafe(adminModal);
@@ -901,7 +913,9 @@ document.getElementById("btn-save-maintenance")?.addEventListener("click", async
       : "Maintenance mode saved on this browser only; Firebase is unavailable.");
   } catch (error) {
     console.error("Could not save maintenance mode:", error);
-    showToast("Could not save maintenance mode to Firebase.");
+    showToast(error?.code === "permission-denied"
+      ? "Only the owner account can change maintenance mode."
+      : "Could not save maintenance mode to Firebase.");
   }
 });
 

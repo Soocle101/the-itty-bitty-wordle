@@ -54,11 +54,12 @@ const PLAYER_NAME_KEY = "dc_player_name_v1";
 const PLAYER_ID_KEY = "dc_player_id_v1";
 const MAINTENANCE_DOC = () => doc(db, "config", "maintenance");
 const LOCAL_MAINT_KEY = "dc_local_maintenance";
+const MAINTENANCE_OWNER_UID = "LOmSHmx5p7bj4vAA0fzedGX1O6C2";
 const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: "select_account" });
 
 function getClientId() {
-  if (auth.currentUser && !auth.currentUser.isAnonymous) return auth.currentUser.uid;
+  if (auth.currentUser) return auth.currentUser.uid;
   try {
     let id = localStorage.getItem(PLAYER_ID_KEY);
     if (!id) {
@@ -69,6 +70,10 @@ function getClientId() {
   } catch (_) {
     return auth.currentUser?.uid || "guest_local";
   }
+}
+
+export function isMaintenanceOwner(user = auth.currentUser) {
+  return Boolean(user && !user.isAnonymous && user.uid === MAINTENANCE_OWNER_UID);
 }
 
 export function getPlayerLabel(user = auth.currentUser) {
@@ -215,6 +220,7 @@ async function ensureAnonAuth() {
 
 export async function syncScoreToLeaderboard(dateStr, gameResults = {}, multiplier = 1.0) {
   if (!dateStr) return;
+  await ensureAnonAuth();
   const id = getClientId();
   const name = getPlayerName();
   const mult = Number(multiplier) || 1.0;
@@ -231,7 +237,7 @@ export async function syncScoreToLeaderboard(dateStr, gameResults = {}, multipli
   writeLocalLeaderboardEntry(dateStr, entry);
 
   try {
-    await ensureAnonAuth();
+    if (!auth.currentUser) throw new Error("Firebase authentication is unavailable.");
     const ref = doc(db, "dailyLeaderboard", dateStr, "entries", id);
     await setDoc(ref, {
       ...entry,
@@ -303,13 +309,18 @@ export function subscribeMaintenanceStatus(callback) {
 }
 
 export async function setMaintenanceMode(enabled, message = "We're tuning up puzzles and systems. Back shortly!") {
+  await ensureAnonAuth();
+  if (!isMaintenanceOwner()) {
+    throw Object.assign(new Error("Only the owner account can change maintenance mode."), {
+      code: "permission-denied"
+    });
+  }
   const payload = {
     enabled: Boolean(enabled),
     message: String(message || "").trim() || "We're tuning up puzzles and systems. Back shortly!",
-    updatedBy: auth.currentUser?.uid || "admin",
+    updatedBy: auth.currentUser.uid,
     updatedAt: serverTimestamp()
   };
-  await ensureAnonAuth();
   await setDoc(MAINTENANCE_DOC(), payload, { merge: true });
   try {
     localStorage.setItem(LOCAL_MAINT_KEY, JSON.stringify({

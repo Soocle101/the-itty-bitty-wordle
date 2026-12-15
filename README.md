@@ -12,10 +12,12 @@ The daily generator is `scripts/generate_daily.py`. It validates that the word p
 
 ## Firebase sign-in
 
-Enable **Email/Password** and **Google** under Firebase Authentication → Sign-in method. Add the deployed host (including `soocle101.github.io` for GitHub Pages) to Authentication → Settings → Authorized domains. Google sign-in also requires a valid OAuth client and Firebase redirect domain.
+Enable **Email/Password**, **Google**, and **Anonymous** under Firebase Authentication → Sign-in method. Anonymous sign-in is used for guest leaderboard entries. Add the deployed host (including `soocle101.github.io` for GitHub Pages) to Authentication → Settings → Authorized domains. Google sign-in also requires a valid OAuth client and Firebase redirect domain.
 
 If the Firebase SDK cannot load, puzzle play and local scores remain available, but sign-in, cloud leaderboard sync, and globally shared maintenance mode are unavailable. The UI reports this rather than blocking all games.
 
 ## Maintenance access
 
-Maintenance state is stored in Firestore at `config/maintenance`. Configure Firestore rules so everyone can read the maintenance document and only the owner can change it. The current admin passcode is checked in browser code, so it is only a convenience gate—not a secure owner-only authorization boundary. Enforcing owner-only access requires Firebase-side authorization (for example an owner UID/custom claim and matching Firestore rules).
+Maintenance state is stored in Firestore at `config/maintenance`. The admin panel requires the configured owner account to be signed in, and `firestore.rules` restricts maintenance writes to that account's UID while allowing visitors to read the status. The same rules limit leaderboard writes to each authenticated user's own entry.
+
+Review the rules and deploy them to the intended Firebase project with `firebase deploy --only firestore:rules --project the-itty-bitty-wordle` (requires the Firebase CLI and an authorized Firebase session). Until these rules are published, the owner check in browser code is not a security boundary. GitHub Pages serves static files publicly, so the maintenance screen is an application lock, not access control for the underlying files.
