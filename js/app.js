@@ -6,6 +6,9 @@ import { initAtlas } from "./games/atlas.js";
 
 let puzzleData = null;
 let activeDate = null;
+let activeTab = "wordsmith";
+const mountedTabs = new Set();
+const editionCache = new Map();
 
 function computeSignature(dateStr, gameKey, res) {
   const payload = `dc_v2|${dateStr}|${gameKey}|${Boolean(res.solved)}|${Boolean(res.revealed)}|${res.guesses ?? ""}|${res.mistakes ?? ""}|${res.seconds ?? ""}`;
@@ -18,8 +21,7 @@ function computeSignature(dateStr, gameKey, res) {
 }
 
 export function isResultAuthentic(dateStr, gameKey, res) {
-  if (!res || typeof res !== "object") return false;
-  if (res.revealed) return false;
+  if (!res || typeof res !== "object" || res.revealed) return false;
   return res.sig === computeSignature(dateStr, gameKey, res);
 }
 
@@ -62,9 +64,7 @@ export function getSavedResults(dateStr) {
   const raw = JSON.parse(localStorage.getItem(`dc_results_${dateStr}`) || "{}");
   const clean = {};
   for (const [k, v] of Object.entries(raw)) {
-    if (isResultAuthentic(dateStr, k, v)) {
-      clean[k] = v;
-    }
+    if (isResultAuthentic(dateStr, k, v)) clean[k] = v;
   }
   return clean;
 }
@@ -96,15 +96,38 @@ function updateBadges() {
   });
 }
 
+function mountTab(gameKey) {
+  if (!puzzleData || mountedTabs.has(gameKey)) return;
+  mountedTabs.add(gameKey);
+
+  const el = document.getElementById(`view-${gameKey}`);
+  if (gameKey === "wordsmith") initWordsmith(el, puzzleData.wordsmith, activeDate);
+  else if (gameKey === "links") initLinks(el, puzzleData.links, activeDate);
+  else if (gameKey === "mini") initCrossword(el, puzzleData.crosswords.mini, "mini", activeDate);
+  else if (gameKey === "midi") initCrossword(el, puzzleData.crosswords.midi, "midi", activeDate);
+  else if (gameKey === "daily") initCrossword(el, puzzleData.crosswords.daily, "daily", activeDate);
+  else if (gameKey === "atlas") initAtlas(el, puzzleData.atlas, activeDate);
+}
+
 async function loadEdition(dateOverride = null) {
-  const path = dateOverride ? `data/archive/${dateOverride}.json` : `data/daily.json?t=${Date.now()}`;
-  const resp = await fetch(path);
-  if (!resp.ok) {
-    showToast("No archived puzzle found for that date.");
-    return;
+  const cacheKey = dateOverride || "latest";
+  let data = editionCache.get(cacheKey);
+
+  if (!data) {
+    const path = dateOverride ? `data/archive/${dateOverride}.json` : `data/daily.json?t=${Math.floor(Date.now() / 60000)}`;
+    const resp = await fetch(path);
+    if (!resp.ok) {
+      showToast("No archived puzzle found for that date.");
+      return;
+    }
+    data = await resp.json();
+    editionCache.set(cacheKey, data);
+    editionCache.set(data.date, data);
   }
-  puzzleData = await resp.json();
+
+  puzzleData = data;
   activeDate = puzzleData.date;
+  mountedTabs.clear();
 
   document.getElementById("edition-date").textContent = `Edition: ${activeDate}`;
   const diff = puzzleData.difficulty || { level: 2, label: "Standard", multiplier: 1.0 };
@@ -115,22 +138,20 @@ async function loadEdition(dateOverride = null) {
   document.getElementById("archive-picker").value = activeDate;
   updateBadges();
 
-  initWordsmith(document.getElementById("view-wordsmith"), puzzleData.wordsmith, activeDate);
-  initLinks(document.getElementById("view-links"), puzzleData.links, activeDate);
-  initCrossword(document.getElementById("view-mini"), puzzleData.crosswords.mini, "mini", activeDate);
-  initCrossword(document.getElementById("view-midi"), puzzleData.crosswords.midi, "midi", activeDate);
-  initCrossword(document.getElementById("view-daily"), puzzleData.crosswords.daily, "daily", activeDate);
-  initAtlas(document.getElementById("view-atlas"), puzzleData.atlas, activeDate);
+  // Only mount the currently visible tab immediately; others mount on click
+  mountTab(activeTab);
 }
 
 // Tab Navigation
 document.getElementById("game-tabs").addEventListener("click", (e) => {
   const btn = e.target.closest(".tab");
   if (!btn) return;
+  activeTab = btn.dataset.game;
   document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
   document.querySelectorAll(".game-view").forEach(v => v.classList.remove("active"));
   btn.classList.add("active");
-  document.getElementById(`view-${btn.dataset.game}`).classList.add("active");
+  document.getElementById(`view-${activeTab}`).classList.add("active");
+  mountTab(activeTab);
 });
 
 // Theme Toggle
@@ -193,6 +214,7 @@ document.getElementById("btn-leaderboard").addEventListener("click", async () =>
 
   const { rows } = await fetchLeaderboard(activeDate);
   status.textContent = rows.length ? "" : "No scores recorded yet today. Be the first!";
+  const frag = document.createDocumentFragment();
   rows.forEach((r, idx) => {
     const tr = document.createElement("tr");
     tr.innerHTML = `
@@ -206,8 +228,9 @@ document.getElementById("btn-leaderboard").addEventListener("click", async () =>
       <td>${r.daily?.solved ? `${r.daily.seconds}s` : "—"}</td>
       <td>${r.atlas?.solved ? `${r.atlas.guesses} guesses` : "—"}</td>
     `;
-    tbody.appendChild(tr);
+    frag.appendChild(tr);
   });
+  tbody.appendChild(frag);
 });
 
 loadEdition();
