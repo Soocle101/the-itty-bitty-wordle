@@ -367,5 +367,3 @@ export async function setMaintenanceMode(enabled, message = "We're tuning up puz
   } catch (_) {}
   return payload;
 }
-
-onAuthStateChanged(auth, () => {});

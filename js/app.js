@@ -1,20 +1,20 @@
-import { initWordsmith } from "./games/wordsmith.js?v=20261215-3";
-import { initLinks } from "./games/links.js?v=20261215-3";
-import { initCrossword } from "./games/crosswords.js?v=20261215-3";
-import { initAtlas } from "./games/atlas.js?v=20261215-3";
+import { initWordsmith } from "./games/wordsmith.js?v=20261215-4";
+import { initLinks } from "./games/links.js?v=20261215-4";
+import { initCrossword } from "./games/crosswords.js?v=20261215-4";
+import { initAtlas } from "./games/atlas.js?v=20261215-4";
 
 let firebaseServices;
 let firebaseLoadTimer;
 try {
   firebaseServices = await Promise.race([
-    import("./firebase.js?v=20261215-3"),
+    import("./firebase.js?v=20261215-4"),
     new Promise((_, reject) => {
       firebaseLoadTimer = setTimeout(() => reject(new Error("Firebase SDK timed out.")), 8000);
     })
   ]);
 } catch (error) {
   console.error("Firebase SDK unavailable; using local-only mode:", error);
-  firebaseServices = await import("./firebase-fallback.js?v=20261215-3");
+  firebaseServices = await import("./firebase-fallback.js?v=20261215-4");
 } finally {
   clearTimeout(firebaseLoadTimer);
 }

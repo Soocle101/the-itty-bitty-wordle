@@ -1,4 +1,5 @@
 import re
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -7,6 +8,48 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class MaintenanceStartupTests(unittest.TestCase):
+    def test_firebase_module_initializes_and_subscribes(self):
+        script = r"""
+const fs = require("node:fs");
+const vm = require("node:vm");
+const source = fs.readFileSync("js/firebase.js", "utf8");
+const auth = { currentUser: null };
+let subscribed = false;
+const mock = {
+  initializeApp: () => ({}),
+  getAuth: () => auth,
+  getFirestore: () => ({}),
+  isSupported: async () => false,
+  GoogleAuthProvider: class { setCustomParameters() {} },
+  onIdTokenChanged: (instance, callback) => {
+    if (instance !== auth) throw new Error("Incorrect auth instance");
+    subscribed = true;
+    callback(null);
+    return () => {};
+  }
+};
+(async () => {
+  const module = new vm.SourceTextModule(source);
+  await module.link(specifier => {
+    const match = [...source.matchAll(/import\s*\{([^}]+)\}\s*from\s*"([^"]+)"/gs)]
+      .find(entry => entry[2] === specifier);
+    const names = match[1].split(",").map(name => name.trim()).filter(Boolean);
+    return new vm.SyntheticModule(names, function () {
+      for (const name of names) this.setExport(name, mock[name] || (() => {}));
+    });
+  });
+  await module.evaluate();
+  let observed = false;
+  module.namespace.subscribeAuthState(user => { observed = user === null; });
+  if (!subscribed || !observed) throw new Error("Auth state subscription failed");
+})().catch(error => { console.error(error); process.exitCode = 1; });
+"""
+        result = subprocess.run(
+            ["node", "--no-warnings", "--experimental-vm-modules", "-e", script],
+            cwd=ROOT, capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_game_modules_share_the_versioned_app_instance(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         entry = re.search(r'<script type="module" src="js/app\.js(\?[^"]+)">', html)

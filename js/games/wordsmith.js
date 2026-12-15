@@ -1,4 +1,4 @@
-import { recordGameResult, getSavedResults, showToast, shareResultText } from "../app.js?v=20261215-3";
+import { recordGameResult, getSavedResults, showToast, shareResultText } from "../app.js?v=20261215-4";
 import { loadWordsmithDictionary } from "../wordsmith-dictionary.js";
 
 const MAX_GUESSES = 6;
