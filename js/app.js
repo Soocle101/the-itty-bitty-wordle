@@ -1,27 +1,27 @@
-import { initWordsmith } from "./games/wordsmith.js?v=20261215-20";
-import { initLinks } from "./games/links.js?v=20261215-20";
-import { initCrossword } from "./games/crosswords.js?v=20261215-20";
-import { initAtlas } from "./games/atlas.js?v=20261215-20";
-import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261215-20";
-import { clearLocalGameData } from "./local-data.js?v=20261215-20";
-import { cleanShareGrid, formatGameScorecards } from "./share-cards.js?v=20261215-20";
+import { initWordsmith } from "./games/wordsmith.js?v=20261215-21";
+import { initLinks } from "./games/links.js?v=20261215-21";
+import { initCrossword } from "./games/crosswords.js?v=20261215-21";
+import { initAtlas } from "./games/atlas.js?v=20261215-21";
+import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261215-21";
+import { clearLocalGameData } from "./local-data.js?v=20261215-21";
+import { cleanShareGrid, formatGameScorecards } from "./share-cards.js?v=20261215-21";
 import {
   playerScope, playerSaveKey, clearPlayerScope, importSaves, resultDates, readEditionSaves,
   validateEditionSaves, restoreEditionSaves
-} from "./player-saves.js?v=20261215-20";
+} from "./player-saves.js?v=20261215-21";
 
 let firebaseServices;
 let firebaseLoadTimer;
 try {
   firebaseServices = await Promise.race([
-    import("./firebase.js?v=20261215-20"),
+    import("./firebase.js?v=20261215-21"),
     new Promise((_, reject) => {
       firebaseLoadTimer = setTimeout(() => reject(new Error("Firebase SDK timed out.")), 8000);
     })
   ]);
 } catch (error) {
   console.error("Firebase SDK unavailable; using local-only mode:", error);
-  firebaseServices = await import("./firebase-fallback.js?v=20261215-20");
+  firebaseServices = await import("./firebase-fallback.js?v=20261215-21");
 } finally {
   clearTimeout(firebaseLoadTimer);
 }
@@ -115,6 +115,7 @@ let latestMaintenance = { enabled: false, message: "We're tuning up puzzles and 
 const mountedTabs = new Set();
 const editionCache = new Map();
 let editionLoadSequence = 0;
+let failedEdition = null;
 
 try {
   latestMaintenance = JSON.parse(localStorage.getItem("dc_local_maintenance") || "null") || latestMaintenance;
@@ -515,15 +516,35 @@ function updateBadges() {
 
 function mountTab(gameKey) {
   if (!identityReady || !puzzleData || mountedTabs.has(gameKey)) return;
-  mountedTabs.add(gameKey);
-
   const el = document.getElementById(`view-${gameKey}`);
-  if (gameKey === "wordsmith") initWordsmith(el, puzzleData.wordsmith, activeDate, playerSaveKey(saveScope, `dc_ws_${activeDate}`));
-  else if (gameKey === "links") initLinks(el, puzzleData.links, activeDate, playerSaveKey(saveScope, `dc_links_${activeDate}`));
-  else if (gameKey === "mini") initCrossword(el, puzzleData.crosswords.mini, "mini", activeDate, playerSaveKey(saveScope, `dc_cw_mini_${activeDate}`));
-  else if (gameKey === "midi") initCrossword(el, puzzleData.crosswords.midi, "midi", activeDate, playerSaveKey(saveScope, `dc_cw_midi_${activeDate}`));
-  else if (gameKey === "daily") initCrossword(el, puzzleData.crosswords.daily, "daily", activeDate, playerSaveKey(saveScope, `dc_cw_daily_${activeDate}`));
-  else if (gameKey === "atlas") initAtlas(el, puzzleData.atlas, activeDate, playerSaveKey(saveScope, `dc_atlas_${activeDate}`));
+  try {
+    if (gameKey === "wordsmith") initWordsmith(el, puzzleData.wordsmith, activeDate, playerSaveKey(saveScope, `dc_ws_${activeDate}`));
+    else if (gameKey === "links") initLinks(el, puzzleData.links, activeDate, playerSaveKey(saveScope, `dc_links_${activeDate}`));
+    else if (gameKey === "mini") initCrossword(el, puzzleData.crosswords.mini, "mini", activeDate, playerSaveKey(saveScope, `dc_cw_mini_${activeDate}`));
+    else if (gameKey === "midi") initCrossword(el, puzzleData.crosswords.midi, "midi", activeDate, playerSaveKey(saveScope, `dc_cw_midi_${activeDate}`));
+    else if (gameKey === "daily") initCrossword(el, puzzleData.crosswords.daily, "daily", activeDate, playerSaveKey(saveScope, `dc_cw_daily_${activeDate}`));
+    else if (gameKey === "atlas") initAtlas(el, puzzleData.atlas, activeDate, playerSaveKey(saveScope, `dc_atlas_${activeDate}`));
+    else return;
+    mountedTabs.add(gameKey);
+  } catch (error) {
+    console.error(`Could not load ${gameKey}:`, error);
+    el._wordsmithAbortCtrl?.abort();
+    el._atlasAbortCtrl?.abort();
+    el._abortCtrl?.abort();
+    clearInterval(el._timer);
+    delete el._flushCrossword;
+    const message = document.createElement("p");
+    message.textContent = "This puzzle could not load. Try again or reload the page.";
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "btn-secondary";
+    retry.textContent = "Try again";
+    retry.addEventListener("click", () => mountTab(gameKey));
+    const card = document.createElement("div");
+    card.className = "game-card game-load-error";
+    card.append(message, retry);
+    el.replaceChildren(card);
+  }
 }
 
 function unmountPlayerGames(flush = true) {
@@ -588,29 +609,37 @@ function isValidEdition(data) {
 }
 
 async function loadEdition(dateOverride = null, forceFresh = false) {
-  const loadSequence = ++editionLoadSequence;
   if (dateOverride && !/^\d{4}-\d{2}-\d{2}$/.test(dateOverride)) {
     showToast("Choose a valid archive date.");
     return;
   }
+  const loadSequence = ++editionLoadSequence;
   const cacheKey = dateOverride || "latest";
   let data = forceFresh ? null : editionCache.get(cacheKey);
 
   if (!data) {
+    document.getElementById("edition-load-message").textContent = "Loading puzzles…";
+    document.getElementById("edition-load-status").classList.remove("hidden");
+    document.getElementById("retry-edition-load").classList.add("hidden");
     const bust = forceFresh ? Date.now() : Math.floor(Date.now() / 60000);
     const path = dateOverride ? `data/archive/${dateOverride}.json?v=${bust}` : `data/daily.json?v=${bust}`;
     try {
       const resp = await fetch(path);
       if (!resp.ok) {
+        if (loadSequence !== editionLoadSequence) return;
+        console.error(`Could not load puzzle edition: HTTP ${resp.status}`);
         if (activeDate) document.getElementById("archive-picker").value = activeDate;
-        showToast("No archived puzzle found for that date.");
+        showEditionLoadError(dateOverride, dateOverride && resp.status === 404
+          ? "This archived edition could not be found."
+          : "Puzzles could not be loaded. Check your connection and try again.");
         return;
       }
       data = await resp.json();
     } catch (error) {
+      if (loadSequence !== editionLoadSequence) return;
       console.error("Could not load puzzle edition:", error);
       if (activeDate) document.getElementById("archive-picker").value = activeDate;
-      showToast("Could not load this edition. Check your connection and try again.");
+      showEditionLoadError(dateOverride, "Could not load puzzles. Check your connection and try again.");
       return;
     }
     if (loadSequence !== editionLoadSequence) return;
@@ -618,9 +647,10 @@ async function loadEdition(dateOverride = null, forceFresh = false) {
 
   if (loadSequence !== editionLoadSequence) return;
   if (!isValidEdition(data) || (dateOverride && data.date !== dateOverride)) {
-    showToast("This edition is incomplete and cannot be loaded.");
+    showEditionLoadError(dateOverride, "This edition is incomplete and cannot be loaded.");
     return;
   }
+  document.getElementById("edition-load-status").classList.add("hidden");
   editionCache.set(cacheKey, data);
   editionCache.set(data.date, data);
   puzzleData = data;
@@ -640,6 +670,15 @@ async function loadEdition(dateOverride = null, forceFresh = false) {
 
   mountTab(activeTab);
 }
+
+function showEditionLoadError(date, message) {
+  failedEdition = date;
+  document.getElementById("edition-load-message").textContent = message;
+  document.getElementById("edition-load-status").classList.remove("hidden");
+  document.getElementById("retry-edition-load").classList.remove("hidden");
+}
+
+document.getElementById("retry-edition-load").addEventListener("click", () => loadEdition(failedEdition, true));
 
 // Tab Navigation
 const gamePicker = document.getElementById("game-picker");
@@ -1534,9 +1573,11 @@ document.getElementById("btn-save-maintenance")?.addEventListener("click", async
       : "Maintenance mode saved on this browser only; Firebase is unavailable.");
   } catch (error) {
     console.error("Could not save maintenance mode:", error);
-    showToast(error?.code === "permission-denied"
+    showToast(error?.code === "owner-required"
       ? "Only the owner account can change maintenance mode."
-      : "Could not save maintenance mode to Firebase.");
+      : error?.code === "permission-denied"
+        ? "Firebase denied the change. Check the owner account and published Firestore rules."
+        : "Could not save maintenance mode to Firebase. Check your connection and try again.");
   }
 });
 

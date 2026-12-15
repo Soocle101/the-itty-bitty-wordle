@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>the itty bitty</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261215-20" />
+  <link rel="stylesheet" href="css/styles.css?v=20261215-21" />
 </head>
 <body class="puzzle-app">
   <script>
@@ -117,6 +117,10 @@
   <main id="game-stage" class="stage">
     <div id="save-alert" class="hint-banner hidden" role="alert"></div>
     <div id="identity-alert" class="hint-banner hidden" role="status"></div>
+    <div id="edition-load-status" class="hint-banner" role="status" aria-live="polite">
+      <span id="edition-load-message">Loading puzzles…</span>
+      <button id="retry-edition-load" type="button" class="btn-secondary hidden">Try again</button>
+    </div>
     <section id="view-wordsmith" class="game-view active"></section>
     <section id="view-links" class="game-view"></section>
     <section id="view-mini" class="game-view"></section>
@@ -357,6 +361,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="js/app.js?v=20261215-20"></script>
+  <script type="module" src="js/app.js?v=20261215-21"></script>
 </body>
 </html>

@@ -458,7 +458,6 @@ export async function clearLeaderboardEntries(dateStr) {
 
 export async function getMaintenanceStatus() {
   try {
-    await ensureAnonAuth();
     const snap = await getDoc(MAINTENANCE_DOC());
     if (snap.exists()) return snap.data();
   } catch (err) {
@@ -472,34 +471,26 @@ export async function getMaintenanceStatus() {
 }
 
 export function subscribeMaintenanceStatus(callback) {
-  let unsub = () => {};
-  ensureAnonAuth().then(() => {
-    if (!auth.currentUser) {
-      getMaintenanceStatus().then(callback);
-      return;
+  return onSnapshot(
+    MAINTENANCE_DOC(),
+    (snap) => {
+      const data = snap.exists() ? snap.data() : { enabled: false, message: "" };
+      try {
+        localStorage.setItem(LOCAL_MAINT_KEY, JSON.stringify(data));
+      } catch (_) {}
+      if (typeof callback === "function") callback(data);
+    },
+    (err) => {
+      console.warn("Maintenance listener fallback:", err);
     }
-    unsub = onSnapshot(
-      MAINTENANCE_DOC(),
-      (snap) => {
-        const data = snap.exists() ? snap.data() : { enabled: false, message: "" };
-        try {
-          localStorage.setItem(LOCAL_MAINT_KEY, JSON.stringify(data));
-        } catch (_) {}
-        if (typeof callback === "function") callback(data);
-      },
-      (err) => {
-        console.warn("Maintenance listener fallback:", err);
-      }
-    );
-  });
-  return () => unsub();
+  );
 }
 
 export async function setMaintenanceMode(enabled, message = "We're tuning up puzzles and systems. Back shortly!") {
-  await ensureAnonAuth();
+  await waitForInitialAuth();
   if (!isMaintenanceOwner()) {
     throw Object.assign(new Error("Only the owner account can change maintenance mode."), {
-      code: "permission-denied"
+      code: "owner-required"
     });
   }
   const payload = {

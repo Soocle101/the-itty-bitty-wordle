@@ -558,6 +558,9 @@ body.dark .tab.active {
   font-weight: 650;
   text-align: center;
 }
+.game-load-error { display: grid; gap: 14px; justify-items: start; }
+#edition-load-status { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+#edition-load-status.hidden { display: none; }
 .hint-banner {
   margin: 0 0 14px;
   padding: 11px 14px;
