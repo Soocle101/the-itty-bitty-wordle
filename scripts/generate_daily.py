@@ -20,13 +20,13 @@ TODAY = NOW_PST.strftime("%Y-%m-%d")
 WEEKDAY = NOW_PST.weekday()  # 0=Mon .. 6=Sun
 
 DIFFICULTY_SCHEDULE = {
-    0: {"level": 1, "label": "Monday Breeze", "multiplier": 1.0},
-    1: {"level": 2, "label": "Tuesday Warmup", "multiplier": 1.1},
-    2: {"level": 2, "label": "Wednesday Standard", "multiplier": 1.15},
-    3: {"level": 3, "label": "Thursday Tricky", "multiplier": 1.25},
-    4: {"level": 4, "label": "Friday Tough", "multiplier": 1.35},
-    5: {"level": 5, "label": "Saturday Brutal", "multiplier": 1.5},
-    6: {"level": 4, "label": "Sunday Jumbo", "multiplier": 1.5},
+    0: {"level": 3, "label": "Monday Workup", "multiplier": 1.2},
+    1: {"level": 3, "label": "Tuesday Workup", "multiplier": 1.25},
+    2: {"level": 4, "label": "Wednesday Push", "multiplier": 1.35},
+    3: {"level": 5, "label": "Thursday Peak", "multiplier": 1.5},
+    4: {"level": 5, "label": "Friday Gauntlet", "multiplier": 1.5},
+    5: {"level": 1, "label": "Saturday Reset", "multiplier": 1.0},
+    6: {"level": 2, "label": "Sunday Warmup", "multiplier": 1.1},
 }
 TODAY_DIFF = DIFFICULTY_SCHEDULE[WEEKDAY]
 
@@ -540,7 +540,7 @@ def generate_links_with_gemini(diff_obj):
         2: "Include 1 or 2 clever double-meaning red herrings.",
         3: "Include strong cross-category red herrings and compound-word patterns.",
         4: "Make it challenging: heavy wordplay, homophones, and multiple words fitting 2 categories.",
-        5: "Saturday brutal difficulty: sneaky lateral thinking, hidden words, and deceptive overlaps."
+        5: "Thursday/Friday brutal peak difficulty: sneaky lateral thinking, hidden words, and deceptive overlaps."
     }[diff_obj["level"]]
 
     prompt = (
@@ -736,7 +736,14 @@ def main():
     if not links_cats:
         links_cats = []
         used_words = set()
-        level_spread = [1, 1, 2, 3] if lvl <= 1 else ([2, 3, 4, 4] if lvl >= 4 else [1, 2, 3, 4])
+        if lvl >= 5:
+            level_spread = [3, 4, 4, 4]
+        elif lvl == 4:
+            level_spread = [2, 3, 4, 4]
+        elif lvl == 3:
+            level_spread = [1, 2, 3, 4]
+        else:
+            level_spread = [1, 1, 2, 3]
         for cat_lvl in level_spread:
             lvl_pool = [c for c in LINKS_POOL if c["level"] == cat_lvl and not (set(c["words"]) & used_words)]
             if not lvl_pool:
