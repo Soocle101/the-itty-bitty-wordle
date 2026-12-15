@@ -1,4 +1,4 @@
-import { showToast, recordGameResult } from "../app.js";
+import { showToast, recordGameResult, shareResultText } from "../app.js";
 
 const DICT_CACHE_KEY = "dc_valid_words_v1";
 const DICT_URL = "https://gist.githubusercontent.com/dracos/dd0668f281e685bad51479e5acaadb93/raw/valid-wordle-words.txt";
@@ -60,6 +60,10 @@ export function initWordsmith(container, data, dateStr) {
 
   const storageKey = `dc_ws_${dateStr}`;
   let state = JSON.parse(localStorage.getItem(storageKey) || '{"guesses":[],"done":false}');
+  if (!Array.isArray(state.guesses)) state.guesses = [];
+  state.guesses = state.guesses.slice(0, 6).map(g => String(g).toUpperCase().slice(0, 5));
+  if (state.guesses.includes(answer) || state.guesses.length >= 6) state.done = true;
+
   let current = "";
   let checking = false;
   let lastRevealedRow = -1;
@@ -68,11 +72,15 @@ export function initWordsmith(container, data, dateStr) {
     <div class="ws-wrap">
       <div class="ws-board" id="ws-board"></div>
       <div class="ws-kb" id="ws-kb"></div>
+      <div class="share-bar ${state.done ? "" : "hidden"}" id="ws-share-bar">
+        <button id="ws-share-btn" class="btn-share">📤 Share Wordsmith</button>
+      </div>
     </div>
   `;
 
   const board = container.querySelector("#ws-board");
   const kb = container.querySelector("#ws-kb");
+  const shareBar = container.querySelector("#ws-share-bar");
 
   function save() { localStorage.setItem(storageKey, JSON.stringify(state)); }
 
@@ -89,6 +97,21 @@ export function initWordsmith(container, data, dateStr) {
     return res;
   }
 
+  function buildShareText() {
+    const cb = document.body.classList.contains("colorblind");
+    const solved = state.guesses.includes(answer);
+    const score = solved ? `${state.guesses.length}/6` : "X/6";
+    const rows = state.guesses.map(g =>
+      scoreGuess(g).map(c =>
+        c === "correct" ? (cb ? "🟧" : "🟩") :
+        c === "present" ? (cb ? "🟦" : "🟨") : "⬛"
+      ).join("")
+    ).join("\n");
+    return `The Daily Chronicle — Wordsmith (${dateStr}) ${score}\n${rows}`;
+  }
+
+  container.querySelector("#ws-share-btn").onclick = () => shareResultText(buildShareText());
+
   function shakeCurrentRow() {
     const rowEl = board.children[state.guesses.length];
     if (!rowEl) return;
@@ -103,7 +126,7 @@ export function initWordsmith(container, data, dateStr) {
     for (let r = 0; r < 6; r++) {
       const rowEl = document.createElement("div");
       rowEl.className = "ws-row";
-      const isCurrentRow = r === state.guesses.length;
+      const isCurrentRow = r === state.guesses.length && !state.done;
       const word = state.guesses[r] || (isCurrentRow ? current : "");
       const colors = state.guesses[r] ? scoreGuess(state.guesses[r]) : [];
       for (let c = 0; c < 5; c++) {
@@ -137,6 +160,8 @@ export function initWordsmith(container, data, dateStr) {
       if (idx === 2) rEl.appendChild(makeKey("⌫", "wide"));
       kb.appendChild(rEl);
     });
+
+    if (state.done) shareBar.classList.remove("hidden");
   }
 
   function makeKey(label, extraClass = "") {
@@ -148,7 +173,7 @@ export function initWordsmith(container, data, dateStr) {
   }
 
   async function handleInput(key) {
-    if (state.done || checking) return;
+    if (state.done || checking || state.guesses.length >= 6) return;
     if (key === "⌫" || key === "BACKSPACE") {
       current = current.slice(0, -1);
       render();
