@@ -10,14 +10,12 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <!-- iOS 28 Liquid Mesh Wallpaper -->
   <div class="ios-wallpaper" aria-hidden="true">
     <div class="mesh-blob blob-1"></div>
     <div class="mesh-blob blob-2"></div>
     <div class="mesh-blob blob-3"></div>
   </div>
 
-  <!-- Floating Dynamic Island HUD -->
   <header class="ios-hud">
     <div class="dynamic-island">
       <div class="island-left">
@@ -42,11 +40,13 @@
         <button id="btn-profile" class="glass-chip" title="Player Profile">
           <span>👤</span><span id="profile-label" class="chip-text">Set Name</span>
         </button>
+        <button id="btn-colorblind" class="glass-chip" title="Toggle Colorblind Mode" aria-pressed="false">
+          <span>👁️</span><span class="chip-text" id="cb-label">Colorblind</span>
+        </button>
         <button id="btn-theme" class="glass-chip icon-only" title="Toggle Dark/Light Mode" aria-label="Toggle theme">🌓</button>
       </div>
     </div>
 
-    <!-- Floating Glass Segmented Dock -->
     <nav class="ios-dock-wrap" aria-label="Puzzle selection">
       <div class="ios-dock" id="game-tabs">
         <button class="tab active" data-game="wordsmith">Wordsmith <span class="badge" id="badge-wordsmith"></span></button>
@@ -70,7 +70,7 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <!-- iOS Control Sheet: Profile -->
+  <!-- Profile Modal -->
   <dialog id="modal-profile" class="modal">
     <form method="dialog" class="modal-card">
       <div class="sheet-grabber" aria-hidden="true"></div>
@@ -86,7 +86,7 @@
     </form>
   </dialog>
 
-  <!-- iOS Control Sheet: Leaderboard -->
+  <!-- Leaderboard Modal -->
   <dialog id="modal-leaderboard" class="modal">
     <div class="modal-card wide">
       <div class="sheet-grabber" aria-hidden="true"></div>
