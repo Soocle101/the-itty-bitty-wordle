@@ -1,0 +1,482 @@
+[
+  {
+    "level": 1,
+    "title": "THINGS WITH RINGS",
+    "words": ["SATURN", "ONION", "TREE", "CIRCUS"],
+    "hint": "Look for literal rings in nature, space, food, and entertainment."
+  },
+  {
+    "level": 1,
+    "title": "KEYBOARD KEYS",
+    "words": ["SHIFT", "ENTER", "ESCAPE", "TAB"],
+    "hint": "Keys you press on a computer keyboard."
+  },
+  {
+    "level": 1,
+    "title": "COFFEE DRINKS",
+    "words": ["LATTE", "MOCHA", "ESPRESSO", "AMERICANO"],
+    "hint": "Espresso-based cafe drinks."
+  },
+  {
+    "level": 1,
+    "title": "CHESS PIECES",
+    "words": ["ROOK", "BISHOP", "KNIGHT", "PAWN"],
+    "hint": "Pieces that move across a checkered board."
+  },
+  {
+    "level": 1,
+    "title": "TYPES OF PASTA",
+    "words": ["PENNE", "FUSILLI", "RIGATONI", "ORZO"],
+    "hint": "Italian noodle shapes."
+  },
+  {
+    "level": 1,
+    "title": "CARD GAMES",
+    "words": ["POKER", "BRIDGE", "HEARTS", "SPADES"],
+    "hint": "Games played with a standard 52-card deck."
+  },
+  {
+    "level": 1,
+    "title": "PLANETS",
+    "words": ["MARS", "VENUS", "MERCURY", "NEPTUNE"],
+    "hint": "Worlds orbiting our sun."
+  },
+  {
+    "level": 1,
+    "title": "SHADES OF BLUE",
+    "words": ["NAVY", "COBALT", "TEAL", "INDIGO"],
+    "hint": "Color terms leaning blue."
+  },
+  {
+    "level": 1,
+    "title": "CITRUS FRUITS",
+    "words": ["LEMON", "LIME", "ORANGE", "GRAPEFRUIT"],
+    "hint": "Tart or sweet citrus produce."
+  },
+  {
+    "level": 1,
+    "title": "WEATHER PHENOMENA",
+    "words": ["RAIN", "SNOW", "HAIL", "SLEET"],
+    "hint": "Forms of precipitation."
+  },
+  {
+    "level": 1,
+    "title": "OLYMPIC MEDALS",
+    "words": ["GOLD", "SILVER", "BRONZE", "PLATINUM"],
+    "hint": "Precious metals tied to podium finishes and tiers."
+  },
+  {
+    "level": 1,
+    "title": "BREAKFAST FOODS",
+    "words": ["WAFFLE", "PANCAKE", "BAGEL", "OMELET"],
+    "hint": "Morning meal staples."
+  },
+  {
+    "level": 1,
+    "title": "GEOMETRIC SHAPES",
+    "words": ["CIRCLE", "SQUARE", "TRIANGLE", "HEXAGON"],
+    "hint": "2D shapes defined by curves or straight sides."
+  },
+  {
+    "level": 1,
+    "title": "SEASONS",
+    "words": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+    "hint": "The four parts of the calendar year."
+  },
+  {
+    "level": 1,
+    "title": "METALS",
+    "words": ["IRON", "COPPER", "ZINC", "TIN"],
+    "hint": "Metallic chemical elements."
+  },
+  {
+    "level": 1,
+    "title": "TYPES OF CLOUDS",
+    "words": ["CIRRUS", "CUMULUS", "STRATUS", "NIMBUS"],
+    "hint": "Cloud classifications in the sky."
+  },
+  {
+    "level": 1,
+    "title": "MUSICAL INSTRUMENTS",
+    "words": ["GUITAR", "VIOLIN", "FLUTE", "DRUMS"],
+    "hint": "Instruments you strum, bow, blow, or strike."
+  },
+  {
+    "level": 1,
+    "title": "BERRIES",
+    "words": ["STRAWBERRY", "BLUEBERRY", "RASPBERRY", "BLACKBERRY"],
+    "hint": "Small sweet or tart fruits."
+  },
+  {
+    "level": 1,
+    "title": "GEMS",
+    "words": ["RUBY", "EMERALD", "SAPPHIRE", "TOPAZ"],
+    "hint": "Cut and polished precious or semi-precious stones."
+  },
+  {
+    "level": 1,
+    "title": "WIND DIRECTIONS",
+    "words": ["NORTH", "SOUTH", "EAST", "WEST"],
+    "hint": "Cardinal points on a compass."
+  },
+  {
+    "level": 2,
+    "title": "THINGS YOU CAN PITCH",
+    "words": ["TENT", "IDEA", "BASEBALL", "VOICE"],
+    "hint": "Set up a camp, propose a plan, throw a ball, or sing high/low."
+  },
+  {
+    "level": 2,
+    "title": "THINGS THAT ARE SHARP",
+    "words": ["CHEDDAR", "KNIFE", "WIT", "TACK"],
+    "hint": "Aged cheese, a blade, quick humor, or a pin."
+  },
+  {
+    "level": 2,
+    "title": "PARTS OF A BOOK",
+    "words": ["SPINE", "INDEX", "CHAPTER", "JACKET"],
+    "hint": "Structural or reference parts of a printed book."
+  },
+  {
+    "level": 2,
+    "title": "CAR PARTS",
+    "words": ["HOOD", "TRUNK", "CLUTCH", "PISTON"],
+    "hint": "Components found under, behind, or inside an automobile."
+  },
+  {
+    "level": 2,
+    "title": "THINGS THAT CRASH",
+    "words": ["WAVE", "BROWSER", "PARTY", "MARKET"],
+    "hint": "Shore breakers, frozen apps, uninvited guests, or stocks."
+  },
+  {
+    "level": 2,
+    "title": "UNITS OF TIME",
+    "words": ["SECOND", "MINUTE", "ERA", "EPOCH"],
+    "hint": "Measures from seconds up to vast historical stretches."
+  },
+  {
+    "level": 2,
+    "title": "THINGS WITH TEETH",
+    "words": ["COMB", "SAW", "ZIPPER", "GEAR"],
+    "hint": "Rows of points or cogs that comb, cut, zip, or mesh."
+  },
+  {
+    "level": 2,
+    "title": "POKER ACTIONS",
+    "words": ["FOLD", "CALL", "RAISE", "CHECK"],
+    "hint": "Moves a player makes on their turn at the table."
+  },
+  {
+    "level": 2,
+    "title": "THINGS YOU CAN ROLL",
+    "words": ["DICE", "DOUGH", "EYES", "TIRES"],
+    "hint": "Objects that spin, flatten, or shift side-to-side."
+  },
+  {
+    "level": 2,
+    "title": "THINGS THAT STREAM",
+    "words": ["RIVER", "MUSIC", "VIDEO", "SWEAT"],
+    "hint": "Flowing water, media feeds, or beads running down skin."
+  },
+  {
+    "level": 2,
+    "title": "THINGS WITH HANDS",
+    "words": ["CLOCK", "WATCH", "DEALER", "WORKER"],
+    "hint": "Timepieces or people holding a card/work hand."
+  },
+  {
+    "level": 2,
+    "title": "THINGS YOU CAN DRIVE",
+    "words": ["BARGAIN", "NAIL", "GOLF", "WEDGE"],
+    "hint": "Negotiate hard, hammer in, or hit off the tee."
+  },
+  {
+    "level": 2,
+    "title": "THINGS WITH KEYS",
+    "words": ["PIANO", "MAP", "LOCK", "FLORIDA"],
+    "hint": "Music keys, map legends, tumblers, or southern islands."
+  },
+  {
+    "level": 2,
+    "title": "THINGS YOU CAN BRANCH",
+    "words": ["GIT", "RIVER", "TREE", "SKILLS"],
+    "hint": "Code repos, waterways, limbs, or career paths."
+  },
+  {
+    "level": 2,
+    "title": "THINGS THAT FILTER",
+    "words": ["COFFEE", "WATER", "SPAM", "LIGHT"],
+    "hint": "Brewing cones, purifiers, inbox guards, or lenses/films."
+  },
+  {
+    "level": 2,
+    "title": "THINGS WITH CORES",
+    "words": ["APPLE", "EARTH", "CPU", "REACTOR"],
+    "hint": "Centers of fruit, planets, processors, or power plants."
+  },
+  {
+    "level": 2,
+    "title": "THINGS YOU CAN CAST",
+    "words": ["SPELL", "VOTE", "SHADOW", "LINE"],
+    "hint": "Magic, ballots, silhouettes, or a fishing rod."
+  },
+  {
+    "level": 2,
+    "title": "THINGS THAT SCALE",
+    "words": ["MAP", "LADDER", "DRAGON", "BUSINESS"],
+    "hint": "Ratio legends, climbing rungs, reptile skin, or growth."
+  },
+  {
+    "level": 2,
+    "title": "THINGS YOU CAN BANK",
+    "words": ["SHOT", "PLANE", "SAVINGS", "RIVER"],
+    "hint": "Pool/hoop angles, wing tilts, deposits, or embankments."
+  },
+  {
+    "level": 2,
+    "title": "THINGS WITH TRACKS",
+    "words": ["TRAIN", "ALBUM", "RUNNING", "SNOW"],
+    "hint": "Rails, song cuts, running lanes, or footprints."
+  },
+  {
+    "level": 3,
+    "title": "WORDS BEFORE 'BOARD'",
+    "words": ["SKATE", "CHALK", "DASH", "SPRING"],
+    "hint": "Put 'BOARD' right after each word."
+  },
+  {
+    "level": 3,
+    "title": "WORDS AFTER 'COLD'",
+    "words": ["TURKEY", "SHOULDER", "CASE", "FRONT"],
+    "hint": "Put 'COLD' right before each word."
+  },
+  {
+    "level": 3,
+    "title": "WORDS BEFORE 'LIGHT'",
+    "words": ["FLASH", "SPOT", "MOON", "TRAFFIC"],
+    "hint": "Put 'LIGHT' right after each word."
+  },
+  {
+    "level": 3,
+    "title": "WORDS BEFORE 'STONE'",
+    "words": ["MILE", "KEY", "LIME", "COBBLER"],
+    "hint": "Put 'STONE' right after each word."
+  },
+  {
+    "level": 3,
+    "title": "WORDS AFTER 'DEAD'",
+    "words": ["END", "LINE", "LOCK", "PAN"],
+    "hint": "Put 'DEAD' right before each word."
+  },
+  {
+    "level": 3,
+    "title": "WORDS BEFORE 'HOUSE'",
+    "words": ["GREEN", "POWER", "WARE", "ROUGH"],
+    "hint": "Put 'HOUSE' right after each word."
+  },
+  {
+    "level": 3,
+    "title": "WORDS BEFORE 'SHOT'",
+    "words": ["MUG", "SLING", "LONG", "SNAP"],
+    "hint": "Put 'SHOT' right after each word."
+  },
+  {
+    "level": 3,
+    "title": "WORDS AFTER 'BLACK'",
+    "words": ["JACK", "SMITH", "BIRD", "OUT"],
+    "hint": "Put 'BLACK' right before each word."
+  },
+  {
+    "level": 3,
+    "title": "WORDS BEFORE 'PACK'",
+    "words": ["BACK", "SIX", "JET", "FANNY"],
+    "hint": "Put 'PACK' right after each word."
+  },
+  {
+    "level": 3,
+    "title": "WORDS AFTER 'STAR'",
+    "words": ["LIGHT", "FISH", "DUST", "WARS"],
+    "hint": "Put 'STAR' right before each word."
+  },
+  {
+    "level": 3,
+    "title": "WORDS BEFORE 'WALK'",
+    "words": ["SIDE", "CAT", "MOON", "JAY"],
+    "hint": "Put 'WALK' right after each word."
+  },
+  {
+    "level": 3,
+    "title": "WORDS AFTER 'FIRE'",
+    "words": ["WALL", "DRILL", "FLY", "WORKS"],
+    "hint": "Put 'FIRE' right before each word."
+  },
+  {
+    "level": 3,
+    "title": "WORDS BEFORE 'ROOM'",
+    "words": ["BED", "BATH", "SHOW", "COURT"],
+    "hint": "Put 'ROOM' right after each word."
+  },
+  {
+    "level": 3,
+    "title": "WORDS AFTER 'SUN'",
+    "words": ["RISE", "SET", "DIAL", "FLOWER"],
+    "hint": "Put 'SUN' right before each word."
+  },
+  {
+    "level": 3,
+    "title": "WORDS BEFORE 'WORK'",
+    "words": ["FIRE", "CLOCK", "NET", "PATCH"],
+    "hint": "Put 'WORK' right after each word."
+  },
+  {
+    "level": 3,
+    "title": "WORDS AFTER 'BLUE'",
+    "words": ["BERRY", "PRINT", "JAY", "MOON"],
+    "hint": "Put 'BLUE' right before each word."
+  },
+  {
+    "level": 3,
+    "title": "WORDS BEFORE 'LINE'",
+    "words": ["DEAD", "PUNCH", "BASE", "STORY"],
+    "hint": "Put 'LINE' right after each word."
+  },
+  {
+    "level": 3,
+    "title": "WORDS AFTER 'HIGH'",
+    "words": ["WAY", "TIDE", "FIVE", "LAND"],
+    "hint": "Put 'HIGH' right before each word."
+  },
+  {
+    "level": 3,
+    "title": "WORDS BEFORE 'MARK'",
+    "words": ["BENCH", "LAND", "WATER", "POST"],
+    "hint": "Put 'MARK' right after each word."
+  },
+  {
+    "level": 3,
+    "title": "WORDS AFTER 'ICE'",
+    "words": ["CREAM", "BERG", "AGE", "CUBE"],
+    "hint": "Put 'ICE' right before each word."
+  },
+  {
+    "level": 4,
+    "title": "HOMOPHONES OF NUMBERS",
+    "words": ["WON", "ATE", "FOR", "TOO"],
+    "hint": "Sounds like a number (One, Eight, Four, Two)."
+  },
+  {
+    "level": 4,
+    "title": "HIDDEN GEMS",
+    "words": ["OPALINE", "RUBYCON", "JADED", "PEARLY"],
+    "hint": "Gemstone names tucked inside longer words."
+  },
+  {
+    "level": 4,
+    "title": "PALINDROMES",
+    "words": ["RADAR", "LEVEL", "KAYAK", "CIVIC"],
+    "hint": "Spelled the same forward and backward."
+  },
+  {
+    "level": 4,
+    "title": "STARTS WITH A BODY PART",
+    "words": ["HANDSOME", "LEGEND", "ARMPIT", "HEADWAY"],
+    "hint": "Look at the opening letters of each word."
+  },
+  {
+    "level": 4,
+    "title": "SILENT 'K' WORDS",
+    "words": ["KNEE", "KNACK", "KNEAD", "KNOB"],
+    "hint": "Each begins with a silent K."
+  },
+  {
+    "level": 4,
+    "title": "ANAGRAMS OF 'STOP'",
+    "words": ["POTS", "TOPS", "SPOT", "OPTS"],
+    "hint": "Rearrange the letters of STOP."
+  },
+  {
+    "level": 4,
+    "title": "GREEK LETTERS",
+    "words": ["ALPHA", "DELTA", "OMEGA", "SIGMA"],
+    "hint": "Letters from the Greek alphabet."
+  },
+  {
+    "level": 4,
+    "title": "ANAGRAMS OF 'STAR'",
+    "words": ["RATS", "ARTS", "TARS", "TSAR"],
+    "hint": "Rearrange the letters of STAR."
+  },
+  {
+    "level": 4,
+    "title": "HIDDEN COLORS",
+    "words": ["REDWOOD", "INDIGO", "CRIMSON", "PINKNEY"],
+    "hint": "Color names embedded inside each word."
+  },
+  {
+    "level": 4,
+    "title": "STARTS WITH A CURRENCY",
+    "words": ["EUROPA", "YENNING", "FRANCINE", "POUNDED"],
+    "hint": "Opening letters spell a currency name."
+  },
+  {
+    "level": 4,
+    "title": "ENDING IN 'GRAM'",
+    "words": ["ANAGRAM", "DIAGRAM", "PROGRAM", "TELEGRAM"],
+    "hint": "All four end with -GRAM."
+  },
+  {
+    "level": 4,
+    "title": "NATO PHONETIC WORDS",
+    "words": ["BRAVO", "CHARLIE", "DELTA", "ECHO"],
+    "hint": "Radio alphabet code words."
+  },
+  {
+    "level": 4,
+    "title": "ANAGRAMS OF 'BARK'",
+    "words": ["CRAB", "DRAB", "GRAB", "SLAB"],
+    "hint": "Rearrange the letters of BARK."
+  },
+  {
+    "level": 4,
+    "title": "HIDDEN ANIMALS",
+    "words": ["CATFISH", "FOXGLOVE", "BEARCAT", "DOGWATCH"],
+    "hint": "Animal names hiding inside each word."
+  },
+  {
+    "level": 4,
+    "title": "STARTS WITH A MONTH",
+    "words": ["MARCHING", "MAYBE", "JUNEAU", "AUGUSTINE"],
+    "hint": "Look at the beginning of each word."
+  },
+  {
+    "level": 4,
+    "title": "HIDDEN MONTHS",
+    "words": ["MAYHEM", "MARCHED", "JUNIPER", "JULIAN"],
+    "hint": "Month names tucked inside each word."
+  },
+  {
+    "level": 4,
+    "title": "HOMOPHONES OF LETTERS",
+    "words": ["ARE", "BEE", "SEA", "WHY"],
+    "hint": "Sounds like a single letter (R, B, C, Y)."
+  },
+  {
+    "level": 4,
+    "title": "DOUBLE DOUBLE-LETTERS",
+    "words": ["BOOKKEEPER", "BALLOONED", "COFFEEHOUSE", "ASSASSIN"],
+    "hint": "Words featuring two pairs of doubled letters."
+  },
+  {
+    "level": 4,
+    "title": "ANAGRAMS OF 'TONE'",
+    "words": ["NOTE", "EONT", "NEOT", "TENO"],
+    "hint": "Letter rearrangements using T, O, N, E."
+  },
+  {
+    "level": 4,
+    "title": "ANAGRAMS OF 'WOLF'",
+    "words": ["FLOW", "FOWL", "LOFW", "WLFO"],
+    "hint": "Letter rearrangements using W, O, L, F."
+  }
+]
