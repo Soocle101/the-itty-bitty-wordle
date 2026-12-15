@@ -4,6 +4,16 @@ import { initLinks } from "./games/links.js";
 import { initCrossword } from "./games/crosswords.js";
 import { initAtlas } from "./games/atlas.js";
 
+const GAME_KEYS = ["wordsmith", "links", "mini", "midi", "daily", "atlas"];
+const GAME_NAMES = {
+  wordsmith: "Wordsmith",
+  links: "Links",
+  mini: "The Mini",
+  midi: "The Midi",
+  daily: "Daily Crossword",
+  atlas: "Atlas"
+};
+
 let puzzleData = null;
 let activeDate = null;
 let activeTab = "wordsmith";
@@ -69,6 +79,175 @@ export function getSavedResults(dateStr) {
   return clean;
 }
 
+function getAllRecordedDates() {
+  const dates = new Set();
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (key && key.startsWith("dc_results_")) {
+      dates.add(key.slice("dc_results_".length));
+    }
+  }
+  return [...dates].sort();
+}
+
+function prevCalendarDay(dateStr) {
+  const [y, m, d] = dateStr.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  dt.setUTCDate(dt.getUTCDate() - 1);
+  return dt.toISOString().slice(0, 10);
+}
+
+function computeStatsSummary() {
+  const dates = getAllRecordedDates();
+  const perGame = {};
+  GAME_KEYS.forEach(k => {
+    perGame[k] = { played: 0, won: 0, streak: 0, bestStreak: 0, bestMetric: null };
+  });
+
+  let anySolvedDays = new Set();
+
+  dates.forEach(dStr => {
+    const res = getSavedResults(dStr);
+    GAME_KEYS.forEach(k => {
+      const r = res[k];
+      if (!r) return;
+      const g = perGame[k];
+      g.played++;
+      if (r.solved) {
+        g.won++;
+        g.streak++;
+        if (g.streak > g.bestStreak) g.bestStreak = g.streak;
+        anySolvedDays.add(dStr);
+
+        if (k === "wordsmith") {
+          if (g.bestMetric === null || r.guesses < g.bestMetric) g.bestMetric = r.guesses;
+        } else if (k === "links") {
+          if (g.bestMetric === null || r.mistakes < g.bestMetric) g.bestMetric = r.mistakes;
+        } else if (k === "mini" || k === "midi" || k === "daily") {
+          if (g.bestMetric === null || r.seconds < g.bestMetric) g.bestMetric = r.seconds;
+        } else if (k === "atlas") {
+          if (g.bestMetric === null || r.guesses < g.bestMetric) g.bestMetric = r.guesses;
+        }
+      } else {
+        g.streak = 0;
+      }
+    });
+  });
+
+  // Compute overall active daily streak (days with at least one solve)
+  let currentDailyStreak = 0;
+  let bestDailyStreak = 0;
+  let running = 0;
+  let prevDay = null;
+
+  for (const dStr of [...anySolvedDays].sort()) {
+    if (prevDay && prevCalendarDay(dStr) === prevDay) running++;
+    else running = 1;
+    if (running > bestDailyStreak) bestDailyStreak = running;
+    prevDay = dStr;
+  }
+
+  if (anySolvedDays.size > 0) {
+    const sorted = [...anySolvedDays].sort();
+    let cursor = sorted[sorted.length - 1];
+    while (anySolvedDays.has(cursor)) {
+      currentDailyStreak++;
+      cursor = prevCalendarDay(cursor);
+    }
+  }
+
+  let totalPlayed = 0;
+  let totalWon = 0;
+  GAME_KEYS.forEach(k => {
+    totalPlayed += perGame[k].played;
+    totalWon += perGame[k].won;
+  });
+
+  const winRate = totalPlayed ? Math.round((totalWon / totalPlayed) * 100) : 0;
+  return { totalPlayed, totalWon, winRate, currentDailyStreak, bestDailyStreak, perGame };
+}
+
+function formatBestMetric(gameKey, val) {
+  if (val === null || val === undefined) return "—";
+  if (gameKey === "wordsmith") return `${val}/6`;
+  if (gameKey === "links") return `${val} err`;
+  if (gameKey === "mini" || gameKey === "midi" || gameKey === "daily") return `${val}s`;
+  if (gameKey === "atlas") return `${val} ${val === 1 ? "guess" : "guesses"}`;
+  return "—";
+}
+
+function renderStatsModal() {
+  const summary = computeStatsSummary();
+  const kpisEl = document.getElementById("stats-kpis");
+  const bodyEl = document.getElementById("stats-body");
+
+  kpisEl.innerHTML = `
+    <div class="stat-tile"><div class="stat-value">${summary.currentDailyStreak}</div><div class="stat-label">Day Streak</div></div>
+    <div class="stat-tile"><div class="stat-value">${summary.bestDailyStreak}</div><div class="stat-label">Best Streak</div></div>
+    <div class="stat-tile"><div class="stat-value">${summary.winRate}%</div><div class="stat-label">Win Rate</div></div>
+    <div class="stat-tile"><div class="stat-value">${summary.totalWon}/${summary.totalPlayed}</div><div class="stat-label">Solved</div></div>
+  `;
+
+  bodyEl.innerHTML = "";
+  const frag = document.createDocumentFragment();
+  GAME_KEYS.forEach(k => {
+    const g = summary.perGame[k];
+    const pct = g.played ? Math.round((g.won / g.played) * 100) : 0;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><strong>${GAME_NAMES[k]}</strong></td>
+      <td>${g.played}</td>
+      <td>${g.played ? `${pct}%` : "—"}</td>
+      <td>${g.streak}</td>
+      <td>${g.bestStreak}</td>
+      <td>${formatBestMetric(k, g.bestMetric)}</td>
+    `;
+    frag.appendChild(tr);
+  });
+  bodyEl.appendChild(frag);
+}
+
+function computeTotalPoints(gameResults, multiplier = 1.0) {
+  let baseScore = 0;
+  if (gameResults.wordsmith?.solved) baseScore += Math.max(50, 160 - gameResults.wordsmith.guesses * 15);
+  if (gameResults.links?.solved) baseScore += Math.max(60, 150 - gameResults.links.mistakes * 20);
+  if (gameResults.mini?.solved) baseScore += Math.max(50, 150 - Math.floor(gameResults.mini.seconds / 3));
+  if (gameResults.midi?.solved) baseScore += Math.max(75, 200 - Math.floor(gameResults.midi.seconds / 6));
+  if (gameResults.daily?.solved) baseScore += Math.max(100, 300 - Math.floor(gameResults.daily.seconds / 10));
+  if (gameResults.atlas?.solved) baseScore += Math.max(50, 160 - gameResults.atlas.guesses * 12);
+  return Math.round(baseScore * multiplier);
+}
+
+function buildAllDailyShareText(dateStr, diffObj, res) {
+  const mult = diffObj?.multiplier || 1.0;
+  const total = computeTotalPoints(res, mult);
+  const diffLabel = diffObj?.label ? ` · ${diffObj.label} (${mult}×)` : "";
+
+  const wsLine = res.wordsmith
+    ? (res.wordsmith.solved ? `✅ ${res.wordsmith.guesses}/6` : "❌ X/6")
+    : "⬜ —";
+  const lkLine = res.links
+    ? (res.links.solved ? `✅ ${4 - res.links.mistakes}/4 lives` : "❌ X/4")
+    : "⬜ —";
+  const miniLine = res.mini?.solved ? `✅ ${res.mini.seconds}s` : "⬜ —";
+  const midiLine = res.midi?.solved ? `✅ ${res.midi.seconds}s` : "⬜ —";
+  const dailyLine = res.daily?.solved ? `✅ ${res.daily.seconds}s` : "⬜ —";
+  const atlasLine = res.atlas?.solved
+    ? `✅ ${res.atlas.guesses} ${res.atlas.guesses === 1 ? "guess" : "guesses"}`
+    : "⬜ —";
+
+  return [
+    `The Daily Chronicle — ${dateStr}${diffLabel}`,
+    `🏆 Total Points: ${total}`,
+    `• Wordsmith: ${wsLine}`,
+    `• Links: ${lkLine}`,
+    `• The Mini: ${miniLine}`,
+    `• The Midi: ${midiLine}`,
+    `• Daily Crossword: ${dailyLine}`,
+    `• Atlas: ${atlasLine}`
+  ].join("\n");
+}
+
 export async function recordGameResult(gameKey, resultObj) {
   if (resultObj.revealed) return;
   const cleanObj = {
@@ -90,7 +269,7 @@ export async function recordGameResult(gameKey, resultObj) {
 
 function updateBadges() {
   const res = getSavedResults(activeDate);
-  ["wordsmith", "links", "mini", "midi", "daily", "atlas"].forEach(k => {
+  GAME_KEYS.forEach(k => {
     const badge = document.getElementById(`badge-${k}`);
     if (badge) badge.textContent = res[k]?.solved ? "✅" : "";
   });
@@ -138,7 +317,6 @@ async function loadEdition(dateOverride = null) {
   document.getElementById("archive-picker").value = activeDate;
   updateBadges();
 
-  // Only mount the currently visible tab immediately; others mount on click
   mountTab(activeTab);
 }
 
@@ -182,6 +360,14 @@ document.getElementById("archive-picker").addEventListener("change", (e) => {
   if (e.target.value) loadEdition(e.target.value);
 });
 
+// Stats & Streaks Modal
+const statsModal = document.getElementById("modal-stats");
+document.getElementById("close-stats").addEventListener("click", () => statsModal.close());
+document.getElementById("btn-stats").addEventListener("click", () => {
+  renderStatsModal();
+  statsModal.showModal();
+});
+
 // Profile Modal
 const profileModal = document.getElementById("modal-profile");
 document.getElementById("profile-label").textContent = getPlayerName();
@@ -204,6 +390,11 @@ document.getElementById("save-profile").addEventListener("click", () => {
 // Leaderboard Modal
 const lbModal = document.getElementById("modal-leaderboard");
 document.getElementById("close-lb").addEventListener("click", () => lbModal.close());
+document.getElementById("btn-share-all").addEventListener("click", () => {
+  if (!activeDate) return;
+  const res = getSavedResults(activeDate);
+  shareResultText(buildAllDailyShareText(activeDate, puzzleData?.difficulty, res));
+});
 document.getElementById("btn-leaderboard").addEventListener("click", async () => {
   document.getElementById("lb-date").textContent = activeDate;
   const tbody = document.getElementById("lb-body");
