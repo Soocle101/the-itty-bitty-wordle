@@ -10,12 +10,14 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
+  <!-- iOS 28 Liquid Mesh Wallpaper -->
   <div class="ios-wallpaper" aria-hidden="true">
     <div class="mesh-blob blob-1"></div>
     <div class="mesh-blob blob-2"></div>
     <div class="mesh-blob blob-3"></div>
   </div>
 
+  <!-- Floating Dynamic Island HUD -->
   <header class="ios-hud">
     <div class="dynamic-island">
       <div class="island-left">
@@ -34,19 +36,23 @@
           <span>📅</span>
           <input type="date" id="archive-picker" aria-label="Archive date" />
         </label>
+        <button id="btn-stats" class="glass-chip" title="Stats & Streaks">
+          <span>🔥</span><span class="chip-text">Stats</span>
+        </button>
         <button id="btn-leaderboard" class="glass-chip" title="Leaderboard">
           <span>🏆</span><span class="chip-text">Standings</span>
         </button>
         <button id="btn-profile" class="glass-chip" title="Player Profile">
           <span>👤</span><span id="profile-label" class="chip-text">Set Name</span>
         </button>
-        <button id="btn-colorblind" class="glass-chip" title="Toggle Colorblind Mode" aria-pressed="false">
-          <span>👁️</span><span class="chip-text" id="cb-label">Colorblind</span>
+        <button id="btn-colorblind" class="glass-chip" title="Toggle Colorblind Palette" aria-pressed="false">
+          <span>👁️</span><span class="chip-text">CB</span>
         </button>
         <button id="btn-theme" class="glass-chip icon-only" title="Toggle Dark/Light Mode" aria-label="Toggle theme">🌓</button>
       </div>
     </div>
 
+    <!-- Floating Glass Segmented Dock -->
     <nav class="ios-dock-wrap" aria-label="Puzzle selection">
       <div class="ios-dock" id="game-tabs">
         <button class="tab active" data-game="wordsmith">Wordsmith <span class="badge" id="badge-wordsmith"></span></button>
@@ -70,7 +76,34 @@
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <!-- Profile Modal -->
+  <!-- iOS Control Sheet: Stats & Streaks -->
+  <dialog id="modal-stats" class="modal">
+    <div class="modal-card wide">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2>🔥 Stats &amp; Streaks</h2>
+        <button id="close-stats" class="btn-glass icon-only" aria-label="Close">✕</button>
+      </div>
+      <div class="stats-kpi-grid" id="stats-kpis"></div>
+      <div class="table-scroll">
+        <table class="lb-table">
+          <thead>
+            <tr>
+              <th>Game</th>
+              <th>Played</th>
+              <th>Win %</th>
+              <th>Streak</th>
+              <th>Best Streak</th>
+              <th>Best</th>
+            </tr>
+          </thead>
+          <tbody id="stats-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- iOS Control Sheet: Profile -->
   <dialog id="modal-profile" class="modal">
     <form method="dialog" class="modal-card">
       <div class="sheet-grabber" aria-hidden="true"></div>
@@ -86,13 +119,16 @@
     </form>
   </dialog>
 
-  <!-- Leaderboard Modal -->
+  <!-- iOS Control Sheet: Leaderboard -->
   <dialog id="modal-leaderboard" class="modal">
     <div class="modal-card wide">
       <div class="sheet-grabber" aria-hidden="true"></div>
       <div class="modal-header">
         <h2>🏆 Daily Standings · <span id="lb-date"></span></h2>
-        <button id="close-lb" class="btn-glass icon-only" aria-label="Close">✕</button>
+        <div class="modal-header-actions">
+          <button id="btn-share-all" class="btn-share" title="Copy all daily results">📤 Share All</button>
+          <button id="close-lb" class="btn-glass icon-only" aria-label="Close">✕</button>
+        </div>
       </div>
       <div id="lb-status" class="muted"></div>
       <div class="table-scroll">
