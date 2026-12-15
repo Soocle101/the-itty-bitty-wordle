@@ -1,5 +1,57 @@
 const LEGACY_KEY = /^dc_(?:ws|links|atlas|results|cw_(?:mini|midi|daily))_\d{4}-\d{2}-\d{2}$/;
 const PREFIX = "dc_save_v1:";
+const EDITION_PARTS = ["ws", "links", "atlas", "results", "cw_mini", "cw_midi", "cw_daily"];
+const MAX_SNAPSHOT_SIZE = 200000;
+
+function editionKeys(date) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error("Invalid edition date.");
+  const parsed = new Date(`${date}T00:00:00Z`);
+  if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) {
+    throw new Error("Invalid edition date.");
+  }
+  return EDITION_PARTS.map(part => `dc_${part}_${date}`);
+}
+
+export function readEditionSaves(storage, scope, date) {
+  const saves = {};
+  for (const key of editionKeys(date)) {
+    const value = storage.getItem(playerSaveKey(scope, key));
+    if (value !== null) saves[key] = value;
+  }
+  return saves;
+}
+
+export function validateEditionSaves(saves, date) {
+  const allowed = new Set(editionKeys(date));
+  if (!saves || typeof saves !== "object" || Array.isArray(saves)) throw new Error("Invalid backup.");
+  const entries = Object.entries(saves);
+  if (!entries.length || entries.some(([key, value]) => !allowed.has(key) || typeof value !== "string")) {
+    throw new Error("Invalid backup contents.");
+  }
+  if (JSON.stringify(saves).length > MAX_SNAPSHOT_SIZE) throw new Error("Backup is too large.");
+  for (const [, value] of entries) {
+    const parsed = JSON.parse(value);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("Invalid puzzle save.");
+  }
+}
+
+export function restoreEditionSaves(storage, scope, date, saves) {
+  validateEditionSaves(saves, date);
+  if (Object.keys(readEditionSaves(storage, scope, date)).length) {
+    throw new Error("This edition already has local progress.");
+  }
+  const added = [];
+  try {
+    for (const [key, value] of Object.entries(saves)) {
+      const target = playerSaveKey(scope, key);
+      storage.setItem(target, value);
+      added.push(target);
+    }
+  } catch (error) {
+    for (const key of added) storage.removeItem(key);
+    throw error;
+  }
+}
 
 export function playerScope(user) {
   return user && !user.isAnonymous ? `account:${encodeURIComponent(user.uid)}` : "guest";

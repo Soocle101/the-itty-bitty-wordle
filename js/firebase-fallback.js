@@ -61,6 +61,18 @@ export async function getAccountDisplayName() {
   throw Object.assign(new Error("Firebase is unavailable."), { code: "firebase-sdk-unavailable" });
 }
 
+export async function readProgressBackup() {
+  throw authUnavailable();
+}
+
+export async function writeProgressBackup() {
+  throw authUnavailable();
+}
+
+export async function deleteProgressBackup() {
+  throw authUnavailable();
+}
+
 export async function finishGoogleRedirect() {
   return null;
 }
@@ -70,6 +82,10 @@ function authUnavailable() {
 }
 
 export async function signInEmail() {
+  throw authUnavailable();
+}
+
+export async function linkGoogleAccount() {
   throw authUnavailable();
 }
 

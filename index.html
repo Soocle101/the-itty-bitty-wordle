@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>the itty bitty</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261215-9" />
+  <link rel="stylesheet" href="css/styles.css?v=20261215-10" />
 </head>
 <body>
   <!-- Maintenance Lock Screen (Shown to visitors when enabled; bypassed when Admin session is unlocked) -->
@@ -224,6 +224,15 @@
         <button type="button" id="save-profile" class="btn-primary">Save name</button>
       </div>
       <p id="auth-message" class="auth-message" role="status" aria-live="polite"></p>
+      <button type="button" id="btn-link-google" class="btn-secondary hidden">Link Google to this account</button>
+      <div class="profile-name-section">
+        <strong>Selected edition cloud backup</strong>
+        <p class="muted">Back up manually after playing, then restore on another device signed in to the same account. Existing local progress is never overwritten.</p>
+        <button type="button" id="btn-backup-progress" class="btn-secondary">Back up selected edition</button>
+        <button type="button" id="btn-restore-progress" class="btn-secondary">Restore selected edition</button>
+        <button type="button" id="btn-delete-progress" class="btn-secondary">Delete selected cloud backup</button>
+        <p id="progress-backup-status" class="auth-message" role="status" aria-live="polite"></p>
+      </div>
       <button type="button" id="retry-profile-load" class="btn-secondary hidden">Retry loading name</button>
       <button type="button" id="btn-guest-login" class="btn-secondary hidden">Sign out and play as guest</button>
     </form>
@@ -310,6 +319,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="js/app.js?v=20261215-9"></script>
+  <script type="module" src="js/app.js?v=20261215-10"></script>
 </body>
 </html>

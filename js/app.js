@@ -1,23 +1,26 @@
-import { initWordsmith } from "./games/wordsmith.js?v=20261215-9";
-import { initLinks } from "./games/links.js?v=20261215-9";
-import { initCrossword } from "./games/crosswords.js?v=20261215-9";
-import { initAtlas } from "./games/atlas.js?v=20261215-9";
-import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261215-9";
-import { clearLocalGameData } from "./local-data.js?v=20261215-9";
-import { playerScope, playerSaveKey, importSaves, resultDates } from "./player-saves.js?v=20261215-9";
+import { initWordsmith } from "./games/wordsmith.js?v=20261215-10";
+import { initLinks } from "./games/links.js?v=20261215-10";
+import { initCrossword } from "./games/crosswords.js?v=20261215-10";
+import { initAtlas } from "./games/atlas.js?v=20261215-10";
+import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261215-10";
+import { clearLocalGameData } from "./local-data.js?v=20261215-10";
+import {
+  playerScope, playerSaveKey, importSaves, resultDates, readEditionSaves,
+  validateEditionSaves, restoreEditionSaves
+} from "./player-saves.js?v=20261215-10";
 
 let firebaseServices;
 let firebaseLoadTimer;
 try {
   firebaseServices = await Promise.race([
-    import("./firebase.js?v=20261215-9"),
+    import("./firebase.js?v=20261215-10"),
     new Promise((_, reject) => {
       firebaseLoadTimer = setTimeout(() => reject(new Error("Firebase SDK timed out.")), 8000);
     })
   ]);
 } catch (error) {
   console.error("Firebase SDK unavailable; using local-only mode:", error);
-  firebaseServices = await import("./firebase-fallback.js?v=20261215-9");
+  firebaseServices = await import("./firebase-fallback.js?v=20261215-10");
 } finally {
   clearTimeout(firebaseLoadTimer);
 }
@@ -35,12 +38,16 @@ const {
   setMaintenanceMode,
   signInEmail,
   signUpEmail,
+  linkGoogleAccount,
   signInGoogle,
   finishGoogleRedirect,
   switchToAnonymous,
   subscribeAuthState,
   getAccountDisplayName,
   updateAccountDisplayName,
+  readProgressBackup,
+  writeProgressBackup,
+  deleteProgressBackup,
   isMaintenanceOwner,
   firebaseAvailable
 } = firebaseServices;
@@ -735,11 +742,79 @@ const saveProfileBtn = document.getElementById("save-profile");
 const retryProfileBtn = document.getElementById("retry-profile-load");
 const accountFields = document.getElementById("account-fields");
 const guestButton = document.getElementById("btn-guest-login");
+const backupButton = document.getElementById("btn-backup-progress");
+const restoreButton = document.getElementById("btn-restore-progress");
+const deleteBackupButton = document.getElementById("btn-delete-progress");
+const backupStatus = document.getElementById("progress-backup-status");
 const GUEST_NAME_KEY = "dc_guest_name_v1";
 let currentAuthUser = null;
 let currentAuthIdentity = null;
 let profileLoadSequence = 0;
 let profileNameState = "guest";
+
+async function handleProgressBackup(action) {
+  const user = currentAuthUser;
+  const date = activeDate;
+  const scope = saveScope;
+  if (!user || user.isAnonymous || !date) {
+    backupStatus.textContent = "Sign in and select an edition first.";
+    return;
+  }
+  backupButton.disabled = true;
+  restoreButton.disabled = true;
+  deleteBackupButton.disabled = true;
+  backupStatus.textContent = "Checking cloud backup…";
+  try {
+    const local = readEditionSaves(localStorage, scope, date);
+    if (action === "restore" && Object.keys(local).length) throw new Error("This edition already has local progress. Restore will not overwrite it.");
+    if (action === "backup") validateEditionSaves(local, date);
+    const backup = await readProgressBackup(user.uid, date);
+    if (currentAuthUser?.uid !== user.uid || activeDate !== date || saveScope !== scope) {
+      throw new Error("Account or selected edition changed. Try again.");
+    }
+    if (action === "restore") {
+      if (!backup) throw new Error("No cloud backup exists for this edition.");
+      if (!confirm(`Restore the ${date} backup to this device? Existing local progress will not be overwritten.`)) {
+        backupStatus.textContent = "Restore cancelled.";
+        return;
+      }
+      restoreEditionSaves(localStorage, scope, date, backup.saves);
+      refreshPlayerGames();
+      backupStatus.textContent = `Restored ${date} to this device.`;
+    } else if (action === "delete") {
+      if (!backup) throw new Error("No cloud backup exists for this edition.");
+      if (!confirm(`Delete the ${date} cloud backup? Local saves, leaderboard entries and your account will remain.`)) {
+        backupStatus.textContent = "Deletion cancelled.";
+        return;
+      }
+      await deleteProgressBackup(user.uid, date, backup.revision);
+      backupStatus.textContent = `Deleted the ${date} cloud backup.`;
+    } else {
+      if (backup && !confirm(`Replace the existing ${date} cloud backup with this device's saves? This cannot be undone.`)) {
+        backupStatus.textContent = "Backup cancelled.";
+        return;
+      }
+      if (JSON.stringify(readEditionSaves(localStorage, scope, date)) !== JSON.stringify(local)) {
+        throw new Error("Local progress changed while checking the backup. Try again.");
+      }
+      await writeProgressBackup(user.uid, date, local, backup?.revision ?? null);
+      if (currentAuthUser?.uid !== user.uid || activeDate !== date) {
+        throw new Error("Account or edition changed while saving. Check the original account before retrying.");
+      }
+      backupStatus.textContent = `Backed up ${date}. Repeat after further play; this is not automatic.`;
+    }
+  } catch (error) {
+    console.error("Could not manage progress backup:", error);
+    backupStatus.textContent = error.message || "Could not access the cloud backup. Check your connection and try again.";
+  } finally {
+    backupButton.disabled = false;
+    restoreButton.disabled = false;
+    deleteBackupButton.disabled = false;
+  }
+}
+backupButton.addEventListener("click", () => handleProgressBackup("backup"));
+restoreButton.addEventListener("click", () => handleProgressBackup("restore"));
+deleteBackupButton.addEventListener("click", () => handleProgressBackup("delete"));
 
 function setProfileLabel(name) {
   const label = name && name !== "Anonymous" ? name : "Guest";
@@ -806,6 +881,9 @@ function showAuthError(error) {
     "auth/operation-not-allowed": "This sign-in method is disabled in Firebase Authentication settings.",
     "auth/unauthorized-domain": "This site domain is not authorized in Firebase Authentication settings.",
     "auth/popup-blocked": "Your browser blocked the Google sign-in window.",
+    "auth/provider-already-linked": "Google is already linked to this account.",
+    "auth/credential-already-in-use": "That Google account belongs to another account. No accounts were merged.",
+    "auth/account-exists-with-different-credential": "An account already exists with another sign-in method. Sign in to it first and link Google.",
     "auth/popup-closed-by-user": "Google sign-in was closed before it finished.",
     "auth/cancelled-popup-request": "Another Google sign-in window is already open.",
     "auth/network-request-failed": "Could not reach Firebase. Check your internet connection.",
@@ -820,7 +898,7 @@ function showAuthError(error) {
 async function runAuthAction(action, successMessage) {
   const buttons = [
     "btn-email-login", "btn-email-signup", "btn-google-login", "btn-guest-login",
-    "welcome-login", "welcome-signup", "welcome-google", "welcome-guest"
+    "welcome-login", "welcome-signup", "welcome-google", "welcome-guest", "btn-link-google"
   ]
     .map(id => document.getElementById(id));
   buttons.forEach(button => { button.disabled = true; });
@@ -863,7 +941,13 @@ async function runAuthAction(action, successMessage) {
 
 subscribeAuthState(user => {
   const identity = user ? `${user.uid}:${user.isAnonymous ? "guest" : "account"}` : "none";
-  if (identity === currentAuthIdentity) return;
+  if (identity === currentAuthIdentity) {
+    currentAuthUser = user;
+    document.getElementById("btn-link-google").classList.toggle(
+      "hidden", !user || user.isAnonymous || user.providerData?.some(provider => provider.providerId === "google.com")
+    );
+    return;
+  }
   const previousIdentity = currentAuthIdentity;
   currentAuthIdentity = identity;
   currentAuthUser = user;
@@ -873,6 +957,7 @@ subscribeAuthState(user => {
   identityReady = true;
   if (mustRefresh) refreshPlayerGames();
   const signedIn = Boolean(user && !user.isAnonymous);
+  document.getElementById("btn-link-google").classList.toggle("hidden", !signedIn || user.providerData?.some(provider => provider.providerId === "google.com"));
   if (!isMaintenanceOwner(user) && isAdminSessionUnlocked()) {
     setAdminSessionUnlocked(false);
     closeModalSafe(document.getElementById("modal-admin"));
@@ -941,10 +1026,7 @@ document.getElementById("welcome-signup").addEventListener("click", () => {
   }
   emailInput.value = welcomeEmailInput.value;
   passwordInput.value = welcomePasswordInput.value;
-  runAuthAction(
-    () => signUpEmail(welcomeEmailInput.value, welcomePasswordInput.value),
-    "Account created successfully."
-  );
+  runAuthAction(() => signUpEmail(welcomeEmailInput.value, welcomePasswordInput.value), "Account created successfully.");
 });
 document.getElementById("welcome-google").addEventListener("click", () => {
   runAuthAction(() => signInGoogle(), "Signed in with Google.");
@@ -1019,10 +1101,14 @@ document.getElementById("btn-email-signup").addEventListener("click", () => {
     authMessage.classList.add("error");
     return;
   }
-  runAuthAction(
-    () => signUpEmail(emailInput.value, passwordInput.value),
-    "Account created successfully."
-  );
+  runAuthAction(() => signUpEmail(emailInput.value, passwordInput.value), "Account created successfully.");
+});
+document.getElementById("btn-link-google").addEventListener("click", () => {
+  runAuthAction(async () => {
+    const user = await linkGoogleAccount();
+    if (user) document.getElementById("btn-link-google").classList.add("hidden");
+    return user;
+  }, "Google linked to your existing account.");
 });
 document.getElementById("btn-google-login").addEventListener("click", () => {
   runAuthAction(() => signInGoogle(), "Signed in with Google.");

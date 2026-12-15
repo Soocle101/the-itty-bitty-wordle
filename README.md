@@ -22,13 +22,15 @@ python3 scripts/build_atlas_map.py /path/to/ne_10m_admin_0_countries.geojson
 
 ## Firebase sign-in
 
-Enable **Email/Password**, **Google**, and **Anonymous** under Firebase Authentication → Sign-in method. Anonymous sign-in is used for guest leaderboard entries. Add the deployed host (including `soocle101.github.io` for GitHub Pages) to Authentication → Settings → Authorized domains. Google sign-in also requires a valid OAuth client and Firebase redirect domain.
+Enable **Email/Password**, **Google**, and **Anonymous** under Firebase Authentication → Sign-in method. Anonymous sign-in is used for guest leaderboard entries. A signed-in email/password user can choose **Link Google to this account** in Profile; a Google credential already belonging to another account cannot be merged automatically. Add the deployed host (including `soocle101.github.io` for GitHub Pages) to Authentication → Settings → Authorized domains. Google sign-in also requires a valid OAuth client and Firebase redirect domain.
 
 After signing in, players choose a display name. It is saved in Firebase Authentication and in `players/{uid}/profile/settings` in Firestore, and restored for that account on other devices. The Firestore rules in this repository must be deployed for account-name reads and writes to succeed. Guest names remain on the device.
 
-Puzzle saves and results are separated on each device into a guest profile and one profile per signed-in account. Existing unscoped saves are preserved but not automatically assigned to any player. In Settings, **Import older device saves** copies those saves into the active profile; **Import guest saves into account** copies guest saves after signing in. Both skip an entire date if the destination already has any save for it, and leave the source untouched. Old shared-device saves may belong to another person, so import deliberately. These puzzle saves are still local to the browser: they do not sync across devices.
+Puzzle saves and results are separated on each device into a guest profile and one profile per signed-in account. Existing unscoped saves are preserved but not automatically assigned to any player. In Settings, **Import older device saves** copies those saves into the active profile; **Import guest saves into account** copies guest saves after signing in. Both skip an entire date if the destination already has any save for it, and leave the source untouched. Old shared-device saves may belong to another person, so import deliberately.
 
-The scoreboard reads `dailyLeaderboard/{YYYY-MM-DD}/entries/{uid}`. The date document is a parent path and may not itself contain fields. If the cloud cannot be read, the scoreboard displays cached entries marked **device only**; saving or seeing a local score does not confirm cloud submission. Submissions use a Firestore transaction to preserve already-solved cloud results when combining results from different devices, but this does not synchronize playable puzzle progress or prevent fabricated scores.
+In Profile, signed-in players can manually back up, restore, or delete a cloud backup for the selected edition. Back up again after playing: this is not automatic. Restoring is allowed only if that edition has no local progress. Replacing a cloud backup requires confirmation, and a concurrent change is rejected. Backups are stored at `players/{uid}/progress/{date}` under the existing owner-only player rules. Each operation uses Firestore reads or writes and may incur costs. Backups do not include other dates automatically, account credentials, or leaderboard entries.
+
+The scoreboard reads `dailyLeaderboard/{YYYY-MM-DD}/entries/{uid}`. The date document is a parent path and may not itself contain fields. If the cloud cannot be read, the scoreboard displays cached entries marked **device only**; saving or seeing a local score does not confirm cloud submission. Submissions use a Firestore transaction to preserve already-solved cloud results when combining results from different devices, but this does not automatically sync playable puzzle progress or prevent fabricated scores.
 
 If the Firebase SDK cannot load, puzzle play and local scores remain available, but sign-in, cloud leaderboard sync, and globally shared maintenance mode are unavailable. The UI reports this rather than blocking all games.
 
@@ -39,6 +41,8 @@ Maintenance state is stored in Firestore at `config/maintenance`. The admin pane
 The owner can delete individual or all submitted leaderboard entries for the selected edition from the admin panel after deploying the updated Firestore rules. This does not erase players' device-local puzzle saves or cached entries, which may be submitted again. The header's Firestore status tests database connectivity; it does not verify the separate sign-in providers.
 
 The rules reject invalid date formats, empty names, and extreme scores or multipliers. Scores are still computed by each player's browser, so these checks do not prevent cheating; trusted score verification would require a backend.
+
+The public edition files include puzzle answers. A trusted leaderboard would need server-owned game sessions, server-validated moves and timings, abuse controls, and a plan for costs; merely recalculating the final score on a server would still allow fabricated wins. Even with server verification, players can inspect the published answers, so it cannot guarantee fair play without changing puzzle delivery.
 
 On the maintenance screen, select **Admin Override** and sign in with the owner account if prompted. Enter the admin passcode, switch off **Maintenance Mode**, and select **Apply Maintenance State**. If Firebase is unavailable, the global setting cannot be changed from the site.
 
@@ -60,7 +64,7 @@ For player support, Settings links to the public bug report form. Issues are pub
 
 Before a broad launch, a project administrator should configure and test Firestore backups/exports and restoration in a separate project, set Firebase/Google Cloud billing budget alerts and review quotas, enable appropriate account protection and recovery methods, publish and test the Firestore rules, and establish a private support and deletion channel. Budget alerts are notifications, not a spending cap. Review the privacy notice and applicable legal obligations with an appropriate advisor. GitHub Actions health checks do not replace runtime error monitoring; choose and configure a privacy-reviewed monitoring service if automatic browser error reporting is required.
 
-The app does not initialize Firebase Analytics. Players may clear browser-local game data in Settings; this does not remove Firebase Authentication or cloud leaderboard data. Local saves are not synced across devices. Test keyboard and screen-reader access, color contrast, and actual devices and browsers before launch; the automated checks do not establish accessibility conformance.
+The app does not initialize Firebase Analytics. Players may clear browser-local game data in Settings; this does not remove Firebase Authentication, cloud backups, or cloud leaderboard data. Cloud backups are manual, not automatic sync. Test keyboard and screen-reader access, color contrast, and actual devices and browsers before launch; the automated checks do not establish accessibility conformance.
 
 ### Owner setup checklist
 

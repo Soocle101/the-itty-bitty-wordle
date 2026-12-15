@@ -1,5 +1,5 @@
-import { recordGameResult, getSavedResults, showToast, shareResultText } from "../app.js?v=20261215-9";
-import { loadWordsmithDictionary } from "../wordsmith-dictionary.js?v=20261215-9";
+import { recordGameResult, getSavedResults, showToast, shareResultText } from "../app.js?v=20261215-10";
+import { loadWordsmithDictionary } from "../wordsmith-dictionary.js?v=20261215-10";
 
 const MAX_GUESSES = 6;
 const WORD_LEN = 5;

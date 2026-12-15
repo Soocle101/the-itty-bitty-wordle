@@ -1,4 +1,4 @@
-import { recordGameResult, getSavedResults, showToast, shareResultText } from "../app.js?v=20261215-9";
+import { recordGameResult, getSavedResults, showToast, shareResultText } from "../app.js?v=20261215-10";
 
 function haversineKm(lat1, lon1, lat2, lon2) {
   const R = 6371;
@@ -348,7 +348,7 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
 
   async function loadBoundaries() {
     try {
-      const response = await fetch("data/atlas/country-boundaries.json?v=20261215-9", { signal });
+      const response = await fetch("data/atlas/country-boundaries.json?v=20261215-10", { signal });
       if (!response.ok) throw new Error(`Map data request failed (${response.status}).`);
       const mapData = await response.json();
       if (signal.aborted) return;

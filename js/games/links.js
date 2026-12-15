@@ -1,4 +1,4 @@
-import { recordGameResult, getSavedResults, showToast, shareResultText } from "../app.js?v=20261215-9";
+import { recordGameResult, getSavedResults, showToast, shareResultText } from "../app.js?v=20261215-10";
 
 const MAX_MISTAKES = 4;
 

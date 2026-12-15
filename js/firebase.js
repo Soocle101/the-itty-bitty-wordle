@@ -125,18 +125,62 @@ export async function updateAccountDisplayName(name) {
   await setDoc(doc(db, "players", user.uid, "profile", "settings"), { displayName: clean }, { merge: true });
 }
 
+function progressRef(uid, dateStr) {
+  if (!auth.currentUser || auth.currentUser.isAnonymous || auth.currentUser.uid !== uid) {
+    throw new Error("Sign in to the same account to use cloud backups.");
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) throw new Error("Invalid edition date.");
+  return doc(db, "players", uid, "progress", dateStr);
+}
+
+export async function readProgressBackup(uid, dateStr) {
+  const snapshot = await getDocFromServer(progressRef(uid, dateStr));
+  progressRef(uid, dateStr);
+  if (!snapshot.exists()) return null;
+  const data = snapshot.data();
+  if (data.version !== 1 || typeof data.revision !== "string" || !data.revision) {
+    throw new Error("The cloud backup has an unsupported format.");
+  }
+  return data;
+}
+
+export async function writeProgressBackup(uid, dateStr, saves, expectedRevision) {
+  const ref = progressRef(uid, dateStr);
+  const revision = crypto.randomUUID();
+  await runTransaction(db, async transaction => {
+    progressRef(uid, dateStr);
+    const snapshot = await transaction.get(ref);
+    progressRef(uid, dateStr);
+    const currentRevision = snapshot.exists() ? snapshot.data().revision : null;
+    if (currentRevision !== expectedRevision) {
+      throw new Error("The cloud backup changed. Review it and try again.");
+    }
+    transaction.set(ref, { version: 1, revision, saves, updatedAt: serverTimestamp() });
+  });
+}
+
+export async function deleteProgressBackup(uid, dateStr, expectedRevision) {
+  const ref = progressRef(uid, dateStr);
+  await runTransaction(db, async transaction => {
+    progressRef(uid, dateStr);
+    const snapshot = await transaction.get(ref);
+    progressRef(uid, dateStr);
+    if (!snapshot.exists() || snapshot.data().revision !== expectedRevision) {
+      throw new Error("The cloud backup changed. Review it and try again.");
+    }
+    transaction.delete(ref);
+  });
+}
+
 export async function signInEmail(email, password) {
   await waitForInitialAuth();
   const cleanEmail = String(email || "").trim();
   const current = auth.currentUser;
   if (current?.isAnonymous) {
     try {
-      const credential = EmailAuthProvider.credential(cleanEmail, password);
-      return (await linkWithCredential(current, credential)).user;
+      return (await linkWithCredential(current, EmailAuthProvider.credential(cleanEmail, password))).user;
     } catch (error) {
-      if (error?.code !== "auth/email-already-in-use" && error?.code !== "auth/credential-already-in-use") {
-        throw error;
-      }
+      if (error?.code !== "auth/email-already-in-use" && error?.code !== "auth/credential-already-in-use") throw error;
     }
   }
   return (await signInWithEmailAndPassword(auth, cleanEmail, password)).user;
@@ -147,15 +191,26 @@ export async function signUpEmail(email, password, displayName = "") {
   const cleanEmail = String(email || "").trim();
   const name = String(displayName || "").trim().slice(0, 20);
   const current = auth.currentUser;
-  let user;
-  if (current?.isAnonymous) {
-    const credential = EmailAuthProvider.credential(cleanEmail, password);
-    user = (await linkWithCredential(current, credential)).user;
-  } else {
-    user = (await createUserWithEmailAndPassword(auth, cleanEmail, password)).user;
-  }
+  const user = current?.isAnonymous
+    ? (await linkWithCredential(current, EmailAuthProvider.credential(cleanEmail, password))).user
+    : (await createUserWithEmailAndPassword(auth, cleanEmail, password)).user;
   if (name) await updateProfile(user, { displayName: name });
   return user;
+}
+
+export async function linkGoogleAccount() {
+  await waitForInitialAuth();
+  const user = auth.currentUser;
+  if (!user || user.isAnonymous) throw new Error("Sign in to your existing account before linking Google.");
+  try {
+    return (await linkWithPopup(user, googleProvider)).user;
+  } catch (error) {
+    if (error?.code === "auth/popup-blocked" || error?.code === "auth/operation-not-supported-in-this-environment") {
+      await linkWithRedirect(user, googleProvider);
+      return;
+    }
+    throw error;
+  }
 }
 
 export async function signInGoogle() {
