@@ -1,5 +1,5 @@
-import { recordGameResult, getSavedResults, showToast, shareResultText } from "../app.js?v=20261215-5";
-import { loadWordsmithDictionary } from "../wordsmith-dictionary.js?v=20261215-5";
+import { recordGameResult, getSavedResults, showToast, shareResultText } from "../app.js?v=20261215-6";
+import { loadWordsmithDictionary } from "../wordsmith-dictionary.js?v=20261215-6";
 
 const MAX_GUESSES = 6;
 const WORD_LEN = 5;
@@ -39,7 +39,6 @@ export function initWordsmith(container, puzzle, dateStr) {
   let dictionaryReady = false;
   let dictionaryFailed = false;
 
-  const hintText = puzzle?.hint || `Starts with ${answer[0] || "?"} and ends with ${answer[answer.length - 1] || "?"}.`;
   const storageKey = `dc_ws_${dateStr}`;
   const savedPrior = getSavedResults(dateStr)?.wordsmith;
 
@@ -47,8 +46,7 @@ export function initWordsmith(container, puzzle, dateStr) {
     guesses: [],
     current: "",
     solved: false,
-    over: false,
-    hintShown: false
+    over: false
   };
 
   try {
@@ -66,7 +64,6 @@ export function initWordsmith(container, puzzle, dateStr) {
     : "";
   state.solved = Boolean(state.solved);
   state.over = Boolean(state.over) || state.guesses.length >= MAX_GUESSES;
-  state.hintShown = Boolean(state.hintShown);
 
   if (savedPrior?.solved) {
     state.solved = true;
@@ -78,11 +75,9 @@ export function initWordsmith(container, puzzle, dateStr) {
       <div class="game-toolbar">
         <h2>Wordsmith</h2>
         <div class="toolbar-actions">
-          <button type="button" id="ws-hint-btn" class="btn-secondary">💡 Hint</button>
           <button type="button" id="ws-share-btn" class="btn-secondary hidden">📤 Share</button>
         </div>
       </div>
-      <div id="ws-hint-box" class="hint-banner ${state.hintShown ? "" : "hidden"}"></div>
       <div id="ws-board" class="ws-board" aria-label="Wordsmith grid"></div>
       <div id="ws-status" class="game-status"></div>
       <div id="ws-keyboard" class="ws-keyboard"></div>
@@ -92,10 +87,7 @@ export function initWordsmith(container, puzzle, dateStr) {
   const boardEl = container.querySelector("#ws-board");
   const statusEl = container.querySelector("#ws-status");
   const kbEl = container.querySelector("#ws-keyboard");
-  const hintBtn = container.querySelector("#ws-hint-btn");
-  const hintBox = container.querySelector("#ws-hint-box");
   const shareBtn = container.querySelector("#ws-share-btn");
-  hintBox.textContent = hintText;
   let keyboardSignature = null;
 
   function persistState() {
@@ -104,8 +96,7 @@ export function initWordsmith(container, puzzle, dateStr) {
         guesses: state.guesses,
         current: state.current,
         solved: state.solved,
-        over: state.over,
-        hintShown: state.hintShown
+        over: state.over
       }));
     } catch (_) {}
   }
@@ -244,13 +235,6 @@ export function initWordsmith(container, puzzle, dateStr) {
       render();
     }
   }
-
-  hintBtn.addEventListener("click", () => {
-    state.hintShown = true;
-    hintBox.textContent = hintText;
-    hintBox.classList.remove("hidden");
-    persistState();
-  });
 
   shareBtn.addEventListener("click", () => {
     shareResultText(buildShareCard());

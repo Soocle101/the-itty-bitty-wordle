@@ -48,9 +48,14 @@ function keydown(key) {
         this.setExport(name, () => {});
     }, { context }));
   await module.evaluate();
+  storage.set("dc_ws_2026-12-14", JSON.stringify({
+    guesses: [], current: "A", solved: false, over: false, hintShown: true
+  }));
   module.namespace.initWordsmith(container, { answer: "HELLO" }, "2026-12-14");
   const keyboardRow = container.querySelector("#ws-keyboard").children[0];
   keydown("q");
+  assert.equal(JSON.parse(storage.get("dc_ws_2026-12-14")).current, "AQ");
+  assert.equal("hintShown" in JSON.parse(storage.get("dc_ws_2026-12-14")), false);
   const keyboardReused = container.querySelector("#ws-keyboard").children[0] === keyboardRow;
   const before = storage.get("dc_ws_2026-12-14");
   module.namespace.initWordsmith(container, { answer: "WORLD" }, "2026-12-15");

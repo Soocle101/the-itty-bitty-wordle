@@ -1,4 +1,6 @@
 import json
+import random
+import re
 import unittest
 from pathlib import Path
 
@@ -65,6 +67,9 @@ class PuzzlePoolTests(unittest.TestCase):
             self.assertEqual(len(answers), len(set(answers)))
             self.assertTrue(all(len(answer) == int(word_length) and answer.isalpha() for answer in answers))
             self.assertTrue(all(str(entry[1]).strip() for entry in entries))
+            for answer, clue in entries:
+                self.assertNotRegex(clue, rf"(?i)\b{re.escape(answer)}\b")
+                self.assertNotRegex(clue, r"(?i)\b\d+-letter word\b")
 
     def test_atlas_map_covers_the_world_country_pool(self):
         map_data = load_json(ROOT / "data/atlas/country-boundaries.json")
@@ -75,12 +80,43 @@ class PuzzlePoolTests(unittest.TestCase):
         self.assertTrue(set(map_codes).issubset(pool_codes))
         self.assertEqual(map_data["projection"], "Natural Earth 1")
         self.assertTrue(all(country["path"].startswith("M") for country in map_data["countries"]))
+        borders = {country["code"]: set(country["neighbors"]) for country in map_data["countries"]}
+        for code, neighbors in borders.items():
+            self.assertNotIn(code, neighbors)
+            for neighbor in neighbors:
+                self.assertIn(code, borders[neighbor])
+        self.assertIn("IND", borders["NPL"])
+        self.assertIn("NPL", borders["IND"])
+        self.assertNotIn("NZL", borders["AUS"])
+        self.assertIn("CAN", borders["USA"])
 
     def test_hidden_colors_category_matches_every_word(self):
         category = next(category for category in self.links if category["title"] == "HIDDEN COLORS")
         color_words = ("RED", "BLUE", "BLACK", "PINK")
         self.assertTrue(all(word.startswith(color) for word, color in zip(category["words"], color_words)))
         self.assertEqual(category["hint"], "Each word begins with a color name.")
+
+    def test_year_of_distinct_daily_selections(self):
+        from scripts.generate_daily import (
+            generate_links_from_pool, links_puzzle_signature, pick_by_difficulty, word_hardness,
+        )
+
+        random_state = random.getstate()
+        try:
+            random.seed(2026)
+            words, locations, links = [], [], set()
+            for day in range(365):
+                level = (3, 3, 4, 5, 5, 1, 2)[day % 7]
+                pick_by_difficulty(self.wordsmith, words, level,
+                                   lambda item: word_hardness(item["word"]), lambda item: item["word"])
+                pick_by_difficulty(self.atlas, locations, level,
+                                   lambda item: item["tier"], lambda item: item["code"])
+                categories = generate_links_from_pool(self.links, level, links)
+                self.assertEqual(len({word for category in categories for word in category["words"]}), 16)
+                links.add(links_puzzle_signature(categories))
+            self.assertEqual((len(set(words)), len(set(locations)), len(links)), (365, 365, 365))
+        finally:
+            random.setstate(random_state)
 
     def test_links_categories_have_unique_and_accurate_word_patterns(self):
         signatures = [tuple(sorted(category["words"])) for category in self.links]
@@ -103,6 +139,8 @@ class EditionIntegrityTests(unittest.TestCase):
         cls.wordsmith = load_json(ROOT / "data/pools/wordsmith_pool.json")
         cls.atlas = load_json(ROOT / "data/pools/atlas_pool.json")
         cls.links = load_json(ROOT / "data/pools/links_pool.json")
+        bank = load_json(ROOT / "data/pools/crossword_bank.json")
+        cls.crossword_clues = {word: clue for length in ("3", "4", "5") for word, clue in bank[length]}
 
     def test_daily_and_archived_editions_are_internally_consistent(self):
         paths = [ROOT / "data/daily.json", *sorted((ROOT / "data/archive").glob("*.json"))]
@@ -114,10 +152,7 @@ class EditionIntegrityTests(unittest.TestCase):
                 self.assertIn(wordsmith["answer"], wordsmith["validWords"])
                 self.assertIn(wordsmith["answer"], self.valid_guesses)
                 self.assertTrue(set(wordsmith["validWords"]).issubset(self.valid_guesses))
-                expected_wordsmith_hint = next(
-                    entry["hint"] for entry in self.wordsmith if entry["word"] == wordsmith["answer"]
-                )
-                self.assertEqual(wordsmith.get("hint"), expected_wordsmith_hint)
+                self.assertNotIn("hint", wordsmith)
 
                 categories = edition["links"]["categories"]
                 self.assertEqual(len(categories), 4)
@@ -153,6 +188,7 @@ class EditionIntegrityTests(unittest.TestCase):
                                 for offset in range(len(clue["answer"]))
                             )
                             self.assertEqual(letters, clue["answer"])
+                            self.assertEqual(clue["clue"], self.crossword_clues[clue["answer"]])
 
 
 if __name__ == "__main__":

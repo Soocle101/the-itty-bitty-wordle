@@ -598,8 +598,7 @@
       "ZEBRA",
       "ZESTY",
       "ZLOTY"
-    ],
-    "hint": "Seed-bearing part of a plant, often eaten as food."
+    ]
   },
   "links": {
     "categories": [
@@ -665,35 +664,35 @@
           "row": 0,
           "col": 2,
           "answer": "CAT",
-          "clue": "Feline"
+          "clue": "Purring feline"
         },
         {
           "num": 4,
           "row": 1,
           "col": 1,
           "answer": "SOLO",
-          "clue": "Alone"
+          "clue": "Flying alone"
         },
         {
           "num": 5,
           "row": 2,
           "col": 0,
           "answer": "SCALE",
-          "clue": "Weight measure"
+          "clue": "Measuring device or series of musical notes"
         },
         {
           "num": 6,
           "row": 3,
           "col": 0,
           "answer": "EASY",
-          "clue": "Simple"
+          "clue": "Effortless"
         },
         {
           "num": 7,
           "row": 4,
           "col": 0,
           "answer": "ART",
-          "clue": "Gallery work"
+          "clue": "Gallery painting or sculpture"
         }
       ],
       "down": [
@@ -702,14 +701,14 @@
           "row": 0,
           "col": 2,
           "answer": "COAST",
-          "clue": "5-letter word (C__A_)"
+          "clue": "Land beside the sea"
         },
         {
           "num": 2,
           "row": 0,
           "col": 3,
           "answer": "ALLY",
-          "clue": "Partner"
+          "clue": "Friendly partner"
         },
         {
           "num": 3,
@@ -730,7 +729,7 @@
           "row": 2,
           "col": 0,
           "answer": "SEA",
-          "clue": "Ocean"
+          "clue": "Saltwater body"
         }
       ]
     },
@@ -774,28 +773,28 @@
           "row": 1,
           "col": 5,
           "answer": "HIRE",
-          "clue": "Employ"
+          "clue": "Bring onto payroll"
         },
         {
           "num": 11,
           "row": 2,
           "col": 0,
           "answer": "EVEN",
-          "clue": "Level"
+          "clue": "Flat or divisible by two"
         },
         {
           "num": 12,
           "row": 2,
           "col": 5,
           "answer": "EDGE",
-          "clue": "Border"
+          "clue": "Outer rim"
         },
         {
           "num": 13,
           "row": 3,
           "col": 0,
           "answer": "DEN",
-          "clue": "Fox home"
+          "clue": "Fox burrow or cozy study"
         },
         {
           "num": 14,
@@ -809,14 +808,14 @@
           "row": 4,
           "col": 3,
           "answer": "JET",
-          "clue": "Fast plane"
+          "clue": "Fast turbine aircraft"
         },
         {
           "num": 16,
           "row": 5,
           "col": 0,
           "answer": "FILE",
-          "clue": "Folder item"
+          "clue": "Folder document or metal rasp"
         },
         {
           "num": 19,
@@ -830,14 +829,14 @@
           "row": 6,
           "col": 0,
           "answer": "IDOL",
-          "clue": "Pop star"
+          "clue": "Adored star"
         },
         {
           "num": 23,
           "row": 6,
           "col": 5,
           "answer": "CARE",
-          "clue": "Tend to"
+          "clue": "Tend with kindness"
         },
         {
           "num": 24,
@@ -851,7 +850,7 @@
           "row": 7,
           "col": 5,
           "answer": "OMEN",
-          "clue": "Sign"
+          "clue": "Prophetic sign"
         },
         {
           "num": 26,
@@ -865,7 +864,7 @@
           "row": 8,
           "col": 5,
           "answer": "BEAT",
-          "clue": "Rhythm"
+          "clue": "Musical pulse"
         }
       ],
       "down": [
@@ -874,14 +873,14 @@
           "row": 0,
           "col": 0,
           "answer": "SHED",
-          "clue": "Garden storage"
+          "clue": "Backyard storage"
         },
         {
           "num": 2,
           "row": 0,
           "col": 1,
           "answer": "LOVE",
-          "clue": "Adore"
+          "clue": "Deep affection"
         },
         {
           "num": 3,
@@ -902,21 +901,21 @@
           "row": 0,
           "col": 5,
           "answer": "THEFT",
-          "clue": "5-letter word (T__E_)"
+          "clue": "Act of stealing"
         },
         {
           "num": 6,
           "row": 0,
           "col": 6,
           "answer": "HIDE",
-          "clue": "Conceal"
+          "clue": "Conceal from view"
         },
         {
           "num": 7,
           "row": 0,
           "col": 7,
           "answer": "URGE",
-          "clue": "Impulse"
+          "clue": "Strong impulse"
         },
         {
           "num": 8,
@@ -930,21 +929,21 @@
           "row": 4,
           "col": 3,
           "answer": "JELLY",
-          "clue": "5-letter word (J__L_)"
+          "clue": "Fruit spread or wobbly dessert"
         },
         {
           "num": 16,
           "row": 5,
           "col": 0,
           "answer": "FIRM",
-          "clue": "Company"
+          "clue": "Solid or law company"
         },
         {
           "num": 17,
           "row": 5,
           "col": 1,
           "answer": "IDEA",
-          "clue": "Concept"
+          "clue": "Bright concept"
         },
         {
           "num": 18,
@@ -958,28 +957,28 @@
           "row": 5,
           "col": 6,
           "answer": "FAME",
-          "clue": "Celebrity"
+          "clue": "Public renown"
         },
         {
           "num": 20,
           "row": 5,
           "col": 7,
           "answer": "AREA",
-          "clue": "Zone"
+          "clue": "Region or length times width"
         },
         {
           "num": 21,
           "row": 5,
           "col": 8,
           "answer": "RENT",
-          "clue": "Lease payment"
+          "clue": "Apartment lease"
         },
         {
           "num": 23,
           "row": 6,
           "col": 5,
           "answer": "COB",
-          "clue": "Corn core"
+          "clue": "Corn kernel core"
         }
       ]
     },
@@ -1013,35 +1012,35 @@
           "row": 0,
           "col": 4,
           "answer": "SPLIT",
-          "clue": "5-letter word (S__L_)"
+          "clue": "Divide into parts"
         },
         {
           "num": 9,
           "row": 0,
           "col": 10,
           "answer": "HOP",
-          "clue": "Jump"
+          "clue": "Short jump"
         },
         {
           "num": 12,
           "row": 1,
           "col": 0,
           "answer": "ERA",
-          "clue": "Historical period"
+          "clue": "Major historical period"
         },
         {
           "num": 13,
           "row": 1,
           "col": 4,
           "answer": "CLOTH",
-          "clue": "5-letter word (C__O_)"
+          "clue": "Woven or knitted fabric"
         },
         {
           "num": 14,
           "row": 1,
           "col": 10,
           "answer": "ORE",
-          "clue": "Raw metal"
+          "clue": "Metal-bearing rock"
         },
         {
           "num": 15,
@@ -1055,21 +1054,21 @@
           "row": 2,
           "col": 4,
           "answer": "EAGER",
-          "clue": "5-letter word (E__G_)"
+          "clue": "Keen and enthusiastic"
         },
         {
           "num": 17,
           "row": 2,
           "col": 10,
           "answer": "TAR",
-          "clue": "Asphalt"
+          "clue": "Dark road pitch"
         },
         {
           "num": 24,
           "row": 5,
           "col": 0,
           "answer": "LIP",
-          "clue": "Rim"
+          "clue": "Mouth edge or cup rim"
         },
         {
           "num": 27,
@@ -1083,112 +1082,112 @@
           "row": 5,
           "col": 10,
           "answer": "APE",
-          "clue": "Primate"
+          "clue": "Tailless primate"
         },
         {
           "num": 33,
           "row": 6,
           "col": 0,
           "answer": "ACE",
-          "clue": "Top card"
+          "clue": "Top playing card or expert pilot"
         },
         {
           "num": 34,
           "row": 6,
           "col": 4,
           "answer": "PROOF",
-          "clue": "5-letter word (P__O_)"
+          "clue": "Evidence establishing that something is true"
         },
         {
           "num": 35,
           "row": 6,
           "col": 10,
           "answer": "SEA",
-          "clue": "Ocean"
+          "clue": "Saltwater body"
         },
         {
           "num": 36,
           "row": 7,
           "col": 0,
           "answer": "WET",
-          "clue": "Damp"
+          "clue": "Soaked with water"
         },
         {
           "num": 37,
           "row": 7,
           "col": 5,
           "answer": "CRY",
-          "clue": "Weep"
+          "clue": "Shed tears"
         },
         {
           "num": 38,
           "row": 7,
           "col": 10,
           "answer": "HAT",
-          "clue": "Cap"
+          "clue": "Headwear"
         },
         {
           "num": 49,
           "row": 10,
           "col": 0,
           "answer": "LOT",
-          "clue": "Parking area"
+          "clue": "Parking parcel or auction group"
         },
         {
           "num": 51,
           "row": 10,
           "col": 4,
           "answer": "REFER",
-          "clue": "5-letter word (R__F_)"
+          "clue": "Direct someone to a source or specialist"
         },
         {
           "num": 53,
           "row": 10,
           "col": 10,
           "answer": "JOG",
-          "clue": "Light run"
+          "clue": "Easy-paced run"
         },
         {
           "num": 54,
           "row": 11,
           "col": 0,
           "answer": "EVE",
-          "clue": "Night before"
+          "clue": "Night before a holiday"
         },
         {
           "num": 55,
           "row": 11,
           "col": 4,
           "answer": "SMART",
-          "clue": "5-letter word (S__A_)"
+          "clue": "Intelligent or quick-witted"
         },
         {
           "num": 56,
           "row": 11,
           "col": 10,
           "answer": "ATE",
-          "clue": "Dined"
+          "clue": "Finished a meal"
         },
         {
           "num": 57,
           "row": 12,
           "col": 0,
           "answer": "DEN",
-          "clue": "Fox home"
+          "clue": "Fox burrow or cozy study"
         },
         {
           "num": 58,
           "row": 12,
           "col": 4,
           "answer": "HONEY",
-          "clue": "5-letter word (H__N_)"
+          "clue": "Sweet substance made by bees"
         },
         {
           "num": 59,
           "row": 12,
           "col": 10,
           "answer": "RED",
-          "clue": "Crimson"
+          "clue": "Crimson hue"
         }
       ],
       "down": [
@@ -1197,28 +1196,28 @@
           "row": 0,
           "col": 0,
           "answer": "DESK",
-          "clue": "Office table"
+          "clue": "Office work table"
         },
         {
           "num": 2,
           "row": 0,
           "col": 1,
           "answer": "ARID",
-          "clue": "Desert-like"
+          "clue": "Desert-dry"
         },
         {
           "num": 3,
           "row": 0,
           "col": 2,
           "answer": "MAP",
-          "clue": "Atlas page"
+          "clue": "Chart of roads or terrain"
         },
         {
           "num": 4,
           "row": 0,
           "col": 4,
           "answer": "SCENE",
-          "clue": "5-letter word (S__E_)"
+          "clue": "Setting for an event or part of a play"
         },
         {
           "num": 5,
@@ -1232,7 +1231,7 @@
           "row": 0,
           "col": 6,
           "answer": "LOG",
-          "clue": "Timber piece"
+          "clue": "Cut timber or ship record"
         },
         {
           "num": 7,
@@ -1246,14 +1245,14 @@
           "row": 0,
           "col": 8,
           "answer": "THROW",
-          "clue": "5-letter word (T__R_)"
+          "clue": "Send through the air with a movement of the arm"
         },
         {
           "num": 9,
           "row": 0,
           "col": 10,
           "answer": "HOT",
-          "clue": "Scorching"
+          "clue": "High temperature"
         },
         {
           "num": 10,
@@ -1274,7 +1273,7 @@
           "row": 5,
           "col": 0,
           "answer": "LAW",
-          "clue": "Statute"
+          "clue": "Enforced statute"
         },
         {
           "num": 25,
@@ -1295,7 +1294,7 @@
           "row": 5,
           "col": 5,
           "answer": "ARC",
-          "clue": "Curved path"
+          "clue": "Curved path or circle segment"
         },
         {
           "num": 28,
@@ -1309,42 +1308,42 @@
           "row": 5,
           "col": 7,
           "answer": "TOY",
-          "clue": "Plaything"
+          "clue": "Child's plaything"
         },
         {
           "num": 30,
           "row": 5,
           "col": 10,
           "answer": "ASH",
-          "clue": "Fireplace residue"
+          "clue": "Fireplace powder or tree"
         },
         {
           "num": 31,
           "row": 5,
           "col": 11,
           "answer": "PEA",
-          "clue": "Green pod veggie"
+          "clue": "Green pod seed"
         },
         {
           "num": 32,
           "row": 5,
           "col": 12,
           "answer": "EAT",
-          "clue": "Consume"
+          "clue": "Consume food"
         },
         {
           "num": 40,
           "row": 8,
           "col": 4,
           "answer": "HARSH",
-          "clue": "5-letter word (H__R_)"
+          "clue": "Rough, severe, or glaring"
         },
         {
           "num": 41,
           "row": 8,
           "col": 8,
           "answer": "PARTY",
-          "clue": "5-letter word (P__R_)"
+          "clue": "Celebration or political group"
         },
         {
           "num": 42,
@@ -1365,7 +1364,7 @@
           "row": 9,
           "col": 5,
           "answer": "DEMO",
-          "clue": "Trial version"
+          "clue": "Trial preview"
         },
         {
           "num": 46,
@@ -1379,14 +1378,14 @@
           "row": 9,
           "col": 11,
           "answer": "NOTE",
-          "clue": "Memo"
+          "clue": "Sticky reminder"
         },
         {
           "num": 48,
           "row": 9,
           "col": 12,
           "answer": "AGED",
-          "clue": "Matured"
+          "clue": "Matured over time"
         },
         {
           "num": 50,
@@ -1400,14 +1399,14 @@
           "row": 10,
           "col": 6,
           "answer": "FAN",
-          "clue": "Admirer"
+          "clue": "Cooling blades or sports admirer"
         },
         {
           "num": 53,
           "row": 10,
           "col": 10,
           "answer": "JAR",
-          "clue": "Mason container"
+          "clue": "Mason glass container"
         }
       ]
     }

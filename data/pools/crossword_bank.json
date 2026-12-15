@@ -4496,7 +4496,7 @@
     ],
     [
       "YEAR",
-      "365 days"
+      "Period of twelve months"
     ],
     [
       "YELL",
@@ -5082,7 +5082,7 @@
     ],
     [
       "BITTY",
-      "Tiny ('the itty bitty')"
+      "Very small, informally"
     ],
     [
       "BLACK",
@@ -5254,7 +5254,7 @@
     ],
     [
       "BOILS",
-      "Bubbles at boiling or skin boils"
+      "Reaches bubbling temperature, or raised skin sores"
     ],
     [
       "BOLTS",
@@ -5769,6 +5769,10 @@
       "Near or shut"
     ],
     [
+      "CLOTH",
+      "Woven or knitted fabric"
+    ],
+    [
       "CLOUD",
       "Visible mass of water droplets in the sky"
     ],
@@ -5885,6 +5889,10 @@
       "River mouth fan or math symbol"
     ],
     [
+      "DREAM",
+      "Images or stories experienced while asleep"
+    ],
+    [
       "EAGER",
       "Keen and enthusiastic"
     ],
@@ -5945,6 +5953,10 @@
       "Senior member or flowering shrub"
     ],
     [
+      "ELITE",
+      "A select group considered the best"
+    ],
+    [
       "FABLE",
       "Short tale with a moral"
     ],
@@ -6003,6 +6015,10 @@
     [
       "FERRY",
       "Boat carrying travelers across water"
+    ],
+    [
+      "FOCUS",
+      "Center of attention or make an image sharp"
     ],
     [
       "GABLE",
@@ -6123,6 +6139,14 @@
     [
       "HAVEN",
       "Safe refuge or calm harbor"
+    ],
+    [
+      "HONEY",
+      "Sweet substance made by bees"
+    ],
+    [
+      "HOTEL",
+      "Lodging establishment for travelers"
     ],
     [
       "ICILY",
@@ -6522,7 +6546,7 @@
     ],
     [
       "PANDA",
-      "Bamboo-eating bear or red panda"
+      "Black-and-white bamboo-eating bear"
     ],
     [
       "PANEL",
@@ -6563,6 +6587,10 @@
     [
       "PARTY",
       "Celebration or political group"
+    ],
+    [
+      "PROOF",
+      "Evidence establishing that something is true"
     ],
     [
       "QUACK",
@@ -6641,6 +6669,10 @@
       "Large glossy black bird"
     ],
     [
+      "REFER",
+      "Direct someone to a source or specialist"
+    ],
+    [
       "SABLE",
       "Dark marten fur or heraldic black"
     ],
@@ -6658,7 +6690,7 @@
     ],
     [
       "SALON",
-      "Stylish studio or salon gathering"
+      "Hairdresser's shop or gathering for conversation"
     ],
     [
       "SALSA",
@@ -6709,6 +6741,26 @@
       "Pan-fry quickly in a little fat"
     ],
     [
+      "SCALE",
+      "Measuring device or series of musical notes"
+    ],
+    [
+      "SCENE",
+      "Setting for an event or part of a play"
+    ],
+    [
+      "SMART",
+      "Intelligent or quick-witted"
+    ],
+    [
+      "SPLIT",
+      "Divide into parts"
+    ],
+    [
+      "STEEL",
+      "Strong alloy of iron and carbon"
+    ],
+    [
       "TABBY",
       "Striped or mottled cat"
     ],
@@ -6755,6 +6807,14 @@
     [
       "TARRY",
       "Linger or delay"
+    ],
+    [
+      "THEFT",
+      "Act of stealing"
+    ],
+    [
+      "THROW",
+      "Send through the air with a movement of the arm"
     ],
     [
       "UDDER",

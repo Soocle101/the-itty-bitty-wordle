@@ -467,7 +467,6 @@ def main():
         "difficulty": TODAY_DIFF,
         "wordsmith": {
             "answer": ws_choice["word"],
-            "hint": ws_choice["hint"],
             "validWords": all_valid_ws,
         },
         "links": {"categories": links_cats},

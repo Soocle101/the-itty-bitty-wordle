@@ -1,20 +1,20 @@
-import { initWordsmith } from "./games/wordsmith.js?v=20261215-5";
-import { initLinks } from "./games/links.js?v=20261215-5";
-import { initCrossword } from "./games/crosswords.js?v=20261215-5";
-import { initAtlas } from "./games/atlas.js?v=20261215-5";
+import { initWordsmith } from "./games/wordsmith.js?v=20261215-6";
+import { initLinks } from "./games/links.js?v=20261215-6";
+import { initCrossword } from "./games/crosswords.js?v=20261215-6";
+import { initAtlas } from "./games/atlas.js?v=20261215-6";
 
 let firebaseServices;
 let firebaseLoadTimer;
 try {
   firebaseServices = await Promise.race([
-    import("./firebase.js?v=20261215-5"),
+    import("./firebase.js?v=20261215-6"),
     new Promise((_, reject) => {
       firebaseLoadTimer = setTimeout(() => reject(new Error("Firebase SDK timed out.")), 8000);
     })
   ]);
 } catch (error) {
   console.error("Firebase SDK unavailable; using local-only mode:", error);
-  firebaseServices = await import("./firebase-fallback.js?v=20261215-5");
+  firebaseServices = await import("./firebase-fallback.js?v=20261215-6");
 } finally {
   clearTimeout(firebaseLoadTimer);
 }
@@ -593,11 +593,18 @@ document.getElementById("game-tabs").addEventListener("click", (e) => {
 gamePicker?.addEventListener("change", () => activateGame(gamePicker.value));
 
 // Theme Toggle
-document.getElementById("btn-theme").addEventListener("click", () => {
-  document.body.classList.toggle("dark");
-  localStorage.setItem("dc_dark", document.body.classList.contains("dark") ? "1" : "0");
+const themeBtn = document.getElementById("btn-theme");
+function applyTheme(enabled) {
+  document.body.classList.toggle("dark", enabled);
+  themeBtn.classList.toggle("active-toggle", enabled);
+  themeBtn.setAttribute("aria-pressed", enabled ? "true" : "false");
+}
+themeBtn.addEventListener("click", () => {
+  const enabled = !document.body.classList.contains("dark");
+  applyTheme(enabled);
+  localStorage.setItem("dc_dark", enabled ? "1" : "0");
 });
-if (localStorage.getItem("dc_dark") === "1") document.body.classList.add("dark");
+applyTheme(localStorage.getItem("dc_dark") === "1");
 
 // Colorblind Mode Toggle
 const cbBtn = document.getElementById("btn-colorblind");
@@ -649,6 +656,9 @@ function closeModalSafe(dialogEl) {
 }
 
 // Stats & Streaks Modal
+const settingsModal = document.getElementById("modal-settings");
+document.getElementById("btn-settings").addEventListener("click", () => openModalSafe(settingsModal));
+document.getElementById("close-settings").addEventListener("click", () => closeModalSafe(settingsModal));
 const statsModal = document.getElementById("modal-stats");
 document.getElementById("close-stats").addEventListener("click", () => closeModalSafe(statsModal));
 document.getElementById("btn-stats").addEventListener("click", () => {
@@ -1200,7 +1210,10 @@ document.getElementById("btn-admin-lock")?.addEventListener("click", () => {
 document.getElementById("btn-maintenance-admin")?.addEventListener("click", requestAdminAccess);
 document.documentElement.dataset.maintenanceReady = "true";
 document.getElementById("close-admin").addEventListener("click", () => closeModalSafe(adminModal));
-document.getElementById("btn-admin").addEventListener("click", requestAdminAccess);
+document.getElementById("btn-admin").addEventListener("click", () => {
+  closeModalSafe(settingsModal);
+  requestAdminAccess();
+});
 document.getElementById("btn-admin-refresh").addEventListener("click", () => {
   if (!isAdminSessionUnlocked()) return closeModalSafe(adminModal);
   renderAdminPanel();

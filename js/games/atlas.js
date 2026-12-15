@@ -1,4 +1,4 @@
-import { recordGameResult, getSavedResults, showToast, shareResultText } from "../app.js?v=20261215-5";
+import { recordGameResult, getSavedResults, showToast, shareResultText } from "../app.js?v=20261215-6";
 
 function haversineKm(lat1, lon1, lat2, lon2) {
   const R = 6371;
@@ -95,6 +95,7 @@ export function initAtlas(container, puzzle, dateStr) {
         </div>
         <div class="atlas-map-legend" aria-label="Map legend">
           <span>Click or tap a country to guess · Scroll or pinch to zoom</span>
+          <span>Distances are approximate between reference points. Land neighbors are marked as bordering.</span>
         </div>
       </div>
       <form id="atlas-form" class="atlas-form">
@@ -124,6 +125,8 @@ export function initAtlas(container, puzzle, dateStr) {
   const boundariesEl = container.querySelector("#atlas-boundaries");
   const graticuleEl = container.querySelector("#atlas-graticule");
   let boundaryFeatures = null;
+  let borderIndex = null;
+  let borderLoadFailed = false;
   const hintBtn = container.querySelector("#atlas-hint-btn");
   const hintBox = container.querySelector("#atlas-hint-box");
   const shareBtn = container.querySelector("#atlas-share-btn");
@@ -318,7 +321,7 @@ export function initAtlas(container, puzzle, dateStr) {
       path.setAttribute("d", feature.path);
       path.setAttribute("data-country-code", feature.code);
       path.setAttribute("class", guess
-        ? guess.km === 0 ? "atlas-country atlas-country-target" : guess.km < 1500 ? "atlas-country atlas-country-close" : "atlas-country atlas-country-guessed"
+        ? guess.code === target?.code ? "atlas-country atlas-country-target" : isBordering(guess.code) || guess.km < 1500 ? "atlas-country atlas-country-close" : "atlas-country atlas-country-guessed"
         : "atlas-country");
       path.setAttribute("aria-label", feature.name);
       if (playableByCode.has(feature.code) && !state.solved && !guess) {
@@ -337,7 +340,7 @@ export function initAtlas(container, puzzle, dateStr) {
         });
       }
       const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
-      title.textContent = feature.name + (guess ? ` · ${guess.km.toLocaleString()} km` : "");
+      title.textContent = feature.name + (guess ? ` · ${guessDescription(guess)}` : "");
       path.appendChild(title);
       fragment.appendChild(path);
     }
@@ -346,17 +349,23 @@ export function initAtlas(container, puzzle, dateStr) {
 
   async function loadBoundaries() {
     try {
-      const response = await fetch("data/atlas/country-boundaries.json", { signal });
+      const response = await fetch("data/atlas/country-boundaries.json?v=20261215-6", { signal });
       if (!response.ok) throw new Error(`Map data request failed (${response.status}).`);
       const mapData = await response.json();
       if (signal.aborted) return;
-      boundaryFeatures = mapData.countries || [];
-      renderBoundaries();
+      if (!Array.isArray(mapData.countries) || mapData.countries.some(country => !Array.isArray(country.neighbors))) {
+        throw new Error("Atlas border data is incomplete.");
+      }
+      boundaryFeatures = mapData.countries;
+      borderIndex = new Map(boundaryFeatures.map(country => [country.code, new Set(country.neighbors)]));
+      render();
     } catch (error) {
       if (signal.aborted) return;
       console.error("Could not load Atlas country boundaries:", error);
+      borderLoadFailed = true;
       boundariesEl.replaceChildren();
       showToast("Atlas map boundaries could not be loaded.");
+      render();
     }
   }
 
@@ -365,18 +374,32 @@ export function initAtlas(container, puzzle, dateStr) {
     return `🐞 Atlas (${dateStr}) — Solved in ${count} ${count === 1 ? "guess" : "guesses"} 🌍`;
   }
 
+  function isBordering(code) {
+    return Boolean(borderIndex?.get(target?.code)?.has(code));
+  }
+
+  function guessDescription(guess) {
+    if (guess.code === target?.code) return "🎯 Target";
+    if (!borderIndex && !borderLoadFailed) return "Checking borders…";
+    if (isBordering(guess.code)) return "Bordering country";
+    const direction = guess.km > 0 ? ` · ${guess.dir}` : "";
+    const unavailable = !borderIndex?.has(target?.code) || !borderIndex?.has(guess.code);
+    return `≈${guess.km.toLocaleString()} km${direction} (reference points${unavailable ? "; border data unavailable" : ""})`;
+  }
+
   function render() {
     renderBoundaries();
     listEl.innerHTML = "";
-    [...state.guesses].sort((a, b) => a.km - b.km || a.name.localeCompare(b.name)).forEach(g => {
+    const rank = guess => guess.code === target?.code ? 0 : isBordering(guess.code) ? 1 : 2;
+    [...state.guesses].sort((a, b) => rank(a) - rank(b) || a.km - b.km || a.name.localeCompare(b.name)).forEach(g => {
       const row = document.createElement("div");
-      row.className = "atlas-row" + (g.km === 0 ? " atlas-hit" : "");
+      row.className = "atlas-row" + (g.code === target?.code ? " atlas-hit" : "");
       const name = document.createElement("span");
       const meta = document.createElement("span");
       name.className = "atlas-name";
       meta.className = "atlas-meta";
       name.textContent = g.name;
-      meta.textContent = g.km === 0 ? "🎯 Target" : `${g.km.toLocaleString()} km · ${g.dir}`;
+      meta.textContent = guessDescription(g);
       row.append(name, meta);
       listEl.appendChild(row);
     });
@@ -426,15 +449,16 @@ export function initAtlas(container, puzzle, dateStr) {
       return;
     }
 
-    const km = match.code === target.code
+    const correct = match.code === target.code;
+    const km = correct
       ? 0
       : haversineKm(match.lat, match.lon, target.lat, target.lon);
-    const dir = km === 0 ? "🎯" : compassBearing(match.lat, match.lon, target.lat, target.lon);
+    const dir = correct ? "🎯" : compassBearing(match.lat, match.lon, target.lat, target.lon);
 
     state.guesses.push({ code: match.code, name: match.name, km, dir });
     inputEl.value = "";
 
-    if (km === 0) {
+    if (correct) {
       state.solved = true;
       persistState();
       render();

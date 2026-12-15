@@ -598,8 +598,7 @@
       "ZEBRA",
       "ZESTY",
       "ZLOTY"
-    ],
-    "hint": "Person who presides over a court case."
+    ]
   },
   "links": {
     "categories": [
@@ -665,7 +664,7 @@
           "row": 0,
           "col": 2,
           "answer": "AGE",
-          "clue": "Era"
+          "clue": "Historical era or years lived"
         },
         {
           "num": 4,
@@ -679,21 +678,21 @@
           "row": 2,
           "col": 0,
           "answer": "ELITE",
-          "clue": "5-letter word (E__I_)"
+          "clue": "A select group considered the best"
         },
         {
           "num": 6,
           "row": 3,
           "col": 0,
           "answer": "ROSE",
-          "clue": "Thorny flower"
+          "clue": "Thorny bloom"
         },
         {
           "num": 7,
           "row": 4,
           "col": 0,
           "answer": "ATE",
-          "clue": "Dined"
+          "clue": "Finished a meal"
         }
       ],
       "down": [
@@ -702,35 +701,35 @@
           "row": 0,
           "col": 2,
           "answer": "ARISE",
-          "clue": "5-letter word (A__I_)"
+          "clue": "Get up or come into being"
         },
         {
           "num": 2,
           "row": 0,
           "col": 3,
           "answer": "GATE",
-          "clue": "Fence door"
+          "clue": "Fence entry"
         },
         {
           "num": 3,
           "row": 0,
           "col": 4,
           "answer": "EYE",
-          "clue": "Vision organ"
+          "clue": "Organ of sight"
         },
         {
           "num": 4,
           "row": 1,
           "col": 1,
           "answer": "PLOT",
-          "clue": "Storyline"
+          "clue": "Story arc"
         },
         {
           "num": 5,
           "row": 2,
           "col": 0,
           "answer": "ERA",
-          "clue": "Historical period"
+          "clue": "Major historical period"
         }
       ]
     },
@@ -753,28 +752,28 @@
           "row": 0,
           "col": 0,
           "answer": "AREA",
-          "clue": "Zone"
+          "clue": "Region or length times width"
         },
         {
           "num": 5,
           "row": 0,
           "col": 5,
           "answer": "ARID",
-          "clue": "Desert-like"
+          "clue": "Desert-dry"
         },
         {
           "num": 9,
           "row": 1,
           "col": 0,
           "answer": "GEAR",
-          "clue": "Cogwheel"
+          "clue": "Toothed cog or equipment"
         },
         {
           "num": 10,
           "row": 1,
           "col": 5,
           "answer": "DOSE",
-          "clue": "Medicine amount"
+          "clue": "Measured medicine"
         },
         {
           "num": 11,
@@ -788,14 +787,14 @@
           "row": 2,
           "col": 5,
           "answer": "ABLE",
-          "clue": "Capable"
+          "clue": "Capable and skilled"
         },
         {
           "num": 13,
           "row": 3,
           "col": 0,
           "answer": "DRY",
-          "clue": "Arid"
+          "clue": "Arid or free of moisture"
         },
         {
           "num": 14,
@@ -809,35 +808,35 @@
           "row": 4,
           "col": 3,
           "answer": "BIT",
-          "clue": "Tiny piece"
+          "clue": "Tiny piece or binary digit"
         },
         {
           "num": 16,
           "row": 5,
           "col": 0,
           "answer": "WILL",
-          "clue": "Testament"
+          "clue": "Determination"
         },
         {
           "num": 19,
           "row": 5,
           "col": 6,
           "answer": "HUG",
-          "clue": "Embrace"
+          "clue": "Warm embrace"
         },
         {
           "num": 22,
           "row": 6,
           "col": 0,
           "answer": "IDEA",
-          "clue": "Concept"
+          "clue": "Bright concept"
         },
         {
           "num": 23,
           "row": 6,
           "col": 5,
           "answer": "ROSE",
-          "clue": "Thorny flower"
+          "clue": "Thorny bloom"
         },
         {
           "num": 24,
@@ -851,7 +850,7 @@
           "row": 7,
           "col": 5,
           "answer": "OMEN",
-          "clue": "Sign"
+          "clue": "Prophetic sign"
         },
         {
           "num": 26,
@@ -874,7 +873,7 @@
           "row": 0,
           "col": 0,
           "answer": "AGED",
-          "clue": "Matured"
+          "clue": "Matured over time"
         },
         {
           "num": 2,
@@ -888,28 +887,28 @@
           "row": 0,
           "col": 2,
           "answer": "EASY",
-          "clue": "Simple"
+          "clue": "Effortless"
         },
         {
           "num": 4,
           "row": 0,
           "col": 3,
           "answer": "ART",
-          "clue": "Gallery work"
+          "clue": "Gallery painting or sculpture"
         },
         {
           "num": 5,
           "row": 0,
           "col": 5,
           "answer": "ADAPT",
-          "clue": "5-letter word (A__A_)"
+          "clue": "Adjust to new conditions"
         },
         {
           "num": 6,
           "row": 0,
           "col": 6,
           "answer": "ROBE",
-          "clue": "Bath garment"
+          "clue": "Lounge garment"
         },
         {
           "num": 7,
@@ -923,14 +922,14 @@
           "row": 0,
           "col": 8,
           "answer": "DEER",
-          "clue": "Venison source"
+          "clue": "Antlered woodland mammal"
         },
         {
           "num": 15,
           "row": 4,
           "col": 3,
           "answer": "BLADE",
-          "clue": "5-letter word (B__A_)"
+          "clue": "Cutting edge, grass leaf, or fan fin"
         },
         {
           "num": 16,
@@ -944,7 +943,7 @@
           "row": 5,
           "col": 1,
           "answer": "IDOL",
-          "clue": "Pop star"
+          "clue": "Adored star"
         },
         {
           "num": 18,
@@ -972,14 +971,14 @@
           "row": 5,
           "col": 8,
           "answer": "GENE",
-          "clue": "DNA segment"
+          "clue": "DNA heredity unit"
         },
         {
           "num": 23,
           "row": 6,
           "col": 5,
           "answer": "ROW",
-          "clue": "Line of seats"
+          "clue": "Line of seats or oar stroke"
         }
       ]
     },
@@ -1006,77 +1005,77 @@
           "row": 0,
           "col": 0,
           "answer": "COD",
-          "clue": "Atlantic fish"
+          "clue": "North Atlantic fish"
         },
         {
           "num": 4,
           "row": 0,
           "col": 4,
           "answer": "AWARD",
-          "clue": "5-letter word (A__A_)"
+          "clue": "Prize or honor given"
         },
         {
           "num": 9,
           "row": 0,
           "col": 10,
           "answer": "LOG",
-          "clue": "Timber piece"
+          "clue": "Cut timber or ship record"
         },
         {
           "num": 12,
           "row": 1,
           "col": 0,
           "answer": "AIR",
-          "clue": "Atmosphere"
+          "clue": "Breathable atmosphere"
         },
         {
           "num": 13,
           "row": 1,
           "col": 4,
           "answer": "LASER",
-          "clue": "Focused light beam"
+          "clue": "Focused beam of coherent light"
         },
         {
           "num": 14,
           "row": 1,
           "col": 10,
           "answer": "APE",
-          "clue": "Primate"
+          "clue": "Tailless primate"
         },
         {
           "num": 15,
           "row": 2,
           "col": 0,
           "answer": "FLY",
-          "clue": "Soar"
+          "clue": "Soar through air"
         },
         {
           "num": 16,
           "row": 2,
           "col": 4,
           "answer": "ANKLE",
-          "clue": "5-letter word (A__K_)"
+          "clue": "Joint connecting foot to leg"
         },
         {
           "num": 17,
           "row": 2,
           "col": 10,
           "answer": "PEN",
-          "clue": "Writing tool"
+          "clue": "Ink writing tool"
         },
         {
           "num": 24,
           "row": 5,
           "col": 0,
           "answer": "POT",
-          "clue": "Soup vessel"
+          "clue": "Soup cooking vessel"
         },
         {
           "num": 27,
           "row": 5,
           "col": 5,
           "answer": "CUT",
-          "clue": "Slice"
+          "clue": "Slice with a blade"
         },
         {
           "num": 30,
@@ -1090,21 +1089,21 @@
           "row": 6,
           "col": 0,
           "answer": "ERA",
-          "clue": "Historical period"
+          "clue": "Major historical period"
         },
         {
           "num": 34,
           "row": 6,
           "col": 4,
           "answer": "BASIC",
-          "clue": "5-letter word (B__S_)"
+          "clue": "Essential, simple, or early code"
         },
         {
           "num": 35,
           "row": 6,
           "col": 10,
           "answer": "WIN",
-          "clue": "Triumph"
+          "clue": "Take first place"
         },
         {
           "num": 36,
@@ -1118,35 +1117,35 @@
           "row": 7,
           "col": 5,
           "answer": "BEE",
-          "clue": "Honey maker"
+          "clue": "Honey-making pollinator"
         },
         {
           "num": 38,
           "row": 7,
           "col": 10,
           "answer": "OLD",
-          "clue": "Ancient"
+          "clue": "Aged or antique"
         },
         {
           "num": 49,
           "row": 10,
           "col": 0,
           "answer": "VAN",
-          "clue": "Cargo vehicle"
+          "clue": "Cargo or camper vehicle"
         },
         {
           "num": 51,
           "row": 10,
           "col": 4,
           "answer": "COAST",
-          "clue": "5-letter word (C__A_)"
+          "clue": "Land beside the sea"
         },
         {
           "num": 53,
           "row": 10,
           "col": 10,
           "answer": "OAR",
-          "clue": "Rowing paddle"
+          "clue": "Rowboat paddle"
         },
         {
           "num": 54,
@@ -1160,35 +1159,35 @@
           "row": 11,
           "col": 4,
           "answer": "UNCLE",
-          "clue": "5-letter word (U__C_)"
+          "clue": "Parent's brother"
         },
         {
           "num": 56,
           "row": 11,
           "col": 10,
           "answer": "AGE",
-          "clue": "Era"
+          "clue": "Historical era or years lived"
         },
         {
           "num": 57,
           "row": 12,
           "col": 0,
           "answer": "DEW",
-          "clue": "Morning moisture"
+          "clue": "Morning grass moisture"
         },
         {
           "num": 58,
           "row": 12,
           "col": 4,
           "answer": "STEEL",
-          "clue": "5-letter word (S__E_)"
+          "clue": "Strong alloy of iron and carbon"
         },
         {
           "num": 59,
           "row": 12,
           "col": 10,
           "answer": "KEY",
-          "clue": "Lock opener"
+          "clue": "Lock opener or map legend"
         }
       ],
       "down": [
@@ -1197,7 +1196,7 @@
           "row": 0,
           "col": 0,
           "answer": "CAFE",
-          "clue": "Bistro"
+          "clue": "Sidewalk bistro"
         },
         {
           "num": 2,
@@ -1211,14 +1210,14 @@
           "row": 0,
           "col": 2,
           "answer": "DRY",
-          "clue": "Arid"
+          "clue": "Arid or free of moisture"
         },
         {
           "num": 4,
           "row": 0,
           "col": 4,
           "answer": "ALARM",
-          "clue": "5-letter word (A__A_)"
+          "clue": "Warning bell or sudden fear"
         },
         {
           "num": 5,
@@ -1232,28 +1231,28 @@
           "row": 0,
           "col": 6,
           "answer": "ASK",
-          "clue": "Inquire"
+          "clue": "Pose a question"
         },
         {
           "num": 7,
           "row": 0,
           "col": 7,
           "answer": "RELY",
-          "clue": "Depend"
+          "clue": "Depend on"
         },
         {
           "num": 8,
           "row": 0,
           "col": 8,
           "answer": "DREAM",
-          "clue": "REM vision"
+          "clue": "Images or stories experienced while asleep"
         },
         {
           "num": 9,
           "row": 0,
           "col": 10,
           "answer": "LAP",
-          "clue": "Track circuit"
+          "clue": "One circuit of a track"
         },
         {
           "num": 10,
@@ -1267,7 +1266,7 @@
           "row": 0,
           "col": 12,
           "answer": "GENE",
-          "clue": "DNA segment"
+          "clue": "DNA heredity unit"
         },
         {
           "num": 24,
@@ -1281,35 +1280,35 @@
           "row": 5,
           "col": 1,
           "answer": "ORE",
-          "clue": "Raw metal"
+          "clue": "Metal-bearing rock"
         },
         {
           "num": 26,
           "row": 5,
           "col": 2,
           "answer": "TAN",
-          "clue": "Sunbronzed"
+          "clue": "Sun-bronzed"
         },
         {
           "num": 27,
           "row": 5,
           "col": 5,
           "answer": "CAB",
-          "clue": "Taxi"
+          "clue": "Taxi or truck compartment"
         },
         {
           "num": 28,
           "row": 5,
           "col": 6,
           "answer": "USE",
-          "clue": "Employ"
+          "clue": "Put to work"
         },
         {
           "num": 29,
           "row": 5,
           "col": 7,
           "answer": "TIE",
-          "clue": "Neckwear"
+          "clue": "Neckwear or even score"
         },
         {
           "num": 30,
@@ -1323,28 +1322,28 @@
           "row": 5,
           "col": 11,
           "answer": "OIL",
-          "clue": "Lubricant"
+          "clue": "Engine lubricant or olive press"
         },
         {
           "num": 32,
           "row": 5,
           "col": 12,
           "answer": "END",
-          "clue": "Finish"
+          "clue": "Finish line"
         },
         {
           "num": 40,
           "row": 8,
           "col": 4,
           "answer": "FOCUS",
-          "clue": "5-letter word (F__C_)"
+          "clue": "Center of attention or make an image sharp"
         },
         {
           "num": 41,
           "row": 8,
           "col": 8,
           "answer": "HOTEL",
-          "clue": "5-letter word (H__T_)"
+          "clue": "Lodging establishment for travelers"
         },
         {
           "num": 42,
@@ -1358,14 +1357,14 @@
           "row": 9,
           "col": 1,
           "answer": "PACE",
-          "clue": "Speed"
+          "clue": "Running speed"
         },
         {
           "num": 45,
           "row": 9,
           "col": 5,
           "answer": "FONT",
-          "clue": "Typeface"
+          "clue": "Typeface style"
         },
         {
           "num": 46,
@@ -1386,28 +1385,28 @@
           "row": 9,
           "col": 12,
           "answer": "PREY",
-          "clue": "Hunted animal"
+          "clue": "Hunted quarry"
         },
         {
           "num": 50,
           "row": 10,
           "col": 2,
           "answer": "NEW",
-          "clue": "Unused"
+          "clue": "Fresh and unused"
         },
         {
           "num": 52,
           "row": 10,
           "col": 6,
           "answer": "ACE",
-          "clue": "Top card"
+          "clue": "Top playing card or expert pilot"
         },
         {
           "num": 53,
           "row": 10,
           "col": 10,
           "answer": "OAK",
-          "clue": "Acorn tree"
+          "clue": "Acorn-bearing hardwood"
         }
       ]
     }

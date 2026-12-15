@@ -210,11 +210,12 @@ body.dark .mesh-blob { opacity: 0.32; }
   position: relative;
   width: 100%;
   max-width: 1060px;
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "brand tools account" "meta tools account";
   align-items: center;
-  gap: 10px;
-  padding: 10px 16px;
+  gap: 4px 16px;
+  padding: 12px 16px;
   border-radius: 30px;
   background: var(--glass-elevated);
   backdrop-filter: blur(28px) saturate(185%);
@@ -224,6 +225,7 @@ body.dark .mesh-blob { opacity: 0.32; }
 }
 
 .island-left {
+  grid-area: brand;
   display: flex;
   align-items: center;
   gap: 11px;
@@ -249,6 +251,7 @@ body.dark .mesh-blob { opacity: 0.32; }
   white-space: nowrap;
 }
 .island-meta {
+  grid-area: meta;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -280,26 +283,23 @@ body.dark .diff-4 { color: #fca5a5; }
 body.dark .diff-5 { color: #e9d5ff; }
 
 .island-controls {
+  grid-area: account;
   display: flex;
   align-items: center;
   gap: 6px;
-  flex-shrink: 0;
   justify-content: flex-end;
-  position: relative;
-  z-index: 1;
 }
 
 .header-center-actions {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
+  grid-area: tools;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 .header-center-actions button { white-space: nowrap; }
 .island-controls .glass-chip { padding: 7px 9px; }
+.settings-list { display: grid; gap: 8px; }
+.settings-list button { justify-content: flex-start; min-height: 44px; padding: 10px 14px; }
 
 .glass-chip, button {
   font: inherit;
@@ -329,7 +329,7 @@ button:disabled {
 .glass-chip:active, button:active {
   transform: scale(0.94);
 }
-.glass-chip.active-toggle {
+.glass-chip.active-toggle, .settings-list button.active-toggle {
   background: var(--ios-blue);
   color: #ffffff;
   border-color: transparent;
@@ -357,23 +357,15 @@ button:disabled {
 }
 body.dark .date-chip input[type="date"] { color-scheme: dark; }
 
-@media (max-width: 900px) {
-  .chip-text { display: none; }
-  .date-chip input[type="date"] { max-width: 94px; font-size: 0.74rem; }
+@media (max-width: 850px) {
   .dynamic-island {
-    display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    padding: 8px 12px;
+    grid-template-areas: "brand account" "meta meta" "tools tools";
+    gap: 8px;
+    padding: 10px 12px;
     border-radius: 26px;
   }
-  .header-center-actions {
-    position: static;
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-content: center;
-    transform: none;
-  }
-  .island-controls { grid-column: 2; grid-row: 1; }
+  .header-center-actions { justify-content: flex-start; flex-wrap: wrap; }
 }
 
 .btn-primary {
@@ -1312,32 +1304,15 @@ body.maintenance-active > :not(#maintenance-screen):not(dialog[open]#modal-profi
 @media (max-width: 600px) {
   .ios-hud { padding-inline: 8px; }
   .dynamic-island {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
-    padding: 8px;
+    padding: 10px;
   }
-  .island-left { grid-column: 1; grid-row: 1; }
-  .island-controls {
-    grid-column: 1;
-    grid-row: 2;
-    justify-self: end;
-    gap: 4px;
-  }
-  .island-controls .glass-chip { padding: 6px 7px; }
+  .island-controls { gap: 4px; }
+  .island-controls .glass-chip { min-height: 40px; padding: 6px 8px; }
   .profile-chip #profile-label { max-width: 72px; }
-  .date-chip { padding: 6px 9px !important; gap: 0; }
-  .date-chip input[type="date"] {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    opacity: 0;
-    cursor: pointer;
-  }
-  .header-center-actions { grid-column: 1; grid-row: 3; }
-  .header-center-actions button { padding: 7px 14px; }
+  .header-center-actions .glass-chip { min-height: 40px; }
+  .header-center-actions button { padding: 7px 10px; }
+  .date-chip input[type="date"] { max-width: 112px; }
   .ios-dock-wrap { display: none; }
   .game-picker-mobile {
     display: flex;
@@ -1380,6 +1355,21 @@ body.maintenance-active > :not(#maintenance-screen):not(dialog[open]#modal-profi
   .atlas-form { align-items: stretch; }
   .atlas-form button { min-width: 84px; padding-inline: 12px; }
   .account-actions > button { flex: 1 1 42%; justify-content: center; }
+}
+
+@media (max-height: 500px) {
+  .ios-hud { position: relative; }
+}
+
+@media (max-width: 400px) {
+  .island-left { gap: 7px; }
+  .app-icon { width: 32px; height: 32px; font-size: 1rem; }
+  .island-titles h1 { font-size: 0.92rem; }
+  .profile-chip #profile-label { max-width: 54px; }
+  .settings-label, .date-chip > span { display: none; }
+  .header-center-actions button { padding-inline: 6px; }
+  .date-chip { padding-inline: 6px; }
+  .date-chip input[type="date"] { width: 105px; min-width: 0; font-size: 0.7rem; }
 }
 
 @media (max-width: 680px) {

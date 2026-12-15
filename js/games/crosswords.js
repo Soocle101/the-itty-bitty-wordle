@@ -1,4 +1,4 @@
-import { showToast, recordGameResult, shareResultText } from "../app.js?v=20261215-5";
+import { showToast, recordGameResult, shareResultText } from "../app.js?v=20261215-6";
 
 const MODE_LABELS = {
   mini: "The Mini",

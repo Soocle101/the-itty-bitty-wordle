@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Convert Natural Earth Admin 0 GeoJSON into compact Atlas SVG paths."""
+"""Convert Natural Earth Admin 0 GeoJSON into Atlas paths and land borders."""
 
 import argparse
 import json
+from collections import defaultdict
+from itertools import combinations
 from pathlib import Path
 
 
@@ -79,16 +81,45 @@ def geometry_path(geometry):
     return " ".join(commands)
 
 
+def country_code(properties):
+    code = str(properties.get("ISO_A3") or "").strip()
+    name = str(properties.get("NAME_EN") or properties.get("ADMIN") or properties.get("NAME") or "").strip()
+    if code == "-99":
+        code = {"france": "FRA", "norway": "NOR", "kosovo": "XKX"}.get(name.casefold(), "")
+    return code, name
+
+
+def land_borders(features, included_codes):
+    edges = defaultdict(set)
+    for feature in features:
+        code, _ = country_code(feature.get("properties") or {})
+        if code not in included_codes:
+            continue
+        geometry = feature.get("geometry") or {}
+        kind = geometry.get("type")
+        polygons = [geometry.get("coordinates", [])] if kind == "Polygon" else geometry.get("coordinates", []) if kind == "MultiPolygon" else []
+        for polygon in polygons:
+            for ring in polygon:
+                for start, end in zip(ring, ring[1:]):
+                    a = tuple(round(value, 6) for value in start[:2])
+                    b = tuple(round(value, 6) for value in end[:2])
+                    if a != b:
+                        edges[tuple(sorted((a, b)))].add(code)
+    neighbors = {code: set() for code in included_codes}
+    for owners in edges.values():
+        for first, second in combinations(sorted(owners), 2):
+            neighbors[first].add(second)
+            neighbors[second].add(first)
+    return neighbors
+
+
 def convert(source):
     features = json.loads(source.read_text(encoding="utf-8"))["features"]
     countries = []
     seen_codes = set()
     for feature in features:
         properties = feature.get("properties") or {}
-        code = str(properties.get("ISO_A3") or "").strip()
-        name = str(properties.get("NAME_EN") or properties.get("ADMIN") or properties.get("NAME") or "").strip()
-        if code == "-99" and name.casefold() == "kosovo":
-            code = "XKX"
+        code, name = country_code(properties)
         if not code or code == "-99" or code in seen_codes or not name:
             continue
         path = geometry_path(feature.get("geometry"))
@@ -97,6 +128,9 @@ def convert(source):
         countries.append({"code": code, "name": name, "path": path})
         seen_codes.add(code)
 
+    neighbors = land_borders(features, seen_codes)
+    for country in countries:
+        country["neighbors"] = sorted(neighbors[country["code"]])
     countries.sort(key=lambda country: country["name"].casefold())
     return {
         "projection": "Natural Earth 1",
