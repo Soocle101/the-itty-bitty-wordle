@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>the itty bitty</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261215-12" />
+  <link rel="stylesheet" href="css/styles.css?v=20261215-13" />
 </head>
 <body>
   <!-- Maintenance Lock Screen (Shown to visitors when enabled; bypassed when Admin session is unlocked) -->
@@ -236,6 +236,19 @@
         <button type="button" id="btn-delete-progress" class="btn-secondary">Delete selected cloud backup</button>
         <p id="progress-backup-status" class="auth-message" role="status" aria-live="polite"></p>
       </div>
+      <div id="delete-account-section" class="profile-name-section hidden">
+        <strong>Delete account</strong>
+        <p class="muted">Deletes your account, cloud profile, backups and leaderboard entries. Retained system backups may expire later. Other devices keep their local data.</p>
+        <button type="button" id="check-account-deletion" class="btn-secondary">Check account deletion availability</button>
+        <div id="delete-account-methods" class="profile-name-section hidden">
+          <label id="delete-password-label" class="field-label">Account password
+            <input id="delete-account-password" type="password" autocomplete="current-password" />
+          </label>
+          <button type="button" id="delete-with-password" class="btn-secondary">Delete using password</button>
+          <button type="button" id="delete-with-google" class="btn-secondary">Delete using Google</button>
+        </div>
+        <p id="delete-account-status" class="auth-message" role="status" aria-live="polite"></p>
+      </div>
       <button type="button" id="retry-profile-load" class="btn-secondary hidden">Retry loading name</button>
       <button type="button" id="btn-guest-login" class="btn-secondary hidden">Sign out and play as guest</button>
     </form>
@@ -323,6 +336,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="js/app.js?v=20261215-12"></script>
+  <script type="module" src="js/app.js?v=20261215-13"></script>
 </body>
 </html>

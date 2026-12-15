@@ -30,7 +30,7 @@ class Element extends EventTarget {
   const cards = new vm.SourceTextModule(fs.readFileSync("js/share-cards.js", "utf8"), { context });
   await cards.link(() => {});
   await cards.evaluate();
-  const { cleanShareGrid, linksGuessRow, atlasGuessGrid, crosswordShareGrid } = cards.namespace;
+  const { cleanShareGrid, linksGuessRow, atlasGuessGrid, crosswordShareGrid, formatGameScorecards } = cards.namespace;
   assert.equal(cleanShareGrid("🟩⬛\n🟨🟦"), "🟩⬛\n🟨🟦");
   assert.equal(cleanShareGrid("🟩\nanswer"), "");
   assert.equal(cleanShareGrid("🟩\n"), "");
@@ -45,6 +45,14 @@ class Element extends EventTarget {
     { code: "D", km: 5000 }, { code: "X", km: 0 }
   ], "X"), "🟥\n🟧\n🟨\n⬜\n🟩");
   assert.equal(crosswordShareGrid(2, new Set(["0,0", "1,1"]), true), "⬜⬛\n⬛⬜");
+  const scorecards = [...formatGameScorecards("2026-12-15", {
+    wordsmith: { solved: true, guesses: 1, share: "🟩🟩🟩🟩🟩" },
+    links: { solved: false, mistakes: 4, share: "🟨🟩🟦🟪" },
+    atlas: { solved: true, guesses: 3, share: "⬜\n🟧\n🟩" }
+  })].join("\n\n");
+  assert.match(scorecards, /🐞 Wordsmith \(2026-12-15\) — 1\/6\n🟩🟩🟩🟩🟩/u);
+  assert.match(scorecards, /🐞 Links \(2026-12-15\) — not solved\n🟨🟩🟦🟪/u);
+  assert.match(scorecards, /🐞 Atlas \(2026-12-15\) — 3 guesses 🌍\n⬜\n🟧\n🟩/u);
 
   let shared = "";
   let result;

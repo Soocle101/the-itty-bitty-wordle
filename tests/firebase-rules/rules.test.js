@@ -1,0 +1,43 @@
+"use strict";
+
+const { test, after } = require("node:test");
+const { readFileSync } = require("node:fs");
+const path = require("node:path");
+const { initializeTestEnvironment, assertFails, assertSucceeds } = require("@firebase/rules-unit-testing");
+const { doc, getDoc, setDoc } = require("firebase/firestore");
+
+let environment;
+after(async () => { if (environment) await environment.cleanup(); });
+
+test("deletion locks block own writes without exposing locks or changing other profiles", async () => {
+  environment = await initializeTestEnvironment({
+    projectId: "demo-itty-bitty",
+    firestore: { rules: readFileSync(path.join(__dirname, "../../firestore.rules"), "utf8") }
+  });
+  const signedIn = uid => environment.authenticatedContext(uid, {
+    firebase: { sign_in_provider: "password" }
+  }).firestore();
+  const alice = signedIn("alice");
+  const bob = signedIn("bob");
+  const guest = environment.authenticatedContext("guest", {
+    firebase: { sign_in_provider: "anonymous" }
+  }).firestore();
+  const profile = db => doc(db, "players/alice/profile/settings");
+  const score = db => doc(db, "dailyLeaderboard/2026-12-15/entries/alice");
+  const entry = { id: "alice", uid: "alice", name: "Alice", totalScore: 100, multiplier: 1 };
+  await assertSucceeds(setDoc(profile(alice), { displayName: "Alice" }));
+  await assertSucceeds(setDoc(score(alice), entry));
+  await assertFails(setDoc(profile(bob), { displayName: "Other" }));
+  await assertFails(getDoc(doc(alice, "accountDeletionLocks/alice")));
+  await environment.withSecurityRulesDisabled(async context => {
+    await setDoc(doc(context.firestore(), "accountDeletionLocks/alice"), { active: true });
+    await setDoc(doc(context.firestore(), "config/accountDeletion"), { enabled: true });
+  });
+  await assertSucceeds(getDoc(profile(alice)));
+  await assertFails(setDoc(profile(alice), { displayName: "Changed" }));
+  await assertFails(setDoc(score(alice), entry));
+  await assertSucceeds(setDoc(doc(bob, "players/bob/profile/settings"), { displayName: "Bob" }));
+  await assertSucceeds(getDoc(doc(alice, "config/accountDeletion")));
+  await assertFails(getDoc(doc(guest, "config/accountDeletion")));
+  await assertFails(setDoc(doc(alice, "config/accountDeletion"), { enabled: false }));
+});

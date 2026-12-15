@@ -62,6 +62,26 @@ export function playerSaveKey(scope, key) {
   return `${PREFIX}${scope}:${key}`;
 }
 
+export function clearPlayerScope(storage, scope, uid) {
+  const prefix = `${PREFIX}${scope}:`;
+  const saves = [];
+  const caches = [];
+  for (let i = 0; i < storage.length; i++) {
+    const key = storage.key(i);
+    if (key?.startsWith(prefix) && LEGACY_KEY.test(key.slice(prefix.length))) saves.push(key);
+    else if (/^dc_lb_cache_\d{4}-\d{2}-\d{2}$/.test(key || "")) caches.push(key);
+  }
+  for (const key of saves) storage.removeItem(key);
+  for (const key of caches) {
+    const entries = JSON.parse(storage.getItem(key) || "{}");
+    if (!entries || typeof entries !== "object" || Array.isArray(entries)) throw new Error("Invalid leaderboard cache.");
+    if (Object.hasOwn(entries, uid)) {
+      delete entries[uid];
+      storage.setItem(key, JSON.stringify(entries));
+    }
+  }
+}
+
 export function importSaves(storage, sourceScope, targetScope) {
   if (sourceScope === targetScope) throw new Error("Cannot import saves into the same profile");
   const grouped = new Map();

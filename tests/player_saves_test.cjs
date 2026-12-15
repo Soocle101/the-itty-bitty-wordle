@@ -6,7 +6,7 @@ const assert = require("node:assert/strict");
   const module = new vm.SourceTextModule(fs.readFileSync("js/player-saves.js", "utf8"));
   await module.link(() => {});
   await module.evaluate();
-  const { playerScope, playerSaveKey, importSaves, resultDates,
+  const { playerScope, playerSaveKey, clearPlayerScope, importSaves, resultDates,
     readEditionSaves, validateEditionSaves, restoreEditionSaves } = module.namespace;
   const data = new Map();
   const storage = {
@@ -85,4 +85,12 @@ const assert = require("node:assert/strict");
   assert.throws(() => importSaves(interruptedImport, "legacy", bob), /quota/);
   assert.equal(importData.has(playerSaveKey(bob, "dc_ws_2026-12-20")), false);
   assert.equal(importData.get("dc_ws_2026-12-20"), '{"current":"A"}');
+
+  const cacheKey = "dc_lb_cache_2026-12-15";
+  data.set(cacheKey, JSON.stringify({ alice: { name: "Alice" }, bob: { name: "Bob" } }));
+  clearPlayerScope(storage, alice, "alice");
+  assert.equal(data.has(playerSaveKey(alice, word)), false);
+  assert.equal(data.get(playerSaveKey(bob, word)), "bob progress");
+  assert.equal(data.get(playerSaveKey(guest, "dc_links_2026-12-14")), "guest");
+  assert.deepEqual(JSON.parse(data.get(cacheKey)), { bob: { name: "Bob" } });
 })();

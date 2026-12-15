@@ -15,8 +15,11 @@ import {
   getRedirectResult,
   updateProfile,
   linkWithRedirect,
+  reauthenticateWithCredential,
+  reauthenticateWithPopup,
   signOut
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
 import {
   getFirestore,
   doc,
@@ -102,6 +105,37 @@ export function setPlayerName(name) {
 
 export function subscribeAuthState(callback) {
   return onIdTokenChanged(auth, callback);
+}
+
+export async function getAccountDeletionStatus() {
+  const user = auth.currentUser;
+  if (!user || user.isAnonymous) throw new Error("Sign in to an account first.");
+  const snapshot = await getDocFromServer(doc(db, "config", "accountDeletion"));
+  if (auth.currentUser?.uid !== user.uid) throw new Error("The signed-in account changed.");
+  return snapshot.exists() && snapshot.data().enabled === true;
+}
+
+export async function deleteOwnAccount(provider, password, expectedUid) {
+  const user = auth.currentUser;
+  if (!user || user.isAnonymous || user.uid !== expectedUid) throw new Error("Sign in to the same account first.");
+  if (provider === "password") {
+    if (!user.email || !password) throw new Error("Enter your account password.");
+    await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, password));
+  } else if (provider === "google") {
+    await reauthenticateWithPopup(user, googleProvider);
+  } else {
+    throw new Error("Choose an available sign-in method.");
+  }
+  if (auth.currentUser?.uid !== expectedUid) throw new Error("The signed-in account changed.");
+  await user.getIdToken(true);
+  if (auth.currentUser?.uid !== expectedUid) throw new Error("The signed-in account changed.");
+  const call = httpsCallable(getFunctions(app, "us-central1"), "deleteAccount", { timeout: 570000 });
+  const result = await call({ expectedUid });
+  if (result.data?.deleted !== true) throw new Error("Account deletion could not be confirmed.");
+}
+
+export async function signOutDeletedAccount(expectedUid) {
+  if (auth.currentUser?.uid === expectedUid) await signOut(auth);
 }
 
 export async function getAccountDisplayName(user) {

@@ -7,6 +7,7 @@ const { webcrypto } = require("node:crypto");
   const auth = { currentUser: { uid: "alice", isAnonymous: false }, authStateReady: async () => {} };
   let cloud = null;
   let linkedUser = null;
+  const deletionCalls = [];
   const mock = {
     initializeApp: () => ({}), getAuth: () => auth, getFirestore: () => ({}),
     GoogleAuthProvider: class { setCustomParameters() {} },
@@ -14,6 +15,7 @@ const { webcrypto } = require("node:crypto");
     doc: (...parts) => parts.slice(1).join("/"),
     serverTimestamp: () => "timestamp",
     getDocFromServer: async ref => {
+      if (ref === "config/accountDeletion") return { exists: () => true, data: () => ({ enabled: true }) };
       assert.equal(ref, "players/alice/progress/2026-12-15");
       return { exists: () => cloud !== null, data: () => cloud };
     },
@@ -23,6 +25,19 @@ const { webcrypto } = require("node:crypto");
       delete: () => { cloud = null; }
     }),
     linkWithPopup: async user => { linkedUser = user; return { user }; },
+    reauthenticateWithCredential: async (user, credential) => deletionCalls.push(["password", user.uid, credential.email]),
+    reauthenticateWithPopup: async user => deletionCalls.push(["google", user.uid]),
+    getFunctions: () => ({}),
+    httpsCallable: (instance, name, options) => {
+      assert.equal(name, "deleteAccount");
+      assert.equal(options.timeout, 570000);
+      return async data => {
+        assert.equal(data.expectedUid, "alice");
+        deletionCalls.push(["delete"]);
+        return { data: { deleted: true } };
+      };
+    },
+    signOut: async () => { auth.currentUser = null; },
     signInWithEmailAndPassword: async (instance, email) => ({ user: { uid: email } }),
     linkWithCredential: async () => { throw Object.assign(new Error("exists"), { code: "auth/email-already-in-use" }); }
   };
@@ -50,6 +65,20 @@ const { webcrypto } = require("node:crypto");
   assert.equal(cloud, null);
   await api.linkGoogleAccount();
   assert.equal(linkedUser.uid, "alice");
+  auth.currentUser = { uid: "alice", email: "alice@example.test", isAnonymous: false,
+    getIdToken: async force => { assert.equal(force, true); deletionCalls.push(["refresh"]); } };
+  assert.equal(await api.getAccountDeletionStatus(), true);
+  await api.deleteOwnAccount("password", "password", "alice");
+  assert.deepEqual(deletionCalls, [["password", "alice", "alice@example.test"], ["refresh"], ["delete"]]);
+  deletionCalls.length = 0;
+  await api.deleteOwnAccount("google", "", "alice");
+  assert.deepEqual(deletionCalls, [["google", "alice"], ["refresh"], ["delete"]]);
+  await assert.rejects(api.deleteOwnAccount("password", "", "alice"), /password/);
+  await assert.rejects(api.deleteOwnAccount("google", "", "other"), /same account/);
+  await api.signOutDeletedAccount("other");
+  assert.equal(auth.currentUser.uid, "alice");
+  await api.signOutDeletedAccount("alice");
+  assert.equal(auth.currentUser, null);
   auth.currentUser = { uid: "guest", isAnonymous: true };
   await assert.rejects(api.readProgressBackup("alice", "2026-12-15"), /Sign in/);
   await assert.rejects(api.linkGoogleAccount(), /Sign in/);

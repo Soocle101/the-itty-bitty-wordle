@@ -61,6 +61,18 @@ export async function getAccountDisplayName() {
   throw Object.assign(new Error("Firebase is unavailable."), { code: "firebase-sdk-unavailable" });
 }
 
+export async function getAccountDeletionStatus() {
+  throw authUnavailable();
+}
+
+export async function deleteOwnAccount() {
+  throw authUnavailable();
+}
+
+export async function signOutDeletedAccount() {
+  throw authUnavailable();
+}
+
 export async function readProgressBackup() {
   throw authUnavailable();
 }

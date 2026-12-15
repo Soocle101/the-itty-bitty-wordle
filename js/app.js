@@ -1,27 +1,27 @@
-import { initWordsmith } from "./games/wordsmith.js?v=20261215-12";
-import { initLinks } from "./games/links.js?v=20261215-12";
-import { initCrossword } from "./games/crosswords.js?v=20261215-12";
-import { initAtlas } from "./games/atlas.js?v=20261215-12";
-import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261215-12";
-import { clearLocalGameData } from "./local-data.js?v=20261215-12";
-import { cleanShareGrid } from "./share-cards.js?v=20261215-12";
+import { initWordsmith } from "./games/wordsmith.js?v=20261215-13";
+import { initLinks } from "./games/links.js?v=20261215-13";
+import { initCrossword } from "./games/crosswords.js?v=20261215-13";
+import { initAtlas } from "./games/atlas.js?v=20261215-13";
+import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261215-13";
+import { clearLocalGameData } from "./local-data.js?v=20261215-13";
+import { cleanShareGrid, formatGameScorecards } from "./share-cards.js?v=20261215-13";
 import {
-  playerScope, playerSaveKey, importSaves, resultDates, readEditionSaves,
+  playerScope, playerSaveKey, clearPlayerScope, importSaves, resultDates, readEditionSaves,
   validateEditionSaves, restoreEditionSaves
-} from "./player-saves.js?v=20261215-12";
+} from "./player-saves.js?v=20261215-13";
 
 let firebaseServices;
 let firebaseLoadTimer;
 try {
   firebaseServices = await Promise.race([
-    import("./firebase.js?v=20261215-12"),
+    import("./firebase.js?v=20261215-13"),
     new Promise((_, reject) => {
       firebaseLoadTimer = setTimeout(() => reject(new Error("Firebase SDK timed out.")), 8000);
     })
   ]);
 } catch (error) {
   console.error("Firebase SDK unavailable; using local-only mode:", error);
-  firebaseServices = await import("./firebase-fallback.js?v=20261215-12");
+  firebaseServices = await import("./firebase-fallback.js?v=20261215-13");
 } finally {
   clearTimeout(firebaseLoadTimer);
 }
@@ -49,6 +49,9 @@ const {
   readProgressBackup,
   writeProgressBackup,
   deleteProgressBackup,
+  getAccountDeletionStatus,
+  deleteOwnAccount,
+  signOutDeletedAccount,
   isMaintenanceOwner,
   firebaseAvailable
 } = firebaseServices;
@@ -448,23 +451,9 @@ function formatPlayerScorecardText(playerName, rawPts, dateStr, diffObj, res) {
   const lines = [`🐞 the itty bitty — ${playerName} (${dateStr})`];
   if (pts > 0) lines.push(`🏆 Points: ${pts}`);
 
-  const gameLines = [];
-  if (res?.wordsmith) gameLines.push(`• Wordsmith: ${res.wordsmith.solved ? `${res.wordsmith.guesses}/6` : "X/6"}`);
-  if (res?.links) gameLines.push(`• Links: ${res.links.solved ? `${4 - res.links.mistakes}/4 lives` : "not solved"}`);
-  if (res?.mini?.solved) gameLines.push(`• The Mini: ${res.mini.seconds}s`);
-  if (res?.midi?.solved) gameLines.push(`• The Midi: ${res.midi.seconds}s`);
-  if (res?.daily?.solved) gameLines.push(`• Daily Crossword: ${res.daily.seconds}s`);
-  if (res?.atlas?.solved) gameLines.push(`• Atlas: ${res.atlas.guesses} ${res.atlas.guesses === 1 ? "guess" : "guesses"}`);
-
-  if (gameLines.length) {
-    lines.push(...gameLines);
-  } else {
-    lines.push("• No completed puzzles recorded yet");
-  }
-  for (const key of GAME_KEYS) {
-    const grid = cleanShareGrid(res?.[key]?.share);
-    if (grid) lines.push("", `${GAME_NAMES[key]}:`, grid);
-  }
+  const cards = formatGameScorecards(dateStr, res);
+  if (cards.length) lines.push("", cards.join("\n\n"));
+  else lines.push("• No completed puzzles recorded yet");
   return lines.join("\n");
 }
 
@@ -520,10 +509,11 @@ function mountTab(gameKey) {
   else if (gameKey === "atlas") initAtlas(el, puzzleData.atlas, activeDate, playerSaveKey(saveScope, `dc_atlas_${activeDate}`));
 }
 
-function refreshPlayerGames() {
+function unmountPlayerGames(flush = true) {
   for (const key of GAME_KEYS) {
     const el = document.getElementById(`view-${key}`);
-    el._flushCrossword?.();
+    if (flush) el._flushCrossword?.();
+    delete el._flushCrossword;
     el._wordsmithAbortCtrl?.abort();
     el._atlasAbortCtrl?.abort();
     el._abortCtrl?.abort();
@@ -531,6 +521,10 @@ function refreshPlayerGames() {
     el.replaceChildren();
   }
   mountedTabs.clear();
+}
+
+function refreshPlayerGames() {
+  unmountPlayerGames();
   updateBadges();
   mountTab(activeTab);
 }
@@ -802,11 +796,100 @@ const backupButton = document.getElementById("btn-backup-progress");
 const restoreButton = document.getElementById("btn-restore-progress");
 const deleteBackupButton = document.getElementById("btn-delete-progress");
 const backupStatus = document.getElementById("progress-backup-status");
+const deleteAccountSection = document.getElementById("delete-account-section");
+const checkAccountDeletionButton = document.getElementById("check-account-deletion");
+const deleteAccountMethods = document.getElementById("delete-account-methods");
+const deletePassword = document.getElementById("delete-account-password");
+const deletePasswordLabel = document.getElementById("delete-password-label");
+const deleteWithPassword = document.getElementById("delete-with-password");
+const deleteWithGoogle = document.getElementById("delete-with-google");
+const deleteAccountStatus = document.getElementById("delete-account-status");
 const GUEST_NAME_KEY = "dc_guest_name_v1";
 let currentAuthUser = null;
 let currentAuthIdentity = null;
 let profileLoadSequence = 0;
 let profileNameState = "guest";
+
+checkAccountDeletionButton.addEventListener("click", async () => {
+  const user = currentAuthUser;
+  if (!user || user.isAnonymous) return;
+  checkAccountDeletionButton.disabled = true;
+  deleteAccountMethods.classList.add("hidden");
+  deleteAccountStatus.textContent = "Checking account deletion availability…";
+  try {
+    const enabled = await getAccountDeletionStatus();
+    if (currentAuthUser?.uid !== user.uid) throw new Error("The signed-in account changed.");
+    if (!enabled) {
+      deleteAccountStatus.textContent = "Account deletion is not available yet. Contact support for assistance.";
+      return;
+    }
+    const hasPassword = user.providerData?.some(provider => provider.providerId === "password");
+    const hasGoogle = user.providerData?.some(provider => provider.providerId === "google.com");
+    deletePasswordLabel.classList.toggle("hidden", !hasPassword);
+    deleteWithPassword.classList.toggle("hidden", !hasPassword);
+    deleteWithGoogle.classList.toggle("hidden", !hasGoogle);
+    if (!hasPassword && !hasGoogle) {
+      deleteAccountStatus.textContent = "No supported sign-in method is available. Contact support.";
+      return;
+    }
+    deleteAccountStatus.textContent = "Reauthenticate using one of your linked sign-in methods.";
+    deleteAccountMethods.classList.remove("hidden");
+  } catch (error) {
+    console.error("Could not check account deletion availability:", error);
+    deleteAccountStatus.textContent = "Could not check availability. Check your connection or contact support.";
+  } finally {
+    checkAccountDeletionButton.disabled = false;
+  }
+});
+
+async function handleAccountDeletion(provider) {
+  const user = currentAuthUser;
+  if (!user || user.isAnonymous) return;
+  if (!confirm("Permanently delete your account, cloud profile, backups and leaderboard entries? Retained system backups may expire later. This cannot be undone.")) return;
+  const scope = playerScope(user);
+  const uid = user.uid;
+  const password = deletePassword.value;
+  deleteWithPassword.disabled = true;
+  deleteWithGoogle.disabled = true;
+  checkAccountDeletionButton.disabled = true;
+  deleteAccountStatus.textContent = "Reauthenticating and deleting your account. This may take several minutes…";
+  try {
+    await deleteOwnAccount(provider, password, uid);
+    let cleanupFailed = false;
+    try {
+      if (saveScope === scope) unmountPlayerGames(false);
+      clearPlayerScope(localStorage, scope, uid);
+    } catch (error) {
+      console.error("Could not clear the deleted account's local data:", error);
+      cleanupFailed = true;
+    }
+    try {
+      await signOutDeletedAccount(uid);
+    } catch (error) {
+      console.error("Could not sign out the deleted account:", error);
+      cleanupFailed = true;
+    }
+    if (cleanupFailed) {
+      const alert = document.getElementById("save-alert");
+      alert.textContent = "Your cloud account was deleted, but local cleanup or sign-out failed. Sign out and clear this device's game data.";
+      alert.classList.remove("hidden");
+    }
+    deleteAccountStatus.textContent = "Account deleted.";
+    showToast(cleanupFailed ? "Account deleted; check the local cleanup warning." : "Account deleted. Local account saves were cleared.");
+  } catch (error) {
+    console.error("Could not confirm account deletion:", error);
+    deleteAccountStatus.textContent = error?.code === "auth/invalid-credential" || error?.code === "auth/wrong-password"
+      ? "Reauthentication failed. Check your sign-in details."
+      : "Deletion could not be confirmed. Sign in again and retry, or contact support.";
+  } finally {
+    deletePassword.value = "";
+    deleteWithPassword.disabled = false;
+    deleteWithGoogle.disabled = false;
+    checkAccountDeletionButton.disabled = false;
+  }
+}
+deleteWithPassword.addEventListener("click", () => handleAccountDeletion("password"));
+deleteWithGoogle.addEventListener("click", () => handleAccountDeletion("google"));
 
 async function handleProgressBackup(action) {
   const user = currentAuthUser;
@@ -886,6 +969,7 @@ function showProfileNameState(state) {
   const signedIn = Boolean(currentAuthUser && !currentAuthUser.isAnonymous);
   accountFields.classList.toggle("hidden", signedIn);
   guestButton.classList.toggle("hidden", !signedIn);
+  deleteAccountSection.classList.toggle("hidden", !signedIn);
   profileNameSection.classList.remove("hidden");
   profileHeading.textContent = state === "missing" ? "Choose your display name" : "Profile and account";
   profileNameDescription.textContent = state === "loading"
@@ -1010,6 +1094,9 @@ subscribeAuthState(user => {
   const previousIdentity = currentAuthIdentity;
   currentAuthIdentity = identity;
   currentAuthUser = user;
+  deleteAccountMethods.classList.add("hidden");
+  deletePassword.value = "";
+  deleteAccountStatus.textContent = "";
   const nextScope = playerScope(user);
   const mustRefresh = !identityReady || nextScope !== saveScope;
   saveScope = nextScope;

@@ -34,3 +34,30 @@ export function crosswordShareGrid(size, playableCells, revealed) {
     ).join("")
   ).join("\n");
 }
+
+export function formatGameScorecards(date, results) {
+  const cards = [];
+  const add = (title, result, summary) => {
+    if (!result) return;
+    const grid = cleanShareGrid(result.share);
+    cards.push([`🐞 ${title} (${date}) — ${summary}`, ...(grid ? [grid] : ["Emoji history unavailable"])].join("\n"));
+  };
+  if (results?.wordsmith) {
+    const r = results.wordsmith;
+    add("Wordsmith", r, r.solved ? `${r.guesses ?? "?"}/6` : "X/6");
+  }
+  if (results?.links) {
+    const r = results.links;
+    add("Links", r, r.solved ? `${Number.isFinite(r.mistakes) ? 4 - r.mistakes : "?"}/4 lives left` : "not solved");
+  }
+  for (const [key, title] of [["mini", "The Mini"], ["midi", "The Midi"], ["daily", "Daily Crossword"]]) {
+    const r = results?.[key];
+    if (r?.solved) add(title, r, `⏱️ ${r.seconds}s`);
+  }
+  if (results?.atlas?.solved) {
+    const r = results.atlas;
+    add("Atlas", r, `${r.guesses ?? "?"} ${r.guesses === 1 ? "guess" : "guesses"} 🌍`);
+    if (cleanShareGrid(r.share)) cards.push("🟥 <500 km · 🟧 <2,000 km · 🟨 <5,000 km · ⬜ farther · 🟩 found\nDistances use country reference points.");
+  }
+  return cards;
+}
