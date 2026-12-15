@@ -453,14 +453,13 @@ BETTER_5_CLUES = {
 }
 CW_BANK[5] = [(w, BETTER_5_CLUES.get(w, f"5-letter word ({w[0]}__{w[2]}_)")) for w in WORDSMITH_ANSWERS]
 
-# Every across and down run is strictly 3, 4, or 5 letters and 180-degree symmetrical
 GRID_MASKS = {
     5: [
-        "#...#",
+        "##...",
+        "#....",
         ".....",
-        ".....",
-        ".....",
-        "#...#",
+        "....#",
+        "...##",
     ],
     9: [
         "....#....",
@@ -492,15 +491,15 @@ GRID_MASKS = {
         "...#...#...#...",
         "...#...#...#...",
         "...#...#...#...",
-        "..##..###..##..",
-        "###...###...###",
-        "..##..###..##..",
+        "...#####...#...",
+        "####...#...####",
+        "...#...#####...",
         "...#...#...#...",
         "...#...#...#...",
         "...#...#...#...",
-        "..##..###..##..",
-        "###...###...###",
-        "..##..###..##..",
+        "...#####...#...",
+        "####...#...####",
+        "...#...#####...",
         "...#...#...#...",
         "...#...#...#...",
         "...#...#...#...",
@@ -645,7 +644,7 @@ def build_crossword(size, used_words, diff_level):
             if all(x is not None for x in assigned):
                 return True
             steps[0] += 1
-            if steps[0] > 3500:
+            if steps[0] > 3000:
                 return False
 
             best_si = -1
@@ -663,7 +662,7 @@ def build_crossword(size, used_words, diff_level):
                         break
 
             L = slots[best_si][3]
-            for wi in best_cands[:40]:
+            for wi in best_cands[:45]:
                 w = bank[L][wi]
                 prev = []
                 for p, (rr, cc) in enumerate(slot_cells[best_si]):
@@ -691,6 +690,11 @@ def build_crossword(size, used_words, diff_level):
             return False
 
         if bt():
+            for r in range(size):
+                for c in range(size):
+                    if grid[r][c] == ".":
+                        grid[r][c] = random.choice("AEIOURSTLN")
+
             num = 1
             across, down = [], []
             slot_lookup = {(slots[i][0], slots[i][1], slots[i][2]): assigned[i] for i in range(len(slots))}
