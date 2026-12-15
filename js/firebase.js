@@ -19,7 +19,6 @@ import {
   reauthenticateWithPopup,
   signOut
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
 import {
   getFirestore,
   doc,
@@ -126,6 +125,8 @@ export async function deleteOwnAccount(provider, password, expectedUid) {
   } else {
     throw new Error("Choose an available sign-in method.");
   }
+  if (auth.currentUser?.uid !== expectedUid) throw new Error("The signed-in account changed.");
+  const { getFunctions, httpsCallable } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js");
   if (auth.currentUser?.uid !== expectedUid) throw new Error("The signed-in account changed.");
   await user.getIdToken(true);
   if (auth.currentUser?.uid !== expectedUid) throw new Error("The signed-in account changed.");

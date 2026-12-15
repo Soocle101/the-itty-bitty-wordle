@@ -43,7 +43,23 @@ const { webcrypto } = require("node:crypto");
   };
   const source = fs.readFileSync("js/firebase.js", "utf8");
   const context = vm.createContext({ crypto: webcrypto, console });
-  const module = new vm.SourceTextModule(source, { context });
+  let functionsImports = 0;
+  let onFunctionsImport = () => {};
+  const module = new vm.SourceTextModule(source, {
+    context,
+    importModuleDynamically: async specifier => {
+      assert.match(specifier, /firebase-functions\.js$/);
+      functionsImports++;
+      onFunctionsImport();
+      const functions = new vm.SyntheticModule(["getFunctions", "httpsCallable"], function () {
+        this.setExport("getFunctions", mock.getFunctions);
+        this.setExport("httpsCallable", mock.httpsCallable);
+      }, { context });
+      await functions.link(() => {});
+      await functions.evaluate();
+      return functions;
+    }
+  });
   await module.link(specifier => {
     const match = [...source.matchAll(/import\s*\{([^}]+)\}\s*from\s*"([^"]+)"/gs)]
       .find(entry => entry[2] === specifier);
@@ -54,6 +70,7 @@ const { webcrypto } = require("node:crypto");
   });
   await module.evaluate();
   const api = module.namespace;
+  assert.equal(functionsImports, 0);
   assert.equal(await api.readProgressBackup("alice", "2026-12-15"), null);
   await api.writeProgressBackup("alice", "2026-12-15", { test: "{}" }, null);
   const original = cloud.revision;
@@ -69,10 +86,16 @@ const { webcrypto } = require("node:crypto");
     getIdToken: async force => { assert.equal(force, true); deletionCalls.push(["refresh"]); } };
   assert.equal(await api.getAccountDeletionStatus(), true);
   await api.deleteOwnAccount("password", "password", "alice");
+  assert.equal(functionsImports, 1);
   assert.deepEqual(deletionCalls, [["password", "alice", "alice@example.test"], ["refresh"], ["delete"]]);
   deletionCalls.length = 0;
   await api.deleteOwnAccount("google", "", "alice");
   assert.deepEqual(deletionCalls, [["google", "alice"], ["refresh"], ["delete"]]);
+  const alice = auth.currentUser;
+  onFunctionsImport = () => { auth.currentUser = { uid: "other", isAnonymous: false }; };
+  await assert.rejects(api.deleteOwnAccount("google", "", "alice"), /account changed/);
+  auth.currentUser = alice;
+  onFunctionsImport = () => {};
   await assert.rejects(api.deleteOwnAccount("password", "", "alice"), /password/);
   await assert.rejects(api.deleteOwnAccount("google", "", "other"), /same account/);
   await api.signOutDeletedAccount("other");

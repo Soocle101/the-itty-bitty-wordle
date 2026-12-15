@@ -1,5 +1,5 @@
-import { showToast, recordGameResult, getSavedResults, shareResultText, shareMyScorecard, saveGameState, reportGameStorageError } from "../app.js?v=20261215-13";
-import { crosswordShareGrid } from "../share-cards.js?v=20261215-13";
+import { showToast, recordGameResult, getSavedResults, shareResultText, shareMyScorecard, saveGameState, reportGameStorageError } from "../app.js?v=20261215-14";
+import { crosswordShareGrid } from "../share-cards.js?v=20261215-14";
 
 const MODE_LABELS = {
   mini: "The Mini",
