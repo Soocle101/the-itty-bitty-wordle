@@ -227,6 +227,18 @@ export async function deleteProgressBackup(uid, dateStr, expectedRevision) {
   });
 }
 
+export async function resetProgressBackup(uid, dateStr, expectedRevision) {
+  const ref = progressRef(uid, dateStr);
+  await runTransaction(db, async transaction => {
+    progressRef(uid, dateStr);
+    const snapshot = await transaction.get(ref);
+    progressRef(uid, dateStr);
+    const revision = snapshot.exists() ? snapshot.data().revision : null;
+    if (revision !== expectedRevision) throw new Error("The cloud backup changed. Try again.");
+    if (snapshot.exists()) transaction.delete(ref);
+  });
+}
+
 export async function signInEmail(email, password) {
   await waitForInitialAuth();
   const cleanEmail = String(email || "").trim();

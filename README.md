@@ -50,6 +50,8 @@ Maintenance state is stored in Firestore at `config/maintenance`. The admin pane
 
 The owner can delete individual or all submitted leaderboard entries for the selected edition from the admin panel after deploying the updated Firestore rules. This does not erase players' device-local puzzle saves or cached entries, which may be submitted again. The header's Firestore status tests database connectivity; it does not verify the separate sign-in providers.
 
+The admin panel's **Reset My Selected Edition** clears only the signed-in owner's selected edition on the current device and deletes that account's cloud backup for that edition. It does not clear leaderboard entries or other devices; close other sessions first because they can re-upload old progress. The reset requires a working cloud connection and pauses automatic backups until new progress is made.
+
 The rules reject invalid date formats, empty names, and extreme scores or multipliers. Scores are still computed by each player's browser, so these checks do not prevent cheating; trusted score verification would require a backend.
 
 The public edition files include puzzle answers. A trusted leaderboard would need server-owned game sessions, server-validated moves and timings, abuse controls, and a plan for costs; merely recalculating the final score on a server would still allow fabricated wins. Even with server verification, players can inspect the published answers, so it cannot guarantee fair play without changing puzzle delivery.

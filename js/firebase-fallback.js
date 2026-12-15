@@ -85,6 +85,10 @@ export async function deleteProgressBackup() {
   throw authUnavailable();
 }
 
+export async function resetProgressBackup() {
+  throw authUnavailable();
+}
+
 export async function finishGoogleRedirect() {
   return null;
 }

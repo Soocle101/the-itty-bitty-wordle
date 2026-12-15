@@ -78,8 +78,14 @@ const { webcrypto } = require("node:crypto");
   await assert.rejects(api.writeProgressBackup("alice", "2026-12-15", {}, null), /changed/);
   await assert.rejects(api.deleteProgressBackup("alice", "2026-12-15", "stale"), /changed/);
   assert.equal(cloud.revision, original);
-  await api.deleteProgressBackup("alice", "2026-12-15", original);
+  await assert.rejects(api.resetProgressBackup("alice", "2026-12-15", null), /changed/);
+  assert.equal(cloud.revision, original);
+  await api.resetProgressBackup("alice", "2026-12-15", original);
   assert.equal(cloud, null);
+  await api.resetProgressBackup("alice", "2026-12-15", null);
+  await assert.rejects(api.resetProgressBackup("other", "2026-12-15", null), /same account/);
+  await api.writeProgressBackup("alice", "2026-12-15", { test: "{}" }, null);
+  await api.deleteProgressBackup("alice", "2026-12-15", cloud.revision);
   await api.linkGoogleAccount();
   assert.equal(linkedUser.uid, "alice");
   auth.currentUser = { uid: "alice", email: "alice@example.test", isAnonymous: false, providerData: [{ providerId: "password" }],

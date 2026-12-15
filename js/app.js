@@ -1,28 +1,28 @@
-import { initWordsmith } from "./games/wordsmith.js?v=20261215-22";
-import { initLinks } from "./games/links.js?v=20261215-22";
-import { initCrossword } from "./games/crosswords.js?v=20261215-22";
-import { initAtlas } from "./games/atlas.js?v=20261215-22";
-import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261215-22";
-import { clearLocalGameData } from "./local-data.js?v=20261215-22";
-import { cleanShareGrid, formatGameScorecards } from "./share-cards.js?v=20261215-22";
-import { createAutomaticBackup, isSignificantSaveChange } from "./automatic-backup.js?v=20261215-22";
+import { initWordsmith } from "./games/wordsmith.js?v=20261215-23";
+import { initLinks } from "./games/links.js?v=20261215-23";
+import { initCrossword } from "./games/crosswords.js?v=20261215-23";
+import { initAtlas } from "./games/atlas.js?v=20261215-23";
+import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261215-23";
+import { clearLocalGameData } from "./local-data.js?v=20261215-23";
+import { cleanShareGrid, formatGameScorecards } from "./share-cards.js?v=20261215-23";
+import { createAutomaticBackup, isSignificantSaveChange } from "./automatic-backup.js?v=20261215-23";
 import {
   playerScope, playerSaveKey, clearPlayerScope, importSaves, resultDates, readEditionSaves,
   validateEditionSaves, restoreEditionSaves
-} from "./player-saves.js?v=20261215-22";
+} from "./player-saves.js?v=20261215-23";
 
 let firebaseServices;
 let firebaseLoadTimer;
 try {
   firebaseServices = await Promise.race([
-    import("./firebase.js?v=20261215-22"),
+    import("./firebase.js?v=20261215-23"),
     new Promise((_, reject) => {
       firebaseLoadTimer = setTimeout(() => reject(new Error("Firebase SDK timed out.")), 8000);
     })
   ]);
 } catch (error) {
   console.error("Firebase SDK unavailable; using local-only mode:", error);
-  firebaseServices = await import("./firebase-fallback.js?v=20261215-22");
+  firebaseServices = await import("./firebase-fallback.js?v=20261215-23");
 } finally {
   clearTimeout(firebaseLoadTimer);
 }
@@ -50,6 +50,7 @@ const {
   readProgressBackup,
   writeProgressBackup,
   deleteProgressBackup,
+  resetProgressBackup,
   getAccountDeletionStatus,
   deleteOwnAccount,
   signOutDeletedAccount,
@@ -1763,16 +1764,57 @@ document.getElementById("btn-admin-list-entries").addEventListener("click", asyn
     button.disabled = false;
   }
 });
-document.getElementById("btn-admin-clear-today").addEventListener("click", async () => {
+document.getElementById("btn-admin-clear-today").addEventListener("click", async event => {
   if (!isAdminSessionUnlocked()) return closeModalSafe(adminModal);
-  if (!activeDate) return;
-  for (const key of [`dc_results_${activeDate}`, `dc_ws_${activeDate}`, `dc_links_${activeDate}`, `dc_atlas_${activeDate}`,
-    ...["mini", "midi", "daily"].map(m => `dc_cw_${m}_${activeDate}`)]) {
-    localStorage.removeItem(playerSaveKey(saveScope, key));
+  const user = currentAuthUser;
+  const date = activeDate;
+  const scope = saveScope;
+  if (!user || !date) return;
+  if (!confirm(`Permanently reset your ${date} puzzle progress on this device and delete your cloud backup? Your leaderboard entry and other devices are not cleared.`)) return;
+  const button = event.currentTarget;
+  const status = document.getElementById("admin-clear-status");
+  button.disabled = true;
+  automaticBackup.select(null);
+  let reset = false;
+  try {
+    let timer;
+    await Promise.race([
+      automaticBackup.waitForIdle(),
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error("Automatic backup is still running. Try again shortly.")), 5000);
+      })
+    ]).finally(() => clearTimeout(timer));
+    if (currentAuthUser?.uid !== user.uid || activeDate !== date || saveScope !== scope || !isAdminSessionUnlocked()) {
+      throw new Error("Account or selected edition changed. Try again.");
+    }
+    const backup = await readProgressBackup(user.uid, date);
+    if (currentAuthUser?.uid !== user.uid || activeDate !== date || saveScope !== scope || !isAdminSessionUnlocked()) {
+      throw new Error("Account or selected edition changed. Try again.");
+    }
+    await resetProgressBackup(user.uid, date, backup?.revision ?? null);
+    if (currentAuthUser?.uid !== user.uid || activeDate !== date || saveScope !== scope) {
+      throw new Error("Cloud backup cleared, but account or edition changed. Local progress was not cleared.");
+    }
+    unmountPlayerGames(false);
+    for (const key of [`dc_results_${date}`, `dc_ws_${date}`, `dc_links_${date}`, `dc_atlas_${date}`,
+      ...["mini", "midi", "daily"].map(m => `dc_cw_${m}_${date}`)]) {
+      localStorage.removeItem(playerSaveKey(scope, key));
+    }
+    reset = true;
+    setAutomaticBackupContext(true);
+    updateBadges();
+    mountTab(activeTab);
+    renderAdminPanel();
+    status.textContent = `Your ${date} device progress and cloud backup were reset. Other devices and leaderboard entries are unchanged.`;
+    showToast("Your selected edition was reset.");
+  } catch (error) {
+    console.error("Could not reset puzzle progress:", error);
+    status.textContent = error.message || "Could not reset puzzle progress. Check the connection and try again.";
+    showToast("Could not complete the reset. See admin status.");
+  } finally {
+    button.disabled = false;
+    if (!reset) setAutomaticBackupContext();
   }
-  await loadEdition(activeDate, false);
-  renderAdminPanel();
-  showToast("Reset today's local puzzle saves");
 });
 document.getElementById("btn-admin-clear-cache").addEventListener("click", () => {
   if (!isAdminSessionUnlocked()) return closeModalSafe(adminModal);

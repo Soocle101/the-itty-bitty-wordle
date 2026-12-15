@@ -191,19 +191,11 @@ class PuzzlePoolTests(unittest.TestCase):
     def test_crossword_grid_history_ignores_unclued_legacy_cells(self):
         from scripts.generate_daily import crossword_grid_signature
 
-        puzzle = load_json(ROOT / "data/archive/2026-12-15.json")["crosswords"]["daily"]
-        cells = {
-            (clue["row"] + (offset if direction == "down" else 0),
-             clue["col"] + (offset if direction == "across" else 0))
-            for direction in ("across", "down")
-            for clue in puzzle[direction]
-            for offset in range(len(clue["answer"]))
-        }
-        grid = puzzle["grid"]
-        other = grid.copy()
-        self.assertNotIn((4, 3), cells)
-        other[4] = other[4][:3] + ("A" if other[4][3] != "A" else "B") + other[4][4:]
+        grid = ["CAT", "X##", "###"]
+        cells = {(0, 0), (0, 1), (0, 2)}
+        other = ["CAT", "Y##", "###"]
         self.assertEqual(crossword_grid_signature(grid, cells), crossword_grid_signature(other, cells))
+        self.assertNotEqual(crossword_grid_signature(grid, cells), crossword_grid_signature(["BAT", "X##", "###"], cells))
 
     def test_crossword_layouts_are_varied_and_fully_clued(self):
         from scripts.generate_daily import crossword_layouts, rectangular_components, valid_crossword_mask
