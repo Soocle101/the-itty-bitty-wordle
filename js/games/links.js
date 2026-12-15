@@ -21,7 +21,7 @@ export function initLinks(container, data, dateStr) {
     container.innerHTML = `
       <div class="links-grid" id="links-grid"></div>
       <div class="links-controls">
-        <span>Mistakes: ${"●".repeat(4 - state.mistakes)}${"○".repeat(state.mistakes)}</span>
+        <span>Mistakes remaining: ${"●".repeat(4 - state.mistakes)}${"○".repeat(state.mistakes)}</span>
         <button id="lk-shuffle">Shuffle</button>
         <button id="lk-deselect">Deselect All</button>
         <button id="lk-submit" class="btn-primary">Submit</button>
@@ -32,7 +32,7 @@ export function initLinks(container, data, dateStr) {
     state.solved.forEach(cat => {
       const banner = document.createElement("div");
       banner.className = `solved-banner lvl-${cat.level}`;
-      banner.innerHTML = `<div>${cat.title}</div><div style="font-weight:400;font-size:0.85rem">${cat.words.join(", ")}</div>`;
+      banner.innerHTML = `<div>${cat.title}</div><div style="font-weight:500;font-size:0.84rem;margin-top:2px">${cat.words.join(", ")}</div>`;
       grid.appendChild(banner);
     });
 
@@ -51,7 +51,8 @@ export function initLinks(container, data, dateStr) {
 
     container.querySelector("#lk-shuffle").onclick = () => {
       state.remaining.sort(() => Math.random() - 0.5);
-      save(); render();
+      save();
+      render();
     };
     container.querySelector("#lk-deselect").onclick = () => { selected = []; render(); };
     container.querySelector("#lk-submit").onclick = async () => {
@@ -77,7 +78,8 @@ export function initLinks(container, data, dateStr) {
           await recordGameResult("links", { solved: false, mistakes: 4 });
         }
       }
-      save(); render();
+      save();
+      render();
     };
   }
 
