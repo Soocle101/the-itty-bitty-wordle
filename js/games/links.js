@@ -12,7 +12,15 @@ function shuffleArray(items) {
 }
 
 export function initLinks(container, puzzle, dateStr) {
-  const categories = Array.isArray(puzzle?.categories) ? puzzle.categories : [];
+  const categories = Array.isArray(puzzle?.categories)
+    ? puzzle.categories.filter(category =>
+      category &&
+      typeof category.title === "string" &&
+      Array.isArray(category.words) &&
+      category.words.length === 4 &&
+      category.words.every(word => typeof word === "string")
+    )
+    : [];
   const allWords = categories.flatMap(c => c.words || []);
   const storageKey = `dc_links_${dateStr}`;
   const savedPrior = getSavedResults(dateStr)?.links;
@@ -23,6 +31,7 @@ export function initLinks(container, puzzle, dateStr) {
     solvedTitles: [],
     mistakes: 0,
     over: false,
+    lost: false,
     hintIndex: 0,
     activeHint: ""
   };
@@ -33,11 +42,35 @@ export function initLinks(container, puzzle, dateStr) {
       state = { ...state, ...raw };
     }
   } catch (_) {}
+  const validTitles = new Set(categories.map(category => category.title));
+  state.order = Array.isArray(state.order) &&
+    state.order.length === allWords.length &&
+    new Set(state.order).size === allWords.length &&
+    state.order.every(word => allWords.includes(word))
+    ? state.order
+    : shuffleArray(allWords);
+  state.selected = Array.isArray(state.selected)
+    ? state.selected.filter(word => allWords.includes(word)).slice(0, 4)
+    : [];
+  state.solvedTitles = Array.isArray(state.solvedTitles)
+    ? [...new Set(state.solvedTitles.filter(title => validTitles.has(title)))]
+    : [];
+  state.mistakes = Number.isFinite(Number(state.mistakes))
+    ? Math.max(0, Math.min(MAX_MISTAKES, Number(state.mistakes)))
+    : 0;
+  state.hintIndex = Number.isInteger(Number(state.hintIndex)) ? Math.max(0, Number(state.hintIndex)) : 0;
+  state.activeHint = typeof state.activeHint === "string" ? state.activeHint : "";
+  state.lost = Boolean(state.lost);
+  state.over = Boolean(state.over) || state.lost || state.mistakes >= MAX_MISTAKES;
 
   if (savedPrior?.solved) {
     state.solvedTitles = categories.map(c => c.title);
     state.mistakes = savedPrior.mistakes ?? state.mistakes;
     state.over = true;
+    state.lost = false;
+  } else if (savedPrior && state.over) {
+    state.lost = true;
+    if (state.solvedTitles.length === categories.length) state.solvedTitles = [];
   }
 
   container.innerHTML = `
@@ -50,7 +83,7 @@ export function initLinks(container, puzzle, dateStr) {
           <button type="button" id="links-share-btn" class="btn-secondary hidden">📤 Share</button>
         </div>
       </div>
-      <div id="links-hint-box" class="hint-banner ${state.activeHint ? "" : "hidden"}">${state.activeHint || ""}</div>
+      <div id="links-hint-box" class="hint-banner ${state.activeHint ? "" : "hidden"}"></div>
       <div id="links-solved-rows" class="links-solved-rows"></div>
       <div id="links-grid" class="links-grid"></div>
       <div id="links-mistakes" class="links-mistakes"></div>
@@ -72,6 +105,7 @@ export function initLinks(container, puzzle, dateStr) {
   const clearBtn = container.querySelector("#links-clear-btn");
   const submitBtn = container.querySelector("#links-submit-btn");
   const shareBtn = container.querySelector("#links-share-btn");
+  hintBox.textContent = state.activeHint;
 
   function persistState() {
     try {
@@ -81,6 +115,7 @@ export function initLinks(container, puzzle, dateStr) {
         solvedTitles: state.solvedTitles,
         mistakes: state.mistakes,
         over: state.over,
+        lost: state.lost,
         hintIndex: state.hintIndex,
         activeHint: state.activeHint
       }));
@@ -89,7 +124,7 @@ export function initLinks(container, puzzle, dateStr) {
 
   function buildShareCard() {
     const livesLeft = Math.max(0, MAX_MISTAKES - state.mistakes);
-    const lines = [`🐞 Links (${dateStr}) — ${state.solvedTitles.length}/4 groups (${livesLeft} lives left)`];
+    const lines = [`🐞 Links (${dateStr}) — ${state.solvedTitles.length}/4 groups (${state.lost ? "revealed" : `${livesLeft} lives left`})`];
     categories.forEach(c => {
       const emoji = c.level === 1 ? "🟨" : c.level === 2 ? "🟩" : c.level === 3 ? "🟦" : "🟪";
       lines.push(`${emoji.repeat(4)} ${c.title}`);
@@ -105,9 +140,27 @@ export function initLinks(container, puzzle, dateStr) {
       .forEach(c => {
         const banner = document.createElement("div");
         banner.className = `links-solved-banner lvl-${c.level || 1}`;
-        banner.innerHTML = `<strong>${c.title}</strong><span>${(c.words || []).join(", ")}</span>`;
+        const title = document.createElement("strong");
+        const words = document.createElement("span");
+        title.textContent = c.title;
+        words.textContent = (c.words || []).join(", ");
+        banner.append(title, words);
         solvedRowsEl.appendChild(banner);
       });
+    if (state.lost) {
+      categories
+        .filter(c => !solvedSet.has(c.title))
+        .forEach(c => {
+          const banner = document.createElement("div");
+          banner.className = `links-solved-banner lvl-${c.level || 1}`;
+          const title = document.createElement("strong");
+          const words = document.createElement("span");
+          title.textContent = c.title;
+          words.textContent = (c.words || []).join(", ");
+          banner.append(title, words);
+          solvedRowsEl.appendChild(banner);
+        });
+    }
 
     const unsolvedWords = state.order.filter(w => {
       const owner = categories.find(c => (c.words || []).includes(w));
@@ -144,7 +197,7 @@ export function initLinks(container, puzzle, dateStr) {
       submitBtn.disabled = true;
       clearBtn.disabled = true;
       shuffleBtn.disabled = true;
-      statusEl.textContent = state.solvedTitles.length === categories.length
+      statusEl.textContent = state.solvedTitles.length === categories.length && !state.lost
         ? "All 4 connections matched!"
         : "Out of mistakes — groups revealed above.";
     } else {
@@ -189,7 +242,7 @@ export function initLinks(container, puzzle, dateStr) {
     state.mistakes += 1;
     state.selected = [];
     if (state.mistakes >= MAX_MISTAKES) {
-      state.solvedTitles = categories.map(c => c.title);
+      state.lost = true;
       state.over = true;
       showToast("No mistakes left");
       persistState();

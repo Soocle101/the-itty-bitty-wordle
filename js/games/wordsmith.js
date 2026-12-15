@@ -51,6 +51,16 @@ export function initWordsmith(container, puzzle, dateStr) {
       state = { ...state, ...raw };
     }
   } catch (_) {}
+  state.guesses = state.guesses
+    .filter(word => typeof word === "string" && /^[A-Z]{5}$/i.test(word))
+    .slice(0, MAX_GUESSES)
+    .map(word => word.toUpperCase());
+  state.current = typeof state.current === "string"
+    ? state.current.toUpperCase().replace(/[^A-Z]/g, "").slice(0, WORD_LEN)
+    : "";
+  state.solved = Boolean(state.solved);
+  state.over = Boolean(state.over) || state.guesses.length >= MAX_GUESSES;
+  state.hintShown = Boolean(state.hintShown);
 
   if (savedPrior?.solved) {
     state.solved = true;
@@ -66,7 +76,7 @@ export function initWordsmith(container, puzzle, dateStr) {
           <button type="button" id="ws-share-btn" class="btn-secondary hidden">📤 Share</button>
         </div>
       </div>
-      <div id="ws-hint-box" class="hint-banner ${state.hintShown ? "" : "hidden"}">${hintText}</div>
+      <div id="ws-hint-box" class="hint-banner ${state.hintShown ? "" : "hidden"}"></div>
       <div id="ws-board" class="ws-board" aria-label="Wordsmith grid"></div>
       <div id="ws-status" class="game-status"></div>
       <div id="ws-keyboard" class="ws-keyboard"></div>
@@ -79,6 +89,7 @@ export function initWordsmith(container, puzzle, dateStr) {
   const hintBtn = container.querySelector("#ws-hint-btn");
   const hintBox = container.querySelector("#ws-hint-box");
   const shareBtn = container.querySelector("#ws-share-btn");
+  hintBox.textContent = hintText;
 
   function persistState() {
     try {
@@ -229,6 +240,11 @@ export function initWordsmith(container, puzzle, dateStr) {
       window.removeEventListener("keydown", onKeyDown);
       return;
     }
+    if (
+      !container.closest(".game-view")?.classList.contains("active") ||
+      document.body.classList.contains("maintenance-active") ||
+      e.target?.closest?.("input, textarea, select, button, [contenteditable='true']")
+    ) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key.toUpperCase();
     if (k === "ENTER") {

@@ -1,16 +1,32 @@
-import {
+import { initWordsmith } from "./games/wordsmith.js";
+import { initLinks } from "./games/links.js";
+import { initCrossword } from "./games/crosswords.js";
+import { initAtlas } from "./games/atlas.js";
+
+let firebaseServices;
+try {
+  firebaseServices = await import("./firebase.js");
+} catch (error) {
+  console.error("Firebase SDK unavailable; using local-only mode:", error);
+  firebaseServices = await import("./firebase-fallback.js");
+}
+const {
   getPlayerName,
   setPlayerName,
   syncScoreToLeaderboard,
   fetchLeaderboard,
   getMaintenanceStatus,
   subscribeMaintenanceStatus,
-  setMaintenanceMode
-} from "./firebase.js";
-import { initWordsmith } from "./games/wordsmith.js";
-import { initLinks } from "./games/links.js";
-import { initCrossword } from "./games/crosswords.js";
-import { initAtlas } from "./games/atlas.js";
+  setMaintenanceMode,
+  getPlayerLabel,
+  signInEmail,
+  signUpEmail,
+  signInGoogle,
+  switchToAnonymous,
+  subscribeAuthState,
+  updateAccountDisplayName,
+  firebaseAvailable
+} = firebaseServices;
 
 const GAME_KEYS = ["wordsmith", "links", "mini", "midi", "daily", "atlas"];
 const GAME_NAMES = {
@@ -36,6 +52,11 @@ let selectedLeaderboardRow = null;
 let latestMaintenance = { enabled: false, message: "We're tuning up puzzles and systems. Back shortly!" };
 const mountedTabs = new Set();
 const editionCache = new Map();
+let editionLoadSequence = 0;
+
+try {
+  latestMaintenance = JSON.parse(localStorage.getItem("dc_local_maintenance") || "null") || latestMaintenance;
+} catch (_) {}
 
 async function sha256Hex(input) {
   const buf = new TextEncoder().encode(input);
@@ -90,6 +111,9 @@ function applyMaintenanceView() {
     screen.classList.toggle("hidden", !(isEnabled && !unlocked));
   }
   document.body.classList.toggle("maintenance-active", isEnabled && !unlocked);
+  for (const child of document.body.children) {
+    if (child !== screen) child.inert = isEnabled && !unlocked;
+  }
 
   if (toggleEl) toggleEl.checked = isEnabled;
   if (pillEl) {
@@ -154,7 +178,13 @@ export async function shareResultText(text) {
 
 export function getSavedResults(dateStr) {
   if (!dateStr) return {};
-  const raw = JSON.parse(localStorage.getItem(`dc_results_${dateStr}`) || "{}");
+  let raw = {};
+  try {
+    raw = JSON.parse(localStorage.getItem(`dc_results_${dateStr}`) || "{}");
+  } catch (_) {
+    return {};
+  }
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
   const clean = {};
   for (const [k, v] of Object.entries(raw)) {
     if (isResultAuthentic(dateStr, k, v)) clean[k] = v;
@@ -167,7 +197,8 @@ function getAllRecordedDates() {
   for (let i = 0; i < localStorage.length; i++) {
     const key = localStorage.key(i);
     if (key && key.startsWith("dc_results_")) {
-      dates.add(key.slice("dc_results_".length));
+      const dateStr = key.slice("dc_results_".length);
+      if (isValidDateString(dateStr)) dates.add(dateStr);
     }
   }
   if (activeDate) dates.add(activeDate);
@@ -179,6 +210,16 @@ function prevCalendarDay(dateStr) {
   const dt = new Date(Date.UTC(y, m - 1, d));
   dt.setUTCDate(dt.getUTCDate() - 1);
   return dt.toISOString().slice(0, 10);
+}
+
+function losAngelesToday() {
+  const parts = new Map(new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Los_Angeles",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(new Date()).map(part => [part.type, part.value]));
+  return `${parts.get("year")}-${parts.get("month")}-${parts.get("day")}`;
 }
 
 function computeStatsSummary() {
@@ -199,7 +240,10 @@ function computeStatsSummary() {
       g.played++;
       if (r.solved) {
         g.won++;
-        g.streak++;
+        g.streak = g.lastResultDate && prevCalendarDay(dStr) === g.lastResultDate
+          ? g.streak + 1
+          : 1;
+        g.lastResultDate = dStr;
         if (g.streak > g.bestStreak) g.bestStreak = g.streak;
         anySolvedDays.add(dStr);
 
@@ -212,6 +256,7 @@ function computeStatsSummary() {
         }
       } else {
         g.streak = 0;
+        g.lastResultDate = dStr;
       }
     });
   });
@@ -230,12 +275,22 @@ function computeStatsSummary() {
 
   if (anySolvedDays.size > 0) {
     const sorted = [...anySolvedDays].sort();
-    let cursor = sorted[sorted.length - 1];
-    while (anySolvedDays.has(cursor)) {
-      currentDailyStreak++;
-      cursor = prevCalendarDay(cursor);
+    const latest = sorted[sorted.length - 1];
+    const today = losAngelesToday();
+    if (latest === today || latest === prevCalendarDay(today)) {
+      let cursor = latest;
+      while (anySolvedDays.has(cursor)) {
+        currentDailyStreak++;
+        cursor = prevCalendarDay(cursor);
+      }
     }
   }
+  const yesterday = prevCalendarDay(losAngelesToday());
+  GAME_KEYS.forEach(k => {
+    const game = perGame[k];
+    if (game.lastResultDate && game.lastResultDate < yesterday) game.streak = 0;
+    delete game.lastResultDate;
+  });
 
   let totalPlayed = 0;
   let totalWon = 0;
@@ -333,13 +388,17 @@ function formatPlayerScorecardText(playerName, rawPts, dateStr, diffObj, res) {
 }
 
 export async function recordGameResult(gameKey, resultObj) {
-  if (resultObj.revealed) return;
+  if (!activeDate || !GAME_KEYS.includes(gameKey) || !resultObj || resultObj.revealed) return;
+  const boundedNumber = (value, min, max, fallback) => {
+    const number = Number(value);
+    return Number.isFinite(number) ? Math.max(min, Math.min(max, number)) : fallback;
+  };
   const cleanObj = {
     solved: Boolean(resultObj.solved),
     revealed: false,
-    ...(resultObj.guesses !== undefined ? { guesses: Math.max(1, Math.min(20, Number(resultObj.guesses))) } : {}),
-    ...(resultObj.mistakes !== undefined ? { mistakes: Math.max(0, Math.min(4, Number(resultObj.mistakes))) } : {}),
-    ...(resultObj.seconds !== undefined ? { seconds: Math.max(1, Number(resultObj.seconds)) } : {})
+    ...(resultObj.guesses !== undefined ? { guesses: boundedNumber(resultObj.guesses, 1, 20, 1) } : {}),
+    ...(resultObj.mistakes !== undefined ? { mistakes: boundedNumber(resultObj.mistakes, 0, 4, 0) } : {}),
+    ...(resultObj.seconds !== undefined ? { seconds: boundedNumber(resultObj.seconds, 1, Number.MAX_SAFE_INTEGER, 1) } : {})
   };
   cleanObj.sig = computeSignature(activeDate, gameKey, cleanObj);
 
@@ -372,23 +431,77 @@ function mountTab(gameKey) {
   else if (gameKey === "atlas") initAtlas(el, puzzleData.atlas, activeDate);
 }
 
+function isValidDateString(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value || "")) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+function isValidEdition(data) {
+  if (!data || !isValidDateString(data.date)) return false;
+  if (!/^[A-Z]{5}$/.test(data.wordsmith?.answer || "")) return false;
+  const categories = data.links?.categories;
+  if (
+    !Array.isArray(categories) ||
+    categories.length !== 4 ||
+    categories.some(category => !Array.isArray(category.words) || category.words.length !== 4)
+  ) return false;
+  const linksWords = categories.flatMap(category => category.words);
+  if (new Set(linksWords).size !== 16) return false;
+  const countries = data.atlas?.countries;
+  if (
+    !Array.isArray(countries) ||
+    !data.atlas?.target?.code ||
+    !countries.some(country => country.code === data.atlas.target.code)
+  ) return false;
+  return ["mini", "midi", "daily"].every(mode => {
+    const crossword = data.crosswords?.[mode];
+    return crossword &&
+      Number.isInteger(crossword.size) &&
+      Array.isArray(crossword.grid) &&
+      crossword.grid.length === crossword.size &&
+      crossword.grid.every(row => typeof row === "string" && row.length === crossword.size) &&
+      Array.isArray(crossword.across) &&
+      Array.isArray(crossword.down);
+  });
+}
+
 async function loadEdition(dateOverride = null, forceFresh = false) {
+  const loadSequence = ++editionLoadSequence;
+  if (dateOverride && !/^\d{4}-\d{2}-\d{2}$/.test(dateOverride)) {
+    showToast("Choose a valid archive date.");
+    return;
+  }
   const cacheKey = dateOverride || "latest";
   let data = forceFresh ? null : editionCache.get(cacheKey);
 
   if (!data) {
     const bust = forceFresh ? Date.now() : Math.floor(Date.now() / 60000);
     const path = dateOverride ? `data/archive/${dateOverride}.json?v=${bust}` : `data/daily.json?v=${bust}`;
-    const resp = await fetch(path);
-    if (!resp.ok) {
-      showToast("No archived puzzle found for that date.");
+    try {
+      const resp = await fetch(path);
+      if (!resp.ok) {
+        if (activeDate) document.getElementById("archive-picker").value = activeDate;
+        showToast("No archived puzzle found for that date.");
+        return;
+      }
+      data = await resp.json();
+    } catch (error) {
+      console.error("Could not load puzzle edition:", error);
+      if (activeDate) document.getElementById("archive-picker").value = activeDate;
+      showToast("Could not load this edition. Check your connection and try again.");
       return;
     }
-    data = await resp.json();
-    editionCache.set(cacheKey, data);
-    editionCache.set(data.date, data);
+    if (loadSequence !== editionLoadSequence) return;
   }
 
+  if (loadSequence !== editionLoadSequence) return;
+  if (!isValidEdition(data) || (dateOverride && data.date !== dateOverride)) {
+    showToast("This edition is incomplete and cannot be loaded.");
+    return;
+  }
+  editionCache.set(cacheKey, data);
+  editionCache.set(data.date, data);
   puzzleData = data;
   activeDate = puzzleData.date;
   mountedTabs.clear();
@@ -483,20 +596,114 @@ document.getElementById("btn-stats").addEventListener("click", () => {
 // Profile Modal
 const profileModal = document.getElementById("modal-profile");
 document.getElementById("profile-label").textContent = getPlayerName();
+const emailInput = document.getElementById("input-email");
+const passwordInput = document.getElementById("input-password");
+const authMessage = document.getElementById("auth-message");
+const authStatus = document.getElementById("auth-status");
+
+function showAuthError(error) {
+  const messages = {
+    "auth/invalid-email": "Enter a valid email address.",
+    "auth/missing-password": "Enter your password.",
+    "auth/weak-password": "Choose a password with at least 6 characters.",
+    "auth/email-already-in-use": "That email already has an account. Sign in instead.",
+    "auth/invalid-credential": "Email or password is incorrect.",
+    "auth/user-not-found": "Email or password is incorrect.",
+    "auth/wrong-password": "Email or password is incorrect.",
+    "auth/operation-not-allowed": "This sign-in method is disabled in Firebase Authentication settings.",
+    "auth/unauthorized-domain": "This site domain is not authorized in Firebase Authentication settings.",
+    "auth/popup-blocked": "Your browser blocked the Google sign-in window.",
+    "auth/popup-closed-by-user": "Google sign-in was closed before it finished.",
+    "auth/cancelled-popup-request": "Another Google sign-in window is already open.",
+    "auth/network-request-failed": "Could not reach Firebase. Check your internet connection.",
+    "auth/too-many-requests": "Too many attempts. Wait a while and try again.",
+    "firebase-sdk-unavailable": "Firebase could not load. The puzzles still work locally, but sign-in and cloud sync are unavailable."
+  };
+  console.warn("Firebase authentication failed:", error);
+  authMessage.textContent = messages[error?.code] || "Sign-in failed. Check your details and try again.";
+  authMessage.classList.add("error");
+}
+
+async function runAuthAction(action, successMessage) {
+  const buttons = ["btn-email-login", "btn-email-signup", "btn-google-login", "btn-guest-login"]
+    .map(id => document.getElementById(id));
+  buttons.forEach(button => { button.disabled = true; });
+  authMessage.textContent = "Connecting to your account…";
+  authMessage.classList.remove("error");
+  try {
+    const user = await action();
+    const label = getPlayerLabel(user);
+    if (getPlayerName() === "Anonymous" && label !== "Guest") setPlayerName(label);
+    document.getElementById("profile-label").textContent = label;
+    authStatus.textContent = user?.isAnonymous
+      ? "Playing as Guest. Sign in to keep the same account across devices."
+      : `Signed in as ${user?.email || label}`;
+    authMessage.textContent = successMessage;
+    authMessage.classList.remove("error");
+    const results = getSavedResults(activeDate);
+    if (Object.keys(results).length) {
+      await syncScoreToLeaderboard(activeDate, results, puzzleData?.difficulty?.multiplier || 1.0);
+    }
+  } catch (error) {
+    showAuthError(error);
+  } finally {
+    buttons.forEach(button => { button.disabled = false; });
+  }
+}
+
+subscribeAuthState(user => {
+  const label = user?.isAnonymous ? getPlayerName() : getPlayerLabel(user);
+  document.getElementById("profile-label").textContent = label;
+  authStatus.textContent = user && !user.isAnonymous
+    ? `Signed in as ${user.email || label}`
+    : "Playing as Guest. Sign in to keep the same account across devices.";
+  document.getElementById("btn-guest-login").classList.toggle("hidden", Boolean(user?.isAnonymous));
+  if (user?.email && !emailInput.value) emailInput.value = user.email;
+});
+
 document.getElementById("btn-profile").addEventListener("click", () => {
   document.getElementById("input-username").value = getPlayerName() === "Anonymous" ? "" : getPlayerName();
+  authMessage.textContent = "";
   openModalSafe(profileModal);
 });
-document.getElementById("save-profile").addEventListener("click", () => {
+document.getElementById("close-profile").addEventListener("click", () => closeModalSafe(profileModal));
+document.getElementById("save-profile").addEventListener("click", async () => {
   const val = document.getElementById("input-username").value.trim();
   if (val) {
-    setPlayerName(val);
-    document.getElementById("profile-label").textContent = val;
+    const cleanName = setPlayerName(val);
+    try {
+      await updateAccountDisplayName(cleanName);
+    } catch (error) {
+      console.warn("Could not update Firebase display name:", error);
+      authMessage.textContent = "Name saved on this device, but Firebase could not update it.";
+      authMessage.classList.add("error");
+    }
+    document.getElementById("profile-label").textContent = cleanName;
     const mult = puzzleData?.difficulty?.multiplier || 1.0;
     syncScoreToLeaderboard(activeDate, getSavedResults(activeDate), mult);
     closeModalSafe(profileModal);
-    showToast("Profile updated!");
+    showToast("Display name saved");
   }
+});
+document.getElementById("btn-email-login").addEventListener("click", () => {
+  runAuthAction(() => signInEmail(emailInput.value, passwordInput.value), "Signed in successfully.");
+});
+document.getElementById("btn-email-signup").addEventListener("click", () => {
+  if (passwordInput.value.length < 6) {
+    authMessage.textContent = "Choose a password with at least 6 characters.";
+    authMessage.classList.add("error");
+    return;
+  }
+  runAuthAction(
+    () => signUpEmail(emailInput.value, passwordInput.value, document.getElementById("input-username").value),
+    "Account created successfully."
+  );
+});
+document.getElementById("btn-google-login").addEventListener("click", () => {
+  runAuthAction(() => signInGoogle(), "Signed in with Google.");
+});
+document.getElementById("btn-guest-login").addEventListener("click", () => {
+  runAuthAction(() => switchToAnonymous(), "Switched to Guest mode.");
 });
 
 // Leaderboard Modal (Per-Player Scorecard Share)
@@ -548,19 +755,34 @@ document.getElementById("btn-leaderboard").addEventListener("click", async () =>
     const pts = typeof r.totalScore === "number" ? r.totalScore : computeTotalPoints(r, r.multiplier || 1.0);
     const tr = document.createElement("tr");
     tr.className = "lb-row";
-    tr.innerHTML = `
-      <td>${idx + 1}</td>
-      <td><strong>${r.name || "Anonymous"}</strong></td>
-      <td><strong>${pts}</strong></td>
-      <td>${r.wordsmith?.solved ? `${r.wordsmith.guesses}/6` : "—"}</td>
-      <td>${r.links?.solved ? `${r.links.mistakes} err` : "—"}</td>
-      <td>${r.mini?.solved ? `${r.mini.seconds}s` : "—"}</td>
-      <td>${r.midi?.solved ? `${r.midi.seconds}s` : "—"}</td>
-      <td>${r.daily?.solved ? `${r.daily.seconds}s` : "—"}</td>
-      <td>${r.atlas?.solved ? `${r.atlas.guesses} guesses` : "—"}</td>
-      <td><button type="button" class="btn-share-sm" data-row-idx="${idx}">📤 Share</button></td>
-    `;
-    tr.querySelector(".btn-share-sm").addEventListener("click", (ev) => {
+    const addCell = (text, strong = false) => {
+      const cell = document.createElement("td");
+      if (strong) {
+        const value = document.createElement("strong");
+        value.textContent = text;
+        cell.appendChild(value);
+      } else {
+        cell.textContent = text;
+      }
+      tr.appendChild(cell);
+    };
+    addCell(String(idx + 1));
+    addCell(r.name || "Anonymous", true);
+    addCell(String(pts), true);
+    addCell(r.wordsmith?.solved ? `${r.wordsmith.guesses}/6` : "—");
+    addCell(r.links?.solved ? `${r.links.mistakes} err` : "—");
+    addCell(r.mini?.solved ? `${r.mini.seconds}s` : "—");
+    addCell(r.midi?.solved ? `${r.midi.seconds}s` : "—");
+    addCell(r.daily?.solved ? `${r.daily.seconds}s` : "—");
+    addCell(r.atlas?.solved ? `${r.atlas.guesses} guesses` : "—");
+    const shareCell = document.createElement("td");
+    const shareButton = document.createElement("button");
+    shareButton.type = "button";
+    shareButton.className = "btn-share-sm";
+    shareButton.textContent = "📤 Share";
+    shareCell.appendChild(shareButton);
+    tr.appendChild(shareCell);
+    shareButton.addEventListener("click", (ev) => {
       ev.stopPropagation();
       tbody.querySelectorAll("tr").forEach(el => el.classList.remove("selected-player"));
       tr.classList.add("selected-player");
@@ -670,10 +892,17 @@ document.getElementById("btn-save-maintenance")?.addEventListener("click", async
   if (!isAdminSessionUnlocked()) return closeModalSafe(adminModal);
   const enabled = Boolean(maintToggleEl?.checked);
   const message = (maintMsgInput?.value || "").trim() || "We're tuning up puzzles and systems. Back shortly!";
-  latestMaintenance = await setMaintenanceMode(enabled, message);
-  applyMaintenanceView();
-  renderAdminPanel();
-  showToast(enabled ? "Maintenance mode turned ON" : "Maintenance mode turned OFF");
+  try {
+    latestMaintenance = await setMaintenanceMode(enabled, message);
+    applyMaintenanceView();
+    renderAdminPanel();
+    showToast(firebaseAvailable
+      ? (enabled ? "Maintenance mode turned ON" : "Maintenance mode turned OFF")
+      : "Maintenance mode saved on this browser only; Firebase is unavailable.");
+  } catch (error) {
+    console.error("Could not save maintenance mode:", error);
+    showToast("Could not save maintenance mode to Firebase.");
+  }
 });
 
 document.getElementById("btn-admin-lock")?.addEventListener("click", () => {

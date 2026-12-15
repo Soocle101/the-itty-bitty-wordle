@@ -61,9 +61,9 @@
   },
   {
     "level": 1,
-    "title": "OLYMPIC MEDALS",
-    "words": ["GOLD", "SILVER", "BRONZE", "PLATINUM"],
-    "hint": "Precious metals tied to podium finishes and tiers."
+    "title": "PRECIOUS METALS",
+    "words": ["GOLD", "SILVER", "PLATINUM", "PALLADIUM"],
+    "hint": "Rare metals valued for jewelry and investment."
   },
   {
     "level": 1,
@@ -260,7 +260,7 @@
   {
     "level": 3,
     "title": "WORDS BEFORE 'STONE'",
-    "words": ["MILE", "KEY", "LIME", "COBBLER"],
+    "words": ["MILE", "KEY", "LIME", "SAND"],
     "hint": "Put 'STONE' right after each word."
   },
   {
@@ -433,9 +433,9 @@
   },
   {
     "level": 4,
-    "title": "ANAGRAMS OF 'BARK'",
+    "title": "WORDS ENDING IN -RAB",
     "words": ["CRAB", "DRAB", "GRAB", "SLAB"],
-    "hint": "Rearrange the letters of BARK."
+    "hint": "Each word ends with the letters R-A-B."
   },
   {
     "level": 4,
@@ -452,7 +452,7 @@
   {
     "level": 4,
     "title": "HIDDEN MONTHS",
-    "words": ["MAYHEM", "MARCHED", "JUNIPER", "JULIAN"],
+    "words": ["MAYHEM", "MARCHED", "JUNEBUG", "AUGUSTINE"],
     "hint": "Month names tucked inside each word."
   },
   {
@@ -469,14 +469,194 @@
   },
   {
     "level": 4,
-    "title": "ANAGRAMS OF 'TONE'",
-    "words": ["NOTE", "EONT", "NEOT", "TENO"],
-    "hint": "Letter rearrangements using T, O, N, E."
+    "title": "WORDS ENDING IN -ONE",
+    "words": ["PHONE", "CLONE", "STONE", "ALONE"],
+    "hint": "Each word ends with the letters O-N-E."
   },
   {
     "level": 4,
-    "title": "ANAGRAMS OF 'WOLF'",
-    "words": ["FLOW", "FOWL", "LOFW", "WLFO"],
-    "hint": "Letter rearrangements using W, O, L, F."
+    "title": "WORDS ENDING IN -OWL",
+    "words": ["BOWL", "HOWL", "JOWL", "FOWL"],
+    "hint": "Each word ends with the letters O-W-L."
+  },
+  {
+    "level": 1,
+    "title": "US COINS",
+    "words": ["PENNY", "NICKEL", "DIME", "QUARTER"],
+    "hint": "Common denominations of United States coins."
+  },
+  {
+    "level": 1,
+    "title": "KITCHEN TOOLS",
+    "words": ["SPATULA", "LADLE", "WHISK", "TONGS"],
+    "hint": "Hand tools used to prepare or serve food."
+  },
+  {
+    "level": 1,
+    "title": "FASTENERS",
+    "words": ["NAIL", "SCREW", "BOLT", "RIVET"],
+    "hint": "Hardware used to join materials."
+  },
+  {
+    "level": 1,
+    "title": "CARD SUITS",
+    "words": ["HEARTS", "DIAMONDS", "CLUBS", "SPADES"],
+    "hint": "The four suits in a standard deck of cards."
+  },
+  {
+    "level": 1,
+    "title": "DOG BREEDS",
+    "words": ["BEAGLE", "POODLE", "HUSKY", "TERRIER"],
+    "hint": "Kinds of domesticated dogs."
+  },
+  {
+    "level": 1,
+    "title": "BODY JOINTS",
+    "words": ["KNEE", "ELBOW", "WRIST", "ANKLE"],
+    "hint": "Places where bones meet and bend."
+  },
+  {
+    "level": 1,
+    "title": "FARM ANIMALS",
+    "words": ["COW", "PIG", "GOAT", "SHEEP"],
+    "hint": "Animals commonly raised on farms."
+  },
+  {
+    "level": 2,
+    "title": "BIRDS OF PREY",
+    "words": ["EAGLE", "HAWK", "FALCON", "OWL"],
+    "hint": "Birds that hunt other animals for food."
+  },
+  {
+    "level": 2,
+    "title": "OCEAN MAMMALS",
+    "words": ["DOLPHIN", "WHALE", "SEAL", "MANATEE"],
+    "hint": "Mammals that live in marine environments."
+  },
+  {
+    "level": 2,
+    "title": "DINOSAURS",
+    "words": ["TRICERATOPS", "STEGOSAURUS", "VELOCIRAPTOR", "BRONTOSAURUS"],
+    "hint": "Well-known prehistoric reptiles."
+  },
+  {
+    "level": 2,
+    "title": "BAKING INGREDIENTS",
+    "words": ["FLOUR", "SUGAR", "YEAST", "COCOA"],
+    "hint": "Common ingredients in baked goods."
+  },
+  {
+    "level": 2,
+    "title": "CAMPING GEAR",
+    "words": ["FLASHLIGHT", "CANTEEN", "TARP", "COMPASS"],
+    "hint": "Useful equipment to take on a camping trip."
+  },
+  {
+    "level": 2,
+    "title": "DESSERTS",
+    "words": ["BROWNIE", "COBBLER", "PUDDING", "SORBET"],
+    "hint": "Sweet dishes often served after a meal."
+  },
+  {
+    "level": 2,
+    "title": "POSITIVE EMOTIONS",
+    "words": ["JOY", "PRIDE", "RELIEF", "CONTENTMENT"],
+    "hint": "Pleasant feelings or states of mind."
+  },
+  {
+    "level": 2,
+    "title": "SPORTS EQUIPMENT",
+    "words": ["BAT", "GLOVE", "HELMET", "CLEATS"],
+    "hint": "Gear worn or used by athletes."
+  },
+  {
+    "level": 2,
+    "title": "ARITHMETIC OPERATIONS",
+    "words": ["ADD", "SUBTRACT", "MULTIPLY", "DIVIDE"],
+    "hint": "Basic operations used in arithmetic."
+  },
+  {
+    "level": 2,
+    "title": "TREE TYPES",
+    "words": ["OAK", "MAPLE", "PINE", "BIRCH"],
+    "hint": "Kinds of trees found in forests and parks."
+  },
+  {
+    "level": 2,
+    "title": "FLOWERS",
+    "words": ["ROSE", "TULIP", "DAISY", "LILAC"],
+    "hint": "Plants commonly grown for their blooms."
+  },
+  {
+    "level": 2,
+    "title": "BEVERAGES",
+    "words": ["TEA", "CIDER", "COLA", "LEMONADE"],
+    "hint": "Drinks served hot or cold."
+  },
+  {
+    "level": 2,
+    "title": "COOKING METHODS",
+    "words": ["BAKE", "BROIL", "STEAM", "ROAST"],
+    "hint": "Ways to cook food using heat."
+  },
+  {
+    "level": 2,
+    "title": "COMPUTER LANGUAGES",
+    "words": ["PYTHON", "JAVA", "SWIFT", "RUST"],
+    "hint": "Programming languages."
+  },
+  {
+    "level": 2,
+    "title": "KITCHEN APPLIANCES",
+    "words": ["TOASTER", "BLENDER", "KETTLE", "MICROWAVE"],
+    "hint": "Electric appliances used in a kitchen."
+  },
+  {
+    "level": 3,
+    "title": "SPICES",
+    "words": ["CUMIN", "PAPRIKA", "CINNAMON", "TURMERIC"],
+    "hint": "Flavorings made from seeds, bark, or roots."
+  },
+  {
+    "level": 3,
+    "title": "HUMAN SENSES",
+    "words": ["SIGHT", "HEARING", "SMELL", "TASTE"],
+    "hint": "Ways people perceive their surroundings."
+  },
+  {
+    "level": 3,
+    "title": "VERBS FOR SPEAKING",
+    "words": ["SAY", "TELL", "WHISPER", "SHOUT"],
+    "hint": "Ways to communicate words aloud."
+  },
+  {
+    "level": 3,
+    "title": "VOLCANIC FEATURES",
+    "words": ["CRATER", "CALDERA", "LAVA", "MAGMA"],
+    "hint": "Landforms and material associated with volcanoes."
+  },
+  {
+    "level": 3,
+    "title": "MONTHS HIDDEN IN WORDS",
+    "words": ["MAYHEM", "MARCHED", "JUNEBUG", "AUGUSTINE"],
+    "hint": "A month name appears consecutively inside each word."
+  },
+  {
+    "level": 3,
+    "title": "GAS GIANTS",
+    "words": ["JUPITER", "SATURN", "URANUS", "NEPTUNE"],
+    "hint": "The four largest planets in our solar system."
+  },
+  {
+    "level": 3,
+    "title": "LIGHT SOURCES",
+    "words": ["CANDLE", "LAMP", "LANTERN", "TORCH"],
+    "hint": "Objects that produce light."
+  },
+  {
+    "level": 3,
+    "title": "PASTRIES",
+    "words": ["CROISSANT", "ECLAIR", "STRUDEL", "TURNOVER"],
+    "hint": "Baked foods made with pastry dough."
   }
 ]

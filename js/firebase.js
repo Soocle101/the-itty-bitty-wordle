@@ -3,7 +3,19 @@ import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/10
 import {
   getAuth,
   onAuthStateChanged,
-  signInAnonymously
+  signInAnonymously,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  EmailAuthProvider,
+  linkWithCredential,
+  GoogleAuthProvider,
+  linkWithPopup,
+  signInWithPopup,
+  signInWithRedirect,
+  signInWithCredential,
+  updateProfile,
+  linkWithRedirect,
+  signOut
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
   getFirestore,
@@ -29,6 +41,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
+export const firebaseAvailable = true;
 export let analytics = null;
 
 isSupported()
@@ -41,8 +54,11 @@ const PLAYER_NAME_KEY = "dc_player_name_v1";
 const PLAYER_ID_KEY = "dc_player_id_v1";
 const MAINTENANCE_DOC = () => doc(db, "config", "maintenance");
 const LOCAL_MAINT_KEY = "dc_local_maintenance";
+const googleProvider = new GoogleAuthProvider();
+googleProvider.setCustomParameters({ prompt: "select_account" });
 
 function getClientId() {
+  if (auth.currentUser && !auth.currentUser.isAnonymous) return auth.currentUser.uid;
   try {
     let id = localStorage.getItem(PLAYER_ID_KEY);
     if (!id) {
@@ -53,6 +69,13 @@ function getClientId() {
   } catch (_) {
     return auth.currentUser?.uid || "guest_local";
   }
+}
+
+export function getPlayerLabel(user = auth.currentUser) {
+  if (!user) return getPlayerName();
+  if (user.displayName?.trim()) return user.displayName.trim();
+  if (user.email) return user.email.split("@")[0];
+  return "Guest";
 }
 
 export function getPlayerName() {
@@ -70,6 +93,81 @@ export function setPlayerName(name) {
     localStorage.setItem(PLAYER_NAME_KEY, clean);
   } catch (_) {}
   return clean;
+}
+
+export function subscribeAuthState(callback) {
+  return onAuthStateChanged(auth, callback);
+}
+
+export async function updateAccountDisplayName(name) {
+  if (auth.currentUser && !auth.currentUser.isAnonymous) {
+    await updateProfile(auth.currentUser, { displayName: String(name || "").trim().slice(0, 20) });
+  }
+}
+
+export async function signInEmail(email, password) {
+  const cleanEmail = String(email || "").trim();
+  const current = auth.currentUser;
+  if (current?.isAnonymous) {
+    try {
+      const credential = EmailAuthProvider.credential(cleanEmail, password);
+      return (await linkWithCredential(current, credential)).user;
+    } catch (error) {
+      if (error?.code !== "auth/email-already-in-use" && error?.code !== "auth/credential-already-in-use") {
+        throw error;
+      }
+    }
+  }
+  return (await signInWithEmailAndPassword(auth, cleanEmail, password)).user;
+}
+
+export async function signUpEmail(email, password, displayName = "") {
+  const cleanEmail = String(email || "").trim();
+  const name = String(displayName || "").trim().slice(0, 20);
+  const current = auth.currentUser;
+  let user;
+  if (current?.isAnonymous) {
+    const credential = EmailAuthProvider.credential(cleanEmail, password);
+    user = (await linkWithCredential(current, credential)).user;
+  } else {
+    user = (await createUserWithEmailAndPassword(auth, cleanEmail, password)).user;
+  }
+  if (name) await updateProfile(user, { displayName: name });
+  return user;
+}
+
+export async function signInGoogle() {
+  const current = auth.currentUser;
+  if (current?.isAnonymous) {
+    try {
+      return (await linkWithPopup(current, googleProvider)).user;
+    } catch (error) {
+      if (error?.code === "auth/popup-blocked" || error?.code === "auth/operation-not-supported-in-this-environment") {
+        await linkWithRedirect(current, googleProvider);
+        return current;
+      }
+      if (error?.code !== "auth/credential-already-in-use" && error?.code !== "auth/email-already-in-use") {
+        throw error;
+      }
+      const credential = GoogleAuthProvider.credentialFromError(error);
+      if (credential) return (await signInWithCredential(auth, credential)).user;
+      throw error;
+    }
+  }
+  try {
+    return (await signInWithPopup(auth, googleProvider)).user;
+  } catch (error) {
+    if (error?.code === "auth/popup-blocked" || error?.code === "auth/operation-not-supported-in-this-environment") {
+      await signInWithRedirect(auth, googleProvider);
+      return auth.currentUser;
+    }
+    throw error;
+  }
+}
+
+export async function switchToAnonymous() {
+  if (auth.currentUser && !auth.currentUser.isAnonymous) await signOut(auth);
+  return (await signInAnonymously(auth)).user;
 }
 
 function scoreResultsLocal(gameResults = {}, multiplier = 1.0) {
@@ -211,11 +309,14 @@ export async function setMaintenanceMode(enabled, message = "We're tuning up puz
     updatedBy: auth.currentUser?.uid || "admin",
     updatedAt: serverTimestamp()
   };
-  try {
-    localStorage.setItem(LOCAL_MAINT_KEY, JSON.stringify(payload));
-  } catch (_) {}
   await ensureAnonAuth();
   await setDoc(MAINTENANCE_DOC(), payload, { merge: true });
+  try {
+    localStorage.setItem(LOCAL_MAINT_KEY, JSON.stringify({
+      enabled: payload.enabled,
+      message: payload.message
+    }));
+  } catch (_) {}
   return payload;
 }
 

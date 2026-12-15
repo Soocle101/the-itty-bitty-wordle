@@ -3,7 +3,8 @@ import os
 import random
 import urllib.request
 from collections import defaultdict
-from datetime import datetime, timezone, timedelta
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -16,7 +17,7 @@ DATA_DIR.mkdir(parents=True, exist_ok=True)
 POOLS_DIR.mkdir(parents=True, exist_ok=True)
 ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
 
-PST = timezone(timedelta(hours=-8))
+PST = ZoneInfo("America/Los_Angeles")
 NOW_PST = datetime.now(PST)
 TODAY = NOW_PST.strftime("%Y-%m-%d")
 WEEKDAY = NOW_PST.weekday()  # 0=Mon .. 6=Sun
@@ -44,8 +45,8 @@ def validate_pools(wordsmith_pool, atlas_pool, links_pool, cw_bank):
     errors = []
 
     # 1. Wordsmith pool
-    if not isinstance(wordsmith_pool, list) or len(wordsmith_pool) < 50:
-        errors.append("wordsmith_pool.json must be a non-empty list of entries")
+    if not isinstance(wordsmith_pool, list) or len(wordsmith_pool) < 365:
+        errors.append("wordsmith_pool.json must contain at least 365 entries")
     else:
         seen_ws = set()
         for idx, item in enumerate(wordsmith_pool):
@@ -63,8 +64,8 @@ def validate_pools(wordsmith_pool, atlas_pool, links_pool, cw_bank):
                 errors.append(f"wordsmith_pool[{idx}] ({w}) missing hint")
 
     # 2. Atlas pool
-    if not isinstance(atlas_pool, list) or len(atlas_pool) < 50:
-        errors.append("atlas_pool.json must be a non-empty list of locations")
+    if not isinstance(atlas_pool, list) or len(atlas_pool) < 365:
+        errors.append("atlas_pool.json must contain at least 365 locations")
     else:
         seen_codes = set()
         seen_names = set()
@@ -95,6 +96,7 @@ def validate_pools(wordsmith_pool, atlas_pool, links_pool, cw_bank):
         errors.append("links_pool.json must be a list with at least 16 categories")
     else:
         seen_titles = set()
+        all_words = set()
         for idx, cat in enumerate(links_pool):
             if not isinstance(cat, dict):
                 errors.append(f"links_pool[{idx}] must be an object")
@@ -113,6 +115,9 @@ def validate_pools(wordsmith_pool, atlas_pool, links_pool, cw_bank):
                 norm_words = [str(w).strip().upper() for w in words]
                 if any(not w or not w.isalpha() for w in norm_words) or len(set(norm_words)) != 4:
                     errors.append(f"links_pool[{idx}] ({title}) words must be 4 distinct alphabetic strings")
+                all_words.update(norm_words)
+        if len(all_words) < 365:
+            errors.append("links_pool.json must contain at least 365 unique words")
 
     # 4. Crossword bank
     if not isinstance(cw_bank, dict):
@@ -121,8 +126,8 @@ def validate_pools(wordsmith_pool, atlas_pool, links_pool, cw_bank):
         for length_str in ("3", "4", "5"):
             expected_len = int(length_str)
             entries = cw_bank.get(length_str)
-            if not isinstance(entries, list) or len(entries) < 20:
-                errors.append(f"crossword_bank['{length_str}'] must be a list of at least 20 entries")
+            if not isinstance(entries, list) or len(entries) < 365:
+                errors.append(f"crossword_bank['{length_str}'] must contain at least 365 entries")
                 continue
             seen_cw = set()
             for idx, pair in enumerate(entries):
@@ -196,6 +201,49 @@ def pick_by_difficulty(pool, used_list, target_level, score_fn, key_fn=lambda x:
     return chosen
 
 
+def links_level_spread(level):
+    if level >= 5:
+        return [3, 4, 4, 4]
+    if level == 4:
+        return [2, 3, 4, 4]
+    if level == 3:
+        return [1, 2, 3, 4]
+    return [1, 1, 2, 3]
+
+
+def links_puzzle_signature(categories):
+    return "|".join(sorted(str(category["title"]).strip().upper() for category in categories))
+
+
+def generate_links_from_pool(links_pool, level, used_signatures):
+    spread = links_level_spread(level)
+    for _ in range(500):
+        categories = []
+        used_words = set()
+        for category_level in spread:
+            choices = [
+                category for category in links_pool
+                if category.get("level") == category_level
+                and not (set(category.get("words", [])) & used_words)
+            ]
+            if not choices:
+                choices = [
+                    category for category in links_pool
+                    if not (set(category.get("words", [])) & used_words)
+                ]
+            if not choices:
+                break
+            chosen = random.choice(choices)
+            categories.append(chosen)
+            used_words.update(chosen["words"])
+
+        if len(categories) == 4:
+            signature = links_puzzle_signature(categories)
+            if signature not in used_signatures:
+                return categories
+    raise RuntimeError("Unable to select a unique Links puzzle from the category pool")
+
+
 def generate_links_with_gemini(diff_obj):
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
@@ -216,7 +264,7 @@ def generate_links_with_gemini(diff_obj):
         "and hint (concise clue without giving away the answer). "
         "Output ONLY valid JSON array."
     )
-    url = f"[https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=](https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=){api_key}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
     payload = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
     req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
     try:
@@ -225,8 +273,36 @@ def generate_links_with_gemini(diff_obj):
             text = data["candidates"][0]["content"]["parts"][0]["text"]
             text = text.strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip()
             cats = json.loads(text)
-            all_words = [w for c in cats for w in c["words"]]
-            if len(cats) == 4 and len(set(all_words)) == 16:
+            if not isinstance(cats, list) or len(cats) != 4:
+                return None
+            all_words = []
+            titles = set()
+            valid = True
+            for cat in cats:
+                if not isinstance(cat, dict):
+                    valid = False
+                    break
+                title = str(cat.get("title", "")).strip().upper()
+                level = cat.get("level")
+                words = cat.get("words")
+                if (
+                    not title or title in titles or
+                    not isinstance(level, int) or not (1 <= level <= 4) or
+                    not isinstance(words, list) or len(words) != 4
+                ):
+                    valid = False
+                    break
+                titles.add(title)
+                norm_words = [str(w).strip().upper() for w in words]
+                if any(not w or not w.isalpha() for w in norm_words) or len(set(norm_words)) != 4:
+                    valid = False
+                    break
+                cat["title"] = title
+                cat["level"] = level
+                cat["words"] = norm_words
+                cat["hint"] = str(cat.get("hint", "")).strip()
+                all_words.extend(norm_words)
+            if valid and len(set(all_words)) == 16:
                 return cats
     except Exception as e:
         print("Gemini fallback triggered:", e)
@@ -431,31 +507,13 @@ def main():
     )
 
     # 3. Links
+    used_link_puzzles = hist.setdefault("links_puzzles", [])
     links_cats = generate_links_with_gemini(TODAY_DIFF)
-    if not links_cats:
-        links_cats = []
-        used_words = set()
-        if lvl >= 5:
-            level_spread = [3, 4, 4, 4]
-        elif lvl == 4:
-            level_spread = [2, 3, 4, 4]
-        elif lvl == 3:
-            level_spread = [1, 2, 3, 4]
-        else:
-            level_spread = [1, 1, 2, 3]
-        for cat_lvl in level_spread:
-            lvl_pool = [c for c in links_pool if c["level"] == cat_lvl and not (set(c["words"]) & used_words)]
-            if not lvl_pool:
-                lvl_pool = [c for c in links_pool if not (set(c["words"]) & used_words)]
-            chosen = pick_by_difficulty(
-                lvl_pool,
-                hist["links"],
-                cat_lvl,
-                score_fn=lambda c: c["level"],
-                key_fn=lambda c: c["title"],
-            )
-            used_words.update(chosen["words"])
-            links_cats.append(chosen)
+    if not links_cats or links_puzzle_signature(links_cats) in used_link_puzzles:
+        links_cats = generate_links_from_pool(links_pool, lvl, set(used_link_puzzles))
+    signature = links_puzzle_signature(links_cats)
+    used_link_puzzles.append(signature)
+    hist["links"] = (hist.get("links") or []) + [c["title"] for c in links_cats]
 
     # 4. Crosswords
     daily_size = 15 if WEEKDAY == 6 else 13
@@ -464,7 +522,8 @@ def main():
     cw_daily = build_crossword(daily_size, cw_bank, grid_masks, hist["cw_words"], lvl)
 
     hist["cw_words"] = hist["cw_words"][-2000:]
-    save_history(hist)
+    hist["links"] = hist["links"][-2000:]
+    hist["links_puzzles"] = hist["links_puzzles"][-365:]
 
     payload = {
         "date": TODAY,
@@ -481,6 +540,7 @@ def main():
 
     (DATA_DIR / "daily.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
     today_archive.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    save_history(hist)
 
     print(
         f"Generated {TODAY_DIFF['label']} puzzles for {TODAY} | "

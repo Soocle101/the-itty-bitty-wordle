@@ -5,9 +5,9 @@ function haversineKm(lat1, lon1, lat2, lon2) {
   const toRad = d => (d * Math.PI) / 180;
   const dLat = toRad(lat2 - lat1);
   const dLon = toRad(lon2 - lon1);
-  const a =
+  const a = Math.min(1,
     Math.sin(dLat / 2) ** 2 +
-    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2);
   return Math.round(2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
 }
 
@@ -42,6 +42,22 @@ export function initAtlas(container, puzzle, dateStr) {
       state = { ...state, ...raw };
     }
   } catch (_) {}
+  const countryByCode = new Map(countries.map(country => [country.code, country]));
+  state.guesses = Array.isArray(state.guesses)
+    ? state.guesses.filter(guess =>
+      guess &&
+      countryByCode.has(guess.code) &&
+      Number.isFinite(Number(guess.km)) &&
+      typeof guess.dir === "string"
+    ).map(guess => ({
+      code: guess.code,
+      name: countryByCode.get(guess.code).name,
+      km: Math.max(0, Number(guess.km)),
+      dir: guess.dir
+    }))
+    : [];
+  state.solved = Boolean(state.solved);
+  state.hintShown = Boolean(state.hintShown);
 
   if (savedPrior?.solved) {
     state.solved = true;
@@ -56,7 +72,7 @@ export function initAtlas(container, puzzle, dateStr) {
           <button type="button" id="atlas-share-btn" class="btn-secondary hidden">📤 Share</button>
         </div>
       </div>
-      <div id="atlas-hint-box" class="hint-banner ${state.hintShown ? "" : "hidden"}">${hintText}</div>
+      <div id="atlas-hint-box" class="hint-banner ${state.hintShown ? "" : "hidden"}"></div>
       <form id="atlas-form" class="atlas-form">
         <input
           type="text"
@@ -67,7 +83,6 @@ export function initAtlas(container, puzzle, dateStr) {
           ${state.solved ? "disabled" : ""}
         />
         <datalist id="atlas-datalist">
-          ${countries.map(c => `<option value="${c.name}"></option>`).join("")}
         </datalist>
         <button type="submit" id="atlas-submit" class="btn-primary" ${state.solved ? "disabled" : ""}>Guess</button>
       </form>
@@ -84,6 +99,13 @@ export function initAtlas(container, puzzle, dateStr) {
   const hintBtn = container.querySelector("#atlas-hint-btn");
   const hintBox = container.querySelector("#atlas-hint-box");
   const shareBtn = container.querySelector("#atlas-share-btn");
+  hintBox.textContent = hintText;
+  const datalist = container.querySelector("#atlas-datalist");
+  countries.forEach(country => {
+    const option = document.createElement("option");
+    option.value = country.name;
+    datalist.appendChild(option);
+  });
 
   function persistState() {
     try {
@@ -105,10 +127,13 @@ export function initAtlas(container, puzzle, dateStr) {
     [...state.guesses].reverse().forEach(g => {
       const row = document.createElement("div");
       row.className = "atlas-row" + (g.km === 0 ? " atlas-hit" : "");
-      row.innerHTML = `
-        <span class="atlas-name">${g.name}</span>
-        <span class="atlas-meta">${g.km === 0 ? "🎯 Target" : `${g.km.toLocaleString()} km · ${g.dir}`}</span>
-      `;
+      const name = document.createElement("span");
+      const meta = document.createElement("span");
+      name.className = "atlas-name";
+      meta.className = "atlas-meta";
+      name.textContent = g.name;
+      meta.textContent = g.km === 0 ? "🎯 Target" : `${g.km.toLocaleString()} km · ${g.dir}`;
+      row.append(name, meta);
       listEl.appendChild(row);
     });
 

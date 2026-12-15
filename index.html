@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>the itty bitty</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -14,13 +11,22 @@
   <div id="maintenance-screen" class="maintenance-screen hidden" role="alertdialog" aria-live="assertive">
     <div class="modal-card maintenance-card">
       <div class="sheet-grabber" aria-hidden="true"></div>
-      <div class="maintenance-badge">🛠️ MAINTENANCE MODE</div>
-      <h2>the itty bitty is temporarily down</h2>
+      <div class="maintenance-badge">🛠️ MAINTENANCE IN PROGRESS</div>
+      <h2>the itty bitty is temporarily unavailable</h2>
       <p id="maintenance-msg" class="muted">We're tuning up puzzles and systems. Back shortly!</p>
       <div class="modal-actions">
         <button id="btn-maintenance-admin" type="button" class="btn-glass">Admin Override</button>
       </div>
     </div>
+    <script>
+      try {
+        const state = JSON.parse(localStorage.getItem("dc_local_maintenance") || "null");
+        if (state?.enabled) {
+          document.documentElement.dataset.maintenanceBoot = "true";
+          document.getElementById("maintenance-screen").classList.remove("hidden");
+        }
+      } catch (_) {}
+    </script>
   </div>
 
   <!-- iOS 28 Liquid Mesh Wallpaper -->
@@ -44,30 +50,33 @@
         </div>
       </div>
 
-      <div class="island-controls">
+      <div class="header-center-actions" aria-label="Your games">
+        <button id="btn-stats" type="button" class="glass-chip" title="Stats and streaks">
+          <span aria-hidden="true">🔥</span><span>Stats</span>
+        </button>
+        <button id="btn-leaderboard" type="button" class="glass-chip" title="Daily leaderboard">
+          <span aria-hidden="true">🏆</span><span>Leaderboard</span>
+        </button>
+      </div>
+
+      <div class="island-controls" role="group" aria-label="Settings and account">
         <label class="glass-chip date-chip" title="Play past edition">
-          <span>📅</span>
+          <span aria-hidden="true">📅</span>
           <input type="date" id="archive-picker" aria-label="Archive date" />
         </label>
-        <button id="btn-stats" type="button" class="glass-chip" title="Stats & Streaks">
-          <span>🔥</span><span class="chip-text">Stats</span>
+        <button id="btn-profile" type="button" class="glass-chip icon-only" title="Profile and sign-in" aria-label="Profile and sign-in">
+          <span aria-hidden="true">👤</span><span id="profile-label" class="sr-only">Guest</span>
         </button>
-        <button id="btn-leaderboard" type="button" class="glass-chip" title="Leaderboard">
-          <span>🏆</span><span class="chip-text">Standings</span>
+        <button id="btn-colorblind" type="button" class="glass-chip icon-only" title="Toggle colorblind colors" aria-label="Toggle colorblind colors" aria-pressed="false">
+          <span aria-hidden="true">👁️</span>
         </button>
-        <button id="btn-profile" type="button" class="glass-chip" title="Player Profile">
-          <span>👤</span><span id="profile-label" class="chip-text">Set Name</span>
+        <button id="btn-perf" type="button" class="glass-chip icon-only" title="Toggle performance mode" aria-label="Toggle performance mode" aria-pressed="false">
+          <span aria-hidden="true">⚡</span>
         </button>
-        <button id="btn-colorblind" type="button" class="glass-chip" title="Toggle Colorblind Palette" aria-pressed="false">
-          <span>👁️</span><span class="chip-text">CB</span>
+        <button id="btn-admin" type="button" class="glass-chip icon-only" title="Admin tools" aria-label="Admin tools">
+          <span aria-hidden="true">🛠️</span>
         </button>
-        <button id="btn-perf" type="button" class="glass-chip" title="Toggle Performance Mode" aria-pressed="false">
-          <span>⚡</span><span class="chip-text">Perf</span>
-        </button>
-        <button id="btn-admin" type="button" class="glass-chip" title="Admin Telemetry & Tools">
-          <span>🛠️</span><span class="chip-text">Admin</span>
-        </button>
-        <button id="btn-theme" type="button" class="glass-chip icon-only" title="Toggle Dark/Light Mode" aria-label="Toggle theme">🌓</button>
+        <button id="btn-theme" type="button" class="glass-chip icon-only" title="Toggle light and dark theme" aria-label="Toggle theme">🌓</button>
       </div>
     </div>
 
@@ -124,16 +133,36 @@
 
   <!-- iOS Control Sheet: Profile -->
   <dialog id="modal-profile" class="modal">
-    <form method="dialog" class="modal-card">
+    <form method="dialog" class="modal-card profile-card">
       <div class="sheet-grabber" aria-hidden="true"></div>
-      <h2>Player Profile</h2>
-      <p class="muted">Set your display name to sync daily standings across devices.</p>
+      <div class="modal-header">
+        <h2>Profile and account</h2>
+        <button type="button" id="close-profile" class="btn-glass icon-only" aria-label="Close">✕</button>
+      </div>
+      <p id="auth-status" class="muted" role="status">Playing as Guest</p>
+      <div class="account-fields">
+        <label class="field-label">Email
+          <input type="email" id="input-email" autocomplete="username" placeholder="you@example.com" />
+        </label>
+        <label class="field-label">Password
+          <input type="password" id="input-password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" />
+        </label>
+        <div class="account-actions">
+          <button type="button" id="btn-email-login" class="btn-primary">Sign in</button>
+          <button type="button" id="btn-email-signup" class="btn-secondary">Create account</button>
+          <button type="button" id="btn-google-login" class="btn-secondary"><span aria-hidden="true">G</span> Continue with Google</button>
+          <button type="button" id="btn-guest-login" class="btn-secondary hidden">Switch to Guest</button>
+        </div>
+        <p id="auth-message" class="auth-message" role="status" aria-live="polite"></p>
+      </div>
+      <hr class="profile-divider" />
+      <p class="muted">Your display name appears on the daily leaderboard.</p>
       <label class="field-label">Display Name
         <input type="text" id="input-username" maxlength="20" placeholder="e.g. Jared" required />
       </label>
       <div class="modal-actions">
         <button value="cancel" class="btn-glass">Cancel</button>
-        <button type="button" id="save-profile" class="btn-primary">Save</button>
+        <button type="button" id="save-profile" class="btn-primary">Save Name</button>
       </div>
     </form>
   </dialog>
@@ -211,8 +240,6 @@
     </div>
   </dialog>
 
-  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
   <script type="module" src="js/app.js"></script>
 </body>
 </html>

@@ -9,14 +9,25 @@ const MODE_LABELS = {
 export function initCrossword(container, cwData, modeKey, dateStr) {
   const size = cwData.size;
   const storageKey = `dc_cw_${modeKey}_${dateStr}`;
-  let state = JSON.parse(localStorage.getItem(storageKey) || "null") || {
-    entries: {},
-    pencil: {},
-    seconds: 0,
-    solved: false,
-    revealed: false,
-    checksUsed: 0
-  };
+  let state = null;
+  try {
+    state = JSON.parse(localStorage.getItem(storageKey) || "null");
+  } catch (_) {}
+  if (!state || typeof state !== "object") {
+    state = {
+      entries: {},
+      pencil: {},
+      seconds: 0,
+      solved: false,
+      revealed: false,
+      checksUsed: 0
+    };
+  }
+  if (!state.entries || typeof state.entries !== "object") state.entries = {};
+  if (!state.pencil || typeof state.pencil !== "object") state.pencil = {};
+  state.seconds = Number.isFinite(Number(state.seconds)) ? Math.max(0, Number(state.seconds)) : 0;
+  state.solved = Boolean(state.solved);
+  state.revealed = Boolean(state.revealed);
 
   const playableCells = new Set();
   cwData.across.forEach(cl => {
@@ -39,8 +50,9 @@ export function initCrossword(container, cwData, modeKey, dateStr) {
 
   function computeCellSize() {
     const maxAllowed = size === 5 ? 56 : size === 9 ? 42 : size === 13 ? 34 : 30;
-    const availWidth = Math.min(window.innerWidth - 56, 520);
-    return Math.max(20, Math.min(maxAllowed, Math.floor((availWidth - (size + 1)) / size)));
+    const availWidth = Math.min(window.innerWidth - 24, container.clientWidth - 24, 520);
+    const gridChrome = (size + 1) * 1.5 + 5;
+    return Math.max(12, Math.min(maxAllowed, Math.floor((availWidth - gridChrome) / size)));
   }
 
   function formatTime(sec) {
@@ -333,7 +345,7 @@ export function initCrossword(container, cwData, modeKey, dateStr) {
   const { signal } = container._abortCtrl;
 
   document.addEventListener("keydown", (e) => {
-    if (!container.classList.contains("active")) return;
+    if (!container.classList.contains("active") || document.body.classList.contains("maintenance-active")) return;
     if (document.activeElement && document.activeElement.tagName === "INPUT" && document.activeElement !== proxyInput) return;
     if (e.key === "ArrowRight") { e.preventDefault(); dir = "A"; step(1); render(); }
     else if (e.key === "ArrowLeft") { e.preventDefault(); dir = "A"; step(-1); render(); }
