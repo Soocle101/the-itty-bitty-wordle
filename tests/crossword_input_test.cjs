@@ -39,6 +39,8 @@ const window = new EventTarget();
 window.innerWidth = 800;
 const nodes = new Map();
 const container = new Element();
+const ownButton = {};
+container.contains = target => target === ownButton;
 container.classList.add("active");
 container.clientWidth = 500;
 container.querySelector = selector => {
@@ -99,4 +101,15 @@ function event(type, props = {}) {
 
   proxy.dispatchEvent(event("beforeinput", { inputType: "deleteContentBackward" }));
   assert.deepEqual(entries(), { "0,0": "A", "0,1": "B" });
+
+  document.closest = () => ({});
+  document.dispatchEvent(event("keydown", { key: "x" }));
+  assert.deepEqual(entries(), { "0,0": "A", "0,1": "B" });
+  document.closest = () => null;
+  document.dispatchEvent(event("keydown", { key: "a", ctrlKey: true }));
+  assert.deepEqual(entries(), { "0,0": "A", "0,1": "B" });
+  document.activeElement = ownButton;
+  document.closest = selector => selector === "button" ? ownButton : null;
+  document.dispatchEvent(event("keydown", { key: "z" }));
+  assert.deepEqual(entries(), { "0,0": "A", "0,1": "B", "0,2": "Z" });
 })().catch(error => { console.error(error); process.exitCode = 1; });

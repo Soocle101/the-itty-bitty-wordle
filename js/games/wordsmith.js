@@ -1,5 +1,5 @@
-import { recordGameResult, getSavedResults, showToast, shareResultText } from "../app.js?v=20261215-6";
-import { loadWordsmithDictionary } from "../wordsmith-dictionary.js?v=20261215-6";
+import { recordGameResult, getSavedResults, showToast, shareResultText } from "../app.js?v=20261215-7";
+import { loadWordsmithDictionary } from "../wordsmith-dictionary.js?v=20261215-7";
 
 const MAX_GUESSES = 6;
 const WORD_LEN = 5;
@@ -248,9 +248,12 @@ export function initWordsmith(container, puzzle, dateStr) {
     if (
       !container.closest(".game-view")?.classList.contains("active") ||
       document.body.classList.contains("maintenance-active") ||
-      e.target?.closest?.("input, textarea, select, button, [contenteditable='true']")
+      document.querySelector("dialog[open]") ||
+      e.target?.closest?.("input, textarea, select, [contenteditable='true']")
     ) return;
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const button = e.target?.closest?.("button");
+    if (button && (!container.contains(button) || e.key === "Enter" || e.key === " ")) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
     const k = e.key.toUpperCase();
     if (k === "ENTER") {
       e.preventDefault();

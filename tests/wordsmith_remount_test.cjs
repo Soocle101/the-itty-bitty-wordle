@@ -21,9 +21,18 @@ class Element extends EventTarget {
 }
 
 const window = new EventTarget();
-const document = { body: new Element(), createElement: () => new Element() };
+let focusedButton = null;
+let modalOpen = false;
+window.closest = selector => selector === "button" ? focusedButton : null;
+const document = {
+  body: new Element(),
+  createElement: () => new Element(),
+  querySelector: () => modalOpen ? {} : null
+};
 document.body.classList.contains = () => false;
 const container = new Element();
+const ownButton = {};
+container.contains = target => target === ownButton;
 const storage = new Map();
 const localStorage = {
   getItem: key => storage.get(key) || null,
@@ -56,6 +65,16 @@ function keydown(key) {
   keydown("q");
   assert.equal(JSON.parse(storage.get("dc_ws_2026-12-14")).current, "AQ");
   assert.equal("hintShown" in JSON.parse(storage.get("dc_ws_2026-12-14")), false);
+  focusedButton = ownButton;
+  keydown("b");
+  assert.equal(JSON.parse(storage.get("dc_ws_2026-12-14")).current, "AQB");
+  focusedButton = {};
+  keydown("c");
+  modalOpen = true;
+  focusedButton = null;
+  keydown("d");
+  assert.equal(JSON.parse(storage.get("dc_ws_2026-12-14")).current, "AQB");
+  modalOpen = false;
   const keyboardReused = container.querySelector("#ws-keyboard").children[0] === keyboardRow;
   const before = storage.get("dc_ws_2026-12-14");
   module.namespace.initWordsmith(container, { answer: "WORLD" }, "2026-12-15");

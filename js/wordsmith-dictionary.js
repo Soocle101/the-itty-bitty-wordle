@@ -1,5 +1,13 @@
-const CACHE_KEY = "dc_valid_words_v1";
+const CACHE_KEY = "dc_valid_words_v2";
 let dictionaryPromise;
+let dictionaryGeneration = 0;
+
+export function clearWordsmithDictionaryCache() {
+  dictionaryGeneration++;
+  dictionaryPromise = null;
+  localStorage.removeItem(CACHE_KEY);
+  localStorage.removeItem("dc_valid_words_v1");
+}
 
 function parseDictionary(text) {
   const words = new Set(
@@ -11,6 +19,7 @@ function parseDictionary(text) {
 
 export function loadWordsmithDictionary() {
   if (!dictionaryPromise) {
+    const generation = dictionaryGeneration;
     dictionaryPromise = (async () => {
       try {
         const cached = localStorage.getItem(CACHE_KEY);
@@ -19,18 +28,21 @@ export function loadWordsmithDictionary() {
         console.warn("Could not read the cached Wordsmith dictionary:", error);
       }
 
-      const response = await fetch("data/wordsmith/valid-guesses.txt");
+      const response = await fetch("data/wordsmith/valid-guesses.txt?v=20261215-7");
       if (!response.ok) throw new Error(`Wordsmith dictionary request failed (${response.status}).`);
       const text = await response.text();
       const words = parseDictionary(text);
-      try {
-        localStorage.setItem(CACHE_KEY, text);
-      } catch (error) {
-        console.warn("Could not cache the Wordsmith dictionary:", error);
+      if (generation === dictionaryGeneration) {
+        try {
+          localStorage.setItem(CACHE_KEY, text);
+          localStorage.removeItem("dc_valid_words_v1");
+        } catch (error) {
+          console.warn("Could not cache the Wordsmith dictionary:", error);
+        }
       }
       return words;
     })().catch(error => {
-      dictionaryPromise = null;
+      if (generation === dictionaryGeneration) dictionaryPromise = null;
       throw error;
     });
   }

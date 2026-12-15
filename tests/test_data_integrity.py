@@ -1,8 +1,13 @@
+import contextlib
+import io
 import json
+import os
 import random
 import re
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,6 +42,8 @@ class PuzzlePoolTests(unittest.TestCase):
         self.assertEqual(len(self.valid_guesses), len(set(self.valid_guesses)))
         self.assertTrue(all(len(word) == 5 and word.isalpha() and word.isupper() for word in self.valid_guesses))
         self.assertIn("QUEUE", self.valid_guesses)
+        self.assertIn("EMOJI", self.valid_guesses)
+        self.assertIn("VAPES", self.valid_guesses)
         self.assertNotIn("QUEUE", answer_words)
         self.assertTrue(answer_words.issubset(self.valid_guesses))
 
@@ -118,6 +125,116 @@ class PuzzlePoolTests(unittest.TestCase):
         finally:
             random.setstate(random_state)
 
+    def test_sunday_crossword_has_unique_valid_answers_and_avoids_recent_grid(self):
+        from scripts.generate_daily import build_crossword
+
+        random_state = random.getstate()
+        try:
+            grids = []
+            random.seed(2026)
+            puzzle = build_crossword(15, self.crosswords, self.crosswords["gridMasks"], [], 2, grids)
+            entries = puzzle["across"] + puzzle["down"]
+            answers = [entry["answer"] for entry in entries]
+            self.assertEqual(len(answers), 88)
+            self.assertEqual(len(answers), len(set(answers)))
+            for direction in ("across", "down"):
+                for entry in puzzle[direction]:
+                    letters = "".join(
+                        puzzle["grid"][entry["row"] + (offset if direction == "down" else 0)]
+                        [entry["col"] + (offset if direction == "across" else 0)]
+                        for offset in range(len(entry["answer"]))
+                    )
+                    self.assertEqual(letters, entry["answer"])
+            random.seed(2026)
+            next_puzzle = build_crossword(15, self.crosswords, self.crosswords["gridMasks"], [], 2, grids)
+            self.assertNotEqual(puzzle["grid"], next_puzzle["grid"])
+            self.assertEqual(len(set(grids)), 2)
+        finally:
+            random.setstate(random_state)
+
+    def test_mini_crossword_avoids_recent_grid(self):
+        from scripts.generate_daily import build_crossword
+
+        random_state = random.getstate()
+        try:
+            grids = []
+            random.seed(17)
+            first = build_crossword(5, self.crosswords, self.crosswords["gridMasks"], [], 3, grids)
+            random.seed(17)
+            second = build_crossword(5, self.crosswords, self.crosswords["gridMasks"], [], 3, grids)
+            self.assertNotEqual(first["grid"], second["grid"])
+        finally:
+            random.setstate(random_state)
+
+    def test_crossword_masks_have_no_unclued_cells(self):
+        for size, mask in self.crosswords["gridMasks"].items():
+            width = int(size)
+            covered = set()
+            for row in range(width):
+                for col in range(width):
+                    for dr, dc in ((0, 1), (1, 0)):
+                        if mask[row][col] == "#" or (
+                            0 <= row - dr < width and 0 <= col - dc < width and mask[row - dr][col - dc] != "#"
+                        ):
+                            continue
+                        cells = []
+                        r, c = row, col
+                        while r < width and c < width and mask[r][c] != "#":
+                            cells.append((r, c))
+                            r, c = r + dr, c + dc
+                        if len(cells) >= 3:
+                            covered.update(cells)
+            self.assertEqual(covered, {
+                (r, c) for r in range(width) for c in range(width) if mask[r][c] != "#"
+            })
+
+    def test_crossword_grid_history_ignores_unclued_legacy_cells(self):
+        from scripts.generate_daily import crossword_grid_signature
+
+        puzzle = load_json(ROOT / "data/archive/2026-12-15.json")["crosswords"]["daily"]
+        cells = {
+            (clue["row"] + (offset if direction == "down" else 0),
+             clue["col"] + (offset if direction == "across" else 0))
+            for direction in ("across", "down")
+            for clue in puzzle[direction]
+            for offset in range(len(clue["answer"]))
+        }
+        grid = puzzle["grid"]
+        other = grid.copy()
+        self.assertNotIn((4, 3), cells)
+        other[4] = other[4][:3] + ("A" if other[4][3] != "A" else "B") + other[4][4:]
+        self.assertEqual(crossword_grid_signature(grid, cells), crossword_grid_signature(other, cells))
+
+    def test_crossword_layouts_are_varied_and_fully_clued(self):
+        from scripts.generate_daily import crossword_layouts, rectangular_components, valid_crossword_mask
+
+        for size, mask in self.crosswords["gridMasks"].items():
+            layouts = crossword_layouts(tuple(mask))
+            self.assertGreater(len(layouts), 8)
+            self.assertTrue(all(valid_crossword_mask(layout) for layout in layouts))
+            if size == "15":
+                self.assertTrue(all(rectangular_components(layout) for layout in layouts))
+            else:
+                self.assertGreater(len({sum(row.count("#") for row in layout) for layout in layouts}), 1)
+
+    def test_new_crosswords_change_layout_and_avoid_previous_answers(self):
+        from scripts.generate_daily import crossword_layout, generate_varied_crossword
+
+        random_state = random.getstate()
+        try:
+            random.seed(2026)
+            history = {"cw_words": [], "cw_grids": [], "cw_layouts": {}}
+            excluded = {"AGE", "ATE", "SEA"}
+            first = generate_varied_crossword(5, self.crosswords, self.crosswords["gridMasks"], history, 3, excluded)
+            first_words = {clue["answer"] for direction in ("across", "down") for clue in first[direction]}
+            second = generate_varied_crossword(5, self.crosswords, self.crosswords["gridMasks"], history, 3, excluded)
+            second_words = {clue["answer"] for direction in ("across", "down") for clue in second[direction]}
+            self.assertTrue(first_words.isdisjoint({"AGE", "ATE", "SEA"}))
+            self.assertTrue(first_words.isdisjoint(second_words))
+            self.assertNotEqual(crossword_layout(first["grid"]), crossword_layout(second["grid"]))
+        finally:
+            random.setstate(random_state)
+
     def test_links_categories_have_unique_and_accurate_word_patterns(self):
         signatures = [tuple(sorted(category["words"])) for category in self.links]
         self.assertEqual(len(signatures), len(set(signatures)))
@@ -189,6 +306,43 @@ class EditionIntegrityTests(unittest.TestCase):
                             )
                             self.assertEqual(letters, clue["answer"])
                             self.assertEqual(clue["clue"], self.crossword_clues[clue["answer"]])
+
+    def test_daily_generation_seeds_history_and_avoids_previous_words(self):
+        import scripts.generate_daily as generator
+
+        random_state = random.getstate()
+        try:
+            random.seed(2026)
+            with tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                archive = root / "archive"
+                archive.mkdir()
+                previous = load_json(ROOT / "data/archive/2026-12-15.json")
+                (archive / "2026-12-19.json").write_text(json.dumps(previous), encoding="utf-8")
+                with mock.patch.multiple(
+                    generator, DATA_DIR=root, ARCHIVE_DIR=archive, HISTORY_FILE=root / "history.json",
+                    TODAY="2026-12-20", WEEKDAY=6, TODAY_DIFF=generator.DIFFICULTY_SCHEDULE[6],
+                ), mock.patch.dict(os.environ, {"FORCE_REGEN": ""}), contextlib.redirect_stdout(io.StringIO()):
+                    generator.main()
+                current = load_json(root / "daily.json")
+                self.assertEqual(current, load_json(archive / "2026-12-20.json"))
+                for mode, puzzle in current["crosswords"].items():
+                    words = [clue["answer"] for direction in ("across", "down") for clue in puzzle[direction]]
+                    old_words = {
+                        clue["answer"] for direction in ("across", "down")
+                        for clue in previous["crosswords"][mode][direction]
+                    }
+                    self.assertEqual(len(words), len(set(words)))
+                    self.assertTrue(set(words).isdisjoint(old_words))
+                    self.assertNotEqual(
+                        generator.crossword_layout(puzzle["grid"]),
+                        generator.crossword_layout(previous["crosswords"][mode]["grid"]),
+                    )
+                history = load_json(root / "history.json")
+                self.assertEqual(len(history["cw_grids"]), 6)
+                self.assertEqual(len(history["cw_layouts"]), 4)
+        finally:
+            random.setstate(random_state)
 
 
 if __name__ == "__main__":

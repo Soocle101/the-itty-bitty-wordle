@@ -3,6 +3,8 @@ import os
 import random
 from collections import defaultdict
 from datetime import datetime
+from functools import lru_cache
+from itertools import product
 from zoneinfo import ZoneInfo
 from pathlib import Path
 
@@ -248,8 +250,201 @@ def generate_links_from_pool(links_pool, level, used_signatures):
     raise RuntimeError("Unable to select a unique Links puzzle from the category pool")
 
 
-def build_crossword(size, cw_bank, grid_masks, used_words, diff_level):
-    mask = grid_masks[str(size)]
+@lru_cache(maxsize=3)
+def crossword_rectangles(long_words, short_words):
+    """Find word rectangles with three long words and intersecting three-letter words."""
+    length = len(long_words[0])
+    endings = defaultdict(set)
+    for word in short_words:
+        endings[word[:2]].add(word[2])
+    index = defaultdict(int)
+    for i, word in enumerate(long_words):
+        for pos, letter in enumerate(word):
+            index[pos, letter] |= 1 << i
+    allowed = {
+        (pos, prefix): sum(index[pos, letter] for letter in letters)
+        for pos in range(length) for prefix, letters in endings.items()
+    }
+    rectangles = []
+    for first in long_words:
+        for second in long_words:
+            if first == second:
+                continue
+            matches = (1 << len(long_words)) - 1
+            for pos in range(length):
+                matches &= allowed.get((pos, first[pos] + second[pos]), 0)
+                if not matches:
+                    break
+            while matches:
+                bit = matches & -matches
+                matches -= bit
+                third = long_words[bit.bit_length() - 1]
+                short = tuple(first[pos] + second[pos] + third[pos] for pos in range(length))
+                words = (first, second, third, *short)
+                if len(set(words)) == len(words):
+                    rectangles.append((words, frozenset(words)))
+    return tuple(rectangles)
+
+
+def rectangular_components(mask):
+    remaining = {(row, col) for row, line in enumerate(mask) for col, cell in enumerate(line) if cell == "."}
+    components = []
+    while remaining:
+        start = min(remaining)
+        remaining.remove(start)
+        cells = [start]
+        for row, col in cells:
+            for neighbor in ((row - 1, col), (row + 1, col), (row, col - 1), (row, col + 1)):
+                if neighbor in remaining:
+                    remaining.remove(neighbor)
+                    cells.append(neighbor)
+        top, bottom = min(r for r, _ in cells), max(r for r, _ in cells)
+        left, right = min(c for _, c in cells), max(c for _, c in cells)
+        height, width = bottom - top + 1, right - left + 1
+        if len(cells) != height * width or min(height, width) != 3 or max(height, width) > 5:
+            return None
+        components.append((top, left, height, width))
+    components.sort(key=lambda item: (-max(item[2:]), item[0], item[1]))
+    return components
+
+
+def fill_rectangular_crossword(mask, components, bank, used_words, diff_level):
+    """Fill disconnected rectangular sections without backtracking across grid cells."""
+    recent = set(used_words)
+    choices = {}
+    for length in {max(height, width) for _, _, height, width in components}:
+        candidates = list(crossword_rectangles(tuple(sorted(bank[length])), tuple(sorted(bank[3]))))
+        random.shuffle(candidates)
+        candidates.sort(key=lambda item: (
+            len(item[1] & recent),
+            sum(abs(word_hardness(word) - diff_level) for word in item[0]),
+        ))
+        choices[length] = candidates
+
+    assigned = []
+    taken = set()
+    steps = 0
+
+    def select(index, start=0):
+        nonlocal steps
+        if index == len(components):
+            return True
+        length = max(components[index][2:])
+        for choice_index in range(start, len(choices[length])):
+            words, word_set = choices[length][choice_index]
+            if word_set.isdisjoint(taken):
+                steps += 1
+                if steps > 100_000:
+                    raise CrosswordGenerationError("Crossword rectangle search exceeded its limit")
+                taken.update(word_set)
+                assigned.append(words)
+                same_length = index + 1 < len(components) and max(components[index + 1][2:]) == length
+                if select(index + 1, choice_index + 1 if same_length else 0):
+                    return True
+                assigned.pop()
+                taken.difference_update(word_set)
+        return False
+
+    if not select(0):
+        raise CrosswordGenerationError("Could not fill crossword rectangles without repeating an answer")
+    grid = [list(row) for row in mask]
+    for (top, left, height, width), words in zip(components, assigned):
+        if width == 3:
+            for row, word in enumerate(words[3:]):
+                grid[top + row][left:left + 3] = word
+        else:
+            for row, word in enumerate(words[:3]):
+                grid[top + row][left:left + width] = word
+    return grid
+
+
+def crossword_grid_signature(grid, playable_cells):
+    return "|".join(
+        "".join(cell if (row, col) in playable_cells else "#" for col, cell in enumerate(line))
+        for row, line in enumerate(grid)
+    )
+
+
+def crossword_layout(grid):
+    return "|".join("".join("#" if cell == "#" else "." for cell in row) for row in grid)
+
+
+def valid_crossword_mask(mask):
+    size = len(mask)
+    covered = set()
+    for direction in (0, 1):
+        for fixed in range(size):
+            line = [mask[fixed][i] if direction == 0 else mask[i][fixed] for i in range(size)]
+            start = 0
+            while start < size:
+                if line[start] == "#":
+                    start += 1
+                    continue
+                end = start
+                while end < size and line[end] != "#":
+                    end += 1
+                if end - start > 5:
+                    return False
+                if end - start >= 3:
+                    covered.update(
+                        (fixed, i) if direction == 0 else (i, fixed) for i in range(start, end)
+                    )
+                start = end
+    return covered == {
+        (row, col) for row in range(size) for col in range(size) if mask[row][col] == "."
+    }
+
+
+@lru_cache(maxsize=4)
+def crossword_layouts(mask):
+    size = len(mask)
+    variants = set()
+    if size == 15:
+        groups = []
+        for extra in range(4):
+            gaps = [0, 1, 1, 0]
+            gaps[extra] += 1
+            groups.append("#" * gaps[0] + "." * 4 + "#" * gaps[1] + "." * 4
+                          + "#" * gaps[2] + "." * 4 + "#" * gaps[3])
+        special = "." * 3 + "#" + "." * 5 + "#" + "." * 3 + "##"
+        small = ("." * 3 + "#") * 3 + "." * 3
+        for selected in range(4):
+            for small_column in range(4):
+                if small_column == selected:
+                    continue
+                for other in product(groups, repeat=2):
+                    columns = list(other)
+                    columns.insert(min(selected, small_column), special if selected < small_column else small)
+                    columns.insert(max(selected, small_column), special if selected > small_column else small)
+                    variants.add(tuple("#".join(column[row] * 3 for column in columns) for row in range(size)))
+    else:
+        variants.add(mask)
+        for row in range(size):
+            for col in range(size):
+                if row not in (0, size - 1) and col not in (0, size - 1):
+                    continue
+                changed = list(mask)
+                changed[row] = changed[row][:col] + ("#" if changed[row][col] == "." else ".") + changed[row][col + 1:]
+                if valid_crossword_mask(changed):
+                    variants.add(tuple(changed))
+
+    transforms = set()
+    for variant in variants:
+        current = variant
+        for _ in range(4):
+            transforms.add(current)
+            transforms.add(tuple(row[::-1] for row in current))
+            current = tuple("".join(row[col] for row in current[::-1]) for col in range(size))
+    return tuple(sorted(transforms))
+
+
+class CrosswordGenerationError(RuntimeError):
+    pass
+
+
+def build_crossword(size, cw_bank, grid_masks, used_words, diff_level, used_grids=None,
+                    excluded_words=(), mask_override=None):
+    mask = mask_override if mask_override is not None else grid_masks[str(size)]
     slots = []
     for r in range(size):
         c = 0
@@ -276,7 +471,7 @@ def build_crossword(size, cw_bank, grid_masks, used_words, diff_level):
     bank = {}
     for length_str in ("3", "4", "5"):
         length = int(length_str)
-        items = cw_bank.get(length_str, [])
+        items = [item for item in cw_bank.get(length_str, []) if item[0] not in excluded_words]
         ranked = list(items)
         ranked.sort(key=lambda x: (
             x[0] in used_words,
@@ -299,27 +494,65 @@ def build_crossword(size, cw_bank, grid_masks, used_words, diff_level):
             cells.append((rr, cc))
             cell_slots[(rr, cc)].append((si, i))
         slot_cells.append(cells)
+    playable_cells = {cell for cells in slot_cells for cell in cells}
+
+    def finish(grid, assigned):
+        num = 1
+        across, down = [], []
+        slot_lookup = {(slots[i][0], slots[i][1], slots[i][2]): assigned[i] for i in range(len(slots))}
+        for r in range(size):
+            for c in range(size):
+                if grid[r][c] == "#":
+                    continue
+                starts_a = (c == 0 or grid[r][c - 1] == "#") and (c + 1 < size and grid[r][c + 1] != "#")
+                starts_d = (r == 0 or grid[r - 1][c] == "#") and (r + 1 < size and grid[r + 1][c] != "#")
+                if starts_a or starts_d:
+                    if starts_a and ("A", r, c) in slot_lookup:
+                        w = slot_lookup[("A", r, c)]
+                        across.append({"num": num, "row": r, "col": c, "answer": w, "clue": clues_map[w]})
+                    if starts_d and ("D", r, c) in slot_lookup:
+                        w = slot_lookup[("D", r, c)]
+                        down.append({"num": num, "row": r, "col": c, "answer": w, "clue": clues_map[w]})
+                    num += 1
+        used_words.extend(sorted(set(assigned)))
+        rows = ["".join(row) for row in grid]
+        if used_grids is not None:
+            used_grids.append(crossword_grid_signature(rows, playable_cells))
+        return {"size": size, "grid": rows, "across": across, "down": down}
+
+    def already_used(grid):
+        return used_grids is not None and crossword_grid_signature(grid, playable_cells) in used_grids
+
+    components = rectangular_components(mask) if size == 15 else None
+    if components:
+        for _ in range(30):
+            grid = fill_rectangular_crossword(mask, components, bank, used_words, diff_level)
+            if not already_used(grid):
+                assigned = ["".join(grid[r][c] for r, c in cells) for cells in slot_cells]
+                return finish(grid, assigned)
+        raise CrosswordGenerationError("Could not generate a new 15x15 crossword grid")
 
     for attempt in range(30):
         grid = [list(row) for row in mask]
-        all_sets = {L: set(range(len(wlist))) for L, wlist in bank.items()}
-        pos_index = defaultdict(set)
+        all_bits = {L: (1 << len(wlist)) - 1 for L, wlist in bank.items()}
+        pos_index = defaultdict(int)
         for L, wlist in bank.items():
             for idx, w in enumerate(wlist):
                 for p, ch in enumerate(w):
-                    pos_index[(L, p, ch)].add(idx)
+                    pos_index[(L, p, ch)] |= 1 << idx
 
         used_in_grid = set()
+        used_bits = {length: 0 for length in bank}
         assigned = [None] * len(slots)
         steps = [0]
 
         def cands_for(si):
             L = slots[si][3]
-            res = all_sets[L]
+            res = all_bits[L] & ~used_bits[L]
             for p, (rr, cc) in enumerate(slot_cells[si]):
                 ch = grid[rr][cc]
                 if ch != ".":
-                    res = res & pos_index[(L, p, ch)]
+                    res &= pos_index[(L, p, ch)]
                     if not res:
                         return res
             return res
@@ -336,17 +569,21 @@ def build_crossword(size, cw_bank, grid_masks, used_words, diff_level):
             for si in range(len(slots)):
                 if assigned[si] is not None:
                     continue
-                cs = [wi for wi in cands_for(si) if bank[slots[si][3]][wi] not in used_in_grid]
+                cs = cands_for(si)
                 if not cs:
                     return False
-                if best_cands is None or len(cs) < len(best_cands):
+                if best_cands is None or cs.bit_count() < best_cands.bit_count():
                     best_cands = cs
                     best_si = si
-                    if len(cs) == 1:
+                    if cs.bit_count() == 1:
                         break
 
             L = slots[best_si][3]
-            for wi in best_cands[:45]:
+            candidates = best_cands
+            for _ in range(min(45, candidates.bit_count())):
+                bit = candidates & -candidates
+                candidates -= bit
+                wi = bit.bit_length() - 1
                 w = bank[L][wi]
                 prev = []
                 for p, (rr, cc) in enumerate(slot_cells[best_si]):
@@ -354,6 +591,7 @@ def build_crossword(size, cw_bank, grid_masks, used_words, diff_level):
                     grid[rr][cc] = w[p]
                 assigned[best_si] = w
                 used_in_grid.add(w)
+                used_bits[L] |= bit
 
                 ok = True
                 for rr, cc in slot_cells[best_si]:
@@ -368,6 +606,7 @@ def build_crossword(size, cw_bank, grid_masks, used_words, diff_level):
                     return True
 
                 used_in_grid.remove(w)
+                used_bits[L] &= ~bit
                 assigned[best_si] = None
                 for p, (rr, cc) in enumerate(slot_cells[best_si]):
                     grid[rr][cc] = prev[p]
@@ -378,34 +617,36 @@ def build_crossword(size, cw_bank, grid_masks, used_words, diff_level):
                 for c in range(size):
                     if grid[r][c] == ".":
                         grid[r][c] = random.choice("AEIOURSTLN")
-
-            num = 1
-            across, down = [], []
-            slot_lookup = {(slots[i][0], slots[i][1], slots[i][2]): assigned[i] for i in range(len(slots))}
-            for r in range(size):
-                for c in range(size):
-                    if grid[r][c] == "#":
-                        continue
-                    starts_a = (c == 0 or grid[r][c - 1] == "#") and (c + 1 < size and grid[r][c + 1] != "#")
-                    starts_d = (r == 0 or grid[r - 1][c] == "#") and (r + 1 < size and grid[r + 1][c] != "#")
-                    if starts_a or starts_d:
-                        if starts_a and ("A", r, c) in slot_lookup:
-                            w = slot_lookup[("A", r, c)]
-                            across.append({"num": num, "row": r, "col": c, "answer": w, "clue": clues_map[w]})
-                        if starts_d and ("D", r, c) in slot_lookup:
-                            w = slot_lookup[("D", r, c)]
-                            down.append({"num": num, "row": r, "col": c, "answer": w, "clue": clues_map[w]})
-                        num += 1
-
-            for w in used_in_grid:
-                used_words.append(w)
-
-            return {"size": size, "grid": ["".join(row) for row in grid], "across": across, "down": down}
+            if not already_used(grid):
+                return finish(grid, assigned)
 
         for L in bank:
             random.shuffle(bank[L])
 
-    raise RuntimeError(f"Failed to fill {size}x{size} grid after retries")
+    raise CrosswordGenerationError(f"Failed to fill {size}x{size} grid after retries")
+
+
+def generate_varied_crossword(size, bank, masks, history, level, excluded_words):
+    layouts = list(crossword_layouts(tuple(masks[str(size)])))
+    last_layout = history["cw_layouts"].get(str(size))
+    layouts = [layout for layout in layouts if crossword_layout(layout) != last_layout]
+    random.shuffle(layouts)
+    failures = []
+    for layout in layouts:
+        try:
+            puzzle = build_crossword(size, bank, masks, history["cw_words"], level,
+                                     history["cw_grids"], excluded_words, layout)
+        except CrosswordGenerationError as error:
+            failures.append(str(error))
+            continue
+        history["cw_layouts"][str(size)] = crossword_layout(layout)
+        excluded_words.update(
+            clue["answer"] for direction in ("across", "down") for clue in puzzle[direction]
+        )
+        return puzzle
+    raise CrosswordGenerationError(
+        f"Could not generate a fresh {size}x{size} crossword: " + "; ".join(failures[:3])
+    )
 
 
 def main():
@@ -424,6 +665,33 @@ def main():
     grid_masks = cw_bank["gridMasks"]
 
     hist = load_history()
+    archive_paths = [path for path in sorted(ARCHIVE_DIR.glob("*.json")) if path.stem < TODAY][-365:]
+    seed_grids = "cw_grids" not in hist
+    seed_layouts = "cw_layouts" not in hist
+    hist.setdefault("cw_grids", [])
+    hist.setdefault("cw_layouts", {})
+    previous_words = {}
+    if seed_grids or seed_layouts or archive_paths:
+        for path in archive_paths if seed_grids or seed_layouts else archive_paths[-1:]:
+            archived = json.loads(path.read_text(encoding="utf-8"))
+            if path == archive_paths[-1]:
+                previous_words = {
+                    mode: {clue["answer"] for direction in ("across", "down") for clue in crossword[direction]}
+                    for mode, crossword in archived["crosswords"].items()
+                }
+            for crossword in archived["crosswords"].values():
+                cells = {
+                    (clue["row"] + (offset if direction == "down" else 0),
+                     clue["col"] + (offset if direction == "across" else 0))
+                    for direction in ("across", "down")
+                    for clue in crossword[direction]
+                    for offset in range(len(clue["answer"]))
+                }
+                signature = crossword_grid_signature(crossword["grid"], cells)
+                if seed_grids:
+                    hist["cw_grids"].append(signature)
+                if seed_layouts:
+                    hist["cw_layouts"][str(crossword["size"])] = crossword_layout(signature.split("|"))
     lvl = TODAY_DIFF["level"]
 
     # 1. Wordsmith
@@ -454,11 +722,12 @@ def main():
 
     # 4. Crosswords
     daily_size = 15 if WEEKDAY == 6 else 13
-    cw_mini = build_crossword(5, cw_bank, grid_masks, hist["cw_words"], lvl)
-    cw_midi = build_crossword(9, cw_bank, grid_masks, hist["cw_words"], lvl)
-    cw_daily = build_crossword(daily_size, cw_bank, grid_masks, hist["cw_words"], lvl)
+    cw_mini = generate_varied_crossword(5, cw_bank, grid_masks, hist, lvl, previous_words.get("mini", set()))
+    cw_midi = generate_varied_crossword(9, cw_bank, grid_masks, hist, lvl, previous_words.get("midi", set()))
+    cw_daily = generate_varied_crossword(daily_size, cw_bank, grid_masks, hist, lvl, previous_words.get("daily", set()))
 
     hist["cw_words"] = hist["cw_words"][-2000:]
+    hist["cw_grids"] = hist["cw_grids"][-1095:]
     hist["links"] = hist["links"][-2000:]
     hist["links_puzzles"] = hist["links_puzzles"][-365:]
 

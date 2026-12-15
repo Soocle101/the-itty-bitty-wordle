@@ -1,4 +1,4 @@
-import { showToast, recordGameResult, shareResultText } from "../app.js?v=20261215-6";
+import { showToast, recordGameResult, shareResultText } from "../app.js?v=20261215-7";
 
 const MODE_LABELS = {
   mini: "The Mini",
@@ -63,7 +63,7 @@ export function initCrossword(container, cwData, modeKey, dateStr) {
 
   container.innerHTML = `
     <div class="cw-shell">
-      <input type="text" class="cw-mobile-input" id="cw-kb-proxy-${modeKey}" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" />
+      <input type="text" class="cw-mobile-input" id="cw-kb-proxy-${modeKey}" aria-label="Type crossword letters" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" />
       <div class="cw-toolbar">
         <span class="cw-timer-pill" id="cw-timer-${modeKey}">${formatTime(state.seconds)}</span>
         <button id="cw-pencil-${modeKey}">✏️ Pencil: OFF</button>
@@ -290,9 +290,10 @@ export function initCrossword(container, cwData, modeKey, dateStr) {
 
   function applyBackspace() {
     if (state.solved || state.revealed) return;
+    if (!state.entries[`${activeR},${activeC}`]) step(-1);
     const k = `${activeR},${activeC}`;
-    if (state.entries[k]) delete state.entries[k];
-    else { step(-1); delete state.entries[`${activeR},${activeC}`]; }
+    delete state.entries[k];
+    delete state.pencil[k];
     wrongCells.delete(k);
     save();
     render();
@@ -343,7 +344,7 @@ export function initCrossword(container, cwData, modeKey, dateStr) {
   proxyInput.addEventListener("compositionstart", () => { composing = true; });
   proxyInput.addEventListener("compositionend", event => {
     composing = false;
-    const text = event.data;
+    const text = event.data ?? proxyInput.value;
     proxyInput.value = "";
     applyText(text);
     justCommitted = text;
@@ -378,8 +379,10 @@ export function initCrossword(container, cwData, modeKey, dateStr) {
   document.addEventListener("keydown", (e) => {
     if (!container.classList.contains("active") || document.body.classList.contains("maintenance-active")) return;
     if (document.querySelector("dialog[open]")) return;
-    if (document.activeElement && document.activeElement.tagName === "INPUT" && document.activeElement !== proxyInput) return;
-    if (e.isComposing) return;
+    if (e.target !== proxyInput && e.target?.closest?.("input, textarea, select, [contenteditable='true']")) return;
+    const button = e.target?.closest?.("button");
+    if (button && (!container.contains(button) || e.key === "Enter" || e.key === " ")) return;
+    if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === "ArrowRight") { e.preventDefault(); dir = "A"; step(1); render(); }
     else if (e.key === "ArrowLeft") { e.preventDefault(); dir = "A"; step(-1); render(); }
     else if (e.key === "ArrowDown") { e.preventDefault(); dir = "D"; step(1); render(); }

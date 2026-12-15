@@ -1,20 +1,21 @@
-import { initWordsmith } from "./games/wordsmith.js?v=20261215-6";
-import { initLinks } from "./games/links.js?v=20261215-6";
-import { initCrossword } from "./games/crosswords.js?v=20261215-6";
-import { initAtlas } from "./games/atlas.js?v=20261215-6";
+import { initWordsmith } from "./games/wordsmith.js?v=20261215-7";
+import { initLinks } from "./games/links.js?v=20261215-7";
+import { initCrossword } from "./games/crosswords.js?v=20261215-7";
+import { initAtlas } from "./games/atlas.js?v=20261215-7";
+import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261215-7";
 
 let firebaseServices;
 let firebaseLoadTimer;
 try {
   firebaseServices = await Promise.race([
-    import("./firebase.js?v=20261215-6"),
+    import("./firebase.js?v=20261215-7"),
     new Promise((_, reject) => {
       firebaseLoadTimer = setTimeout(() => reject(new Error("Firebase SDK timed out.")), 8000);
     })
   ]);
 } catch (error) {
   console.error("Firebase SDK unavailable; using local-only mode:", error);
-  firebaseServices = await import("./firebase-fallback.js?v=20261215-6");
+  firebaseServices = await import("./firebase-fallback.js?v=20261215-7");
 } finally {
   clearTimeout(firebaseLoadTimer);
 }
@@ -1090,7 +1091,7 @@ function renderAdminPanel() {
     storageBytes += (k.length + v.length) * 2;
   }
 
-  const dictCached = Boolean(localStorage.getItem("dc_valid_words_v1"));
+  const dictCached = Boolean(localStorage.getItem("dc_valid_words_v2"));
   const perfActive = document.body.classList.contains("perf-mode");
   const cbActive = document.body.classList.contains("colorblind");
 
@@ -1312,8 +1313,16 @@ document.getElementById("btn-admin-clear-today").addEventListener("click", async
 });
 document.getElementById("btn-admin-clear-cache").addEventListener("click", () => {
   if (!isAdminSessionUnlocked()) return closeModalSafe(adminModal);
-  localStorage.removeItem("dc_valid_words_v1");
+  try {
+    clearWordsmithDictionaryCache();
+  } catch (error) {
+    console.error("Could not clear the dictionary cache:", error);
+    showToast("Could not clear the dictionary cache on this device.");
+    return;
+  }
   editionCache.clear();
+  mountedTabs.delete("wordsmith");
+  if (activeTab === "wordsmith") mountTab("wordsmith");
   renderAdminPanel();
   showToast("Cleared dictionary & edition cache");
 });
