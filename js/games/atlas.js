@@ -1,5 +1,5 @@
-import { recordGameResult, getSavedResults, showToast, shareResultText, saveGameState, reportGameStorageError } from "../app.js?v=20261215-11";
-import { atlasGuessGrid, cleanShareGrid } from "../share-cards.js?v=20261215-11";
+import { recordGameResult, getSavedResults, showToast, shareResultText, shareMyScorecard, saveGameState, reportGameStorageError } from "../app.js?v=20261215-12";
+import { atlasGuessGrid, cleanShareGrid } from "../share-cards.js?v=20261215-12";
 
 function haversineKm(lat1, lon1, lat2, lon2) {
   const R = 6371;
@@ -73,6 +73,7 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
         <div class="toolbar-actions">
           <button type="button" id="atlas-hint-btn" class="btn-secondary">💡 Hint</button>
           <button type="button" id="atlas-share-btn" class="btn-secondary hidden">📤 Share</button>
+          <button type="button" id="atlas-share-scores-btn" class="btn-secondary hidden">📤 Share My Scores</button>
         </div>
       </div>
       <div id="atlas-hint-box" class="hint-banner ${state.hintShown ? "" : "hidden"}"></div>
@@ -130,6 +131,7 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
   const hintBtn = container.querySelector("#atlas-hint-btn");
   const hintBox = container.querySelector("#atlas-hint-box");
   const shareBtn = container.querySelector("#atlas-share-btn");
+  const shareScoresBtn = container.querySelector("#atlas-share-scores-btn");
   hintBox.textContent = hintText;
   const datalist = container.querySelector("#atlas-datalist");
   countries.forEach(country => {
@@ -347,7 +349,7 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
 
   async function loadBoundaries() {
     try {
-      const response = await fetch("data/atlas/country-boundaries.json?v=20261215-11", { signal });
+      const response = await fetch("data/atlas/country-boundaries.json?v=20261215-12", { signal });
       if (!response.ok) throw new Error(`Map data request failed (${response.status}).`);
       const mapData = await response.json();
       if (signal.aborted) return;
@@ -408,12 +410,14 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
 
     if (state.solved) {
       shareBtn.classList.remove("hidden");
+      shareScoresBtn.classList.remove("hidden");
       inputEl.disabled = true;
       submitBtn.disabled = true;
       const count = state.guesses.length || savedPrior?.guesses || 0;
       statusEl.textContent = `Found ${target?.name || "target"} in ${count} ${count === 1 ? "guess" : "guesses"}!`;
     } else {
       shareBtn.classList.add("hidden");
+      shareScoresBtn.classList.add("hidden");
       inputEl.disabled = false;
       submitBtn.disabled = false;
       statusEl.textContent = `Guesses so far: ${state.guesses.length}`;
@@ -430,6 +434,7 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
   shareBtn.addEventListener("click", () => {
     shareResultText(buildShareCard());
   });
+  shareScoresBtn.addEventListener("click", shareMyScorecard);
 
   formEl.addEventListener("submit", async (e) => {
     e.preventDefault();

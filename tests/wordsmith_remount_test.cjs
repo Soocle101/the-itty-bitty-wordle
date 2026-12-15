@@ -36,6 +36,7 @@ container.contains = target => target === ownButton;
 const storage = new Map();
 let priorResults = {};
 let shared = "";
+let scoreShares = 0;
 const localStorage = {
   getItem: key => storage.get(key) || null,
   setItem: (key, value) => storage.set(key, value)
@@ -55,9 +56,10 @@ function keydown(key) {
     }, { context })
     : specifier.includes("share-cards")
       ? new vm.SourceTextModule(fs.readFileSync("js/share-cards.js", "utf8"), { context })
-    : new vm.SyntheticModule(["recordGameResult", "getSavedResults", "showToast", "shareResultText", "saveGameState", "reportGameStorageError"], function () {
+    : new vm.SyntheticModule(["recordGameResult", "getSavedResults", "showToast", "shareResultText", "shareMyScorecard", "saveGameState", "reportGameStorageError"], function () {
       this.setExport("getSavedResults", () => priorResults);
       this.setExport("shareResultText", text => { shared = text; });
+      this.setExport("shareMyScorecard", () => { scoreShares++; });
       this.setExport("saveGameState", (key, state) => localStorage.setItem(key, JSON.stringify(state)));
       for (const name of ["recordGameResult", "showToast", "reportGameStorageError"])
         this.setExport(name, () => {});
@@ -100,4 +102,6 @@ function keydown(key) {
   container.querySelector("#ws-share-btn").dispatchEvent(new Event("click"));
   assert.match(shared, /⬛🟨🟩🟨⬛\n🟩🟩🟩🟩🟩/u);
   assert.doesNotMatch(shared, /ALLEY|HELLO/);
+  container.querySelector("#ws-share-scores-btn").dispatchEvent(new Event("click"));
+  assert.equal(scoreShares, 1);
 })().catch(error => { console.error(error); process.exitCode = 1; });

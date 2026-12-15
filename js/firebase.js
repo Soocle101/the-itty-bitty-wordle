@@ -346,7 +346,13 @@ export async function syncScoreToLeaderboard(dateStr, gameResults = {}, multipli
       for (const game of ["wordsmith", "links", "mini", "midi", "daily", "atlas"]) {
         const old = previous[game];
         const current = gameResults[game];
-        if (old?.solved || (!current && old)) combined[game] = old;
+        if (old?.solved) {
+          const sameResult = current?.solved && ["guesses", "mistakes", "seconds"]
+            .every(key => (old[key] ?? null) === (current[key] ?? null));
+          combined[game] = sameResult && !old.share && current.share
+            ? { ...old, share: current.share }
+            : old;
+        } else if (!current && old) combined[game] = old;
         else if (current) combined[game] = current;
       }
       const merged = { ...entry, ...combined, totalScore: scoreResultsLocal(combined, mult) };

@@ -1,5 +1,5 @@
-import { showToast, recordGameResult, getSavedResults, shareResultText, saveGameState, reportGameStorageError } from "../app.js?v=20261215-11";
-import { crosswordShareGrid } from "../share-cards.js?v=20261215-11";
+import { showToast, recordGameResult, getSavedResults, shareResultText, shareMyScorecard, saveGameState, reportGameStorageError } from "../app.js?v=20261215-12";
+import { crosswordShareGrid } from "../share-cards.js?v=20261215-12";
 
 const MODE_LABELS = {
   mini: "The Mini",
@@ -81,6 +81,7 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
         <button id="cw-check-${modeKey}">Check Grid</button>
         <button id="cw-reveal-${modeKey}">Reveal</button>
         <button id="cw-share-${modeKey}" class="btn-share hidden">📤 Share</button>
+        <button id="cw-share-scores-${modeKey}" class="btn-share hidden">📤 Share My Scores</button>
       </div>
       <div class="cw-clue-bar" id="cw-bar-${modeKey}"></div>
       <div class="cw-layout">
@@ -97,6 +98,7 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
 
   const proxyInput = container.querySelector(`#cw-kb-proxy-${modeKey}`);
   const shareBtn = container.querySelector(`#cw-share-${modeKey}`);
+  const shareScoresBtn = container.querySelector(`#cw-share-scores-${modeKey}`);
   const gridEl = container.querySelector(`#cw-grid-${modeKey}`);
   const acrossEl = container.querySelector(`#cw-across-${modeKey}`);
   const downEl = container.querySelector(`#cw-down-${modeKey}`);
@@ -181,7 +183,8 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
     container.querySelector(`#cw-pencil-${modeKey}`).disabled = locked;
     container.querySelector(`#cw-check-${modeKey}`).disabled = locked;
     container.querySelector(`#cw-reveal-${modeKey}`).disabled = locked;
-    if (locked) shareBtn.classList.remove("hidden");
+    shareBtn.classList.toggle("hidden", !locked);
+    shareScoresBtn.classList.toggle("hidden", !locked);
   }
 
   clearInterval(container._timer);
@@ -208,6 +211,7 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
   }
 
   shareBtn.onclick = () => shareResultText(buildShareText());
+  shareScoresBtn.onclick = shareMyScorecard;
 
   function getActiveClue() {
     const list = dir === "A" ? cwData.across : cwData.down;

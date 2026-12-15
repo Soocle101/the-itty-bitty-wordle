@@ -1,27 +1,27 @@
-import { initWordsmith } from "./games/wordsmith.js?v=20261215-11";
-import { initLinks } from "./games/links.js?v=20261215-11";
-import { initCrossword } from "./games/crosswords.js?v=20261215-11";
-import { initAtlas } from "./games/atlas.js?v=20261215-11";
-import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261215-11";
-import { clearLocalGameData } from "./local-data.js?v=20261215-11";
-import { cleanShareGrid } from "./share-cards.js?v=20261215-11";
+import { initWordsmith } from "./games/wordsmith.js?v=20261215-12";
+import { initLinks } from "./games/links.js?v=20261215-12";
+import { initCrossword } from "./games/crosswords.js?v=20261215-12";
+import { initAtlas } from "./games/atlas.js?v=20261215-12";
+import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261215-12";
+import { clearLocalGameData } from "./local-data.js?v=20261215-12";
+import { cleanShareGrid } from "./share-cards.js?v=20261215-12";
 import {
   playerScope, playerSaveKey, importSaves, resultDates, readEditionSaves,
   validateEditionSaves, restoreEditionSaves
-} from "./player-saves.js?v=20261215-11";
+} from "./player-saves.js?v=20261215-12";
 
 let firebaseServices;
 let firebaseLoadTimer;
 try {
   firebaseServices = await Promise.race([
-    import("./firebase.js?v=20261215-11"),
+    import("./firebase.js?v=20261215-12"),
     new Promise((_, reject) => {
       firebaseLoadTimer = setTimeout(() => reject(new Error("Firebase SDK timed out.")), 8000);
     })
   ]);
 } catch (error) {
   console.error("Firebase SDK unavailable; using local-only mode:", error);
-  firebaseServices = await import("./firebase-fallback.js?v=20261215-11");
+  firebaseServices = await import("./firebase-fallback.js?v=20261215-12");
 } finally {
   clearTimeout(firebaseLoadTimer);
 }
@@ -1216,16 +1216,22 @@ function shareSpecificPlayer(rowObj) {
     activeDate,
     puzzleData?.difficulty,
     myRes
-  ));
+  ) + "\n📱 Scores saved on this device");
 }
 
+export function shareMyScorecard() {
+  shareSpecificPlayer(null);
+}
+
+document.getElementById("btn-share-mine").addEventListener("click", shareMyScorecard);
 document.getElementById("btn-share-all").addEventListener("click", () => {
-  shareSpecificPlayer(selectedLeaderboardRow);
+  if (selectedLeaderboardRow) shareSpecificPlayer(selectedLeaderboardRow);
 });
 
 document.getElementById("btn-leaderboard").addEventListener("click", async () => {
   if (!activeDate) return;
   selectedLeaderboardRow = null;
+  document.getElementById("btn-share-all").disabled = true;
   document.getElementById("lb-date").textContent = activeDate;
   const tbody = document.getElementById("lb-body");
   const status = document.getElementById("lb-status");
@@ -1235,8 +1241,8 @@ document.getElementById("btn-leaderboard").addEventListener("click", async () =>
 
   const { rows, cloudAvailable } = await fetchLeaderboard(activeDate);
   status.textContent = cloudAvailable
-    ? "Cloud standings loaded. Entries marked ‘device only’ have not been confirmed in the cloud."
-    : "Cloud standings unavailable. Showing cached scores on this device only.";
+    ? "Cloud standings loaded. Entries marked ‘device only’ have not been confirmed in the cloud. Scores are player-reported and not verified."
+    : "Cloud standings unavailable. Showing cached scores on this device only. Scores are player-reported and not verified.";
 
   const frag = document.createDocumentFragment();
   rows.forEach((r, idx) => {
@@ -1275,12 +1281,14 @@ document.getElementById("btn-leaderboard").addEventListener("click", async () =>
       tbody.querySelectorAll("tr").forEach(el => el.classList.remove("selected-player"));
       tr.classList.add("selected-player");
       selectedLeaderboardRow = r;
+      document.getElementById("btn-share-all").disabled = false;
       shareSpecificPlayer(r);
     });
     tr.addEventListener("click", () => {
       tbody.querySelectorAll("tr").forEach(el => el.classList.remove("selected-player"));
       tr.classList.add("selected-player");
       selectedLeaderboardRow = r;
+      document.getElementById("btn-share-all").disabled = false;
     });
     frag.appendChild(tr);
   });

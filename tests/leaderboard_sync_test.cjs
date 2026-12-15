@@ -49,6 +49,16 @@ const assert = require("node:assert/strict");
   }), true);
   assert.equal(cloud.wordsmith.guesses, 2);
   assert.equal(cloud.links.mistakes, 1);
+  assert.equal(await api.syncScoreToLeaderboard("2026-12-15", {
+    wordsmith: { solved: true, guesses: 3, share: "🟩🟩🟩🟩🟩" }
+  }), true);
+  assert.equal(cloud.wordsmith.share, undefined);
+  assert.equal(await api.syncScoreToLeaderboard("2026-12-15", {
+    wordsmith: { solved: true, guesses: 2, share: "⬛⬛⬛⬛⬛\n🟩🟩🟩🟩🟩" }
+  }), true);
+  assert.equal(cloud.wordsmith.guesses, 2);
+  assert.equal(cloud.wordsmith.share, "⬛⬛⬛⬛⬛\n🟩🟩🟩🟩🟩");
+  assert.equal(cloud.links.mistakes, 1);
   const online = await api.fetchLeaderboard("2026-12-15");
   assert.equal(online.cloudAvailable, true);
   assert.equal(online.rows[0].localOnly, false);

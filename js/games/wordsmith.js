@@ -1,6 +1,6 @@
-import { recordGameResult, getSavedResults, showToast, shareResultText, saveGameState, reportGameStorageError } from "../app.js?v=20261215-11";
-import { cleanShareGrid } from "../share-cards.js?v=20261215-11";
-import { loadWordsmithDictionary } from "../wordsmith-dictionary.js?v=20261215-11";
+import { recordGameResult, getSavedResults, showToast, shareResultText, shareMyScorecard, saveGameState, reportGameStorageError } from "../app.js?v=20261215-12";
+import { cleanShareGrid } from "../share-cards.js?v=20261215-12";
+import { loadWordsmithDictionary } from "../wordsmith-dictionary.js?v=20261215-12";
 
 const MAX_GUESSES = 6;
 const WORD_LEN = 5;
@@ -76,6 +76,7 @@ export function initWordsmith(container, puzzle, dateStr, storageKey = `dc_ws_${
         <h2>Wordsmith</h2>
         <div class="toolbar-actions">
           <button type="button" id="ws-share-btn" class="btn-secondary hidden">📤 Share</button>
+          <button type="button" id="ws-share-scores-btn" class="btn-secondary hidden">📤 Share My Scores</button>
         </div>
       </div>
       <div id="ws-board" class="ws-board" aria-label="Wordsmith grid"></div>
@@ -88,6 +89,7 @@ export function initWordsmith(container, puzzle, dateStr, storageKey = `dc_ws_${
   const statusEl = container.querySelector("#ws-status");
   const kbEl = container.querySelector("#ws-keyboard");
   const shareBtn = container.querySelector("#ws-share-btn");
+  const shareScoresBtn = container.querySelector("#ws-share-scores-btn");
   let keyboardSignature = null;
 
   function persistState() {
@@ -167,17 +169,21 @@ export function initWordsmith(container, puzzle, dateStr, storageKey = `dc_ws_${
 
     if (state.over) {
       shareBtn.classList.remove("hidden");
+      shareScoresBtn.classList.remove("hidden");
       statusEl.textContent = state.solved
         ? `Solved in ${state.guesses.length || savedPrior?.guesses || "?"}/${MAX_GUESSES}!`
         : `Out of guesses — answer was ${answer}.`;
     } else if (!dictionaryReady) {
       shareBtn.classList.add("hidden");
+      shareScoresBtn.classList.add("hidden");
       statusEl.textContent = "Loading the full guess dictionary…";
     } else if (dictionaryFailed) {
       shareBtn.classList.add("hidden");
+      shareScoresBtn.classList.add("hidden");
       statusEl.textContent = "Full dictionary unavailable; only today's curated words can be guessed.";
     } else {
       shareBtn.classList.add("hidden");
+      shareScoresBtn.classList.add("hidden");
       statusEl.textContent = `Guess ${Math.min(state.guesses.length + 1, MAX_GUESSES)} of ${MAX_GUESSES}`;
     }
   }
@@ -241,6 +247,7 @@ export function initWordsmith(container, puzzle, dateStr, storageKey = `dc_ws_${
   shareBtn.addEventListener("click", () => {
     shareResultText(buildShareCard());
   });
+  shareScoresBtn.addEventListener("click", shareMyScorecard);
 
   const onKeyDown = (e) => {
     if (!container.isConnected) {

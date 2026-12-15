@@ -1,5 +1,5 @@
-import { recordGameResult, getSavedResults, showToast, shareResultText, saveGameState, reportGameStorageError } from "../app.js?v=20261215-11";
-import { cleanShareGrid, linksGuessRow } from "../share-cards.js?v=20261215-11";
+import { recordGameResult, getSavedResults, showToast, shareResultText, shareMyScorecard, saveGameState, reportGameStorageError } from "../app.js?v=20261215-12";
+import { cleanShareGrid, linksGuessRow } from "../share-cards.js?v=20261215-12";
 
 const MAX_MISTAKES = 4;
 
@@ -91,6 +91,7 @@ export function initLinks(container, puzzle, dateStr, storageKey = `dc_links_${d
           <button type="button" id="links-hint-btn" class="btn-secondary">💡 Hint</button>
           <button type="button" id="links-shuffle-btn" class="btn-secondary">🔀 Shuffle</button>
           <button type="button" id="links-share-btn" class="btn-secondary hidden">📤 Share</button>
+          <button type="button" id="links-share-scores-btn" class="btn-secondary hidden">📤 Share My Scores</button>
         </div>
       </div>
       <div id="links-hint-box" class="hint-banner ${state.activeHint ? "" : "hidden"}"></div>
@@ -115,6 +116,7 @@ export function initLinks(container, puzzle, dateStr, storageKey = `dc_links_${d
   const clearBtn = container.querySelector("#links-clear-btn");
   const submitBtn = container.querySelector("#links-submit-btn");
   const shareBtn = container.querySelector("#links-share-btn");
+  const shareScoresBtn = container.querySelector("#links-share-scores-btn");
   hintBox.textContent = state.activeHint;
 
   function persistState() {
@@ -201,6 +203,7 @@ export function initLinks(container, puzzle, dateStr, storageKey = `dc_links_${d
 
     if (state.over) {
       shareBtn.classList.remove("hidden");
+      shareScoresBtn.classList.remove("hidden");
       submitBtn.disabled = true;
       clearBtn.disabled = true;
       shuffleBtn.disabled = true;
@@ -209,6 +212,7 @@ export function initLinks(container, puzzle, dateStr, storageKey = `dc_links_${d
         : "Out of mistakes — groups revealed above.";
     } else {
       shareBtn.classList.add("hidden");
+      shareScoresBtn.classList.add("hidden");
       submitBtn.disabled = state.selected.length !== 4;
       clearBtn.disabled = false;
       shuffleBtn.disabled = false;
@@ -291,6 +295,7 @@ export function initLinks(container, puzzle, dateStr, storageKey = `dc_links_${d
 
   submitBtn.addEventListener("click", handleSubmit);
   shareBtn.addEventListener("click", () => shareResultText(buildShareCard()));
+  shareScoresBtn.addEventListener("click", shareMyScorecard);
 
   render();
 }

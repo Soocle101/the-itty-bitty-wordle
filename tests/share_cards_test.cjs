@@ -49,13 +49,15 @@ class Element extends EventTarget {
   let shared = "";
   let result;
   let priorResults = {};
+  let scoreShares = 0;
   const links = new vm.SourceTextModule(fs.readFileSync("js/games/links.js", "utf8"), { context });
   await links.link(specifier => specifier.includes("share-cards") ? cards :
-    new vm.SyntheticModule(["recordGameResult", "getSavedResults", "showToast", "shareResultText", "saveGameState", "reportGameStorageError"], function () {
+    new vm.SyntheticModule(["recordGameResult", "getSavedResults", "showToast", "shareResultText", "shareMyScorecard", "saveGameState", "reportGameStorageError"], function () {
       this.setExport("recordGameResult", (key, value) => { result = value; });
       this.setExport("getSavedResults", () => priorResults);
       this.setExport("showToast", () => {});
       this.setExport("shareResultText", text => { shared = text; });
+      this.setExport("shareMyScorecard", () => { scoreShares++; });
       this.setExport("saveGameState", (key, state) => localStorage.setItem(key, JSON.stringify(state)));
       this.setExport("reportGameStorageError", error => { throw error; });
     }, { context }));
@@ -79,6 +81,8 @@ class Element extends EventTarget {
   assert.equal(result.share, Array(4).fill("🟨🟩🟦🟪").join("\n"));
   assert.ok(shared.includes(result.share));
   assert.doesNotMatch(shared, /Secret|W11/);
+  container.querySelector("#links-share-scores-btn").dispatchEvent(new Event("click"));
+  assert.equal(scoreShares, 1);
   priorResults = { links: { solved: false, mistakes: 4 } };
   links.namespace.initLinks(container, { categories }, "2026-12-16");
   assert.equal(container.querySelector("#links-submit-btn").disabled, true);

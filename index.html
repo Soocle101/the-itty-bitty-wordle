@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>the itty bitty</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261215-11" />
+  <link rel="stylesheet" href="css/styles.css?v=20261215-12" />
 </head>
 <body>
   <!-- Maintenance Lock Screen (Shown to visitors when enabled; bypassed when Admin session is unlocked) -->
@@ -248,7 +248,8 @@
       <div class="modal-header">
         <h2 id="leaderboard-heading">🏆 Daily Standings · <span id="lb-date"></span></h2>
         <div class="modal-header-actions">
-          <button id="btn-share-all" type="button" class="btn-share" title="Copy selected player's scorecard">📤 Share Player</button>
+          <button id="btn-share-mine" type="button" class="btn-share" title="Share your scores saved on this device">📤 Share My Scores</button>
+          <button id="btn-share-all" type="button" class="btn-share" title="Share the selected player's scorecard" disabled>📤 Share Selected</button>
           <button id="close-lb" type="button" class="btn-glass icon-only" aria-label="Close">✕</button>
         </div>
       </div>
@@ -322,6 +323,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="js/app.js?v=20261215-11"></script>
+  <script type="module" src="js/app.js?v=20261215-12"></script>
 </body>
 </html>

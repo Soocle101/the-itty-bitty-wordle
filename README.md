@@ -32,7 +32,9 @@ In Profile, signed-in players can manually back up, restore, or delete a cloud b
 
 The scoreboard reads `dailyLeaderboard/{YYYY-MM-DD}/entries/{uid}`. The date document is a parent path and may not itself contain fields. If the cloud cannot be read, the scoreboard displays cached entries marked **device only**; saving or seeing a local score does not confirm cloud submission. Submissions use a Firestore transaction to preserve already-solved cloud results when combining results from different devices, but this does not automatically sync playable puzzle progress or prevent fabricated scores.
 
-New game results include spoiler-free emoji grids in leaderboard entries so their scorecards can be shared. Older results may lack guess history and cannot reconstruct it. Atlas colors represent approximate distances between country reference points; crossword grids show their shape rather than letters.
+New game results include spoiler-free emoji grids in leaderboard entries so their scorecards can be shared. When an older solved cloud result has no grid, a later sync can add one from the same result on this device without changing its score. Older results may lack guess history and cannot reconstruct it. Atlas colors represent approximate distances between country reference points; crossword grids show their shape rather than letters.
+
+After finishing a game, **Share My Scores** shares the current edition's results saved on this device, including available emoji grids. The same button is available in the leaderboard; select a row and use **Share Selected** to share the scorecard shown for that player, including cloud results. Device results and cloud standings may differ.
 
 If the Firebase SDK cannot load, puzzle play and local scores remain available, but sign-in, cloud leaderboard sync, and globally shared maintenance mode are unavailable. The UI reports this rather than blocking all games.
 
@@ -47,6 +49,8 @@ The owner can delete individual or all submitted leaderboard entries for the sel
 The rules reject invalid date formats, empty names, and extreme scores or multipliers. Scores are still computed by each player's browser, so these checks do not prevent cheating; trusted score verification would require a backend.
 
 The public edition files include puzzle answers. A trusted leaderboard would need server-owned game sessions, server-validated moves and timings, abuse controls, and a plan for costs; merely recalculating the final score on a server would still allow fabricated wins. Even with server verification, players can inspect the published answers, so it cannot guarantee fair play without changing puzzle delivery.
+
+Account deletion must also account for possible legacy `players/{uid}/days/{date}` and `leaderboards/{date}/entries/{uid}` records, as well as `players/{uid}/profile`, `players/{uid}/progress`, and `dailyLeaderboard/{date}/entries/{uid}`. Older versions could write leaderboard entries without a `uid` field, so a query on that field alone cannot establish complete deletion. Parent date documents may not exist even when their subcollections contain entries. Retained backups require their own deletion policy.
 
 On the maintenance screen, select **Admin Override** and sign in with the owner account if prompted. Enter the admin passcode, switch off **Maintenance Mode**, and select **Apply Maintenance State**. If Firebase is unavailable, the global setting cannot be changed from the site.
 
