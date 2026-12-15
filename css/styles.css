@@ -303,7 +303,7 @@ body.dark .diff-5 { color: #e9d5ff; }
 }
 body.dark .date-chip input[type="date"] { color-scheme: dark; }
 
-@media (max-width: 740px) {
+@media (max-width: 780px) {
   .chip-text { display: none; }
   .date-chip input[type="date"] { max-width: 96px; font-size: 0.74rem; }
   .dynamic-island { padding: 8px 12px; border-radius: 26px; }
@@ -568,7 +568,7 @@ body.dark .tab.active {
   font-weight: 600;
 }
 
-/* Crosswords — High Contrast & Contained */
+/* Crosswords */
 .cw-shell {
   position: relative;
   background: var(--glass);
@@ -802,6 +802,37 @@ body.dark .atlas-map-card {
 .atlas-country-label { display: flex; align-items: center; gap: 9px; }
 .heat-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(0, 0, 0, 0.25); }
 
+/* Stats & Streaks KPI Grid */
+.stats-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 600px) {
+  .stats-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.stat-tile {
+  padding: 14px;
+  border-radius: 20px;
+  background: var(--glass-pill);
+  border: 1px solid var(--border-glass);
+  text-align: center;
+}
+.stat-value {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ios-blue);
+}
+.stat-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
 /* iOS Control Sheets (Modals) & Toast */
 .modal {
   border: 1px solid var(--border-glass);
@@ -831,6 +862,7 @@ body.dark .atlas-map-card {
   margin: 0 auto 2px;
 }
 .modal-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.modal-header-actions { display: flex; align-items: center; gap: 8px; }
 .muted { color: var(--text-secondary); font-size: 0.86rem; }
 .field-label { display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; font-weight: 700; }
 .modal-card input {
