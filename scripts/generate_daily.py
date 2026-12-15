@@ -40,6 +40,118 @@ def load_json_pool(filename):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def validate_pools(wordsmith_pool, atlas_pool, links_pool, cw_bank):
+    errors = []
+
+    # 1. Wordsmith pool
+    if not isinstance(wordsmith_pool, list) or len(wordsmith_pool) < 50:
+        errors.append("wordsmith_pool.json must be a non-empty list of entries")
+    else:
+        seen_ws = set()
+        for idx, item in enumerate(wordsmith_pool):
+            if not isinstance(item, dict):
+                errors.append(f"wordsmith_pool[{idx}] must be an object")
+                continue
+            w = str(item.get("word", "")).strip().upper()
+            hint = str(item.get("hint", "")).strip()
+            if len(w) != 5 or not w.isalpha():
+                errors.append(f"wordsmith_pool[{idx}] invalid 5-letter word: {w!r}")
+            if w in seen_ws:
+                errors.append(f"wordsmith_pool[{idx}] duplicate word: {w}")
+            seen_ws.add(w)
+            if not hint:
+                errors.append(f"wordsmith_pool[{idx}] ({w}) missing hint")
+
+    # 2. Atlas pool
+    if not isinstance(atlas_pool, list) or len(atlas_pool) < 50:
+        errors.append("atlas_pool.json must be a non-empty list of locations")
+    else:
+        seen_codes = set()
+        seen_names = set()
+        for idx, c in enumerate(atlas_pool):
+            if not isinstance(c, dict):
+                errors.append(f"atlas_pool[{idx}] must be an object")
+                continue
+            code = str(c.get("code", "")).strip()
+            name = str(c.get("name", "")).strip()
+            lat = c.get("lat")
+            lon = c.get("lon")
+            tier = c.get("tier")
+            if not code or code in seen_codes:
+                errors.append(f"atlas_pool[{idx}] duplicate or missing code: {code!r}")
+            seen_codes.add(code)
+            if not name or name in seen_names:
+                errors.append(f"atlas_pool[{idx}] duplicate or missing name: {name!r}")
+            seen_names.add(name)
+            if not isinstance(lat, (int, float)) or not (-90 <= lat <= 90):
+                errors.append(f"atlas_pool[{idx}] ({code}) invalid lat: {lat!r}")
+            if not isinstance(lon, (int, float)) or not (-180 <= lon <= 180):
+                errors.append(f"atlas_pool[{idx}] ({code}) invalid lon: {lon!r}")
+            if not isinstance(tier, int) or not (1 <= tier <= 5):
+                errors.append(f"atlas_pool[{idx}] ({code}) invalid tier: {tier!r}")
+
+    # 3. Links pool
+    if not isinstance(links_pool, list) or len(links_pool) < 16:
+        errors.append("links_pool.json must be a list with at least 16 categories")
+    else:
+        seen_titles = set()
+        for idx, cat in enumerate(links_pool):
+            if not isinstance(cat, dict):
+                errors.append(f"links_pool[{idx}] must be an object")
+                continue
+            title = str(cat.get("title", "")).strip().upper()
+            lvl = cat.get("level")
+            words = cat.get("words")
+            if not title or title in seen_titles:
+                errors.append(f"links_pool[{idx}] duplicate or missing title: {title!r}")
+            seen_titles.add(title)
+            if not isinstance(lvl, int) or not (1 <= lvl <= 4):
+                errors.append(f"links_pool[{idx}] ({title}) invalid level: {lvl!r}")
+            if not isinstance(words, list) or len(words) != 4:
+                errors.append(f"links_pool[{idx}] ({title}) must have exactly 4 words")
+            else:
+                norm_words = [str(w).strip().upper() for w in words]
+                if any(not w or not w.isalpha() for w in norm_words) or len(set(norm_words)) != 4:
+                    errors.append(f"links_pool[{idx}] ({title}) words must be 4 distinct alphabetic strings")
+
+    # 4. Crossword bank
+    if not isinstance(cw_bank, dict):
+        errors.append("crossword_bank.json must be a JSON object")
+    else:
+        for length_str in ("3", "4", "5"):
+            expected_len = int(length_str)
+            entries = cw_bank.get(length_str)
+            if not isinstance(entries, list) or len(entries) < 20:
+                errors.append(f"crossword_bank['{length_str}'] must be a list of at least 20 entries")
+                continue
+            seen_cw = set()
+            for idx, pair in enumerate(entries):
+                if not isinstance(pair, (list, tuple)) or len(pair) != 2:
+                    errors.append(f"crossword_bank['{length_str}'][{idx}] must be [word, clue]")
+                    continue
+                w, clue = str(pair[0]).strip().upper(), str(pair[1]).strip()
+                if len(w) != expected_len or not w.isalpha():
+                    errors.append(f"crossword_bank['{length_str}'][{idx}] invalid word: {w!r}")
+                if w in seen_cw:
+                    errors.append(f"crossword_bank['{length_str}'][{idx}] duplicate word: {w}")
+                seen_cw.add(w)
+                if not clue:
+                    errors.append(f"crossword_bank['{length_str}'][{idx}] ({w}) missing clue")
+
+        masks = cw_bank.get("gridMasks")
+        if not isinstance(masks, dict):
+            errors.append("crossword_bank.json missing 'gridMasks' object")
+        else:
+            for sz_str in ("5", "9", "13", "15"):
+                sz = int(sz_str)
+                rows = masks.get(sz_str)
+                if not isinstance(rows, list) or len(rows) != sz or any(not isinstance(r, str) or len(r) != sz for r in rows):
+                    errors.append(f"crossword_bank.gridMasks['{sz_str}'] must be {sz} rows of length {sz}")
+
+    if errors:
+        raise ValueError("Pool validation failed:\n - " + "\n - ".join(errors))
+
+
 def word_hardness(word):
     rare = sum(1 for ch in word if ch in "JQXZKVWY")
     dupes = len(word) - len(set(word))
@@ -292,6 +404,8 @@ def main():
     atlas_pool = load_json_pool("atlas_pool.json")
     links_pool = load_json_pool("links_pool.json")
     cw_bank = load_json_pool("crossword_bank.json")
+
+    validate_pools(wordsmith_pool, atlas_pool, links_pool, cw_bank)
     grid_masks = cw_bank["gridMasks"]
 
     hist = load_history()
