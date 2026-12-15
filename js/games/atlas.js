@@ -77,6 +77,7 @@ export async function initAtlas(container, data, dateStr) {
   const svg = d3.select(container.querySelector("#atlas-map"));
   const mapG = svg.append("g").attr("class", "atlas-globe-layer");
   const tooltipEl = container.querySelector("#atlas-tooltip");
+  const mapCard = container.querySelector(".atlas-map-card");
   const projection = d3.geoNaturalEarth1().scale(152).translate([430, 235]);
   const path = d3.geoPath().projection(projection);
 
@@ -111,11 +112,9 @@ export async function initAtlas(container, data, dateStr) {
     allCountries = (data.countries || []).map(c => ({ id: c.code, name: c.name, lat: c.lat, lon: c.lon }));
   }
 
-  // Populate autocomplete with all ~176 globe countries
   const datalist = container.querySelector("#country-list");
   datalist.innerHTML = allCountries.map(c => `<option value="${c.name}">`).join("");
 
-  // Resolve today's target against the full globe list so coordinates & polygon match cleanly
   const rawTarget = data.target;
   const targetMatch = findCountryByQuery(rawTarget.name) || findCountryByQuery(rawTarget.code) || {
     id: rawTarget.code,
@@ -128,11 +127,9 @@ export async function initAtlas(container, data, dateStr) {
     const norm = normalizeName(q);
     if (!norm) return null;
 
-    // 1. Direct name or ID match
     let found = allCountries.find(c => normalizeName(c.name) === norm || normalizeName(c.id) === norm);
     if (found) return found;
 
-    // 2. Alias lookup
     for (const [canonical, aliases] of Object.entries(COUNTRY_ALIASES)) {
       if (canonical === norm || aliases.includes(norm)) {
         found = allCountries.find(c => normalizeName(c.name) === normalizeName(canonical));
@@ -140,7 +137,6 @@ export async function initAtlas(container, data, dateStr) {
       }
     }
 
-    // 3. Fallback to data.countries code -> name bridge
     const legacy = (data.countries || []).find(
       c => normalizeName(c.code) === norm || normalizeName(c.name) === norm
     );
@@ -149,7 +145,6 @@ export async function initAtlas(container, data, dateStr) {
       if (found) return found;
     }
 
-    // 4. Partial prefix match if unambiguous
     const partial = allCountries.filter(c => normalizeName(c.name).startsWith(norm));
     if (partial.length === 1) return partial[0];
 
@@ -176,7 +171,8 @@ export async function initAtlas(container, data, dateStr) {
         return g ? heatColor(g.km) : "#cbd5e1";
       })
       .on("mouseenter", function (event, d) {
-        d3.select(this).raise().attr("stroke", "#0f172a").attr("stroke-width", 1.2);
+        const k = d3.zoomTransform(svg.node()).k;
+        d3.select(this).raise().attr("stroke", "#0f172a").attr("stroke-width", 1.3 / k);
         const name = d.properties?.name || "";
         const g = guessedById[String(d.id)] || guessedByName[normalizeName(name)];
         tooltipEl.textContent = g
@@ -185,9 +181,12 @@ export async function initAtlas(container, data, dateStr) {
         tooltipEl.classList.remove("hidden");
       })
       .on("mousemove", (event) => {
-        const rect = container.querySelector(".atlas-map-card").getBoundingClientRect();
-        tooltipEl.style.left = `${event.clientX - rect.left + 12}px`;
-        tooltipEl.style.top = `${event.clientY - rect.top - 28}px`;
+        const rect = mapCard.getBoundingClientRect();
+        const ttWidth = tooltipEl.offsetWidth || 160;
+        const left = Math.max(8, Math.min(rect.width - ttWidth - 8, event.clientX - rect.left + 12));
+        const top = Math.max(8, event.clientY - rect.top - 34);
+        tooltipEl.style.left = `${left}px`;
+        tooltipEl.style.top = `${top}px`;
       })
       .on("mouseleave", function () {
         const k = d3.zoomTransform(svg.node()).k;
@@ -195,7 +194,7 @@ export async function initAtlas(container, data, dateStr) {
         tooltipEl.classList.add("hidden");
       })
       .on("click", (event, d) => {
-        if (event.defaultPrevented) return; // Ignore clicks that were actually pan drags
+        if (event.defaultPrevented) return;
         const clicked = allCountries.find(c => String(c.id) === String(d.id)) || findCountryByQuery(d.properties?.name);
         if (clicked) submitCountry(clicked);
       });
