@@ -1,8 +1,28 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDocs, collection, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+import {
+  getAuth,
+  onAuthStateChanged,
+  signInAnonymously,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  updateProfile,
+  GoogleAuthProvider,
+  signInWithPopup,
+  linkWithPopup,
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  getDoc,
+  collection,
+  getDocs,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const FIREBASE_CONFIG = {
+const firebaseConfig = {
   apiKey: "AIzaSyD0bM6IxtA4s-9NkhVfGbUCW9GpkCRELqM",
   authDomain: "the-itty-bitty-wordle.firebaseapp.com",
   projectId: "the-itty-bitty-wordle",
@@ -12,51 +32,137 @@ const FIREBASE_CONFIG = {
   measurementId: "G-0WDWS95K2C"
 };
 
-const app = initializeApp(FIREBASE_CONFIG);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const app = initializeApp(firebaseConfig);
+export const auth = getAuth(app);
+export const db = getFirestore(app);
+export let analytics = null;
 
-let currentUser = null;
-signInAnonymously(auth).catch(console.error);
-onAuthStateChanged(auth, (user) => { currentUser = user; });
+isSupported()
+  .then((ok) => {
+    if (ok) analytics = getAnalytics(app);
+  })
+  .catch(() => {});
 
-export function getPlayerName() {
-  return localStorage.getItem("dc_player_name") || "Anonymous";
+const googleProvider = new GoogleAuthProvider();
+
+export function getPlayerLabel(user = auth.currentUser) {
+  if (!user) return "Guest";
+  if (user.displayName) return user.displayName;
+  if (user.email) return user.email.split("@")[0];
+  return `Anon-${user.uid.slice(0, 5)}`;
 }
 
-export function setPlayerName(name) {
-  localStorage.setItem("dc_player_name", name.trim());
+export function initAuthSession(onChange) {
+  return new Promise((resolve) => {
+    let settled = false;
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        if (typeof onChange === "function") onChange(user);
+        if (!settled) {
+          settled = true;
+          resolve(user);
+        }
+        return;
+      }
+      try {
+        const cred = await signInAnonymously(auth);
+        if (typeof onChange === "function") onChange(cred.user);
+        if (!settled) {
+          settled = true;
+          resolve(cred.user);
+        }
+      } catch (err) {
+        console.warn("Anonymous auth fallback:", err);
+        if (typeof onChange === "function") onChange(null);
+        if (!settled) {
+          settled = true;
+          resolve(null);
+        }
+      }
+    });
+  });
 }
 
-export async function syncScoreToLeaderboard(dateStr, gameResults, multiplier = 1.0) {
-  if (!db || !currentUser) return;
-
-  let baseScore = 0;
-  if (gameResults.wordsmith?.solved) baseScore += Math.max(50, 160 - gameResults.wordsmith.guesses * 15);
-  if (gameResults.links?.solved) baseScore += Math.max(60, 150 - gameResults.links.mistakes * 20);
-  if (gameResults.mini?.solved) baseScore += Math.max(50, 150 - Math.floor(gameResults.mini.seconds / 3));
-  if (gameResults.midi?.solved) baseScore += Math.max(75, 200 - Math.floor(gameResults.midi.seconds / 6));
-  if (gameResults.daily?.solved) baseScore += Math.max(100, 300 - Math.floor(gameResults.daily.seconds / 10));
-  if (gameResults.atlas?.solved) baseScore += Math.max(50, 160 - gameResults.atlas.guesses * 12);
-
-  const totalScore = Math.round(baseScore * multiplier);
-
-  const ref = doc(db, "leaderboards", dateStr, "entries", currentUser.uid);
-  await setDoc(ref, {
-    name: getPlayerName(),
-    totalScore,
-    multiplier,
-    ...gameResults,
-    updatedAt: Date.now()
-  }, { merge: true });
+export async function signInEmail(email, password) {
+  const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
+  return cred.user;
 }
 
-export async function fetchLeaderboard(dateStr) {
-  const q = query(
-    collection(db, "leaderboards", dateStr, "entries"),
-    orderBy("totalScore", "desc"),
-    limit(25)
+export async function signUpEmail(email, password, displayName = "") {
+  const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
+  if (displayName.trim()) {
+    await updateProfile(cred.user, { displayName: displayName.trim() });
+  }
+  return cred.user;
+}
+
+export async function signInGoogle(upgradeAnonymous = false) {
+  const current = auth.currentUser;
+  if (upgradeAnonymous && current && current.isAnonymous) {
+    try {
+      const linked = await linkWithPopup(current, googleProvider);
+      return linked.user;
+    } catch (err) {
+      if (err?.code !== "auth/credential-already-in-use" && err?.code !== "auth/email-already-in-use") {
+        throw err;
+      }
+    }
+  }
+  const cred = await signInWithPopup(auth, googleProvider);
+  return cred.user;
+}
+
+export async function switchToAnonymous() {
+  await signOut(auth);
+  const cred = await signInAnonymously(auth);
+  return cred.user;
+}
+
+export async function saveGameResultToCloud(dateStr, gameKey, resultObj) {
+  const user = auth.currentUser;
+  if (!user || !dateStr || !gameKey) return;
+
+  const label = getPlayerLabel(user);
+  const playerDayRef = doc(db, "players", user.uid, "days", dateStr);
+  await setDoc(
+    playerDayRef,
+    {
+      uid: user.uid,
+      isAnonymous: Boolean(user.isAnonymous),
+      displayName: label,
+      [gameKey]: resultObj,
+      updatedAt: serverTimestamp()
+    },
+    { merge: true }
   );
-  const snap = await getDocs(q);
-  return { configured: true, rows: snap.docs.map(d => d.data()) };
+
+  const lbEntryRef = doc(db, "dailyLeaderboard", dateStr, "entries", user.uid);
+  await setDoc(
+    lbEntryRef,
+    {
+      uid: user.uid,
+      isAnonymous: Boolean(user.isAnonymous),
+      displayName: label,
+      [gameKey]: {
+        solved: Boolean(resultObj?.solved),
+        guesses: resultObj?.guesses ?? null,
+        mistakes: resultObj?.mistakes ?? null
+      },
+      updatedAt: serverTimestamp()
+    },
+    { merge: true }
+  );
+}
+
+export async function loadCloudDayResults(dateStr) {
+  const user = auth.currentUser;
+  if (!user || !dateStr) return null;
+  const snap = await getDoc(doc(db, "players", user.uid, "days", dateStr));
+  return snap.exists() ? snap.data() : null;
+}
+
+export async function fetchDailyLeaderboard(dateStr) {
+  if (!dateStr) return [];
+  const snap = await getDocs(collection(db, "dailyLeaderboard", dateStr, "entries"));
+  return snap.docs.map(d => d.data());
 }
