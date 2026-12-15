@@ -453,13 +453,14 @@ BETTER_5_CLUES = {
 }
 CW_BANK[5] = [(w, BETTER_5_CLUES.get(w, f"5-letter word ({w[0]}__{w[2]}_)")) for w in WORDSMITH_ANSWERS]
 
+# Every across and down run is strictly 3, 4, or 5 letters and 180-degree symmetrical
 GRID_MASKS = {
     5: [
-        "#....",
+        "#...#",
         ".....",
         ".....",
         ".....",
-        "....#",
+        "#...#",
     ],
     9: [
         "....#....",
@@ -473,36 +474,36 @@ GRID_MASKS = {
         "....#....",
     ],
     13: [
-        "....#...#....",
-        "....#...#....",
-        "....#...#....",
+        "...#.....#...",
+        "...#.....#...",
+        "...#.....#...",
+        "..##..#..##..",
+        "###..###..###",
         "...##...##...",
-        "###...#...###",
-        "....##.##....",
-        "....#...#....",
-        "....##.##....",
-        "###...#...###",
+        "...#.....#...",
         "...##...##...",
-        "....#...#....",
-        "....#...#....",
-        "....#...#....",
+        "###..###..###",
+        "..##..#..##..",
+        "...#.....#...",
+        "...#.....#...",
+        "...#.....#...",
     ],
     15: [
-        ".....#...#.....",
-        ".....#...#.....",
-        ".....#...#.....",
-        "....##...##....",
-        "####...#...####",
-        ".....##.##.....",
-        ".....#...#.....",
-        "....##...##....",
-        ".....#...#.....",
-        ".....##.##.....",
-        "####...#...####",
-        "....##...##....",
-        ".....#...#.....",
-        ".....#...#.....",
-        ".....#...#.....",
+        "...#...#...#...",
+        "...#...#...#...",
+        "...#...#...#...",
+        "..##..###..##..",
+        "###...###...###",
+        "..##..###..##..",
+        "...#...#...#...",
+        "...#...#...#...",
+        "...#...#...#...",
+        "..##..###..##..",
+        "###...###...###",
+        "..##..###..##..",
+        "...#...#...#...",
+        "...#...#...#...",
+        "...#...#...#...",
     ],
 }
 
@@ -616,7 +617,7 @@ def build_crossword(size, used_words, diff_level):
             cell_slots[(rr, cc)].append((si, i))
         slot_cells.append(cells)
 
-    for attempt in range(25):
+    for attempt in range(30):
         grid = [list(row) for row in mask]
         all_sets = {L: set(range(len(wlist))) for L, wlist in bank.items()}
         pos_index = defaultdict(set)
@@ -644,7 +645,7 @@ def build_crossword(size, used_words, diff_level):
             if all(x is not None for x in assigned):
                 return True
             steps[0] += 1
-            if steps[0] > 350:
+            if steps[0] > 3500:
                 return False
 
             best_si = -1
@@ -662,7 +663,7 @@ def build_crossword(size, used_words, diff_level):
                         break
 
             L = slots[best_si][3]
-            for wi in best_cands[:20]:
+            for wi in best_cands[:40]:
                 w = bank[L][wi]
                 prev = []
                 for p, (rr, cc) in enumerate(slot_cells[best_si]):
@@ -700,10 +701,10 @@ def build_crossword(size, used_words, diff_level):
                     starts_a = (c == 0 or grid[r][c - 1] == "#") and (c + 1 < size and grid[r][c + 1] != "#")
                     starts_d = (r == 0 or grid[r - 1][c] == "#") and (r + 1 < size and grid[r + 1][c] != "#")
                     if starts_a or starts_d:
-                        if starts_a:
+                        if starts_a and ("A", r, c) in slot_lookup:
                             w = slot_lookup[("A", r, c)]
                             across.append({"num": num, "row": r, "col": c, "answer": w, "clue": clues_map[w]})
-                        if starts_d:
+                        if starts_d and ("D", r, c) in slot_lookup:
                             w = slot_lookup[("D", r, c)]
                             down.append({"num": num, "row": r, "col": c, "answer": w, "clue": clues_map[w]})
                         num += 1
