@@ -1,1 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Daily Chronicle</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>The Daily Chronicle</h1>
+      <div class="meta-row">
+        <span id="edition-date" class="subtitle">Loading edition...</span>
+        <span id="difficulty-badge" class="diff-pill"></span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <input type="date" id="archive-picker" title="Play past edition" />
+      <button id="btn-leaderboard" class="btn-outline">🏆 Leaderboard</button>
+      <button id="btn-profile" class="btn-outline">👤 <span id="profile-label">Set Name</span></button>
+      <button id="btn-theme" class="btn-icon" title="Toggle dark mode">🌓</button>
+    </div>
+  </header>
 
+  <nav class="game-tabs" id="game-tabs">
+    <button class="tab active" data-game="wordsmith">Wordsmith <span class="badge" id="badge-wordsmith"></span></button>
+    <button class="tab" data-game="links">Links <span class="badge" id="badge-links"></span></button>
+    <button class="tab" data-game="mini">The Mini <span class="badge" id="badge-mini"></span></button>
+    <button class="tab" data-game="midi">The Midi <span class="badge" id="badge-midi"></span></button>
+    <button class="tab" data-game="daily">Daily Crossword <span class="badge" id="badge-daily"></span></button>
+    <button class="tab" data-game="atlas">Atlas <span class="badge" id="badge-atlas"></span></button>
+  </nav>
+
+  <main id="game-stage" class="stage">
+    <section id="view-wordsmith" class="game-view active"></section>
+    <section id="view-links" class="game-view"></section>
+    <section id="view-mini" class="game-view"></section>
+    <section id="view-midi" class="game-view"></section>
+    <section id="view-daily" class="game-view"></section>
+    <section id="view-atlas" class="game-view"></section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Profile Modal -->
+  <dialog id="modal-profile" class="modal">
+    <form method="dialog" class="modal-card">
+      <h2>Player Profile</h2>
+      <p class="muted">Set a display name to sync your daily scores to the leaderboard.</p>
+      <label>Display Name
+        <input type="text" id="input-username" maxlength="20" placeholder="e.g. Jared" required />
+      </label>
+      <div class="modal-actions">
+        <button type="button" id="save-profile" class="btn-primary">Save</button>
+        <button value="cancel" class="btn-outline">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Leaderboard Modal -->
+  <dialog id="modal-leaderboard" class="modal">
+    <div class="modal-card wide">
+      <div class="modal-header">
+        <h2>🏆 Daily Standings (<span id="lb-date"></span>)</h2>
+        <button id="close-lb" class="btn-icon">✕</button>
+      </div>
+      <div id="lb-status" class="muted"></div>
+      <table class="lb-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Player</th>
+            <th>Total Pts</th>
+            <th>Wordsmith</th>
+            <th>Links</th>
+            <th>Mini</th>
+            <th>Midi</th>
+            <th>Daily</th>
+            <th>Atlas</th>
+          </tr>
+        </thead>
+        <tbody id="lb-body"></tbody>
+      </table>
+    </div>
+  </dialog>
+
+  <!-- D3 & TopoJSON for Atlas World Map -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
