@@ -14,12 +14,54 @@ const GAME_NAMES = {
   atlas: "Atlas"
 };
 
+// SHA-256 hex digest of your admin passcode.
+const ADMIN_PASSCODE_SHA256 = "c8c8221f11473a726d4d599f07b5aeec723fd7d3165f886fb12f037076be6b59";
+const ADMIN_SESSION_KEY = "dc_admin_unlocked_v1";
+const ADMIN_LOCK_KEY = "dc_admin_lock_v1";
+const MAX_ADMIN_ATTEMPTS = 4;
+const LOCKOUT_MS = 5 * 60 * 1000;
+
 let puzzleData = null;
 let activeDate = null;
 let activeTab = "wordsmith";
 let selectedLeaderboardRow = null;
 const mountedTabs = new Set();
 const editionCache = new Map();
+
+async function sha256Hex(input) {
+  const buf = new TextEncoder().encode(input);
+  const digest = await crypto.subtle.digest("SHA-256", buf);
+  return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+function isAdminSessionUnlocked() {
+  try {
+    return sessionStorage.getItem(ADMIN_SESSION_KEY) === ADMIN_PASSCODE_SHA256;
+  } catch (_) {
+    return false;
+  }
+}
+
+function setAdminSessionUnlocked(unlocked) {
+  try {
+    if (unlocked) sessionStorage.setItem(ADMIN_SESSION_KEY, ADMIN_PASSCODE_SHA256);
+    else sessionStorage.removeItem(ADMIN_SESSION_KEY);
+  } catch (_) {}
+}
+
+function getAdminLockState() {
+  try {
+    return JSON.parse(localStorage.getItem(ADMIN_LOCK_KEY) || '{"fails":0,"until":0}');
+  } catch (_) {
+    return { fails: 0, until: 0 };
+  }
+}
+
+function setAdminLockState(st) {
+  try {
+    localStorage.setItem(ADMIN_LOCK_KEY, JSON.stringify(st));
+  } catch (_) {}
+}
 
 function computeSignature(dateStr, gameKey, res) {
   const payload = `dc_v2|${dateStr}|${gameKey}|${Boolean(res.solved)}|${Boolean(res.revealed)}|${res.guesses ?? ""}|${res.mistakes ?? ""}|${res.seconds ?? ""}`;
@@ -49,7 +91,7 @@ export async function shareResultText(text) {
   try {
     if (navigator.clipboard && window.isSecureContext) {
       await navigator.clipboard.writeText(text);
-      showToast("Score copied to clipboard!");
+      showToast("Scorecard copied to clipboard!");
       return;
     }
   } catch (_) {}
@@ -69,7 +111,7 @@ export async function shareResultText(text) {
   ta.select();
   document.execCommand("copy");
   document.body.removeChild(ta);
-  showToast("Score copied to clipboard!");
+  showToast("Scorecard copied to clipboard!");
 }
 
 export function getSavedResults(dateStr) {
@@ -220,34 +262,36 @@ function computeTotalPoints(gameResults, multiplier = 1.0) {
   return Math.round(baseScore * multiplier);
 }
 
-function formatPlayerScorecardText(playerName, totalPts, dateStr, diffObj, res) {
-  const mult = diffObj?.multiplier || 1.0;
-  const computedPts = typeof totalPts === "number" ? totalPts : computeTotalPoints(res, mult);
-  const diffLabel = diffObj?.label ? ` · ${diffObj.label} (${mult}×)` : "";
+function rowMultiplierOrFallback(diffObj, res) {
+  if (typeof res?.multiplier === "number" && res.multiplier > 0) return res.multiplier;
+  if (typeof diffObj?.multiplier === "number" && diffObj.multiplier > 0) return diffObj.multiplier;
+  return 1.0;
+}
 
-  const wsLine = res.wordsmith
-    ? (res.wordsmith.solved ? `✅ ${res.wordsmith.guesses}/6` : "❌ X/6")
-    : "⬜ —";
-  const lkLine = res.links
-    ? (res.links.solved ? `✅ ${4 - res.links.mistakes}/4 lives` : "❌ X/4")
-    : "⬜ —";
-  const miniLine = res.mini?.solved ? `✅ ${res.mini.seconds}s` : "⬜ —";
-  const midiLine = res.midi?.solved ? `✅ ${res.midi.seconds}s` : "⬜ —";
-  const dailyLine = res.daily?.solved ? `✅ ${res.daily.seconds}s` : "⬜ —";
-  const atlasLine = res.atlas?.solved
-    ? `✅ ${res.atlas.guesses} ${res.atlas.guesses === 1 ? "guess" : "guesses"}`
-    : "⬜ —";
+function formatPlayerScorecardText(playerName, rawPts, dateStr, diffObj, res) {
+  const mult = Number(rowMultiplierOrFallback(diffObj, res));
+  const hasAnyGame = GAME_KEYS.some(k => Boolean(res?.[k]?.solved) || Boolean(res?.[k]?.guesses) || Boolean(res?.[k]?.seconds) || res?.[k]?.mistakes !== undefined);
+  const pts = typeof rawPts === "number" && rawPts > 0
+    ? rawPts
+    : (hasAnyGame ? computeTotalPoints(res, mult) : 0);
 
-  return [
-    `🐞 the itty bitty — ${playerName} (${dateStr}${diffLabel})`,
-    `🏆 Total Points: ${computedPts}`,
-    `• Wordsmith: ${wsLine}`,
-    `• Links: ${lkLine}`,
-    `• The Mini: ${miniLine}`,
-    `• The Midi: ${midiLine}`,
-    `• Daily Crossword: ${dailyLine}`,
-    `• Atlas: ${atlasLine}`
-  ].join("\n");
+  const lines = [`🐞 the itty bitty — ${playerName} (${dateStr})`];
+  if (pts > 0) lines.push(`🏆 Points: ${pts}`);
+
+  const gameLines = [];
+  if (res?.wordsmith?.solved) gameLines.push(`• Wordsmith: ${res.wordsmith.guesses}/6`);
+  if (res?.links?.solved) gameLines.push(`• Links: ${4 - res.links.mistakes}/4 lives`);
+  if (res?.mini?.solved) gameLines.push(`• The Mini: ${res.mini.seconds}s`);
+  if (res?.midi?.solved) gameLines.push(`• The Midi: ${res.midi.seconds}s`);
+  if (res?.daily?.solved) gameLines.push(`• Daily Crossword: ${res.daily.seconds}s`);
+  if (res?.atlas?.solved) gameLines.push(`• Atlas: ${res.atlas.guesses} ${res.atlas.guesses === 1 ? "guess" : "guesses"}`);
+
+  if (gameLines.length) {
+    lines.push(...gameLines);
+  } else {
+    lines.push("• No completed puzzles recorded yet");
+  }
+  return lines.join("\n");
 }
 
 export async function recordGameResult(gameKey, resultObj) {
@@ -290,12 +334,13 @@ function mountTab(gameKey) {
   else if (gameKey === "atlas") initAtlas(el, puzzleData.atlas, activeDate);
 }
 
-async function loadEdition(dateOverride = null) {
+async function loadEdition(dateOverride = null, forceFresh = false) {
   const cacheKey = dateOverride || "latest";
-  let data = editionCache.get(cacheKey);
+  let data = forceFresh ? null : editionCache.get(cacheKey);
 
   if (!data) {
-    const path = dateOverride ? `data/archive/${dateOverride}.json` : `data/daily.json?t=${Math.floor(Date.now() / 60000)}`;
+    const bust = forceFresh ? Date.now() : Math.floor(Date.now() / 60000);
+    const path = dateOverride ? `data/archive/${dateOverride}.json?v=${bust}` : `data/daily.json?v=${bust}`;
     const resp = await fetch(path);
     if (!resp.ok) {
       showToast("No archived puzzle found for that date.");
@@ -357,13 +402,27 @@ cbBtn.addEventListener("click", () => {
 });
 if (localStorage.getItem("dc_cb") === "1") applyColorblind(true);
 
+// Performance Mode Toggle
+const perfBtn = document.getElementById("btn-perf");
+function applyPerfMode(enabled) {
+  document.body.classList.toggle("perf-mode", enabled);
+  perfBtn.classList.toggle("active-toggle", enabled);
+  perfBtn.setAttribute("aria-pressed", enabled ? "true" : "false");
+  localStorage.setItem("dc_perf", enabled ? "1" : "0");
+}
+perfBtn.addEventListener("click", () => {
+  const next = !document.body.classList.contains("perf-mode");
+  applyPerfMode(next);
+  showToast(next ? "Performance mode ON" : "Performance mode OFF");
+});
+if (localStorage.getItem("dc_perf") === "1") applyPerfMode(true);
+
 // Archive Picker
 document.getElementById("archive-picker").addEventListener("change", (e) => {
   if (e.target.value) loadEdition(e.target.value);
 });
 
-// Stats & Streaks Modal
-const statsModal = document.getElementById("modal-stats");
+// Safe Dialog Helpers
 function openModalSafe(dialogEl) {
   if (!dialogEl) return;
   if (typeof dialogEl.showModal === "function") dialogEl.showModal();
@@ -375,6 +434,8 @@ function closeModalSafe(dialogEl) {
   else dialogEl.removeAttribute("open");
 }
 
+// Stats & Streaks Modal
+const statsModal = document.getElementById("modal-stats");
 document.getElementById("close-stats").addEventListener("click", () => closeModalSafe(statsModal));
 document.getElementById("btn-stats").addEventListener("click", () => {
   renderStatsModal();
@@ -409,7 +470,7 @@ function shareSpecificPlayer(rowObj) {
   if (rowObj) {
     shareResultText(formatPlayerScorecardText(
       rowObj.name || "Anonymous",
-      rowObj.totalScore ?? 0,
+      rowObj.totalScore,
       activeDate,
       puzzleData?.difficulty,
       rowObj
@@ -446,12 +507,13 @@ document.getElementById("btn-leaderboard").addEventListener("click", async () =>
 
   const frag = document.createDocumentFragment();
   rows.forEach((r, idx) => {
+    const pts = typeof r.totalScore === "number" ? r.totalScore : computeTotalPoints(r, r.multiplier || 1.0);
     const tr = document.createElement("tr");
     tr.className = "lb-row";
     tr.innerHTML = `
       <td>${idx + 1}</td>
       <td><strong>${r.name || "Anonymous"}</strong></td>
-      <td><strong>${r.totalScore || 0}</strong></td>
+      <td><strong>${pts}</strong></td>
       <td>${r.wordsmith?.solved ? `${r.wordsmith.guesses}/6` : "—"}</td>
       <td>${r.links?.solved ? `${r.links.mistakes} err` : "—"}</td>
       <td>${r.mini?.solved ? `${r.mini.seconds}s` : "—"}</td>
@@ -475,6 +537,113 @@ document.getElementById("btn-leaderboard").addEventListener("click", async () =>
     frag.appendChild(tr);
   });
   tbody.appendChild(frag);
+});
+
+// Admin Telemetry & Diagnostics Modal (SHA-256 Passcode + Brute-Force Lockout)
+const adminModal = document.getElementById("modal-admin");
+function renderAdminPanel() {
+  if (!isAdminSessionUnlocked()) return;
+  const metricsEl = document.getElementById("admin-metrics");
+  const jsonEl = document.getElementById("admin-json");
+  if (!metricsEl || !jsonEl) return;
+
+  let storageBytes = 0;
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i) || "";
+    const v = localStorage.getItem(k) || "";
+    storageBytes += (k.length + v.length) * 2;
+  }
+
+  const dictCached = Boolean(localStorage.getItem("dc_valid_words_v1"));
+  const perfActive = document.body.classList.contains("perf-mode");
+  const cbActive = document.body.classList.contains("colorblind");
+
+  metricsEl.innerHTML = `
+    <div class="stat-tile"><div class="stat-value">${activeDate || "—"}</div><div class="stat-label">Edition</div></div>
+    <div class="stat-tile"><div class="stat-value">${mountedTabs.size}/6</div><div class="stat-label">Mounted Tabs</div></div>
+    <div class="stat-tile"><div class="stat-value">${Math.round(storageBytes / 1024)} KB</div><div class="stat-label">LocalStorage</div></div>
+    <div class="stat-tile"><div class="stat-value">${dictCached ? "Ready" : "Cold"}</div><div class="stat-label">Word Bank</div></div>
+    <div class="stat-tile"><div class="stat-value">${perfActive ? "ON" : "OFF"}</div><div class="stat-label">Perf Mode</div></div>
+    <div class="stat-tile"><div class="stat-value">${cbActive ? "ON" : "OFF"}</div><div class="stat-label">Colorblind</div></div>
+  `;
+
+  jsonEl.textContent = JSON.stringify({
+    playerName: getPlayerName(),
+    activeDate,
+    activeTab,
+    difficulty: puzzleData?.difficulty || null,
+    cachedEditions: [...editionCache.keys()],
+    todayResults: getSavedResults(activeDate)
+  }, null, 2);
+}
+
+async function requestAdminAccess() {
+  if (isAdminSessionUnlocked()) {
+    renderAdminPanel();
+    openModalSafe(adminModal);
+    return;
+  }
+
+  const lock = getAdminLockState();
+  const now = Date.now();
+  if (lock.until && now < lock.until) {
+    const secLeft = Math.ceil((lock.until - now) / 1000);
+    showToast(`Admin locked (${secLeft}s cooldown)`);
+    return;
+  }
+
+  const entered = window.prompt("Enter Admin Passcode:");
+  if (entered === null) return;
+
+  const hash = await sha256Hex(entered);
+  if (hash === ADMIN_PASSCODE_SHA256) {
+    setAdminLockState({ fails: 0, until: 0 });
+    setAdminSessionUnlocked(true);
+    renderAdminPanel();
+    openModalSafe(adminModal);
+    showToast("Admin unlocked");
+  } else {
+    const nextFails = (lock.fails || 0) + 1;
+    if (nextFails >= MAX_ADMIN_ATTEMPTS) {
+      setAdminLockState({ fails: 0, until: now + LOCKOUT_MS });
+      showToast("Too many attempts — locked for 5m");
+    } else {
+      setAdminLockState({ fails: nextFails, until: 0 });
+      showToast(`Invalid passcode (${nextFails}/${MAX_ADMIN_ATTEMPTS})`);
+    }
+  }
+}
+
+document.getElementById("close-admin").addEventListener("click", () => closeModalSafe(adminModal));
+document.getElementById("btn-admin").addEventListener("click", requestAdminAccess);
+document.getElementById("btn-admin-refresh").addEventListener("click", () => {
+  if (!isAdminSessionUnlocked()) return closeModalSafe(adminModal);
+  renderAdminPanel();
+});
+document.getElementById("btn-admin-reload-latest").addEventListener("click", async () => {
+  if (!isAdminSessionUnlocked()) return closeModalSafe(adminModal);
+  await loadEdition(null, true);
+  renderAdminPanel();
+  showToast("Reloaded latest edition");
+});
+document.getElementById("btn-admin-clear-today").addEventListener("click", async () => {
+  if (!isAdminSessionUnlocked()) return closeModalSafe(adminModal);
+  if (!activeDate) return;
+  localStorage.removeItem(`dc_results_${activeDate}`);
+  localStorage.removeItem(`dc_ws_${activeDate}`);
+  localStorage.removeItem(`dc_links_${activeDate}`);
+  localStorage.removeItem(`dc_atlas_${activeDate}`);
+  ["mini", "midi", "daily"].forEach(m => localStorage.removeItem(`dc_cw_${m}_${activeDate}`));
+  await loadEdition(activeDate, false);
+  renderAdminPanel();
+  showToast("Reset today's local puzzle saves");
+});
+document.getElementById("btn-admin-clear-cache").addEventListener("click", () => {
+  if (!isAdminSessionUnlocked()) return closeModalSafe(adminModal);
+  localStorage.removeItem("dc_valid_words_v1");
+  editionCache.clear();
+  renderAdminPanel();
+  showToast("Cleared dictionary & edition cache");
 });
 
 loadEdition();
