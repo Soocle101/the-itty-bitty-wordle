@@ -19,6 +19,17 @@ const COUNTRY_ALIASES = {
   "w. sahara": ["western sahara"]
 };
 
+let cachedGlobePromise = null;
+function loadWorldFeatures() {
+  if (!cachedGlobePromise) {
+    cachedGlobePromise = fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json")
+      .then(r => r.json())
+      .then(topo => topojson.feature(topo, topo.objects.countries).features
+        .filter(f => f.properties?.name && f.properties.name !== "Antarctica"));
+  }
+  return cachedGlobePromise;
+}
+
 function haversineKm(lat1, lon1, lat2, lon2) {
   const R = 6371;
   const dLat = (lat2 - lat1) * Math.PI / 180;
@@ -99,6 +110,7 @@ export async function initAtlas(container, data, dateStr) {
   const tooltipEl = container.querySelector("#atlas-tooltip");
   const mapCard = container.querySelector(".atlas-map-card");
   const shareBtn = container.querySelector("#atlas-share-btn");
+  const listEl = container.querySelector("#atlas-guesses");
   const projection = d3.geoNaturalEarth1().scale(152).translate([430, 235]);
   const path = d3.geoPath().projection(projection);
 
@@ -118,23 +130,19 @@ export async function initAtlas(container, data, dateStr) {
   let allCountries = [];
 
   try {
-    const topo = await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then(r => r.json());
-    worldFeatures = topojson.feature(topo, topo.objects.countries).features
-      .filter(f => f.properties?.name && f.properties.name !== "Antarctica");
-
+    worldFeatures = await loadWorldFeatures();
     allCountries = worldFeatures.map((f, idx) => {
       const name = f.properties.name;
       const [lon, lat] = d3.geoCentroid(f);
       const id = String(f.id || idx);
-      return { id, name, lat, lon, feature: f };
+      return { id, name, lat, lon };
     }).sort((a, b) => a.name.localeCompare(b.name));
   } catch (e) {
     console.warn("Map load error", e);
     allCountries = (data.countries || []).map(c => ({ id: c.code, name: c.name, lat: c.lat, lon: c.lon }));
   }
 
-  const datalist = container.querySelector("#country-list");
-  datalist.innerHTML = allCountries.map(c => `<option value="${c.name}">`).join("");
+  container.querySelector("#country-list").innerHTML = allCountries.map(c => `<option value="${c.name}">`).join("");
 
   const rawTarget = data.target;
   const targetMatch = findCountryByQuery(rawTarget.name) || findCountryByQuery(rawTarget.code) || {
@@ -168,7 +176,6 @@ export async function initAtlas(container, data, dateStr) {
 
     const partial = allCountries.filter(c => normalizeName(c.name).startsWith(norm));
     if (partial.length === 1) return partial[0];
-
     return null;
   }
 
@@ -181,56 +188,57 @@ export async function initAtlas(container, data, dateStr) {
 
   shareBtn.onclick = () => shareResultText(buildShareText());
 
-  function render() {
-    const guessedById = {};
-    const guessedByName = {};
-    state.guesses.forEach(g => {
-      if (g.id) guessedById[String(g.id)] = g;
-      guessedByName[normalizeName(g.name)] = g;
+  function lookupGuess(d) {
+    const idStr = String(d.id);
+    const norm = normalizeName(d.properties?.name);
+    return state.guesses.find(g => String(g.id) === idStr || normalizeName(g.name) === norm);
+  }
+
+  // Mount SVG paths ONCE
+  const countryPaths = mapG.selectAll("path")
+    .data(worldFeatures)
+    .join("path")
+    .attr("d", path)
+    .attr("class", "atlas-country")
+    .attr("stroke", "#475569")
+    .attr("stroke-width", 0.5)
+    .on("mouseenter", function (event, d) {
+      const k = d3.zoomTransform(svg.node()).k;
+      d3.select(this).raise().attr("stroke", "#0f172a").attr("stroke-width", 1.3 / k);
+      const name = d.properties?.name || "";
+      const g = lookupGuess(d);
+      tooltipEl.textContent = g
+        ? `${name} — ${g.km === 0 ? "Target!" : `${g.km.toLocaleString()} km ${g.arrow}`}`
+        : `${name} (click to guess)`;
+      tooltipEl.classList.remove("hidden");
+    })
+    .on("mousemove", (event) => {
+      const rect = mapCard.getBoundingClientRect();
+      const ttWidth = tooltipEl.offsetWidth || 160;
+      const left = Math.max(8, Math.min(rect.width - ttWidth - 8, event.clientX - rect.left + 12));
+      const top = Math.max(8, event.clientY - rect.top - 34);
+      tooltipEl.style.left = `${left}px`;
+      tooltipEl.style.top = `${top}px`;
+    })
+    .on("mouseleave", function () {
+      const k = d3.zoomTransform(svg.node()).k;
+      d3.select(this).attr("stroke", "#475569").attr("stroke-width", 0.5 / k);
+      tooltipEl.classList.add("hidden");
+    })
+    .on("click", (event, d) => {
+      if (event.defaultPrevented || state.done) return;
+      const clicked = allCountries.find(c => String(c.id) === String(d.id)) || findCountryByQuery(d.properties?.name);
+      if (clicked) submitCountry(clicked);
     });
 
-    mapG.selectAll("path")
-      .data(worldFeatures)
-      .join("path")
-      .attr("d", path)
-      .attr("class", "atlas-country")
-      .attr("stroke", "#475569")
-      .attr("stroke-width", 0.5)
-      .attr("fill", d => {
-        const g = guessedById[String(d.id)] || guessedByName[normalizeName(d.properties?.name)];
-        return g ? heatColor(g.km) : "#cbd5e1";
-      })
-      .on("mouseenter", function (event, d) {
-        const k = d3.zoomTransform(svg.node()).k;
-        d3.select(this).raise().attr("stroke", "#0f172a").attr("stroke-width", 1.3 / k);
-        const name = d.properties?.name || "";
-        const g = guessedById[String(d.id)] || guessedByName[normalizeName(name)];
-        tooltipEl.textContent = g
-          ? `${name} — ${g.km === 0 ? "Target!" : `${g.km.toLocaleString()} km ${g.arrow}`}`
-          : `${name} (click to guess)`;
-        tooltipEl.classList.remove("hidden");
-      })
-      .on("mousemove", (event) => {
-        const rect = mapCard.getBoundingClientRect();
-        const ttWidth = tooltipEl.offsetWidth || 160;
-        const left = Math.max(8, Math.min(rect.width - ttWidth - 8, event.clientX - rect.left + 12));
-        const top = Math.max(8, event.clientY - rect.top - 34);
-        tooltipEl.style.left = `${left}px`;
-        tooltipEl.style.top = `${top}px`;
-      })
-      .on("mouseleave", function () {
-        const k = d3.zoomTransform(svg.node()).k;
-        d3.select(this).attr("stroke", "#475569").attr("stroke-width", 0.5 / k);
-        tooltipEl.classList.add("hidden");
-      })
-      .on("click", (event, d) => {
-        if (event.defaultPrevented || state.done) return;
-        const clicked = allCountries.find(c => String(c.id) === String(d.id)) || findCountryByQuery(d.properties?.name);
-        if (clicked) submitCountry(clicked);
-      });
+  function render() {
+    countryPaths.attr("fill", d => {
+      const g = lookupGuess(d);
+      return g ? heatColor(g.km) : "#cbd5e1";
+    });
 
-    const listEl = container.querySelector("#atlas-guesses");
     listEl.innerHTML = "";
+    const frag = document.createDocumentFragment();
     [...state.guesses].reverse().forEach(g => {
       const row = document.createElement("div");
       row.className = "atlas-row";
@@ -241,8 +249,9 @@ export async function initAtlas(container, data, dateStr) {
         </span>
         <span>${g.km === 0 ? "🎉 TARGET!" : `${g.km.toLocaleString()} km ${g.arrow}`}</span>
       `;
-      listEl.appendChild(row);
+      frag.appendChild(row);
     });
+    listEl.appendChild(frag);
 
     if (state.done) {
       shareBtn.classList.remove("hidden");
