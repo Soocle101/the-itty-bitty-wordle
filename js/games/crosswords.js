@@ -1,4 +1,10 @@
-import { showToast, recordGameResult } from "../app.js";
+import { showToast, recordGameResult, shareResultText } from "../app.js";
+
+const MODE_LABELS = {
+  mini: "The Mini",
+  midi: "The Midi",
+  daily: "Daily Crossword"
+};
 
 export function initCrossword(container, cwData, modeKey, dateStr) {
   const size = cwData.size;
@@ -7,13 +13,28 @@ export function initCrossword(container, cwData, modeKey, dateStr) {
     entries: {},
     pencil: {},
     seconds: 0,
-    solved: false
+    solved: false,
+    revealed: false,
+    checksUsed: 0
   };
+
+  // Build valid cell set strictly from Across and Down clues so zero orphaned blank boxes exist
+  const playableCells = new Set();
+  cwData.across.forEach(cl => {
+    for (let i = 0; i < cl.answer.length; i++) playableCells.add(`${cl.row},${cl.col + i}`);
+  });
+  cwData.down.forEach(cl => {
+    for (let i = 0; i < cl.answer.length; i++) playableCells.add(`${cl.row + i},${cl.col}`);
+  });
+
+  function isBlock(r, c) {
+    return cwData.grid[r][c] === "#" || !playableCells.has(`${r},${c}`);
+  }
 
   let activeR = 0, activeC = 0, dir = "A";
   outer: for (let r = 0; r < size; r++) {
     for (let c = 0; c < size; c++) {
-      if (cwData.grid[r][c] !== "#") { activeR = r; activeC = c; break outer; }
+      if (!isBlock(r, c)) { activeR = r; activeC = c; break outer; }
     }
   }
 
@@ -39,6 +60,7 @@ export function initCrossword(container, cwData, modeKey, dateStr) {
         <button id="cw-pencil-${modeKey}">✏️ Pencil: OFF</button>
         <button id="cw-check-${modeKey}">Check Grid</button>
         <button id="cw-reveal-${modeKey}">Reveal</button>
+        <button id="cw-share-${modeKey}" class="btn-share hidden">📤 Share</button>
       </div>
       <div class="cw-clue-bar" id="cw-bar-${modeKey}"></div>
       <div class="cw-layout">
@@ -54,12 +76,21 @@ export function initCrossword(container, cwData, modeKey, dateStr) {
   `;
 
   const proxyInput = container.querySelector(`#cw-kb-proxy-${modeKey}`);
+  const shareBtn = container.querySelector(`#cw-share-${modeKey}`);
   let pencilMode = false;
   let wrongCells = new Set();
 
+  function updateToolbarState() {
+    const locked = state.solved || state.revealed;
+    container.querySelector(`#cw-pencil-${modeKey}`).disabled = locked;
+    container.querySelector(`#cw-check-${modeKey}`).disabled = locked;
+    container.querySelector(`#cw-reveal-${modeKey}`).disabled = locked;
+    if (locked) shareBtn.classList.remove("hidden");
+  }
+
   clearInterval(container._timer);
   container._timer = setInterval(() => {
-    if (!container.classList.contains("active") || state.solved) return;
+    if (!container.classList.contains("active") || state.solved || state.revealed) return;
     state.seconds++;
     const timerEl = container.querySelector(`#cw-timer-${modeKey}`);
     if (timerEl) timerEl.textContent = formatTime(state.seconds);
@@ -68,13 +99,37 @@ export function initCrossword(container, cwData, modeKey, dateStr) {
 
   function save() { localStorage.setItem(storageKey, JSON.stringify(state)); }
 
+  function buildShareText() {
+    const title = MODE_LABELS[modeKey] || "Crossword";
+    if (state.revealed) {
+      return `The Daily Chronicle — ${title} (${dateStr})\n🔍 Revealed (${formatTime(state.seconds)})`;
+    }
+    const checkNote = state.checksUsed ? ` · ${state.checksUsed} check${state.checksUsed > 1 ? "s" : ""}` : " · Clean solve";
+    return `The Daily Chronicle — ${title} (${dateStr})\n⏱️ Solved in ${formatTime(state.seconds)}${checkNote}`;
+  }
+
+  shareBtn.onclick = () => shareResultText(buildShareText());
+
   function getActiveClue() {
     const list = dir === "A" ? cwData.across : cwData.down;
-    return list.find(cl => {
+    let found = list.find(cl => {
       const len = cl.answer.length;
       if (dir === "A") return cl.row === activeR && activeC >= cl.col && activeC < cl.col + len;
       return cl.col === activeC && activeR >= cl.row && activeR < cl.row + len;
     });
+    if (!found) {
+      const altList = dir === "A" ? cwData.down : cwData.across;
+      const alt = altList.find(cl => {
+        const len = cl.answer.length;
+        if (dir === "D") return cl.row === activeR && activeC >= cl.col && activeC < cl.col + len;
+        return cl.col === activeC && activeR >= cl.row && activeR < cl.row + len;
+      });
+      if (alt) {
+        dir = dir === "A" ? "D" : "A";
+        found = alt;
+      }
+    }
+    return found;
   }
 
   function render() {
@@ -90,10 +145,16 @@ export function initCrossword(container, cwData, modeKey, dateStr) {
     [...cwData.across, ...cwData.down].forEach(cl => { numMap[`${cl.row},${cl.col}`] = cl.num; });
 
     const activeClue = getActiveClue();
-    barEl.textContent = activeClue ? `${activeClue.num}${dir}: ${activeClue.clue}` : "";
+    if (state.revealed) {
+      barEl.textContent = "Puzzle Revealed — 0 pts (Board locked)";
+    } else if (state.solved) {
+      barEl.textContent = `✅ Completed in ${formatTime(state.seconds)}!`;
+    } else {
+      barEl.textContent = activeClue ? `${activeClue.num}${dir}: ${activeClue.clue}` : "";
+    }
 
     const inWordSet = new Set();
-    if (activeClue) {
+    if (activeClue && !state.revealed && !state.solved) {
       for (let i = 0; i < activeClue.answer.length; i++) {
         const r = activeClue.row + (dir === "D" ? i : 0);
         const c = activeClue.col + (dir === "A" ? i : 0);
@@ -109,20 +170,21 @@ export function initCrossword(container, cwData, modeKey, dateStr) {
         cell.style.width = `${cellSize}px`;
         cell.style.height = `${cellSize}px`;
         cell.style.fontSize = `${Math.max(12, Math.floor(cellSize * 0.52))}px`;
-        if (cwData.grid[r][c] === "#") {
+        if (isBlock(r, c)) {
           cell.className = "cw-cell block";
         } else {
           cell.className = "cw-cell";
           if (inWordSet.has(key)) cell.classList.add("in-word");
-          if (r === activeR && c === activeC) cell.classList.add("active");
+          if (!state.revealed && !state.solved && r === activeR && c === activeC) cell.classList.add("active");
           if (state.pencil[key]) cell.classList.add("pencil");
           if (wrongCells.has(key)) cell.classList.add("wrong");
+          if (state.revealed) cell.classList.add("revealed-cell");
           if (numMap[key]) cell.innerHTML = `<span class="cw-num">${numMap[key]}</span>`;
           cell.append(state.entries[key] || "");
           cell.onclick = () => {
             if (activeR === r && activeC === c) dir = dir === "A" ? "D" : "A";
             else { activeR = r; activeC = c; }
-            proxyInput.focus({ preventScroll: true });
+            if (!state.solved && !state.revealed) proxyInput.focus({ preventScroll: true });
             render();
           };
         }
@@ -134,13 +196,13 @@ export function initCrossword(container, cwData, modeKey, dateStr) {
       el.innerHTML = "";
       list.forEach(cl => {
         const item = document.createElement("div");
-        item.className = `cw-clue-item ${activeClue === cl && dir === d ? "active" : ""}`;
+        item.className = `cw-clue-item ${activeClue === cl && dir === d && !state.revealed && !state.solved ? "active" : ""}`;
         item.textContent = `${cl.num}. ${cl.clue}`;
         item.onclick = () => {
           activeR = cl.row;
           activeC = cl.col;
           dir = d;
-          proxyInput.focus({ preventScroll: true });
+          if (!state.solved && !state.revealed) proxyInput.focus({ preventScroll: true });
           render();
         };
         el.appendChild(item);
@@ -148,30 +210,32 @@ export function initCrossword(container, cwData, modeKey, dateStr) {
     };
     renderClueList(acrossEl, cwData.across, "A");
     renderClueList(downEl, cwData.down, "D");
+    updateToolbarState();
   }
 
   function step(delta) {
     let nr = activeR + (dir === "D" ? delta : 0);
     let nc = activeC + (dir === "A" ? delta : 0);
-    if (nr >= 0 && nr < size && nc >= 0 && nc < size && cwData.grid[nr][nc] !== "#") {
+    if (nr >= 0 && nr < size && nc >= 0 && nc < size && !isBlock(nr, nc)) {
       activeR = nr; activeC = nc;
     }
   }
 
   async function checkWin() {
-    if (state.solved) return;
-    for (let r = 0; r < size; r++) {
-      for (let c = 0; c < size; c++) {
-        if (cwData.grid[r][c] !== "#" && state.entries[`${r},${c}`] !== cwData.grid[r][c]) return;
-      }
+    if (state.solved || state.revealed) return;
+    for (const key of playableCells) {
+      const [r, c] = key.split(",").map(Number);
+      if (state.entries[key] !== cwData.grid[r][c]) return;
     }
     state.solved = true;
     save();
+    updateToolbarState();
     showToast(`Solved in ${formatTime(state.seconds)}!`);
-    await recordGameResult(modeKey, { solved: true, seconds: state.seconds });
+    await recordGameResult(modeKey, { solved: true, revealed: false, seconds: state.seconds });
   }
 
   function applyLetter(ch) {
+    if (state.solved || state.revealed) return;
     const k = `${activeR},${activeC}`;
     state.entries[k] = ch.toUpperCase();
     state.pencil[k] = pencilMode;
@@ -183,6 +247,7 @@ export function initCrossword(container, cwData, modeKey, dateStr) {
   }
 
   function applyBackspace() {
+    if (state.solved || state.revealed) return;
     const k = `${activeR},${activeC}`;
     if (state.entries[k]) delete state.entries[k];
     else { step(-1); delete state.entries[`${activeR},${activeC}`]; }
@@ -192,32 +257,41 @@ export function initCrossword(container, cwData, modeKey, dateStr) {
   }
 
   container.querySelector(`#cw-pencil-${modeKey}`).onclick = (e) => {
+    if (state.solved || state.revealed) return;
     pencilMode = !pencilMode;
     e.target.textContent = `✏️ Pencil: ${pencilMode ? "ON" : "OFF"}`;
   };
+
   container.querySelector(`#cw-check-${modeKey}`).onclick = () => {
+    if (state.solved || state.revealed) return;
+    state.checksUsed = (state.checksUsed || 0) + 1;
     wrongCells.clear();
-    for (let r = 0; r < size; r++) {
-      for (let c = 0; c < size; c++) {
-        const k = `${r},${c}`;
-        if (cwData.grid[r][c] !== "#" && state.entries[k] && state.entries[k] !== cwData.grid[r][c]) {
-          wrongCells.add(k);
-        }
-      }
-    }
-    render();
-  };
-  container.querySelector(`#cw-reveal-${modeKey}`).onclick = () => {
-    for (let r = 0; r < size; r++) {
-      for (let c = 0; c < size; c++) {
-        if (cwData.grid[r][c] !== "#") state.entries[`${r},${c}`] = cwData.grid[r][c];
+    for (const k of playableCells) {
+      const [r, c] = k.split(",").map(Number);
+      if (state.entries[k] && state.entries[k] !== cwData.grid[r][c]) {
+        wrongCells.add(k);
       }
     }
     save();
     render();
   };
 
-  // Mobile soft-keyboard input support
+  container.querySelector(`#cw-reveal-${modeKey}`).onclick = () => {
+    if (state.solved || state.revealed) return;
+    if (!confirm("Reveal the entire crossword? This locks the board and awards 0 leaderboard points.")) return;
+    state.revealed = true;
+    state.solved = false;
+    state.pencil = {};
+    wrongCells.clear();
+    for (const k of playableCells) {
+      const [r, c] = k.split(",").map(Number);
+      state.entries[k] = cwData.grid[r][c];
+    }
+    save();
+    render();
+    showToast("Puzzle revealed (0 pts)");
+  };
+
   proxyInput.addEventListener("input", () => {
     const val = proxyInput.value.replace(/[^a-zA-Z]/g, "");
     proxyInput.value = "";
