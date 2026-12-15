@@ -62,6 +62,7 @@ export function initWordsmith(container, data, dateStr) {
   let state = JSON.parse(localStorage.getItem(storageKey) || '{"guesses":[],"done":false}');
   let current = "";
   let checking = false;
+  let lastRevealedRow = -1;
 
   container.innerHTML = `
     <div class="ws-wrap">
@@ -112,6 +113,10 @@ export function initWordsmith(container, data, dateStr) {
         if (word[c] && !colors[c]) tile.classList.add("filled");
         if (colors[c]) {
           tile.classList.add(colors[c]);
+          if (r === lastRevealedRow) {
+            tile.classList.add("reveal");
+            tile.style.animationDelay = `${c * 65}ms`;
+          }
           const ch = word[c];
           if (colors[c] === "correct" || (colors[c] === "present" && keyColors[ch] !== "correct") || !keyColors[ch]) {
             keyColors[ch] = colors[c];
@@ -162,6 +167,7 @@ export function initWordsmith(container, data, dateStr) {
         shakeCurrentRow();
         return showToast("Not in word list");
       }
+      lastRevealedRow = state.guesses.length;
       state.guesses.push(current);
       if (current === answer) {
         state.done = true;
@@ -181,12 +187,15 @@ export function initWordsmith(container, data, dateStr) {
     }
   }
 
-  window.onkeydown = (e) => {
+  if (container._abortCtrl) container._abortCtrl.abort();
+  container._abortCtrl = new AbortController();
+
+  window.addEventListener("keydown", (e) => {
     if (!container.classList.contains("active") || e.ctrlKey || e.metaKey) return;
-    if (document.activeElement.tagName === "INPUT") return;
+    if (document.activeElement && document.activeElement.tagName === "INPUT") return;
     const k = e.key.toUpperCase();
     if (k === "BACKSPACE" || k === "ENTER" || /^[A-Z]$/.test(k)) handleInput(k);
-  };
+  }, { signal: container._abortCtrl.signal });
 
   render();
 }
