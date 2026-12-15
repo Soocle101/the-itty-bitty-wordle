@@ -1,4 +1,4 @@
-import { recordGameResult, getSavedResults, showToast, shareResultText } from "../app.js?v=20261215-4";
+import { recordGameResult, getSavedResults, showToast, shareResultText } from "../app.js?v=20261215-5";
 
 function haversineKm(lat1, lon1, lat2, lon2) {
   const R = 6371;
@@ -24,6 +24,9 @@ function compassBearing(lat1, lon1, lat2, lon2) {
 }
 
 export function initAtlas(container, puzzle, dateStr) {
+  container._atlasAbortCtrl?.abort();
+  container._atlasAbortCtrl = new AbortController();
+  const { signal } = container._atlasAbortCtrl;
   const target = puzzle?.target || null;
   const countries = Array.isArray(puzzle?.countries) ? puzzle.countries : [];
   const hintText = target?.hint || "Use distance and bearing to narrow down the location.";
@@ -263,7 +266,7 @@ export function initAtlas(container, puzzle, dateStr) {
         event.preventDefault();
       }
     }
-  }, { passive: false });
+  }, { passive: false, signal });
 
   function finishGesture(event) {
     if (!activePointers.has(event.pointerId)) return;
@@ -272,8 +275,8 @@ export function initAtlas(container, puzzle, dateStr) {
     beginGesture();
   }
 
-  window.addEventListener("pointerup", finishGesture);
-  window.addEventListener("pointercancel", finishGesture);
+  window.addEventListener("pointerup", finishGesture, { signal });
+  window.addEventListener("pointercancel", finishGesture, { signal });
   svgEl.addEventListener("click", event => {
     if (!suppressNextClick) return;
     suppressNextClick = false;
@@ -343,12 +346,14 @@ export function initAtlas(container, puzzle, dateStr) {
 
   async function loadBoundaries() {
     try {
-      const response = await fetch("data/atlas/country-boundaries.json");
+      const response = await fetch("data/atlas/country-boundaries.json", { signal });
       if (!response.ok) throw new Error(`Map data request failed (${response.status}).`);
       const mapData = await response.json();
+      if (signal.aborted) return;
       boundaryFeatures = mapData.countries || [];
       renderBoundaries();
     } catch (error) {
+      if (signal.aborted) return;
       console.error("Could not load Atlas country boundaries:", error);
       boundariesEl.replaceChildren();
       showToast("Atlas map boundaries could not be loaded.");

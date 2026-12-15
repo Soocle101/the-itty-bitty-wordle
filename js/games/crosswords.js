@@ -1,4 +1,4 @@
-import { showToast, recordGameResult, shareResultText } from "../app.js?v=20261215-4";
+import { showToast, recordGameResult, shareResultText } from "../app.js?v=20261215-5";
 
 const MODE_LABELS = {
   mini: "The Mini",
@@ -334,10 +334,41 @@ export function initCrossword(container, cwData, modeKey, dateStr) {
     showToast("Puzzle revealed (0 pts)");
   };
 
-  proxyInput.addEventListener("input", () => {
-    const val = proxyInput.value.replace(/[^a-zA-Z]/g, "");
+  function applyText(text) {
+    for (const letter of text.replace(/[^a-zA-Z]/g, "")) applyLetter(letter);
+  }
+
+  let composing = false;
+  let justCommitted = null;
+  proxyInput.addEventListener("compositionstart", () => { composing = true; });
+  proxyInput.addEventListener("compositionend", event => {
+    composing = false;
+    const text = event.data;
     proxyInput.value = "";
-    if (val) applyLetter(val[val.length - 1]);
+    applyText(text);
+    justCommitted = text;
+    setTimeout(() => { justCommitted = null; }, 0);
+  });
+  proxyInput.addEventListener("input", event => {
+    if (composing || event.isComposing) return;
+    const text = proxyInput.value;
+    proxyInput.value = "";
+    if (event.inputType === "deleteContentBackward") {
+      applyBackspace();
+      return;
+    }
+    if (justCommitted !== null && text === justCommitted) {
+      justCommitted = null;
+      return;
+    }
+    justCommitted = null;
+    applyText(text);
+  });
+  proxyInput.addEventListener("beforeinput", event => {
+    if (event.inputType === "deleteContentBackward" && event.cancelable) {
+      event.preventDefault();
+      applyBackspace();
+    }
   });
 
   if (container._abortCtrl) container._abortCtrl.abort();
@@ -346,15 +377,19 @@ export function initCrossword(container, cwData, modeKey, dateStr) {
 
   document.addEventListener("keydown", (e) => {
     if (!container.classList.contains("active") || document.body.classList.contains("maintenance-active")) return;
+    if (document.querySelector("dialog[open]")) return;
     if (document.activeElement && document.activeElement.tagName === "INPUT" && document.activeElement !== proxyInput) return;
+    if (e.isComposing) return;
     if (e.key === "ArrowRight") { e.preventDefault(); dir = "A"; step(1); render(); }
     else if (e.key === "ArrowLeft") { e.preventDefault(); dir = "A"; step(-1); render(); }
     else if (e.key === "ArrowDown") { e.preventDefault(); dir = "D"; step(1); render(); }
     else if (e.key === "ArrowUp") { e.preventDefault(); dir = "D"; step(-1); render(); }
     else if (e.key === "Backspace") { e.preventDefault(); applyBackspace(); }
     else if (/^[a-zA-Z]$/.test(e.key) && !e.ctrlKey && !e.metaKey) {
-      e.preventDefault();
-      applyLetter(e.key);
+      if (document.activeElement !== proxyInput) {
+        e.preventDefault();
+        applyLetter(e.key);
+      }
     }
   }, { signal });
 

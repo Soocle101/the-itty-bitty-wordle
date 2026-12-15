@@ -1,5 +1,5 @@
-import { recordGameResult, getSavedResults, showToast, shareResultText } from "../app.js?v=20261215-4";
-import { loadWordsmithDictionary } from "../wordsmith-dictionary.js";
+import { recordGameResult, getSavedResults, showToast, shareResultText } from "../app.js?v=20261215-5";
+import { loadWordsmithDictionary } from "../wordsmith-dictionary.js?v=20261215-5";
 
 const MAX_GUESSES = 6;
 const WORD_LEN = 5;
@@ -30,6 +30,9 @@ function evaluateGuess(guess, answer) {
 }
 
 export function initWordsmith(container, puzzle, dateStr) {
+  container._wordsmithAbortCtrl?.abort();
+  container._wordsmithAbortCtrl = new AbortController();
+  const { signal } = container._wordsmithAbortCtrl;
   const answer = (puzzle?.answer || "").toUpperCase();
   const validSet = new Set((puzzle?.validWords || []).map(w => w.toUpperCase()));
   if (answer) validSet.add(answer);
@@ -93,6 +96,7 @@ export function initWordsmith(container, puzzle, dateStr) {
   const hintBox = container.querySelector("#ws-hint-box");
   const shareBtn = container.querySelector("#ws-share-btn");
   hintBox.textContent = hintText;
+  let keyboardSignature = null;
 
   function persistState() {
     try {
@@ -148,21 +152,25 @@ export function initWordsmith(container, puzzle, dateStr) {
       boardEl.appendChild(rowDiv);
     }
 
-    kbEl.innerHTML = "";
-    KEY_ROWS.forEach(row => {
-      const rowDiv = document.createElement("div");
-      rowDiv.className = "ws-kb-row";
-      row.forEach(k => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "ws-key" + (k.length > 1 ? " ws-key-wide" : "");
-        btn.textContent = k;
-        if (keyState[k]) btn.classList.add(`ws-${keyState[k]}`);
-        btn.addEventListener("click", () => handleKey(k));
-        rowDiv.appendChild(btn);
+    const nextKeyboardSignature = JSON.stringify(keyState);
+    if (keyboardSignature !== nextKeyboardSignature) {
+      keyboardSignature = nextKeyboardSignature;
+      kbEl.innerHTML = "";
+      KEY_ROWS.forEach(row => {
+        const rowDiv = document.createElement("div");
+        rowDiv.className = "ws-kb-row";
+        row.forEach(k => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ws-key" + (k.length > 1 ? " ws-key-wide" : "");
+          btn.textContent = k;
+          if (keyState[k]) btn.classList.add(`ws-${keyState[k]}`);
+          btn.addEventListener("click", () => handleKey(k));
+          rowDiv.appendChild(btn);
+        });
+        kbEl.appendChild(rowDiv);
       });
-      kbEl.appendChild(rowDiv);
-    });
+    }
 
     if (state.over) {
       shareBtn.classList.remove("hidden");
@@ -270,14 +278,16 @@ export function initWordsmith(container, puzzle, dateStr) {
       handleKey(k);
     }
   };
-  window.addEventListener("keydown", onKeyDown);
+  window.addEventListener("keydown", onKeyDown, { signal });
 
   render();
   loadWordsmithDictionary().then(words => {
+    if (signal.aborted) return;
     words.forEach(word => validSet.add(word));
     dictionaryReady = true;
     render();
   }).catch(error => {
+    if (signal.aborted) return;
     console.error("Could not load the full Wordsmith dictionary:", error);
     dictionaryFailed = true;
     dictionaryReady = true;

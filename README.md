@@ -30,6 +30,10 @@ If the Firebase SDK cannot load, puzzle play and local scores remain available, 
 
 Maintenance state is stored in Firestore at `config/maintenance`. The admin panel requires the configured owner account to be signed in, and `firestore.rules` restricts maintenance writes to that account's UID while allowing visitors to read the status. The same rules limit leaderboard writes to each authenticated user's own entry.
 
+The owner can delete individual or all submitted leaderboard entries for the selected edition from the admin panel after deploying the updated Firestore rules. This does not erase players' device-local puzzle saves or cached entries, which may be submitted again. The header's Firestore status tests database connectivity; it does not verify the separate sign-in providers.
+
+The rules reject invalid date formats, empty names, and extreme scores or multipliers. Scores are still computed by each player's browser, so these checks do not prevent cheating; trusted score verification would require a backend.
+
 On the maintenance screen, select **Admin Override** and sign in with the owner account if prompted. Enter the admin passcode, switch off **Maintenance Mode**, and select **Apply Maintenance State**. If Firebase is unavailable, the global setting cannot be changed from the site.
 
 If the site cannot initialize or authenticate, a Firebase project administrator can open the Firebase console, select **Firestore Database → Data → config → maintenance**, and edit the Boolean `enabled` field to `false`. Keep the other fields unchanged. This disables maintenance globally.

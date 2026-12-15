@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>the itty bitty</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261215-4" />
+  <link rel="stylesheet" href="css/styles.css?v=20261215-5" />
 </head>
 <body>
   <!-- Maintenance Lock Screen (Shown to visitors when enabled; bypassed when Admin session is unlocked) -->
@@ -55,6 +55,7 @@
           <div class="island-meta">
             <span id="edition-date" class="subtitle">Loading...</span>
             <span id="difficulty-badge" class="diff-pill"></span>
+            <span id="cloud-status" class="subtitle" role="status">Cloud: checking</span>
           </div>
         </div>
       </div>
@@ -279,6 +280,14 @@
 
       <div class="admin-grid" id="admin-metrics"></div>
       <pre class="admin-log" id="admin-json"></pre>
+      <div class="admin-maint-box">
+        <strong>Clear selected edition leaderboard</strong>
+        <p class="muted">Deletes all players' submitted leaderboard entries for the selected edition. Local puzzle saves remain and may be submitted again.</p>
+        <button id="btn-admin-clear-leaderboard" type="button" class="btn-secondary">Clear leaderboard entries</button>
+        <button id="btn-admin-list-entries" type="button" class="btn-glass">Manage individual entries</button>
+        <div id="admin-entry-list"></div>
+        <p id="admin-clear-status" class="auth-message" role="status" aria-live="polite"></p>
+      </div>
       <div class="modal-actions">
         <button id="btn-admin-reload-latest" type="button" class="btn-glass">Force Reload Latest</button>
         <button id="btn-admin-clear-today" type="button" class="btn-glass">Reset Today's Saves</button>
@@ -287,6 +296,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="js/app.js?v=20261215-4"></script>
+  <script type="module" src="js/app.js?v=20261215-5"></script>
 </body>
 </html>

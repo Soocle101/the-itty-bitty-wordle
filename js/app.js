@@ -1,20 +1,20 @@
-import { initWordsmith } from "./games/wordsmith.js?v=20261215-4";
-import { initLinks } from "./games/links.js?v=20261215-4";
-import { initCrossword } from "./games/crosswords.js?v=20261215-4";
-import { initAtlas } from "./games/atlas.js?v=20261215-4";
+import { initWordsmith } from "./games/wordsmith.js?v=20261215-5";
+import { initLinks } from "./games/links.js?v=20261215-5";
+import { initCrossword } from "./games/crosswords.js?v=20261215-5";
+import { initAtlas } from "./games/atlas.js?v=20261215-5";
 
 let firebaseServices;
 let firebaseLoadTimer;
 try {
   firebaseServices = await Promise.race([
-    import("./firebase.js?v=20261215-4"),
+    import("./firebase.js?v=20261215-5"),
     new Promise((_, reject) => {
       firebaseLoadTimer = setTimeout(() => reject(new Error("Firebase SDK timed out.")), 8000);
     })
   ]);
 } catch (error) {
   console.error("Firebase SDK unavailable; using local-only mode:", error);
-  firebaseServices = await import("./firebase-fallback.js?v=20261215-4");
+  firebaseServices = await import("./firebase-fallback.js?v=20261215-5");
 } finally {
   clearTimeout(firebaseLoadTimer);
 }
@@ -23,6 +23,10 @@ const {
   setPlayerName,
   syncScoreToLeaderboard,
   fetchLeaderboard,
+  clearLeaderboardEntries,
+  listLeaderboardEntries,
+  deleteLeaderboardEntry,
+  checkCloudConnection,
   getMaintenanceStatus,
   subscribeMaintenanceStatus,
   setMaintenanceMode,
@@ -37,6 +41,38 @@ const {
   isMaintenanceOwner,
   firebaseAvailable
 } = firebaseServices;
+
+const cloudStatus = document.getElementById("cloud-status");
+let cloudCheckSequence = 0;
+async function updateCloudStatus() {
+  const sequence = ++cloudCheckSequence;
+  if (!firebaseAvailable) {
+    cloudStatus.textContent = "Cloud: SDK unavailable";
+    return;
+  }
+  if (!navigator.onLine) {
+    cloudStatus.textContent = "Cloud: offline";
+    return;
+  }
+  cloudStatus.textContent = "Cloud: checking";
+  let timer;
+  try {
+    await Promise.race([
+      checkCloudConnection(),
+      new Promise((_, reject) => { timer = setTimeout(() => reject(new Error("Cloud check timed out.")), 10000); })
+    ]);
+    if (sequence === cloudCheckSequence) cloudStatus.textContent = "Firestore: connected";
+  } catch (error) {
+    console.warn("Firestore connection check failed:", error);
+    if (sequence === cloudCheckSequence) cloudStatus.textContent = "Firestore: unavailable";
+  } finally {
+    clearTimeout(timer);
+  }
+}
+window.addEventListener("online", updateCloudStatus);
+window.addEventListener("offline", updateCloudStatus);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) updateCloudStatus(); });
+updateCloudStatus();
 
 const GAME_KEYS = ["wordsmith", "links", "mini", "midi", "daily", "atlas"];
 const GAME_NAMES = {
@@ -518,6 +554,8 @@ async function loadEdition(dateOverride = null, forceFresh = false) {
   editionCache.set(data.date, data);
   puzzleData = data;
   activeDate = puzzleData.date;
+  document.getElementById("admin-entry-list").replaceChildren();
+  document.getElementById("admin-clear-status").textContent = "";
   mountedTabs.clear();
 
   document.getElementById("edition-date").textContent = `Edition: ${activeDate}`;
@@ -856,6 +894,7 @@ document.getElementById("welcome-guest").addEventListener("click", () => {
 });
 
 document.getElementById("btn-profile").addEventListener("click", () => {
+  updateCloudStatus();
   if (profileNameState !== "error") {
     authMessage.textContent = "";
     authMessage.classList.remove("error");
@@ -1171,6 +1210,80 @@ document.getElementById("btn-admin-reload-latest").addEventListener("click", asy
   await loadEdition(null, true);
   renderAdminPanel();
   showToast("Reloaded latest edition");
+});
+document.getElementById("btn-admin-clear-leaderboard").addEventListener("click", async event => {
+  if (!isAdminSessionUnlocked() || !isMaintenanceOwner()) return closeModalSafe(adminModal);
+  if (!activeDate) return showToast("Choose an edition first.");
+  const date = activeDate;
+  if (!confirm(`Permanently delete every player's leaderboard entry for ${date}? Local saves remain and players may submit again.`)) return;
+  const button = event.currentTarget;
+  const status = document.getElementById("admin-clear-status");
+  button.disabled = true;
+  status.classList.remove("error");
+  status.textContent = `Clearing leaderboard entries for ${date}…`;
+  try {
+    const count = await clearLeaderboardEntries(date);
+    document.getElementById("admin-entry-list").replaceChildren();
+    status.textContent = `Deleted ${count} leaderboard ${count === 1 ? "entry" : "entries"} for ${date}.`;
+  } catch (error) {
+    console.error("Could not clear leaderboard entries:", error);
+    status.classList.add("error");
+    status.textContent = "Could not finish clearing entries. Some may already be deleted; check the connection and deployed Firestore rules, then retry.";
+  } finally {
+    button.disabled = false;
+  }
+});
+document.getElementById("btn-admin-list-entries").addEventListener("click", async event => {
+  if (!isAdminSessionUnlocked() || !isMaintenanceOwner()) return closeModalSafe(adminModal);
+  if (!activeDate) return showToast("Choose an edition first.");
+  const date = activeDate;
+  const button = event.currentTarget;
+  const status = document.getElementById("admin-clear-status");
+  const list = document.getElementById("admin-entry-list");
+  button.disabled = true;
+  status.classList.remove("error");
+  status.textContent = `Loading entries for ${date}…`;
+  list.replaceChildren();
+  try {
+    const entries = await listLeaderboardEntries(date);
+    if (activeDate !== date || !isAdminSessionUnlocked()) return;
+    status.textContent = entries.length ? `Select an entry to delete from ${date}.` : `No cloud entries for ${date}.`;
+    for (const entry of entries) {
+      const row = document.createElement("div");
+      row.className = "admin-entry-row";
+      const label = document.createElement("span");
+      label.textContent = `${entry.name} (${entry.id}) · ${entry.totalScore ?? 0} pts`;
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "btn-secondary";
+      remove.textContent = "Delete";
+      remove.setAttribute("aria-label", `Delete ${entry.name}'s entry`);
+      remove.addEventListener("click", async () => {
+        if (!isAdminSessionUnlocked() || !isMaintenanceOwner()) return closeModalSafe(adminModal);
+        if (!confirm(`Delete ${entry.name}'s leaderboard entry for ${date}? Their local save may be submitted again.`)) return;
+        remove.disabled = true;
+        status.classList.remove("error");
+        try {
+          await deleteLeaderboardEntry(date, entry.id);
+          row.remove();
+          status.textContent = `Deleted ${entry.name}'s entry for ${date}.`;
+        } catch (error) {
+          console.error("Could not delete leaderboard entry:", error);
+          status.classList.add("error");
+          status.textContent = "Could not finish deleting the entry. It may already be deleted; reload entries and retry if needed.";
+          remove.disabled = false;
+        }
+      });
+      row.append(label, remove);
+      list.appendChild(row);
+    }
+  } catch (error) {
+    console.error("Could not load leaderboard entries:", error);
+    status.classList.add("error");
+    status.textContent = "Could not load cloud entries. Check the connection and try again.";
+  } finally {
+    button.disabled = false;
+  }
 });
 document.getElementById("btn-admin-clear-today").addEventListener("click", async () => {
   if (!isAdminSessionUnlocked()) return closeModalSafe(adminModal);

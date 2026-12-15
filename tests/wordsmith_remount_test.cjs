@@ -1,0 +1,61 @@
+const fs = require("node:fs");
+const vm = require("node:vm");
+const assert = require("node:assert/strict");
+
+class Element extends EventTarget {
+  constructor() {
+    super();
+    this.classList = { add() {}, remove() {}, contains: name => name === "active" };
+    this.children = [];
+    this.isConnected = true;
+    this.textContent = "";
+    this.nodes = new Map();
+  }
+  set innerHTML(value) { this.children = []; this.nodes.clear(); }
+  querySelector(selector) {
+    if (!this.nodes.has(selector)) this.nodes.set(selector, new Element());
+    return this.nodes.get(selector);
+  }
+  appendChild(child) { this.children.push(child); }
+  closest() { return this; }
+}
+
+const window = new EventTarget();
+const document = { body: new Element(), createElement: () => new Element() };
+document.body.classList.contains = () => false;
+const container = new Element();
+const storage = new Map();
+const localStorage = {
+  getItem: key => storage.get(key) || null,
+  setItem: (key, value) => storage.set(key, value)
+};
+function keydown(key) {
+  const event = new Event("keydown", { cancelable: true });
+  event.key = key;
+  window.dispatchEvent(event);
+}
+
+(async () => {
+  const context = vm.createContext({ window, document, localStorage, AbortController, console });
+  const module = new vm.SourceTextModule(fs.readFileSync("js/games/wordsmith.js", "utf8"), { context });
+  await module.link(specifier => specifier.includes("wordsmith-dictionary")
+    ? new vm.SyntheticModule(["loadWordsmithDictionary"], function () {
+      this.setExport("loadWordsmithDictionary", async () => []);
+    }, { context })
+    : new vm.SyntheticModule(["recordGameResult", "getSavedResults", "showToast", "shareResultText"], function () {
+      this.setExport("getSavedResults", () => ({}));
+      for (const name of ["recordGameResult", "showToast", "shareResultText"])
+        this.setExport(name, () => {});
+    }, { context }));
+  await module.evaluate();
+  module.namespace.initWordsmith(container, { answer: "HELLO" }, "2026-12-14");
+  const keyboardRow = container.querySelector("#ws-keyboard").children[0];
+  keydown("q");
+  const keyboardReused = container.querySelector("#ws-keyboard").children[0] === keyboardRow;
+  const before = storage.get("dc_ws_2026-12-14");
+  module.namespace.initWordsmith(container, { answer: "WORLD" }, "2026-12-15");
+  keydown("z");
+  assert.equal(storage.get("dc_ws_2026-12-14"), before);
+  assert.equal(JSON.parse(storage.get("dc_ws_2026-12-15")).current, "Z");
+  assert.ok(keyboardReused);
+})().catch(error => { console.error(error); process.exitCode = 1; });

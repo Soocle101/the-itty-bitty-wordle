@@ -29,7 +29,10 @@ export function loadWordsmithDictionary() {
         console.warn("Could not cache the Wordsmith dictionary:", error);
       }
       return words;
-    })();
+    })().catch(error => {
+      dictionaryPromise = null;
+      throw error;
+    });
   }
   return dictionaryPromise;
 }

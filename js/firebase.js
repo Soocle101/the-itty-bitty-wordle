@@ -23,9 +23,15 @@ import {
   doc,
   setDoc,
   getDoc,
+  getDocFromServer,
+  deleteDoc,
   onSnapshot,
   collection,
   getDocs,
+  getDocsFromServer,
+  query,
+  limit,
+  writeBatch,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -304,6 +310,57 @@ export async function fetchLeaderboard(dateStr) {
 
   const rows = [...byId.values()].sort((a, b) => (b.totalScore || 0) - (a.totalScore || 0));
   return { rows };
+}
+
+export async function checkCloudConnection() {
+  await getDocFromServer(MAINTENANCE_DOC());
+}
+
+function requireLeaderboardOwner(dateStr) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) throw new Error("Invalid edition date.");
+  if (!isMaintenanceOwner()) {
+    throw Object.assign(new Error("Only the owner can delete leaderboard entries."), { code: "permission-denied" });
+  }
+}
+
+export async function listLeaderboardEntries(dateStr) {
+  requireLeaderboardOwner(dateStr);
+  const snapshot = await getDocsFromServer(collection(db, "dailyLeaderboard", dateStr, "entries"));
+  const entries = [];
+  snapshot.forEach(entry => {
+    const data = entry.data();
+    entries.push({ id: entry.id, name: data.name || "Anonymous", totalScore: data.totalScore });
+  });
+  return entries;
+}
+
+export async function deleteLeaderboardEntry(dateStr, uid) {
+  requireLeaderboardOwner(dateStr);
+  if (typeof uid !== "string" || !uid || uid.includes("/")) throw new Error("Invalid player ID.");
+  await deleteDoc(doc(db, "dailyLeaderboard", dateStr, "entries", uid));
+  const key = localLbKey(dateStr);
+  const raw = localStorage.getItem(key);
+  if (raw) {
+    const cached = JSON.parse(raw);
+    delete cached[uid];
+    localStorage.setItem(key, JSON.stringify(cached));
+  }
+}
+
+export async function clearLeaderboardEntries(dateStr) {
+  requireLeaderboardOwner(dateStr);
+  const entries = collection(db, "dailyLeaderboard", dateStr, "entries");
+  let deleted = 0;
+  while (true) {
+    const snapshot = await getDocsFromServer(query(entries, limit(400)));
+    if (snapshot.empty) break;
+    const batch = writeBatch(db);
+    snapshot.forEach(entry => batch.delete(entry.ref));
+    await batch.commit();
+    deleted += snapshot.size;
+  }
+  localStorage.removeItem(localLbKey(dateStr));
+  return deleted;
 }
 
 export async function getMaintenanceStatus() {

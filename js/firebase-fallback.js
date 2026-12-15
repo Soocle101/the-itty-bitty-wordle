@@ -122,6 +122,22 @@ export async function fetchLeaderboard(dateStr) {
   return { rows };
 }
 
+export async function clearLeaderboardEntries() {
+  throw authUnavailable();
+}
+
+export async function listLeaderboardEntries() {
+  throw authUnavailable();
+}
+
+export async function deleteLeaderboardEntry() {
+  throw authUnavailable();
+}
+
+export async function checkCloudConnection() {
+  throw authUnavailable();
+}
+
 export async function getMaintenanceStatus() {
   return readJson(LOCAL_MAINT_KEY, { enabled: false, message: "" });
 }
