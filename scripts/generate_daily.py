@@ -2,6 +2,7 @@ import json
 import os
 import random
 import urllib.request
+from collections import defaultdict
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -452,6 +453,59 @@ BETTER_5_CLUES = {
 }
 CW_BANK[5] = [(w, BETTER_5_CLUES.get(w, f"5-letter word ({w[0]}__{w[2]}_)")) for w in WORDSMITH_ANSWERS]
 
+GRID_MASKS = {
+    5: [
+        "#....",
+        ".....",
+        ".....",
+        ".....",
+        "....#",
+    ],
+    9: [
+        "....#....",
+        "....#....",
+        "....#....",
+        "...##....",
+        "###...###",
+        "....##...",
+        "....#....",
+        "....#....",
+        "....#....",
+    ],
+    13: [
+        "....#...#....",
+        "....#...#....",
+        "....#...#....",
+        "...##...##...",
+        "###...#...###",
+        "....##.##....",
+        "....#...#....",
+        "....##.##....",
+        "###...#...###",
+        "...##...##...",
+        "....#...#....",
+        "....#...#....",
+        "....#...#....",
+    ],
+    15: [
+        ".....#...#.....",
+        ".....#...#.....",
+        ".....#...#.....",
+        "....##...##....",
+        "####...#...####",
+        ".....##.##.....",
+        ".....#...#.....",
+        "....##...##....",
+        ".....#...#.....",
+        ".....##.##.....",
+        "####...#...####",
+        "....##...##....",
+        ".....#...#.....",
+        ".....#...#.....",
+        ".....#...#.....",
+    ],
+}
+
 def load_history():
     if HISTORY_FILE.exists():
         return json.loads(HISTORY_FILE.read_text())
@@ -512,15 +566,15 @@ def generate_links_with_gemini(diff_obj):
         print("Gemini fallback triggered:", e)
     return None
 
-def build_crossword(size, block_coords, used_words, diff_level):
-    grid = [["#" if (r, c) in block_coords else "" for c in range(size)] for r in range(size)]
+def build_crossword(size, used_words, diff_level):
+    mask = GRID_MASKS[size]
     slots = []
     for r in range(size):
         c = 0
         while c < size:
-            if grid[r][c] != "#":
+            if mask[r][c] != "#":
                 start = c
-                while c < size and grid[r][c] != "#":
+                while c < size and mask[r][c] != "#":
                     c += 1
                 if c - start >= 3:
                     slots.append(("A", r, start, c - start))
@@ -528,87 +582,141 @@ def build_crossword(size, block_coords, used_words, diff_level):
     for c in range(size):
         r = 0
         while r < size:
-            if grid[r][c] != "#":
+            if mask[r][c] != "#":
                 start = r
-                while r < size and grid[r][c] != "#":
+                while r < size and mask[r][c] != "#":
                     r += 1
                 if r - start >= 3:
                     slots.append(("D", start, c, r - start))
             r += 1
 
-    words_by_len = {}
     clues_map = {}
+    bank = {}
     for length, items in CW_BANK.items():
         ranked = list(items)
         ranked.sort(key=lambda x: (
             x[0] in used_words,
             -word_hardness(x[0]) if diff_level >= 4 else word_hardness(x[0])
         ))
-        top_slice = ranked[:max(1, len(ranked)//2)]
+        top_slice = ranked[:max(1, len(ranked) // 2)]
         random.shuffle(top_slice)
         ranked[:len(top_slice)] = top_slice
-        words_by_len[length] = [w for w, _ in ranked]
+        bank[length] = [w for w, _ in ranked]
         for w, cl in ranked:
             clues_map[w] = cl
 
-    chosen_words = {}
-    used_in_grid = set()
+    cell_slots = defaultdict(list)
+    slot_cells = []
+    for si, (d, r, c, length) in enumerate(slots):
+        cells = []
+        for i in range(length):
+            rr = r + (i if d == "D" else 0)
+            cc = c + (i if d == "A" else 0)
+            cells.append((rr, cc))
+            cell_slots[(rr, cc)].append((si, i))
+        slot_cells.append(cells)
 
-    def solve(idx):
-        if idx == len(slots):
-            return True
-        direction, r, c, length = slots[idx]
-        pattern = [
-            grid[r + (i if direction == "D" else 0)][c + (i if direction == "A" else 0)]
-            for i in range(length)
-        ]
-        candidates = [
-            w for w in words_by_len.get(length, [])
-            if w not in used_in_grid and all(pattern[i] in ("", w[i]) for i in range(length))
-        ]
-        for w in candidates[:65]:
-            prev = []
-            for i in range(length):
-                rr = r + (i if direction == "D" else 0)
-                cc = c + (i if direction == "A" else 0)
-                prev.append(grid[rr][cc])
-                grid[rr][cc] = w[i]
-            used_in_grid.add(w)
-            chosen_words[idx] = w
-            if solve(idx + 1):
+    for attempt in range(25):
+        grid = [list(row) for row in mask]
+        all_sets = {L: set(range(len(wlist))) for L, wlist in bank.items()}
+        pos_index = defaultdict(set)
+        for L, wlist in bank.items():
+            for idx, w in enumerate(wlist):
+                for p, ch in enumerate(w):
+                    pos_index[(L, p, ch)].add(idx)
+
+        used_in_grid = set()
+        assigned = [None] * len(slots)
+        steps = [0]
+
+        def cands_for(si):
+            L = slots[si][3]
+            res = all_sets[L]
+            for p, (rr, cc) in enumerate(slot_cells[si]):
+                ch = grid[rr][cc]
+                if ch != ".":
+                    res = res & pos_index[(L, p, ch)]
+                    if not res:
+                        return res
+            return res
+
+        def bt():
+            if all(x is not None for x in assigned):
                 return True
-            used_in_grid.remove(w)
-            for i in range(length):
-                rr = r + (i if direction == "D" else 0)
-                cc = c + (i if direction == "A" else 0)
-                grid[rr][cc] = prev[i]
-        return False
+            steps[0] += 1
+            if steps[0] > 350:
+                return False
 
-    if not solve(0):
-        raise RuntimeError(f"Failed to fill {size}x{size} grid")
+            best_si = -1
+            best_cands = None
+            for si in range(len(slots)):
+                if assigned[si] is not None:
+                    continue
+                cs = [wi for wi in cands_for(si) if bank[slots[si][3]][wi] not in used_in_grid]
+                if not cs:
+                    return False
+                if best_cands is None or len(cs) < len(best_cands):
+                    best_cands = cs
+                    best_si = si
+                    if len(cs) == 1:
+                        break
 
-    num = 1
-    across, down = [], []
-    slot_lookup = {(s[0], s[1], s[2]): chosen_words[i] for i, s in enumerate(slots)}
-    for r in range(size):
-        for c in range(size):
-            if grid[r][c] == "#":
-                continue
-            starts_a = (c == 0 or grid[r][c-1] == "#") and (c + 1 < size and grid[r][c+1] != "#")
-            starts_d = (r == 0 or grid[r-1][c] == "#") and (r + 1 < size and grid[r+1][c] != "#")
-            if starts_a or starts_d:
-                if starts_a:
-                    w = slot_lookup[("A", r, c)]
-                    across.append({"num": num, "row": r, "col": c, "answer": w, "clue": clues_map[w]})
-                if starts_d:
-                    w = slot_lookup[("D", r, c)]
-                    down.append({"num": num, "row": r, "col": c, "answer": w, "clue": clues_map[w]})
-                num += 1
+            L = slots[best_si][3]
+            for wi in best_cands[:20]:
+                w = bank[L][wi]
+                prev = []
+                for p, (rr, cc) in enumerate(slot_cells[best_si]):
+                    prev.append(grid[rr][cc])
+                    grid[rr][cc] = w[p]
+                assigned[best_si] = w
+                used_in_grid.add(w)
 
-    for w in used_in_grid:
-        used_words.append(w)
+                ok = True
+                for rr, cc in slot_cells[best_si]:
+                    for nsi, _ in cell_slots[(rr, cc)]:
+                        if assigned[nsi] is None and not cands_for(nsi):
+                            ok = False
+                            break
+                    if not ok:
+                        break
 
-    return {"size": size, "grid": ["".join(row) for row in grid], "across": across, "down": down}
+                if ok and bt():
+                    return True
+
+                used_in_grid.remove(w)
+                assigned[best_si] = None
+                for p, (rr, cc) in enumerate(slot_cells[best_si]):
+                    grid[rr][cc] = prev[p]
+            return False
+
+        if bt():
+            num = 1
+            across, down = [], []
+            slot_lookup = {(slots[i][0], slots[i][1], slots[i][2]): assigned[i] for i in range(len(slots))}
+            for r in range(size):
+                for c in range(size):
+                    if grid[r][c] == "#":
+                        continue
+                    starts_a = (c == 0 or grid[r][c - 1] == "#") and (c + 1 < size and grid[r][c + 1] != "#")
+                    starts_d = (r == 0 or grid[r - 1][c] == "#") and (r + 1 < size and grid[r + 1][c] != "#")
+                    if starts_a or starts_d:
+                        if starts_a:
+                            w = slot_lookup[("A", r, c)]
+                            across.append({"num": num, "row": r, "col": c, "answer": w, "clue": clues_map[w]})
+                        if starts_d:
+                            w = slot_lookup[("D", r, c)]
+                            down.append({"num": num, "row": r, "col": c, "answer": w, "clue": clues_map[w]})
+                        num += 1
+
+            for w in used_in_grid:
+                used_words.append(w)
+
+            return {"size": size, "grid": ["".join(row) for row in grid], "across": across, "down": down}
+
+        for L in bank:
+            random.shuffle(bank[L])
+
+    raise RuntimeError(f"Failed to fill {size}x{size} grid after retries")
 
 def main():
     hist = load_history()
@@ -632,41 +740,10 @@ def main():
             used_words.update(chosen["words"])
             links_cats.append(chosen)
 
-    mini_blocks = {(0,0),(0,4),(4,0),(4,4)} if lvl <= 2 else {(0,0),(4,4)}
-    midi_blocks = {
-        (0,4),(4,0),(4,4),(4,8),(8,4),
-        (1,1),(1,7),(7,1),(7,7),
-        (2,3),(2,5),(6,3),(6,5)
-    }
-
-    if WEEKDAY == 6:
-        daily_size = 15
-        daily_blocks = {
-            (0,4),(0,10),(1,4),(1,10),(2,4),(2,10),
-            (3,0),(3,1),(3,7),(3,13),(3,14),
-            (4,3),(4,11),(5,5),(5,9),
-            (6,2),(6,6),(6,8),(6,12),
-            (7,3),(7,7),(7,11),
-            (8,2),(8,6),(8,8),(8,12),
-            (9,5),(9,9),(10,3),(10,11),
-            (11,0),(11,1),(11,7),(11,13),(11,14),
-            (12,4),(12,10),(13,4),(13,10),(14,4),(14,10)
-        }
-    else:
-        daily_size = 13
-        daily_blocks = {
-            (0,4),(0,8),(1,4),(1,8),(2,4),(2,8),
-            (3,0),(3,1),(3,6),(3,11),(3,12),
-            (4,3),(4,9),(5,5),(5,7),
-            (6,2),(6,6),(6,10),
-            (7,5),(7,7),(8,3),(8,9),
-            (9,0),(9,1),(9,6),(9,11),(9,12),
-            (10,4),(10,8),(11,4),(11,8),(12,4),(12,8)
-        }
-
-    cw_mini = build_crossword(5, mini_blocks, hist["cw_words"], lvl)
-    cw_midi = build_crossword(9, midi_blocks, hist["cw_words"], lvl)
-    cw_daily = build_crossword(daily_size, daily_blocks, hist["cw_words"], lvl)
+    daily_size = 15 if WEEKDAY == 6 else 13
+    cw_mini = build_crossword(5, hist["cw_words"], lvl)
+    cw_midi = build_crossword(9, hist["cw_words"], lvl)
+    cw_daily = build_crossword(daily_size, hist["cw_words"], lvl)
 
     hist["cw_words"] = hist["cw_words"][-600:]
     save_history(hist)
