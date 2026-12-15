@@ -105,15 +105,18 @@ function applyMaintenanceView() {
   const isEnabled = Boolean(latestMaintenance?.enabled);
   const msg = latestMaintenance?.message || "We're tuning up puzzles and systems. Back shortly!";
   const unlocked = isAdminSessionUnlocked();
+  const welcomeDialog = document.getElementById("modal-welcome");
 
   if (msgEl) msgEl.textContent = msg;
+  if (isEnabled && !unlocked && welcomeDialog?.open) closeModalSafe(welcomeDialog);
   if (screen) {
     // Visitors see the maintenance lock screen; an unlocked Admin can still use & toggle the site
     screen.classList.toggle("hidden", !(isEnabled && !unlocked));
   }
   document.body.classList.toggle("maintenance-active", isEnabled && !unlocked);
   for (const child of document.body.children) {
-    if (child !== screen) child.inert = isEnabled && !unlocked;
+    const authDialogOpen = child.matches?.("dialog#modal-profile[open], dialog#modal-welcome[open]");
+    if (child !== screen) child.inert = isEnabled && !unlocked && !authDialogOpen;
   }
 
   if (toggleEl) toggleEl.checked = isEnabled;
@@ -520,16 +523,26 @@ async function loadEdition(dateOverride = null, forceFresh = false) {
 }
 
 // Tab Navigation
+const gamePicker = document.getElementById("game-picker");
+function activateGame(gameKey) {
+  if (!GAME_KEYS.includes(gameKey)) return;
+  activeTab = gameKey;
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.classList.toggle("active", tab.dataset.game === activeTab);
+  });
+  document.querySelectorAll(".game-view").forEach(view => {
+    view.classList.toggle("active", view.id === `view-${activeTab}`);
+  });
+  if (gamePicker) gamePicker.value = activeTab;
+  mountTab(activeTab);
+}
+
 document.getElementById("game-tabs").addEventListener("click", (e) => {
   const btn = e.target.closest(".tab");
   if (!btn) return;
-  activeTab = btn.dataset.game;
-  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-  document.querySelectorAll(".game-view").forEach(v => v.classList.remove("active"));
-  btn.classList.add("active");
-  document.getElementById(`view-${activeTab}`).classList.add("active");
-  mountTab(activeTab);
+  activateGame(btn.dataset.game);
 });
+gamePicker?.addEventListener("change", () => activateGame(gamePicker.value));
 
 // Theme Toggle
 document.getElementById("btn-theme").addEventListener("click", () => {
@@ -579,6 +592,7 @@ function openModalSafe(dialogEl) {
   if (!dialogEl) return;
   if (typeof dialogEl.showModal === "function") dialogEl.showModal();
   else dialogEl.setAttribute("open", "");
+  if (latestMaintenance?.enabled) applyMaintenanceView();
 }
 function closeModalSafe(dialogEl) {
   if (!dialogEl) return;
@@ -596,6 +610,11 @@ document.getElementById("btn-stats").addEventListener("click", () => {
 
 // Profile Modal
 const profileModal = document.getElementById("modal-profile");
+const welcomeModal = document.getElementById("modal-welcome");
+const welcomeForm = document.getElementById("welcome-form");
+const welcomeEmailInput = document.getElementById("welcome-email");
+const welcomePasswordInput = document.getElementById("welcome-password");
+const welcomeMessage = document.getElementById("welcome-message");
 document.getElementById("profile-label").textContent = getPlayerName();
 const emailInput = document.getElementById("input-email");
 const passwordInput = document.getElementById("input-password");
@@ -626,27 +645,40 @@ function showAuthError(error) {
 }
 
 async function runAuthAction(action, successMessage) {
-  const buttons = ["btn-email-login", "btn-email-signup", "btn-google-login", "btn-guest-login"]
+  const buttons = [
+    "btn-email-login", "btn-email-signup", "btn-google-login", "btn-guest-login",
+    "welcome-login", "welcome-signup", "welcome-google", "welcome-guest"
+  ]
     .map(id => document.getElementById(id));
   buttons.forEach(button => { button.disabled = true; });
   authMessage.textContent = "Connecting to your account…";
   authMessage.classList.remove("error");
+  welcomeMessage.textContent = "Connecting to your account…";
+  welcomeMessage.classList.remove("error");
   try {
     const user = await action();
     const label = getPlayerLabel(user);
     if (getPlayerName() === "Anonymous" && label !== "Guest") setPlayerName(label);
     document.getElementById("profile-label").textContent = label;
-    authStatus.textContent = user?.isAnonymous
+    authStatus.textContent = !user || user.isAnonymous
       ? "Playing as Guest. Sign in to keep the same account across devices."
       : `Signed in as ${user?.email || label}`;
     authMessage.textContent = successMessage;
     authMessage.classList.remove("error");
+    welcomeMessage.textContent = successMessage;
+    welcomeMessage.classList.remove("error");
+    try {
+      localStorage.setItem("dc_welcome_done_v1", "1");
+    } catch (_) {}
+    closeModalSafe(welcomeModal);
     const results = getSavedResults(activeDate);
     if (Object.keys(results).length) {
       await syncScoreToLeaderboard(activeDate, results, puzzleData?.difficulty?.multiplier || 1.0);
     }
   } catch (error) {
     showAuthError(error);
+    welcomeMessage.textContent = authMessage.textContent;
+    welcomeMessage.classList.add("error");
   } finally {
     buttons.forEach(button => { button.disabled = false; });
   }
@@ -664,6 +696,45 @@ subscribeAuthState(user => {
     : "Playing as Guest. Sign in to keep the same account across devices.";
   document.getElementById("btn-guest-login").classList.toggle("hidden", Boolean(user?.isAnonymous));
   if (user?.email && !emailInput.value) emailInput.value = user.email;
+  if (user) {
+    try {
+      localStorage.setItem("dc_welcome_done_v1", "1");
+    } catch (_) {}
+    closeModalSafe(welcomeModal);
+  } else {
+    let completed = false;
+    try {
+      completed = localStorage.getItem("dc_welcome_done_v1") === "1";
+    } catch (_) {}
+    if (!completed && !latestMaintenance?.enabled) openModalSafe(welcomeModal);
+  }
+});
+
+welcomeModal.addEventListener("cancel", event => event.preventDefault());
+welcomeForm.addEventListener("submit", event => {
+  event.preventDefault();
+  emailInput.value = welcomeEmailInput.value;
+  passwordInput.value = welcomePasswordInput.value;
+  runAuthAction(() => signInEmail(welcomeEmailInput.value, welcomePasswordInput.value), "Signed in successfully.");
+});
+document.getElementById("welcome-signup").addEventListener("click", () => {
+  if (welcomePasswordInput.value.length < 6) {
+    welcomeMessage.textContent = "Choose a password with at least 6 characters.";
+    welcomeMessage.classList.add("error");
+    return;
+  }
+  emailInput.value = welcomeEmailInput.value;
+  passwordInput.value = welcomePasswordInput.value;
+  runAuthAction(
+    () => signUpEmail(welcomeEmailInput.value, welcomePasswordInput.value),
+    "Account created successfully."
+  );
+});
+document.getElementById("welcome-google").addEventListener("click", () => {
+  runAuthAction(() => signInGoogle(), "Signed in with Google.");
+});
+document.getElementById("welcome-guest").addEventListener("click", () => {
+  runAuthAction(() => switchToAnonymous(), "Playing as Guest.");
 });
 
 document.getElementById("btn-profile").addEventListener("click", () => {
@@ -849,9 +920,21 @@ function renderAdminPanel() {
 }
 
 async function requestAdminAccess() {
+  const maintenanceStatus = document.getElementById("maintenance-access-status");
+  const reportAdminStatus = message => {
+    if (latestMaintenance?.enabled && !isAdminSessionUnlocked() && maintenanceStatus) {
+      maintenanceStatus.textContent = message;
+    } else {
+      showToast(message);
+    }
+  };
+
   if (!isMaintenanceOwner()) {
     authMessage.textContent = "Sign in with the owner account to access admin tools.";
     authMessage.classList.add("error");
+    if (latestMaintenance?.enabled && maintenanceStatus) {
+      maintenanceStatus.textContent = "Sign in with the owner account in the profile dialog, then try again.";
+    }
     openModalSafe(profileModal);
     return;
   }
@@ -866,7 +949,7 @@ async function requestAdminAccess() {
   const now = Date.now();
   if (lock.until && now < lock.until) {
     const secLeft = Math.ceil((lock.until - now) / 1000);
-    showToast(`Admin locked (${secLeft}s cooldown)`);
+    reportAdminStatus(`Admin locked. Try again in ${secLeft} seconds.`);
     return;
   }
 
@@ -879,15 +962,15 @@ async function requestAdminAccess() {
     setAdminSessionUnlocked(true);
     renderAdminPanel();
     openModalSafe(adminModal);
-    showToast("Admin unlocked");
+    reportAdminStatus("Admin tools unlocked.");
   } else {
     const nextFails = (lock.fails || 0) + 1;
     if (nextFails >= MAX_ADMIN_ATTEMPTS) {
       setAdminLockState({ fails: 0, until: now + LOCKOUT_MS });
-      showToast("Too many attempts — locked for 5m");
+      reportAdminStatus("Too many incorrect passcodes. Admin access is locked for 5 minutes.");
     } else {
       setAdminLockState({ fails: nextFails, until: 0 });
-      showToast(`Invalid passcode (${nextFails}/${MAX_ADMIN_ATTEMPTS})`);
+      reportAdminStatus(`Incorrect passcode (${nextFails}/${MAX_ADMIN_ATTEMPTS}).`);
     }
   }
 }

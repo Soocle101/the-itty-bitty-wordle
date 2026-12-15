@@ -17,6 +17,9 @@
       <div class="modal-actions">
         <button id="btn-maintenance-admin" type="button" class="btn-glass">Admin Override</button>
       </div>
+      <p id="maintenance-access-status" class="maintenance-access-status" role="status" aria-live="polite">
+        Admin access is restricted to the owner account.
+      </p>
     </div>
     <script>
       try {
@@ -91,6 +94,17 @@
         <button class="tab" type="button" data-game="atlas">Atlas <span class="badge" id="badge-atlas"></span></button>
       </div>
     </nav>
+    <label class="game-picker-mobile">
+      <span>Game</span>
+      <select id="game-picker" aria-label="Choose a game">
+        <option value="wordsmith">Wordsmith</option>
+        <option value="links">Links</option>
+        <option value="mini">The Mini</option>
+        <option value="midi">The Midi</option>
+        <option value="daily">Daily Crossword</option>
+        <option value="atlas">Atlas</option>
+      </select>
+    </label>
   </header>
 
   <main id="game-stage" class="stage">
@@ -103,6 +117,34 @@
   </main>
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <dialog id="modal-welcome" class="modal welcome-modal">
+    <div class="welcome-card">
+      <div class="welcome-brand">
+        <span class="welcome-icon" aria-hidden="true">🐞</span>
+        <p class="eyebrow">A little daily fun</p>
+        <h1>the itty bitty</h1>
+        <p class="welcome-copy">Six small games. A fresh set of puzzles every day.</p>
+      </div>
+      <form class="welcome-form" id="welcome-form">
+        <label class="field-label">Email
+          <input type="email" id="welcome-email" autocomplete="username" placeholder="you@example.com" required />
+        </label>
+        <label class="field-label">Password
+          <input type="password" id="welcome-password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" required />
+        </label>
+        <div class="welcome-actions">
+          <button type="submit" id="welcome-login" class="btn-primary">Sign in</button>
+          <button type="button" id="welcome-signup" class="btn-secondary">Create account</button>
+          <button type="button" id="welcome-google" class="btn-google"><span aria-hidden="true">G</span> Continue with Google</button>
+        </div>
+        <p id="welcome-message" class="auth-message" role="status" aria-live="polite"></p>
+        <div class="welcome-divider"><span>or</span></div>
+        <button type="button" id="welcome-guest" class="btn-guest">Play as guest</button>
+        <p class="welcome-footnote">Sign in to sync your name and scores across devices.</p>
+      </form>
+    </div>
+  </dialog>
 
   <!-- iOS Control Sheet: Stats & Streaks -->
   <dialog id="modal-stats" class="modal">

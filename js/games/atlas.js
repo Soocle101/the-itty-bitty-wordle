@@ -73,6 +73,27 @@ export function initAtlas(container, puzzle, dateStr) {
         </div>
       </div>
       <div id="atlas-hint-box" class="hint-banner ${state.hintShown ? "" : "hidden"}"></div>
+      <div class="atlas-map-card">
+        <svg id="atlas-map" viewBox="0 0 960 548" role="img" aria-label="World map showing Atlas locations">
+          <defs>
+            <linearGradient id="atlas-ocean" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#b9e3f7" />
+              <stop offset="100%" stop-color="#d8eff8" />
+            </linearGradient>
+          </defs>
+          <rect class="atlas-ocean" width="960" height="548" rx="22" />
+          <g class="atlas-graticule" id="atlas-graticule" aria-hidden="true"></g>
+          <g class="atlas-boundaries" id="atlas-boundaries" aria-label="Country boundaries"></g>
+        </svg>
+        <div class="atlas-zoom-controls" role="group" aria-label="Map zoom controls">
+          <button type="button" class="btn-glass" id="atlas-zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" class="btn-glass" id="atlas-zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" class="btn-glass" id="atlas-zoom-reset">Reset</button>
+        </div>
+        <div class="atlas-map-legend" aria-label="Map legend">
+          <span>Click or tap a country to guess · Scroll or pinch to zoom</span>
+        </div>
+      </div>
       <form id="atlas-form" class="atlas-form">
         <input
           type="text"
@@ -96,6 +117,10 @@ export function initAtlas(container, puzzle, dateStr) {
   const submitBtn = container.querySelector("#atlas-submit");
   const statusEl = container.querySelector("#atlas-status");
   const listEl = container.querySelector("#atlas-list");
+  const svgEl = container.querySelector("#atlas-map");
+  const boundariesEl = container.querySelector("#atlas-boundaries");
+  const graticuleEl = container.querySelector("#atlas-graticule");
+  let boundaryFeatures = null;
   const hintBtn = container.querySelector("#atlas-hint-btn");
   const hintBox = container.querySelector("#atlas-hint-box");
   const shareBtn = container.querySelector("#atlas-share-btn");
@@ -117,14 +142,228 @@ export function initAtlas(container, puzzle, dateStr) {
     } catch (_) {}
   }
 
+  function project(lon, lat) {
+    const lambda = lon * Math.PI / 180;
+    const phi = lat * Math.PI / 180;
+    const phi2 = phi * phi;
+    const phi4 = phi2 * phi2;
+    const phi6 = phi4 * phi2;
+    const x = lambda * (0.8707 - 0.131979 * phi2 + phi6 * (-0.013791 + phi2 * (0.003971 * phi2 - 0.001529 * phi4)));
+    const y = phi * (1.007226 + phi2 * (0.015085 + phi4 * (-0.044475 + 0.028874 * phi2 - 0.005916 * phi4)));
+    return [480 + x * 172, 274 - y * 172];
+  }
+
+  function getViewBox() {
+    const { x, y, width, height } = svgEl.viewBox.baseVal;
+    return { x, y, width, height };
+  }
+
+  function setViewBox({ x, y, width }) {
+    const nextWidth = Math.max(120, Math.min(960, width));
+    const nextHeight = nextWidth * (548 / 960);
+    const nextX = Math.max(0, Math.min(960 - nextWidth, x));
+    const nextY = Math.max(0, Math.min(548 - nextHeight, y));
+    svgEl.setAttribute("viewBox", `${nextX} ${nextY} ${nextWidth} ${nextHeight}`);
+  }
+
+  function clientToMap(clientX, clientY) {
+    const point = svgEl.createSVGPoint();
+    point.x = clientX;
+    point.y = clientY;
+    return point.matrixTransform(svgEl.getScreenCTM().inverse());
+  }
+
+  function zoomAt(factor, point) {
+    const viewBox = getViewBox();
+    const width = Math.max(120, Math.min(960, viewBox.width * factor));
+    const ratio = width / viewBox.width;
+    setViewBox({
+      x: point.x - (point.x - viewBox.x) * ratio,
+      y: point.y - (point.y - viewBox.y) * ratio,
+      width
+    });
+  }
+
+  function mapPointForButton() {
+    const rect = svgEl.getBoundingClientRect();
+    return clientToMap(rect.left + rect.width / 2, rect.top + rect.height / 2);
+  }
+
+  container.querySelector("#atlas-zoom-in").addEventListener("click", () => zoomAt(0.75, mapPointForButton()));
+  container.querySelector("#atlas-zoom-out").addEventListener("click", () => zoomAt(1.33, mapPointForButton()));
+  container.querySelector("#atlas-zoom-reset").addEventListener("click", () => setViewBox({ x: 0, y: 0, width: 960 }));
+
+  const activePointers = new Map();
+  let gesture = null;
+  let suppressNextClick = false;
+
+  function beginGesture() {
+    const pointers = [...activePointers.values()];
+    const viewBox = getViewBox();
+    if (pointers.length >= 2) {
+      const [first, second] = pointers;
+      const midpoint = {
+        x: (first.x + second.x) / 2,
+        y: (first.y + second.y) / 2
+      };
+      gesture = {
+        type: "pinch",
+        distance: Math.hypot(first.x - second.x, first.y - second.y),
+        anchor: clientToMap(midpoint.x, midpoint.y),
+        viewBox
+      };
+    } else if (pointers.length === 1) {
+      const [pointer] = pointers;
+      gesture = {
+        type: "pan",
+        pointerId: pointer.id,
+        x: pointer.x,
+        y: pointer.y,
+        viewBox,
+        moved: false
+      };
+    } else {
+      gesture = null;
+    }
+  }
+
+  svgEl.addEventListener("pointerdown", event => {
+    if (event.button !== 0 || event.target.closest(".atlas-zoom-controls")) return;
+    activePointers.set(event.pointerId, { id: event.pointerId, x: event.clientX, y: event.clientY });
+    beginGesture();
+  });
+
+  window.addEventListener("pointermove", event => {
+    if (!activePointers.has(event.pointerId)) return;
+    activePointers.set(event.pointerId, { id: event.pointerId, x: event.clientX, y: event.clientY });
+    if (activePointers.size >= 2 && gesture?.type === "pinch") {
+      const [first, second] = [...activePointers.values()];
+      const distance = Math.hypot(first.x - second.x, first.y - second.y);
+      if (gesture.distance > 0) {
+        const width = gesture.viewBox.width * gesture.distance / distance;
+        const ratio = width / gesture.viewBox.width;
+        setViewBox({
+          x: gesture.anchor.x - (gesture.anchor.x - gesture.viewBox.x) * ratio,
+          y: gesture.anchor.y - (gesture.anchor.y - gesture.viewBox.y) * ratio,
+          width
+        });
+      }
+      event.preventDefault();
+    } else if (gesture?.type === "pan" && gesture.pointerId === event.pointerId) {
+      const dx = event.clientX - gesture.x;
+      const dy = event.clientY - gesture.y;
+      if (Math.hypot(dx, dy) > 3) gesture.moved = true;
+      if (gesture.moved) {
+        const rect = svgEl.getBoundingClientRect();
+        setViewBox({
+          x: gesture.viewBox.x - dx * gesture.viewBox.width / rect.width,
+          y: gesture.viewBox.y - dy * gesture.viewBox.height / rect.height,
+          width: gesture.viewBox.width
+        });
+        event.preventDefault();
+      }
+    }
+  }, { passive: false });
+
+  function finishGesture(event) {
+    if (!activePointers.has(event.pointerId)) return;
+    if (gesture?.moved || gesture?.type === "pinch") suppressNextClick = true;
+    activePointers.delete(event.pointerId);
+    beginGesture();
+  }
+
+  window.addEventListener("pointerup", finishGesture);
+  window.addEventListener("pointercancel", finishGesture);
+  svgEl.addEventListener("click", event => {
+    if (!suppressNextClick) return;
+    suppressNextClick = false;
+    event.preventDefault();
+    event.stopPropagation();
+  }, true);
+  svgEl.addEventListener("wheel", event => {
+    event.preventDefault();
+    zoomAt(event.deltaY < 0 ? 0.85 : 1.18, clientToMap(event.clientX, event.clientY));
+  }, { passive: false });
+
+  function renderGraticule() {
+    const paths = [];
+    for (const lat of [-60, -30, 0, 30, 60]) {
+      const points = [];
+      for (let lon = -180; lon <= 180; lon += 4) points.push(project(lon, lat));
+      paths.push(points);
+    }
+    for (const lon of [-120, -60, 0, 60, 120]) {
+      const points = [];
+      for (let lat = -80; lat <= 80; lat += 4) points.push(project(lon, lat));
+      paths.push(points);
+    }
+    paths.forEach(points => {
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", points.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join(""));
+      graticuleEl.appendChild(path);
+    });
+  }
+
+  function renderBoundaries() {
+    if (!boundaryFeatures) return;
+    const guessedByCode = new Map(state.guesses.map(guess => [guess.code, guess]));
+    const playableByCode = new Map(countries.map(country => [country.code, country]));
+    const fragment = document.createDocumentFragment();
+    for (const feature of boundaryFeatures) {
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      const guess = guessedByCode.get(feature.code);
+      path.setAttribute("d", feature.path);
+      path.setAttribute("data-country-code", feature.code);
+      path.setAttribute("class", guess
+        ? guess.km === 0 ? "atlas-country atlas-country-target" : guess.km < 1500 ? "atlas-country atlas-country-close" : "atlas-country atlas-country-guessed"
+        : "atlas-country");
+      path.setAttribute("aria-label", feature.name);
+      if (playableByCode.has(feature.code) && !state.solved && !guess) {
+        path.setAttribute("tabindex", "0");
+        path.setAttribute("role", "button");
+        const makeGuess = () => {
+          inputEl.value = playableByCode.get(feature.code).name;
+          formEl.requestSubmit();
+        };
+        path.addEventListener("click", makeGuess);
+        path.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            makeGuess();
+          }
+        });
+      }
+      const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+      title.textContent = feature.name + (guess ? ` · ${guess.km.toLocaleString()} km` : "");
+      path.appendChild(title);
+      fragment.appendChild(path);
+    }
+    boundariesEl.replaceChildren(fragment);
+  }
+
+  async function loadBoundaries() {
+    try {
+      const response = await fetch("data/atlas/country-boundaries.json");
+      if (!response.ok) throw new Error(`Map data request failed (${response.status}).`);
+      const mapData = await response.json();
+      boundaryFeatures = mapData.countries || [];
+      renderBoundaries();
+    } catch (error) {
+      console.error("Could not load Atlas country boundaries:", error);
+      boundariesEl.replaceChildren();
+      showToast("Atlas map boundaries could not be loaded.");
+    }
+  }
+
   function buildShareCard() {
     const count = state.guesses.length;
     return `🐞 Atlas (${dateStr}) — Solved in ${count} ${count === 1 ? "guess" : "guesses"} 🌍`;
   }
 
   function render() {
+    renderBoundaries();
     listEl.innerHTML = "";
-    [...state.guesses].reverse().forEach(g => {
+    [...state.guesses].sort((a, b) => a.km - b.km || a.name.localeCompare(b.name)).forEach(g => {
       const row = document.createElement("div");
       row.className = "atlas-row" + (g.km === 0 ? " atlas-hit" : "");
       const name = document.createElement("span");
@@ -165,14 +404,15 @@ export function initAtlas(container, puzzle, dateStr) {
     e.preventDefault();
     if (state.solved || !target) return;
 
-    const query = inputEl.value.trim().toLowerCase();
+    const query = inputEl.value.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     if (!query) return;
 
     const match = countries.find(
-      c => c.name.toLowerCase() === query || c.code.toLowerCase() === query
+      c => c.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase() === query
+        || c.code.toLowerCase() === query
     );
     if (!match) {
-      showToast("Location not in Atlas list");
+      showToast("Country or location not found. Choose a suggestion from the list.");
       return;
     }
 
@@ -200,5 +440,7 @@ export function initAtlas(container, puzzle, dateStr) {
     }
   });
 
+  renderGraticule();
   render();
+  loadBoundaries();
 }

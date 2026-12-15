@@ -1,4 +1,5 @@
 import { recordGameResult, getSavedResults, showToast, shareResultText } from "../app.js";
+import { loadWordsmithDictionary } from "../wordsmith-dictionary.js";
 
 const MAX_GUESSES = 6;
 const WORD_LEN = 5;
@@ -32,6 +33,8 @@ export function initWordsmith(container, puzzle, dateStr) {
   const answer = (puzzle?.answer || "").toUpperCase();
   const validSet = new Set((puzzle?.validWords || []).map(w => w.toUpperCase()));
   if (answer) validSet.add(answer);
+  let dictionaryReady = false;
+  let dictionaryFailed = false;
 
   const hintText = puzzle?.hint || `Starts with ${answer[0] || "?"} and ends with ${answer[answer.length - 1] || "?"}.`;
   const storageKey = `dc_ws_${dateStr}`;
@@ -166,6 +169,12 @@ export function initWordsmith(container, puzzle, dateStr) {
       statusEl.textContent = state.solved
         ? `Solved in ${state.guesses.length}/${MAX_GUESSES}!`
         : `Out of guesses — answer was ${answer}.`;
+    } else if (!dictionaryReady) {
+      shareBtn.classList.add("hidden");
+      statusEl.textContent = "Loading the full guess dictionary…";
+    } else if (dictionaryFailed) {
+      shareBtn.classList.add("hidden");
+      statusEl.textContent = "Full dictionary unavailable; only today's curated words can be guessed.";
     } else {
       shareBtn.classList.add("hidden");
       statusEl.textContent = `Guess ${Math.min(state.guesses.length + 1, MAX_GUESSES)} of ${MAX_GUESSES}`;
@@ -176,6 +185,10 @@ export function initWordsmith(container, puzzle, dateStr) {
     if (state.over) return;
     if (state.current.length < WORD_LEN) {
       showToast("Need 5 letters");
+      return;
+    }
+    if (!dictionaryReady) {
+      showToast("The guess dictionary is still loading. Try again in a moment.");
       return;
     }
     const word = state.current.toUpperCase();
@@ -260,4 +273,15 @@ export function initWordsmith(container, puzzle, dateStr) {
   window.addEventListener("keydown", onKeyDown);
 
   render();
+  loadWordsmithDictionary().then(words => {
+    words.forEach(word => validSet.add(word));
+    dictionaryReady = true;
+    render();
+  }).catch(error => {
+    console.error("Could not load the full Wordsmith dictionary:", error);
+    dictionaryFailed = true;
+    dictionaryReady = true;
+    showToast("The full Wordsmith dictionary could not be loaded.");
+    render();
+  });
 }

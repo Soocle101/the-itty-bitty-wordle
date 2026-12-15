@@ -1,1309 +1,5 @@
 [
   {
-    "word": "ABYSS",
-    "hint": "Bottomless chasm or deep void"
-  },
-  {
-    "word": "ACORN",
-    "hint": "Oak tree seed cap-to-tip"
-  },
-  {
-    "word": "ACUTE",
-    "hint": "Sharp, severe, or under 90 degrees"
-  },
-  {
-    "word": "ADIEU",
-    "hint": "Parting word or farewell"
-  },
-  {
-    "word": "AEGIS",
-    "hint": "Protective shield or sponsorship"
-  },
-  {
-    "word": "AGATE",
-    "hint": "Banded quartz gemstone"
-  },
-  {
-    "word": "AGAVE",
-    "hint": "Desert succulent behind tequila"
-  },
-  {
-    "word": "ALIBI",
-    "hint": "Proof of being elsewhere"
-  },
-  {
-    "word": "ALOOF",
-    "hint": "Coolly distant or reserved"
-  },
-  {
-    "word": "AMBER",
-    "hint": "Warm golden hue or fossilized resin"
-  },
-  {
-    "word": "AMPLE",
-    "hint": "Plentiful and more than enough"
-  },
-  {
-    "word": "ANGEL",
-    "hint": "Winged messenger or kind soul"
-  },
-  {
-    "word": "ANGLE",
-    "hint": "Corner geometry or fresh perspective"
-  },
-  {
-    "word": "ANKLE",
-    "hint": "Joint connecting foot to leg"
-  },
-  {
-    "word": "APRON",
-    "hint": "Kitchen protector or airport tarmac"
-  },
-  {
-    "word": "ATLAS",
-    "hint": "Book of maps or Titan holding sky"
-  },
-  {
-    "word": "BACON",
-    "hint": "Crispy cured pork strips"
-  },
-  {
-    "word": "BADGE",
-    "hint": "Emblem of rank, duty, or achievement"
-  },
-  {
-    "word": "BAGEL",
-    "hint": "Boiled-and-baked ring roll"
-  },
-  {
-    "word": "BAKER",
-    "hint": "Pastry and bread craftsman"
-  },
-  {
-    "word": "BALMY",
-    "hint": "Gently warm and soothing breeze"
-  },
-  {
-    "word": "BANJO",
-    "hint": "Twangy open-back string instrument"
-  },
-  {
-    "word": "BARGE",
-    "hint": "Flat-bottomed canal or river boat"
-  },
-  {
-    "word": "BARON",
-    "hint": "Noble title or business tycoon"
-  },
-  {
-    "word": "BASAL",
-    "hint": "Forming the base or foundation"
-  },
-  {
-    "word": "BASIC",
-    "hint": "Essential, simple, or early code"
-  },
-  {
-    "word": "BASIL",
-    "hint": "Sweet culinary herb in pesto"
-  },
-  {
-    "word": "BASIN",
-    "hint": "Sink bowl or river drainage valley"
-  },
-  {
-    "word": "BATCH",
-    "hint": "Single baked or brewed group"
-  },
-  {
-    "word": "BATON",
-    "hint": "Conductor stick or relay rod"
-  },
-  {
-    "word": "BAYOU",
-    "hint": "Slow marshy Southern waterway"
-  },
-  {
-    "word": "BEACH",
-    "hint": "Sandy or pebbly shoreline"
-  },
-  {
-    "word": "BEARD",
-    "hint": "Facial hair along chin and jaw"
-  },
-  {
-    "word": "BEAST",
-    "hint": "Large wild animal or tough grind"
-  },
-  {
-    "word": "CABAL",
-    "hint": "Secretive plotting group"
-  },
-  {
-    "word": "CACHE",
-    "hint": "Hidden stash of goods or fast data"
-  },
-  {
-    "word": "CAIRN",
-    "hint": "Stacked stone trail marker"
-  },
-  {
-    "word": "CAMEO",
-    "hint": "Carved gem or brief star appearance"
-  },
-  {
-    "word": "CANAL",
-    "hint": "Artificial waterway for boats"
-  },
-  {
-    "word": "CANDY",
-    "hint": "Sweet sugar confection"
-  },
-  {
-    "word": "CANNY",
-    "hint": "Shrewd and quick-witted"
-  },
-  {
-    "word": "CANON",
-    "hint": "Accepted rules or core works"
-  },
-  {
-    "word": "CAPER",
-    "hint": "Playful prank or brined flower bud"
-  },
-  {
-    "word": "CARAT",
-    "hint": "Gem weight unit (200 mg)"
-  },
-  {
-    "word": "CARGO",
-    "hint": "Freight carried by ship or plane"
-  },
-  {
-    "word": "CAROL",
-    "hint": "Festive seasonal song"
-  },
-  {
-    "word": "CARVE",
-    "hint": "Cut or shape wood, stone, or roast"
-  },
-  {
-    "word": "CASTE",
-    "hint": "Hereditary social class"
-  },
-  {
-    "word": "CAULK",
-    "hint": "Seal seams against water or air"
-  },
-  {
-    "word": "CEDAR",
-    "hint": "Fragrant reddish evergreen wood"
-  },
-  {
-    "word": "CHAFE",
-    "hint": "Rub sore by friction"
-  },
-  {
-    "word": "CHAOS",
-    "hint": "Utter disorder"
-  },
-  {
-    "word": "DACHA",
-    "hint": "Russian country cottage"
-  },
-  {
-    "word": "DAFFY",
-    "hint": "Silly or zany"
-  },
-  {
-    "word": "DAILY",
-    "hint": "Happening every day"
-  },
-  {
-    "word": "DAIRY",
-    "hint": "Milk, butter, and cheese foods"
-  },
-  {
-    "word": "DAISY",
-    "hint": "White-petaled meadow flower"
-  },
-  {
-    "word": "DALLY",
-    "hint": "Dawdle or linger playfully"
-  },
-  {
-    "word": "DANCE",
-    "hint": "Move rhythmically to music"
-  },
-  {
-    "word": "DANDY",
-    "hint": "Fine, neat, or stylish"
-  },
-  {
-    "word": "DAUNT",
-    "hint": "Intimidate or discourage"
-  },
-  {
-    "word": "DEALT",
-    "hint": "Handled or passed out cards"
-  },
-  {
-    "word": "DEBUG",
-    "hint": "Hunt down and fix code bugs"
-  },
-  {
-    "word": "DEBUT",
-    "hint": "First public appearance"
-  },
-  {
-    "word": "DECAL",
-    "hint": "Transfer sticker graphic"
-  },
-  {
-    "word": "DECAY",
-    "hint": "Rot or gradual decline"
-  },
-  {
-    "word": "DECOR",
-    "hint": "Room styling and furnishings"
-  },
-  {
-    "word": "DELTA",
-    "hint": "River mouth fan or math symbol"
-  },
-  {
-    "word": "EAGER",
-    "hint": "Keen and enthusiastic"
-  },
-  {
-    "word": "EAGLE",
-    "hint": "Large soaring bird of prey"
-  },
-  {
-    "word": "EARLY",
-    "hint": "Ahead of schedule or dawn"
-  },
-  {
-    "word": "EARTH",
-    "hint": "Our planet or fertile soil"
-  },
-  {
-    "word": "EASEL",
-    "hint": "Artist's upright canvas stand"
-  },
-  {
-    "word": "EBONY",
-    "hint": "Jet-black dense hardwood"
-  },
-  {
-    "word": "ECLAT",
-    "hint": "Brilliant success or flair"
-  },
-  {
-    "word": "EDICT",
-    "hint": "Formal official command"
-  },
-  {
-    "word": "EERIE",
-    "hint": "Spooky and uncanny"
-  },
-  {
-    "word": "EGRET",
-    "hint": "White heron-like wading bird"
-  },
-  {
-    "word": "EIGHT",
-    "hint": "Number after seven"
-  },
-  {
-    "word": "EJECT",
-    "hint": "Push out or pop a disc"
-  },
-  {
-    "word": "ELATE",
-    "hint": "Lift spirits with joy"
-  },
-  {
-    "word": "ELBOW",
-    "hint": "Arm hinge joint"
-  },
-  {
-    "word": "ELDER",
-    "hint": "Senior member or flowering shrub"
-  },
-  {
-    "word": "FABLE",
-    "hint": "Short tale with a moral"
-  },
-  {
-    "word": "FACET",
-    "hint": "Cut gem surface or side of a topic"
-  },
-  {
-    "word": "FAINT",
-    "hint": "Dizzy, dim, or barely audible"
-  },
-  {
-    "word": "FAITH",
-    "hint": "Deep trust or religious belief"
-  },
-  {
-    "word": "FANCY",
-    "hint": "Ornate or imagine"
-  },
-  {
-    "word": "FARCE",
-    "hint": "Broadly comic play or absurdity"
-  },
-  {
-    "word": "FAULT",
-    "hint": "Flaw, blame, or rock fracture"
-  },
-  {
-    "word": "FAUNA",
-    "hint": "Animals native to a region"
-  },
-  {
-    "word": "FAVOR",
-    "hint": "Kind deed or preference"
-  },
-  {
-    "word": "FEAST",
-    "hint": "Large festive meal"
-  },
-  {
-    "word": "FEIGN",
-    "hint": "Pretend or fake an emotion"
-  },
-  {
-    "word": "FEINT",
-    "hint": "Fake move meant to mislead"
-  },
-  {
-    "word": "FEMUR",
-    "hint": "Longest bone in the human leg"
-  },
-  {
-    "word": "FERAL",
-    "hint": "Wild and untamed"
-  },
-  {
-    "word": "FERRY",
-    "hint": "Boat carrying travelers across water"
-  },
-  {
-    "word": "GABLE",
-    "hint": "Triangular wall end of a roof"
-  },
-  {
-    "word": "GAFFE",
-    "hint": "Awkward social slip"
-  },
-  {
-    "word": "GAMMA",
-    "hint": "Third Greek letter or ray type"
-  },
-  {
-    "word": "GAMUT",
-    "hint": "Complete range or scale"
-  },
-  {
-    "word": "GAUDY",
-    "hint": "Flashy and over-the-top"
-  },
-  {
-    "word": "GAUGE",
-    "hint": "Measuring instrument or thickness"
-  },
-  {
-    "word": "GAUNT",
-    "hint": "Thin and haggard"
-  },
-  {
-    "word": "GAUZE",
-    "hint": "Thin open-weave cloth"
-  },
-  {
-    "word": "GAVEL",
-    "hint": "Judge's wooden mallet"
-  },
-  {
-    "word": "GECKO",
-    "hint": "Small chirping tropical lizard"
-  },
-  {
-    "word": "GENIE",
-    "hint": "Bottle-dwelling wish spirit"
-  },
-  {
-    "word": "GENRE",
-    "hint": "Category of art, music, or film"
-  },
-  {
-    "word": "GHOST",
-    "hint": "Apparition or shadow of former self"
-  },
-  {
-    "word": "GHOUL",
-    "hint": "Grave-robbing myth monster"
-  },
-  {
-    "word": "GIANT",
-    "hint": "Colossal being or huge in scale"
-  },
-  {
-    "word": "HABIT",
-    "hint": "Routine or hard-to-break custom"
-  },
-  {
-    "word": "HADES",
-    "hint": "Greek underworld realm"
-  },
-  {
-    "word": "HALAL",
-    "hint": "Permissible under Islamic law"
-  },
-  {
-    "word": "HALVE",
-    "hint": "Split into two equal parts"
-  },
-  {
-    "word": "HANDY",
-    "hint": "Convenient or skilled with tools"
-  },
-  {
-    "word": "HAPPY",
-    "hint": "Full of joy and content"
-  },
-  {
-    "word": "HARDY",
-    "hint": "Tough and able to survive harsh weather"
-  },
-  {
-    "word": "HAREM",
-    "hint": "Secluded household quarters"
-  },
-  {
-    "word": "HARPY",
-    "hint": "Fierce myth creature or scold"
-  },
-  {
-    "word": "HARSH",
-    "hint": "Rough, severe, or glaring"
-  },
-  {
-    "word": "HASTE",
-    "hint": "Rushing without care"
-  },
-  {
-    "word": "HASTY",
-    "hint": "Done too quickly"
-  },
-  {
-    "word": "HATCH",
-    "hint": "Break from an egg or deck door"
-  },
-  {
-    "word": "HAUNT",
-    "hint": "Visit often or linger in mind"
-  },
-  {
-    "word": "HAVEN",
-    "hint": "Safe refuge or calm harbor"
-  },
-  {
-    "word": "ICILY",
-    "hint": "In a cold or frosty manner"
-  },
-  {
-    "word": "ICING",
-    "hint": "Sweet cake frosting"
-  },
-  {
-    "word": "IDEAL",
-    "hint": "Standard of perfection"
-  },
-  {
-    "word": "IDIOM",
-    "hint": "Phrase whose meaning isn't literal"
-  },
-  {
-    "word": "IDLER",
-    "hint": "Person who avoids work"
-  },
-  {
-    "word": "IDYLL",
-    "hint": "Peaceful, charming scene"
-  },
-  {
-    "word": "IGLOO",
-    "hint": "Dome shelter built of snow blocks"
-  },
-  {
-    "word": "IMAGE",
-    "hint": "Picture or mental impression"
-  },
-  {
-    "word": "IMBUE",
-    "hint": "Permeate or fill deeply"
-  },
-  {
-    "word": "IMPEL",
-    "hint": "Drive or urge onward"
-  },
-  {
-    "word": "IMPLY",
-    "hint": "Suggest without saying outright"
-  },
-  {
-    "word": "INANE",
-    "hint": "Silly and empty-headed"
-  },
-  {
-    "word": "JADED",
-    "hint": "Worn out or cynical from overexposure"
-  },
-  {
-    "word": "JAPED",
-    "hint": "Joked or teased"
-  },
-  {
-    "word": "JAUNT",
-    "hint": "Short lively outing"
-  },
-  {
-    "word": "JAZZY",
-    "hint": "Lively, flashy, or jazz-flavored"
-  },
-  {
-    "word": "JEANS",
-    "hint": "Classic denim pants"
-  },
-  {
-    "word": "JEERS",
-    "hint": "Taunting shouts or mocks"
-  },
-  {
-    "word": "JELLY",
-    "hint": "Fruit spread or wobbly dessert"
-  },
-  {
-    "word": "JERKY",
-    "hint": "Dried spiced meat or uneven motion"
-  },
-  {
-    "word": "JETTY",
-    "hint": "Pier or stone breakwall"
-  },
-  {
-    "word": "JEWEL",
-    "hint": "Cut gemstone or prized treasure"
-  },
-  {
-    "word": "JIFFY",
-    "hint": "Very brief moment"
-  },
-  {
-    "word": "JINGO",
-    "hint": "Aggressive warlike patriot"
-  },
-  {
-    "word": "KABOB",
-    "hint": "Skewered grilled meat and veggies"
-  },
-  {
-    "word": "KARAT",
-    "hint": "Gold purity unit (1/24 part)"
-  },
-  {
-    "word": "KARMA",
-    "hint": "Moral cause and effect"
-  },
-  {
-    "word": "KAYAK",
-    "hint": "Narrow covered canoe with double blade"
-  },
-  {
-    "word": "KEBAB",
-    "hint": "Skewered roasted meat"
-  },
-  {
-    "word": "KHAKI",
-    "hint": "Earth-tan twill fabric"
-  },
-  {
-    "word": "KIOSK",
-    "hint": "Small open booth or stand"
-  },
-  {
-    "word": "KNACK",
-    "hint": "Natural talent or trick"
-  },
-  {
-    "word": "KNAVE",
-    "hint": "Dishonest rogue or jack in cards"
-  },
-  {
-    "word": "KNEAD",
-    "hint": "Press and fold bread dough"
-  },
-  {
-    "word": "KNEEL",
-    "hint": "Drop onto one or both knees"
-  },
-  {
-    "word": "KNELL",
-    "hint": "Slow bell toll or sign of ending"
-  },
-  {
-    "word": "LABEL",
-    "hint": "Name tag or classify"
-  },
-  {
-    "word": "LABOR",
-    "hint": "Hard physical or mental work"
-  },
-  {
-    "word": "LADLE",
-    "hint": "Deep-bowled soup spoon"
-  },
-  {
-    "word": "LANCE",
-    "hint": "Long thrusting spear"
-  },
-  {
-    "word": "LAPEL",
-    "hint": "Folded front edge of a coat"
-  },
-  {
-    "word": "LAPSE",
-    "hint": "Brief slip or passage of time"
-  },
-  {
-    "word": "LARGE",
-    "hint": "Big in size or scope"
-  },
-  {
-    "word": "LARVA",
-    "hint": "Caterpillar or grub stage"
-  },
-  {
-    "word": "LASER",
-    "hint": "Focused beam of coherent light"
-  },
-  {
-    "word": "LATCH",
-    "hint": "Door or gate catch"
-  },
-  {
-    "word": "LATER",
-    "hint": "After a while"
-  },
-  {
-    "word": "LATEX",
-    "hint": "Sap used to make natural rubber"
-  },
-  {
-    "word": "LATHE",
-    "hint": "Machine tool for turning wood/metal"
-  },
-  {
-    "word": "LATTE",
-    "hint": "Espresso with steamed milk"
-  },
-  {
-    "word": "LAUGH",
-    "hint": "Express amusement out loud"
-  },
-  {
-    "word": "LAYER",
-    "hint": "Single sheet or level"
-  },
-  {
-    "word": "MACAW",
-    "hint": "Brightly colored tropical parrot"
-  },
-  {
-    "word": "MACHO",
-    "hint": "Boastfully manly"
-  },
-  {
-    "word": "MACRO",
-    "hint": "Large-scale or automated shortcut"
-  },
-  {
-    "word": "MADAM",
-    "hint": "Polite form of address for a woman"
-  },
-  {
-    "word": "MAGMA",
-    "hint": "Molten rock beneath the crust"
-  },
-  {
-    "word": "MAIZE",
-    "hint": "Corn"
-  },
-  {
-    "word": "MAJOR",
-    "hint": "Greater, military rank, or main study"
-  },
-  {
-    "word": "MAKER",
-    "hint": "Creator or builder"
-  },
-  {
-    "word": "MAMBA",
-    "hint": "Fast venomous African snake"
-  },
-  {
-    "word": "MANGA",
-    "hint": "Japanese comic book art"
-  },
-  {
-    "word": "MANGO",
-    "hint": "Sweet tropical stone fruit"
-  },
-  {
-    "word": "MANIA",
-    "hint": "Intense craze or obsession"
-  },
-  {
-    "word": "MANIC",
-    "hint": "Frenzied or hyperactive"
-  },
-  {
-    "word": "MANNA",
-    "hint": "Unexpected blessing or food"
-  },
-  {
-    "word": "MANOR",
-    "hint": "Large country estate"
-  },
-  {
-    "word": "MAPLE",
-    "hint": "Syrup-giving tree with lobed leaves"
-  },
-  {
-    "word": "NACRE",
-    "hint": "Iridescent mother-of-pearl"
-  },
-  {
-    "word": "NADIR",
-    "hint": "Lowest point or rock bottom"
-  },
-  {
-    "word": "NAIVE",
-    "hint": "Innocent or trusting"
-  },
-  {
-    "word": "NAKED",
-    "hint": "Unclothed or uncovered"
-  },
-  {
-    "word": "NANNY",
-    "hint": "Child caregiver"
-  },
-  {
-    "word": "NASTY",
-    "hint": "Mean, foul, or unpleasant"
-  },
-  {
-    "word": "NATAL",
-    "hint": "Relating to birth"
-  },
-  {
-    "word": "NAVAL",
-    "hint": "Of a navy or warships"
-  },
-  {
-    "word": "NAVEL",
-    "hint": "Belly button"
-  },
-  {
-    "word": "NEIGH",
-    "hint": "Horse whinny"
-  },
-  {
-    "word": "NEONS",
-    "hint": "Bright glowing gas tubes"
-  },
-  {
-    "word": "NEWTS",
-    "hint": "Small aquatic salamanders"
-  },
-  {
-    "word": "NEXUS",
-    "hint": "Central link or connection"
-  },
-  {
-    "word": "NICHE",
-    "hint": "Specialized role or wall recess"
-  },
-  {
-    "word": "OASIS",
-    "hint": "Fertile spot in a desert"
-  },
-  {
-    "word": "OBESE",
-    "hint": "Very overweight"
-  },
-  {
-    "word": "OCCUR",
-    "hint": "Take place or come to mind"
-  },
-  {
-    "word": "OCEAN",
-    "hint": "Vast salt-water sea"
-  },
-  {
-    "word": "OCHRE",
-    "hint": "Warm yellow-brown earth pigment"
-  },
-  {
-    "word": "OCTET",
-    "hint": "Group of eight voices or items"
-  },
-  {
-    "word": "OFTEN",
-    "hint": "Frequently"
-  },
-  {
-    "word": "OLIVE",
-    "hint": "Mediterranean fruit or muted green"
-  },
-  {
-    "word": "OMEGA",
-    "hint": "Last Greek letter or final end"
-  },
-  {
-    "word": "ONION",
-    "hint": "Layered pungent bulb vegetable"
-  },
-  {
-    "word": "ONSET",
-    "hint": "Beginning, often of trouble"
-  },
-  {
-    "word": "OPALS",
-    "hint": "Iridescent gemstones"
-  },
-  {
-    "word": "PACED",
-    "hint": "Walked at a steady step"
-  },
-  {
-    "word": "PADDY",
-    "hint": "Flooded rice field"
-  },
-  {
-    "word": "PAGAN",
-    "hint": "Non-Abrahamic or nature worshipper"
-  },
-  {
-    "word": "PAINT",
-    "hint": "Pigment coating or depict"
-  },
-  {
-    "word": "PALMY",
-    "hint": "Prosperous or palm-shaded"
-  },
-  {
-    "word": "PANDA",
-    "hint": "Bamboo-eating bear or red panda"
-  },
-  {
-    "word": "PANEL",
-    "hint": "Flat section or judges' group"
-  },
-  {
-    "word": "PANIC",
-    "hint": "Sudden overwhelming fear"
-  },
-  {
-    "word": "PANSY",
-    "hint": "Garden flower or timid person"
-  },
-  {
-    "word": "PANTS",
-    "hint": "Trousers"
-  },
-  {
-    "word": "PAPAL",
-    "hint": "Of the pope"
-  },
-  {
-    "word": "PAPER",
-    "hint": "Thin writing or wrapping sheet"
-  },
-  {
-    "word": "PARKA",
-    "hint": "Hooded winter coat"
-  },
-  {
-    "word": "PARRY",
-    "hint": "Deflect or ward off a blow"
-  },
-  {
-    "word": "PARSE",
-    "hint": "Break down grammar or syntax"
-  },
-  {
-    "word": "PARTY",
-    "hint": "Celebration or political group"
-  },
-  {
-    "word": "QUACK",
-    "hint": "Duck call or fake doctor"
-  },
-  {
-    "word": "QUAFF",
-    "hint": "Drink deeply and heartily"
-  },
-  {
-    "word": "QUAIL",
-    "hint": "Small game bird or flinch in fear"
-  },
-  {
-    "word": "QUAKE",
-    "hint": "Tremble or shake like the ground"
-  },
-  {
-    "word": "QUALM",
-    "hint": "Uneasy twinge of conscience"
-  },
-  {
-    "word": "QUARK",
-    "hint": "Subatomic particle or soft cheese"
-  },
-  {
-    "word": "QUART",
-    "hint": "Two pints or 1/4 gallon"
-  },
-  {
-    "word": "QUASH",
-    "hint": "Crush or throw out legally"
-  },
-  {
-    "word": "RABBI",
-    "hint": "Jewish scholar and spiritual leader"
-  },
-  {
-    "word": "RABID",
-    "hint": "Extreme, fanatical, or having rabies"
-  },
-  {
-    "word": "RACER",
-    "hint": "Speed competitor or vehicle"
-  },
-  {
-    "word": "RADAR",
-    "hint": "Radio-wave detection system"
-  },
-  {
-    "word": "RADIO",
-    "hint": "Wireless audio broadcast or set"
-  },
-  {
-    "word": "RALLY",
-    "hint": "Come together or rebound"
-  },
-  {
-    "word": "RANCH",
-    "hint": "Large livestock farm"
-  },
-  {
-    "word": "RANGE",
-    "hint": "Span, variety, or mountain chain"
-  },
-  {
-    "word": "RANGY",
-    "hint": "Tall and lanky"
-  },
-  {
-    "word": "RAPID",
-    "hint": "Very fast"
-  },
-  {
-    "word": "RAVEN",
-    "hint": "Large glossy black bird"
-  },
-  {
-    "word": "SABLE",
-    "hint": "Dark marten fur or heraldic black"
-  },
-  {
-    "word": "SABRE",
-    "hint": "Cavalry curved sword"
-  },
-  {
-    "word": "SAINT",
-    "hint": "Person of great holiness"
-  },
-  {
-    "word": "SALAD",
-    "hint": "Tossed greens or cold mix"
-  },
-  {
-    "word": "SALON",
-    "hint": "Stylish studio or salon gathering"
-  },
-  {
-    "word": "SALSA",
-    "hint": "Spicy sauce or Latin dance"
-  },
-  {
-    "word": "SALTY",
-    "hint": "Briny, sharp, or witty"
-  },
-  {
-    "word": "SALVE",
-    "hint": "Soothing balm or remedy"
-  },
-  {
-    "word": "SALVO",
-    "hint": "Simultaneous burst of shots or applause"
-  },
-  {
-    "word": "SAMBA",
-    "hint": "Lively Brazilian dance and rhythm"
-  },
-  {
-    "word": "SANDY",
-    "hint": "Gritty with sand or pale tan"
-  },
-  {
-    "word": "SATED",
-    "hint": "Fully satisfied with food or drink"
-  },
-  {
-    "word": "SATIN",
-    "hint": "Smooth glossy woven fabric"
-  },
-  {
-    "word": "SATYR",
-    "hint": "Goat-legged myth woodland spirit"
-  },
-  {
-    "word": "SAUCE",
-    "hint": "Savory liquid or condiment"
-  },
-  {
-    "word": "SAUNA",
-    "hint": "Dry or steam heat bath"
-  },
-  {
-    "word": "SAUTE",
-    "hint": "Pan-fry quickly in a little fat"
-  },
-  {
-    "word": "TABBY",
-    "hint": "Striped or mottled cat"
-  },
-  {
-    "word": "TABLE",
-    "hint": "Flat-topped furniture or grid"
-  },
-  {
-    "word": "TABOO",
-    "hint": "Culturally forbidden"
-  },
-  {
-    "word": "TACIT",
-    "hint": "Understood without words"
-  },
-  {
-    "word": "TACKY",
-    "hint": "Slightly sticky or cheap-looking"
-  },
-  {
-    "word": "TANGO",
-    "hint": "Dramatic Argentine dance"
-  },
-  {
-    "word": "TANGY",
-    "hint": "Sharp, zesty flavor or scent"
-  },
-  {
-    "word": "TAPER",
-    "hint": "Narrow toward one end or thin candle"
-  },
-  {
-    "word": "TAPIR",
-    "hint": "Forest mammal with short snout"
-  },
-  {
-    "word": "TARDY",
-    "hint": "Late"
-  },
-  {
-    "word": "TAROT",
-    "hint": "Fortune-telling card deck"
-  },
-  {
-    "word": "TARRY",
-    "hint": "Linger or delay"
-  },
-  {
-    "word": "UDDER",
-    "hint": "Milk gland of cow or goat"
-  },
-  {
-    "word": "ULCER",
-    "hint": "Open sore on skin or lining"
-  },
-  {
-    "word": "ULTRA",
-    "hint": "Extreme or beyond"
-  },
-  {
-    "word": "UMBER",
-    "hint": "Dark brown earth pigment"
-  },
-  {
-    "word": "UMBRA",
-    "hint": "Darkest central shadow cone"
-  },
-  {
-    "word": "UNAPT",
-    "hint": "Unfit or unsuitable"
-  },
-  {
-    "word": "UNARM",
-    "hint": "Disarm"
-  },
-  {
-    "word": "UNBAR",
-    "hint": "Unbolt or unlock"
-  },
-  {
-    "word": "UNCLE",
-    "hint": "Parent's brother"
-  },
-  {
-    "word": "UNDER",
-    "hint": "Below or beneath"
-  },
-  {
-    "word": "VAGUE",
-    "hint": "Unclear or fuzzy"
-  },
-  {
-    "word": "VALET",
-    "hint": "Attendant or car-parking helper"
-  },
-  {
-    "word": "VALID",
-    "hint": "Sound, logical, or legally good"
-  },
-  {
-    "word": "VALOR",
-    "hint": "Courage in battle"
-  },
-  {
-    "word": "VALUE",
-    "hint": "Worth or numeric quantity"
-  },
-  {
-    "word": "VALVE",
-    "hint": "Flow-controlling gate or heart flap"
-  },
-  {
-    "word": "VAPID",
-    "hint": "Dull and flat"
-  },
-  {
-    "word": "VAPOR",
-    "hint": "Mist, steam, or gas"
-  },
-  {
-    "word": "VAULT",
-    "hint": "Arched ceiling, safe, or leap"
-  },
-  {
-    "word": "WAFER",
-    "hint": "Thin crisp biscuit or chip slice"
-  },
-  {
-    "word": "WAGER",
-    "hint": "Bet"
-  },
-  {
-    "word": "WAGON",
-    "hint": "Four-wheeled hauling cart"
-  },
-  {
-    "word": "WAIST",
-    "hint": "Narrow middle of the torso"
-  },
-  {
-    "word": "WAIVE",
-    "hint": "Give up a right or fee"
-  },
-  {
-    "word": "WAKEN",
-    "hint": "Wake up"
-  },
-  {
-    "word": "WALTZ",
-    "hint": "3/4-time ballroom dance"
-  },
-  {
-    "word": "XENON",
-    "hint": "Heavy noble gas used in lamps (Xe)"
-  },
-  {
-    "word": "XERIC",
-    "hint": "Adapted to very dry conditions"
-  },
-  {
-    "word": "XEROX",
-    "hint": "Photocopy"
-  },
-  {
-    "word": "XYLEM",
-    "hint": "Plant tissue carrying water up"
-  },
-  {
-    "word": "YACHT",
-    "hint": "Sleek sailing or motor vessel"
-  },
-  {
-    "word": "YAHOO",
-    "hint": "Rowdy person or myth brute"
-  },
-  {
-    "word": "YEARN",
-    "hint": "Long deeply for"
-  },
-  {
-    "word": "YEAST",
-    "hint": "Fermenting fungus in dough or beer"
-  },
-  {
-    "word": "YIELD",
-    "hint": "Produce, give way, or return"
-  },
-  {
-    "word": "YODEL",
-    "hint": "Sing with quick voice breaks"
-  },
-  {
-    "word": "YUCCA",
-    "hint": "Desert plant with sword leaves"
-  },
-  {
-    "word": "ZEBRA",
-    "hint": "Striped African equine"
-  },
-  {
-    "word": "ZESTY",
-    "hint": "Tangy and full of pep"
-  },
-  {
-    "word": "ZLOTY",
-    "hint": "Polish currency unit"
-  },
-  {
     "word": "ABHOR",
     "hint": "Detest or shrink from with disgust"
   },
@@ -1332,12 +28,28 @@
     "hint": "Misuse or harsh treatment"
   },
   {
+    "word": "ABYSS",
+    "hint": "Bottomless chasm or deep void"
+  },
+  {
+    "word": "ACORN",
+    "hint": "Oak tree seed cap-to-tip"
+  },
+  {
     "word": "ACTOR",
     "hint": "Stage or screen performer"
   },
   {
+    "word": "ACUTE",
+    "hint": "Sharp, severe, or under 90 degrees"
+  },
+  {
     "word": "ADAPT",
     "hint": "Adjust to new conditions"
+  },
+  {
+    "word": "ADIEU",
+    "hint": "Parting word or farewell"
   },
   {
     "word": "ADMIT",
@@ -1352,12 +64,24 @@
     "hint": "Fully grown person"
   },
   {
+    "word": "AEGIS",
+    "hint": "Protective shield or sponsorship"
+  },
+  {
     "word": "AFTER",
     "hint": "Later in time or behind"
   },
   {
     "word": "AGAIN",
     "hint": "Once more"
+  },
+  {
+    "word": "AGATE",
+    "hint": "Banded quartz gemstone"
+  },
+  {
+    "word": "AGAVE",
+    "hint": "Desert succulent behind tequila"
   },
   {
     "word": "AGENT",
@@ -1386,6 +110,10 @@
   {
     "word": "ALERT",
     "hint": "Watchful and quick"
+  },
+  {
+    "word": "ALIBI",
+    "hint": "Proof of being elsewhere"
   },
   {
     "word": "ALIEN",
@@ -1420,6 +148,10 @@
     "hint": "Moving forward on a path"
   },
   {
+    "word": "ALOOF",
+    "hint": "Coolly distant or reserved"
+  },
+  {
     "word": "ALPHA",
     "hint": "First Greek letter or top leader"
   },
@@ -1428,16 +160,36 @@
     "hint": "Change or modify"
   },
   {
+    "word": "AMBER",
+    "hint": "Warm golden hue or fossilized resin"
+  },
+  {
     "word": "AMONG",
     "hint": "Surrounded by or in the middle of"
+  },
+  {
+    "word": "AMPLE",
+    "hint": "Plentiful and more than enough"
+  },
+  {
+    "word": "ANGEL",
+    "hint": "Winged messenger or kind soul"
   },
   {
     "word": "ANGER",
     "hint": "Strong feeling of wrath"
   },
   {
+    "word": "ANGLE",
+    "hint": "Corner geometry or fresh perspective"
+  },
+  {
     "word": "ANGRY",
     "hint": "Feeling or showing anger"
+  },
+  {
+    "word": "ANKLE",
+    "hint": "Joint connecting foot to leg"
   },
   {
     "word": "APART",
@@ -1450,6 +202,10 @@
   {
     "word": "APPLE",
     "hint": "Crisp orchard fruit"
+  },
+  {
+    "word": "APRON",
+    "hint": "Kitchen protector or airport tarmac"
   },
   {
     "word": "ARBOR",
@@ -1508,6 +264,10 @@
     "hint": "Star-shaped autumn flower"
   },
   {
+    "word": "ATLAS",
+    "hint": "Book of maps or Titan holding sky"
+  },
+  {
     "word": "ATTIC",
     "hint": "Top room under a roof"
   },
@@ -1556,8 +316,24 @@
     "hint": "Self-evident truth or rule"
   },
   {
+    "word": "BACON",
+    "hint": "Crispy cured pork strips"
+  },
+  {
+    "word": "BADGE",
+    "hint": "Emblem of rank, duty, or achievement"
+  },
+  {
     "word": "BADLY",
     "hint": "Poorly or severely"
+  },
+  {
+    "word": "BAGEL",
+    "hint": "Boiled-and-baked ring roll"
+  },
+  {
+    "word": "BAKER",
+    "hint": "Pastry and bread craftsman"
   },
   {
     "word": "BALDY",
@@ -1566,6 +342,62 @@
   {
     "word": "BALER",
     "hint": "Hay or scrap bundling machine"
+  },
+  {
+    "word": "BALMY",
+    "hint": "Gently warm and soothing breeze"
+  },
+  {
+    "word": "BANJO",
+    "hint": "Twangy open-back string instrument"
+  },
+  {
+    "word": "BARGE",
+    "hint": "Flat-bottomed canal or river boat"
+  },
+  {
+    "word": "BARON",
+    "hint": "Noble title or business tycoon"
+  },
+  {
+    "word": "BASAL",
+    "hint": "Forming the base or foundation"
+  },
+  {
+    "word": "BASIC",
+    "hint": "Essential, simple, or early code"
+  },
+  {
+    "word": "BASIL",
+    "hint": "Sweet culinary herb in pesto"
+  },
+  {
+    "word": "BASIN",
+    "hint": "Sink bowl or river drainage valley"
+  },
+  {
+    "word": "BATCH",
+    "hint": "Single baked or brewed group"
+  },
+  {
+    "word": "BATON",
+    "hint": "Conductor stick or relay rod"
+  },
+  {
+    "word": "BAYOU",
+    "hint": "Slow marshy Southern waterway"
+  },
+  {
+    "word": "BEACH",
+    "hint": "Sandy or pebbly shoreline"
+  },
+  {
+    "word": "BEARD",
+    "hint": "Facial hair along chin and jaw"
+  },
+  {
+    "word": "BEAST",
+    "hint": "Large wild animal or tough grind"
   },
   {
     "word": "BEEFY",
@@ -2170,5 +1002,1361 @@
   {
     "word": "BYLAW",
     "hint": "Organization or town rule"
+  },
+  {
+    "word": "CABAL",
+    "hint": "Secretive plotting group"
+  },
+  {
+    "word": "CACHE",
+    "hint": "Hidden stash of goods or fast data"
+  },
+  {
+    "word": "CAIRN",
+    "hint": "Stacked stone trail marker"
+  },
+  {
+    "word": "CAMEO",
+    "hint": "Carved gem or brief star appearance"
+  },
+  {
+    "word": "CANAL",
+    "hint": "Artificial waterway for boats"
+  },
+  {
+    "word": "CANDY",
+    "hint": "Sweet sugar confection"
+  },
+  {
+    "word": "CANNY",
+    "hint": "Shrewd and quick-witted"
+  },
+  {
+    "word": "CANON",
+    "hint": "Accepted rules or core works"
+  },
+  {
+    "word": "CAPER",
+    "hint": "Playful prank or brined flower bud"
+  },
+  {
+    "word": "CARAT",
+    "hint": "Gem weight unit (200 mg)"
+  },
+  {
+    "word": "CARGO",
+    "hint": "Freight carried by ship or plane"
+  },
+  {
+    "word": "CAROL",
+    "hint": "Festive seasonal song"
+  },
+  {
+    "word": "CARVE",
+    "hint": "Cut or shape wood, stone, or roast"
+  },
+  {
+    "word": "CASTE",
+    "hint": "Hereditary social class"
+  },
+  {
+    "word": "CAULK",
+    "hint": "Seal seams against water or air"
+  },
+  {
+    "word": "CEDAR",
+    "hint": "Fragrant reddish evergreen wood"
+  },
+  {
+    "word": "CHAFE",
+    "hint": "Rub sore by friction"
+  },
+  {
+    "word": "CHAOS",
+    "hint": "Utter disorder"
+  },
+  {
+    "word": "CLOVE",
+    "hint": "Aromatic dried flower bud used as a spice"
+  },
+  {
+    "word": "CROWN",
+    "hint": "Royal headpiece or the top of a tooth"
+  },
+  {
+    "word": "DACHA",
+    "hint": "Russian country cottage"
+  },
+  {
+    "word": "DAFFY",
+    "hint": "Silly or zany"
+  },
+  {
+    "word": "DAILY",
+    "hint": "Happening every day"
+  },
+  {
+    "word": "DAIRY",
+    "hint": "Milk, butter, and cheese foods"
+  },
+  {
+    "word": "DAISY",
+    "hint": "White-petaled meadow flower"
+  },
+  {
+    "word": "DALLY",
+    "hint": "Dawdle or linger playfully"
+  },
+  {
+    "word": "DANCE",
+    "hint": "Move rhythmically to music"
+  },
+  {
+    "word": "DANDY",
+    "hint": "Fine, neat, or stylish"
+  },
+  {
+    "word": "DAUNT",
+    "hint": "Intimidate or discourage"
+  },
+  {
+    "word": "DEALT",
+    "hint": "Handled or passed out cards"
+  },
+  {
+    "word": "DEBUG",
+    "hint": "Hunt down and fix code bugs"
+  },
+  {
+    "word": "DEBUT",
+    "hint": "First public appearance"
+  },
+  {
+    "word": "DECAL",
+    "hint": "Transfer sticker graphic"
+  },
+  {
+    "word": "DECAY",
+    "hint": "Rot or gradual decline"
+  },
+  {
+    "word": "DECOR",
+    "hint": "Room styling and furnishings"
+  },
+  {
+    "word": "DELTA",
+    "hint": "River mouth fan or math symbol"
+  },
+  {
+    "word": "EAGER",
+    "hint": "Keen and enthusiastic"
+  },
+  {
+    "word": "EAGLE",
+    "hint": "Large soaring bird of prey"
+  },
+  {
+    "word": "EARLY",
+    "hint": "Ahead of schedule or dawn"
+  },
+  {
+    "word": "EARTH",
+    "hint": "Our planet or fertile soil"
+  },
+  {
+    "word": "EASEL",
+    "hint": "Artist's upright canvas stand"
+  },
+  {
+    "word": "EBONY",
+    "hint": "Jet-black dense hardwood"
+  },
+  {
+    "word": "ECLAT",
+    "hint": "Brilliant success or flair"
+  },
+  {
+    "word": "EDICT",
+    "hint": "Formal official command"
+  },
+  {
+    "word": "EERIE",
+    "hint": "Spooky and uncanny"
+  },
+  {
+    "word": "EGRET",
+    "hint": "White heron-like wading bird"
+  },
+  {
+    "word": "EIGHT",
+    "hint": "Number after seven"
+  },
+  {
+    "word": "EJECT",
+    "hint": "Push out or pop a disc"
+  },
+  {
+    "word": "ELATE",
+    "hint": "Lift spirits with joy"
+  },
+  {
+    "word": "ELBOW",
+    "hint": "Arm hinge joint"
+  },
+  {
+    "word": "ELDER",
+    "hint": "Senior member or flowering shrub"
+  },
+  {
+    "word": "FABLE",
+    "hint": "Short tale with a moral"
+  },
+  {
+    "word": "FACET",
+    "hint": "Cut gem surface or side of a topic"
+  },
+  {
+    "word": "FAINT",
+    "hint": "Dizzy, dim, or barely audible"
+  },
+  {
+    "word": "FAITH",
+    "hint": "Deep trust or religious belief"
+  },
+  {
+    "word": "FANCY",
+    "hint": "Ornate or imagine"
+  },
+  {
+    "word": "FARCE",
+    "hint": "Broadly comic play or absurdity"
+  },
+  {
+    "word": "FAULT",
+    "hint": "Flaw, blame, or rock fracture"
+  },
+  {
+    "word": "FAUNA",
+    "hint": "Animals native to a region"
+  },
+  {
+    "word": "FAVOR",
+    "hint": "Kind deed or preference"
+  },
+  {
+    "word": "FEAST",
+    "hint": "Large festive meal"
+  },
+  {
+    "word": "FEIGN",
+    "hint": "Pretend or fake an emotion"
+  },
+  {
+    "word": "FEINT",
+    "hint": "Fake move meant to mislead"
+  },
+  {
+    "word": "FEMUR",
+    "hint": "Longest bone in the human leg"
+  },
+  {
+    "word": "FERAL",
+    "hint": "Wild and untamed"
+  },
+  {
+    "word": "FERRY",
+    "hint": "Boat carrying travelers across water"
+  },
+  {
+    "word": "FLAME",
+    "hint": "Visible part of a fire"
+  },
+  {
+    "word": "FRUIT",
+    "hint": "Seed-bearing part of a plant, often eaten as food."
+  },
+  {
+    "word": "GABLE",
+    "hint": "Triangular wall end of a roof"
+  },
+  {
+    "word": "GAFFE",
+    "hint": "Awkward social slip"
+  },
+  {
+    "word": "GAMMA",
+    "hint": "Third Greek letter or ray type"
+  },
+  {
+    "word": "GAMUT",
+    "hint": "Complete range or scale"
+  },
+  {
+    "word": "GAUDY",
+    "hint": "Flashy and over-the-top"
+  },
+  {
+    "word": "GAUGE",
+    "hint": "Measuring instrument or thickness"
+  },
+  {
+    "word": "GAUNT",
+    "hint": "Thin and haggard"
+  },
+  {
+    "word": "GAUZE",
+    "hint": "Thin open-weave cloth"
+  },
+  {
+    "word": "GAVEL",
+    "hint": "Judge's wooden mallet"
+  },
+  {
+    "word": "GECKO",
+    "hint": "Small chirping tropical lizard"
+  },
+  {
+    "word": "GENIE",
+    "hint": "Bottle-dwelling wish spirit"
+  },
+  {
+    "word": "GENRE",
+    "hint": "Category of art, music, or film"
+  },
+  {
+    "word": "GHOST",
+    "hint": "Apparition or shadow of former self"
+  },
+  {
+    "word": "GHOUL",
+    "hint": "Grave-robbing myth monster"
+  },
+  {
+    "word": "GIANT",
+    "hint": "Colossal being or huge in scale"
+  },
+  {
+    "word": "GLOVE",
+    "hint": "Hand covering, often with separate fingers"
+  },
+  {
+    "word": "GRACE",
+    "hint": "Elegance or a short prayer before a meal"
+  },
+  {
+    "word": "HABIT",
+    "hint": "Routine or hard-to-break custom"
+  },
+  {
+    "word": "HADES",
+    "hint": "Greek underworld realm"
+  },
+  {
+    "word": "HALAL",
+    "hint": "Permissible under Islamic law"
+  },
+  {
+    "word": "HALVE",
+    "hint": "Split into two equal parts"
+  },
+  {
+    "word": "HANDY",
+    "hint": "Convenient or skilled with tools"
+  },
+  {
+    "word": "HAPPY",
+    "hint": "Full of joy and content"
+  },
+  {
+    "word": "HARDY",
+    "hint": "Tough and able to survive harsh weather"
+  },
+  {
+    "word": "HAREM",
+    "hint": "Secluded household quarters"
+  },
+  {
+    "word": "HARPY",
+    "hint": "Fierce myth creature or scold"
+  },
+  {
+    "word": "HARSH",
+    "hint": "Rough, severe, or glaring"
+  },
+  {
+    "word": "HASTE",
+    "hint": "Rushing without care"
+  },
+  {
+    "word": "HASTY",
+    "hint": "Done too quickly"
+  },
+  {
+    "word": "HATCH",
+    "hint": "Break from an egg or deck door"
+  },
+  {
+    "word": "HAUNT",
+    "hint": "Visit often or linger in mind"
+  },
+  {
+    "word": "HAVEN",
+    "hint": "Safe refuge or calm harbor"
+  },
+  {
+    "word": "HONEY",
+    "hint": "Sweet food made by bees"
+  },
+  {
+    "word": "ICILY",
+    "hint": "In a cold or frosty manner"
+  },
+  {
+    "word": "ICING",
+    "hint": "Sweet cake frosting"
+  },
+  {
+    "word": "IDEAL",
+    "hint": "Standard of perfection"
+  },
+  {
+    "word": "IDIOM",
+    "hint": "Phrase whose meaning isn't literal"
+  },
+  {
+    "word": "IDLER",
+    "hint": "Person who avoids work"
+  },
+  {
+    "word": "IDYLL",
+    "hint": "Peaceful, charming scene"
+  },
+  {
+    "word": "IGLOO",
+    "hint": "Dome shelter built of snow blocks"
+  },
+  {
+    "word": "IMAGE",
+    "hint": "Picture or mental impression"
+  },
+  {
+    "word": "IMBUE",
+    "hint": "Permeate or fill deeply"
+  },
+  {
+    "word": "IMPEL",
+    "hint": "Drive or urge onward"
+  },
+  {
+    "word": "IMPLY",
+    "hint": "Suggest without saying outright"
+  },
+  {
+    "word": "INANE",
+    "hint": "Silly and empty-headed"
+  },
+  {
+    "word": "IVORY",
+    "hint": "Hard white material from tusks; also a pale color"
+  },
+  {
+    "word": "JADED",
+    "hint": "Worn out or cynical from overexposure"
+  },
+  {
+    "word": "JAPED",
+    "hint": "Joked or teased"
+  },
+  {
+    "word": "JAUNT",
+    "hint": "Short lively outing"
+  },
+  {
+    "word": "JAZZY",
+    "hint": "Lively, flashy, or jazz-flavored"
+  },
+  {
+    "word": "JEANS",
+    "hint": "Classic denim pants"
+  },
+  {
+    "word": "JEERS",
+    "hint": "Taunting shouts or mocks"
+  },
+  {
+    "word": "JELLY",
+    "hint": "Fruit spread or wobbly dessert"
+  },
+  {
+    "word": "JERKY",
+    "hint": "Dried spiced meat or uneven motion"
+  },
+  {
+    "word": "JETTY",
+    "hint": "Pier or stone breakwall"
+  },
+  {
+    "word": "JEWEL",
+    "hint": "Cut gemstone or prized treasure"
+  },
+  {
+    "word": "JIFFY",
+    "hint": "Very brief moment"
+  },
+  {
+    "word": "JINGO",
+    "hint": "Aggressive warlike patriot"
+  },
+  {
+    "word": "JUDGE",
+    "hint": "Person who presides over a court case."
+  },
+  {
+    "word": "KABOB",
+    "hint": "Skewered grilled meat and veggies"
+  },
+  {
+    "word": "KARAT",
+    "hint": "Gold purity unit (1/24 part)"
+  },
+  {
+    "word": "KARMA",
+    "hint": "Moral cause and effect"
+  },
+  {
+    "word": "KAYAK",
+    "hint": "Narrow covered canoe with double blade"
+  },
+  {
+    "word": "KEBAB",
+    "hint": "Skewered roasted meat"
+  },
+  {
+    "word": "KHAKI",
+    "hint": "Earth-tan twill fabric"
+  },
+  {
+    "word": "KIOSK",
+    "hint": "Small open booth or stand"
+  },
+  {
+    "word": "KNACK",
+    "hint": "Natural talent or trick"
+  },
+  {
+    "word": "KNAVE",
+    "hint": "Dishonest rogue or jack in cards"
+  },
+  {
+    "word": "KNEAD",
+    "hint": "Press and fold bread dough"
+  },
+  {
+    "word": "KNEEL",
+    "hint": "Drop onto one or both knees"
+  },
+  {
+    "word": "KNELL",
+    "hint": "Slow bell toll or sign of ending"
+  },
+  {
+    "word": "KNIFE",
+    "hint": "Cutting tool with a blade"
+  },
+  {
+    "word": "LABEL",
+    "hint": "Name tag or classify"
+  },
+  {
+    "word": "LABOR",
+    "hint": "Hard physical or mental work"
+  },
+  {
+    "word": "LADLE",
+    "hint": "Deep-bowled soup spoon"
+  },
+  {
+    "word": "LANCE",
+    "hint": "Long thrusting spear"
+  },
+  {
+    "word": "LAPEL",
+    "hint": "Folded front edge of a coat"
+  },
+  {
+    "word": "LAPSE",
+    "hint": "Brief slip or passage of time"
+  },
+  {
+    "word": "LARGE",
+    "hint": "Big in size or scope"
+  },
+  {
+    "word": "LARVA",
+    "hint": "Caterpillar or grub stage"
+  },
+  {
+    "word": "LASER",
+    "hint": "Focused beam of coherent light"
+  },
+  {
+    "word": "LATCH",
+    "hint": "Door or gate catch"
+  },
+  {
+    "word": "LATER",
+    "hint": "After a while"
+  },
+  {
+    "word": "LATEX",
+    "hint": "Sap used to make natural rubber"
+  },
+  {
+    "word": "LATHE",
+    "hint": "Machine tool for turning wood/metal"
+  },
+  {
+    "word": "LATTE",
+    "hint": "Espresso with steamed milk"
+  },
+  {
+    "word": "LAUGH",
+    "hint": "Express amusement out loud"
+  },
+  {
+    "word": "LAYER",
+    "hint": "Single sheet or level"
+  },
+  {
+    "word": "LEMON",
+    "hint": "Yellow citrus fruit with tart juice"
+  },
+  {
+    "word": "LIVER",
+    "hint": "Large organ that processes nutrients and toxins"
+  },
+  {
+    "word": "LUNAR",
+    "hint": "Relating to the moon"
+  },
+  {
+    "word": "MACAW",
+    "hint": "Brightly colored tropical parrot"
+  },
+  {
+    "word": "MACHO",
+    "hint": "Boastfully manly"
+  },
+  {
+    "word": "MACRO",
+    "hint": "Large-scale or automated shortcut"
+  },
+  {
+    "word": "MADAM",
+    "hint": "Polite form of address for a woman"
+  },
+  {
+    "word": "MAGIC",
+    "hint": "Use of supernatural powers or a remarkable trick"
+  },
+  {
+    "word": "MAGMA",
+    "hint": "Molten rock beneath the crust"
+  },
+  {
+    "word": "MAIZE",
+    "hint": "Corn"
+  },
+  {
+    "word": "MAJOR",
+    "hint": "Greater, military rank, or main study"
+  },
+  {
+    "word": "MAKER",
+    "hint": "Creator or builder"
+  },
+  {
+    "word": "MAMBA",
+    "hint": "Fast venomous African snake"
+  },
+  {
+    "word": "MANGA",
+    "hint": "Japanese comic book art"
+  },
+  {
+    "word": "MANGO",
+    "hint": "Sweet tropical stone fruit"
+  },
+  {
+    "word": "MANIA",
+    "hint": "Intense craze or obsession"
+  },
+  {
+    "word": "MANIC",
+    "hint": "Frenzied or hyperactive"
+  },
+  {
+    "word": "MANNA",
+    "hint": "Unexpected blessing or food"
+  },
+  {
+    "word": "MANOR",
+    "hint": "Large country estate"
+  },
+  {
+    "word": "MAPLE",
+    "hint": "Syrup-giving tree with lobed leaves"
+  },
+  {
+    "word": "MARCH",
+    "hint": "Walk with measured steps, or the third month"
+  },
+  {
+    "word": "MERRY",
+    "hint": "Cheerful and festive"
+  },
+  {
+    "word": "METAL",
+    "hint": "Strong material such as iron or copper"
+  },
+  {
+    "word": "MOTOR",
+    "hint": "Machine that converts energy into motion"
+  },
+  {
+    "word": "MOUSE",
+    "hint": "Small rodent or a computer pointing device"
+  },
+  {
+    "word": "NACRE",
+    "hint": "Iridescent mother-of-pearl"
+  },
+  {
+    "word": "NADIR",
+    "hint": "Lowest point or rock bottom"
+  },
+  {
+    "word": "NAIVE",
+    "hint": "Innocent or trusting"
+  },
+  {
+    "word": "NAKED",
+    "hint": "Unclothed or uncovered"
+  },
+  {
+    "word": "NANNY",
+    "hint": "Child caregiver"
+  },
+  {
+    "word": "NASTY",
+    "hint": "Mean, foul, or unpleasant"
+  },
+  {
+    "word": "NATAL",
+    "hint": "Relating to birth"
+  },
+  {
+    "word": "NAVAL",
+    "hint": "Of a navy or warships"
+  },
+  {
+    "word": "NAVEL",
+    "hint": "Belly button"
+  },
+  {
+    "word": "NEIGH",
+    "hint": "Horse whinny"
+  },
+  {
+    "word": "NEONS",
+    "hint": "Bright glowing gas tubes"
+  },
+  {
+    "word": "NEWTS",
+    "hint": "Small aquatic salamanders"
+  },
+  {
+    "word": "NEXUS",
+    "hint": "Central link or connection"
+  },
+  {
+    "word": "NICHE",
+    "hint": "Specialized role or wall recess"
+  },
+  {
+    "word": "NURSE",
+    "hint": "Caregiver trained to support patients"
+  },
+  {
+    "word": "OASIS",
+    "hint": "Fertile spot in a desert"
+  },
+  {
+    "word": "OBESE",
+    "hint": "Very overweight"
+  },
+  {
+    "word": "OCCUR",
+    "hint": "Take place or come to mind"
+  },
+  {
+    "word": "OCEAN",
+    "hint": "Vast salt-water sea"
+  },
+  {
+    "word": "OCHRE",
+    "hint": "Warm yellow-brown earth pigment"
+  },
+  {
+    "word": "OCTET",
+    "hint": "Group of eight voices or items"
+  },
+  {
+    "word": "OFTEN",
+    "hint": "Frequently"
+  },
+  {
+    "word": "OLIVE",
+    "hint": "Mediterranean fruit or muted green"
+  },
+  {
+    "word": "OMEGA",
+    "hint": "Last Greek letter or final end"
+  },
+  {
+    "word": "ONION",
+    "hint": "Layered pungent bulb vegetable"
+  },
+  {
+    "word": "ONSET",
+    "hint": "Beginning, often of trouble"
+  },
+  {
+    "word": "OPALS",
+    "hint": "Iridescent gemstones"
+  },
+  {
+    "word": "ORBIT",
+    "hint": "Path of one object around another in space"
+  },
+  {
+    "word": "PACED",
+    "hint": "Walked at a steady step"
+  },
+  {
+    "word": "PADDY",
+    "hint": "Flooded rice field"
+  },
+  {
+    "word": "PAGAN",
+    "hint": "Non-Abrahamic or nature worshipper"
+  },
+  {
+    "word": "PAINT",
+    "hint": "Pigment coating or depict"
+  },
+  {
+    "word": "PALMY",
+    "hint": "Prosperous or palm-shaded"
+  },
+  {
+    "word": "PANDA",
+    "hint": "Bamboo-eating bear or red panda"
+  },
+  {
+    "word": "PANEL",
+    "hint": "Flat section or judges' group"
+  },
+  {
+    "word": "PANIC",
+    "hint": "Sudden overwhelming fear"
+  },
+  {
+    "word": "PANSY",
+    "hint": "Garden flower or timid person"
+  },
+  {
+    "word": "PANTS",
+    "hint": "Trousers"
+  },
+  {
+    "word": "PAPAL",
+    "hint": "Of the pope"
+  },
+  {
+    "word": "PAPER",
+    "hint": "Thin writing or wrapping sheet"
+  },
+  {
+    "word": "PARKA",
+    "hint": "Hooded winter coat"
+  },
+  {
+    "word": "PARRY",
+    "hint": "Deflect or ward off a blow"
+  },
+  {
+    "word": "PARSE",
+    "hint": "Break down grammar or syntax"
+  },
+  {
+    "word": "PARTY",
+    "hint": "Celebration or political group"
+  },
+  {
+    "word": "PEACH",
+    "hint": "Fuzzy-skinned stone fruit"
+  },
+  {
+    "word": "PEARL",
+    "hint": "Smooth gem formed inside a mollusk"
+  },
+  {
+    "word": "PIANO",
+    "hint": "Keyboard instrument with strings and hammers"
+  },
+  {
+    "word": "PILOT",
+    "hint": "Person who operates an aircraft"
+  },
+  {
+    "word": "PLANT",
+    "hint": "Living organism that typically grows in soil"
+  },
+  {
+    "word": "PLATE",
+    "hint": "Flat dish used for serving food"
+  },
+  {
+    "word": "PRIDE",
+    "hint": "Satisfaction in achievement or a group of lions"
+  },
+  {
+    "word": "QUACK",
+    "hint": "Duck call or fake doctor"
+  },
+  {
+    "word": "QUAFF",
+    "hint": "Drink deeply and heartily"
+  },
+  {
+    "word": "QUAIL",
+    "hint": "Small game bird or flinch in fear"
+  },
+  {
+    "word": "QUAKE",
+    "hint": "Tremble or shake like the ground"
+  },
+  {
+    "word": "QUALM",
+    "hint": "Uneasy twinge of conscience"
+  },
+  {
+    "word": "QUARK",
+    "hint": "Subatomic particle or soft cheese"
+  },
+  {
+    "word": "QUART",
+    "hint": "Two pints or 1/4 gallon"
+  },
+  {
+    "word": "QUASH",
+    "hint": "Crush or throw out legally"
+  },
+  {
+    "word": "RABBI",
+    "hint": "Jewish scholar and spiritual leader"
+  },
+  {
+    "word": "RABID",
+    "hint": "Extreme, fanatical, or having rabies"
+  },
+  {
+    "word": "RACER",
+    "hint": "Speed competitor or vehicle"
+  },
+  {
+    "word": "RADAR",
+    "hint": "Radio-wave detection system"
+  },
+  {
+    "word": "RADIO",
+    "hint": "Wireless audio broadcast or set"
+  },
+  {
+    "word": "RALLY",
+    "hint": "Come together or rebound"
+  },
+  {
+    "word": "RANCH",
+    "hint": "Large livestock farm"
+  },
+  {
+    "word": "RANGE",
+    "hint": "Span, variety, or mountain chain"
+  },
+  {
+    "word": "RANGY",
+    "hint": "Tall and lanky"
+  },
+  {
+    "word": "RAPID",
+    "hint": "Very fast"
+  },
+  {
+    "word": "RAVEN",
+    "hint": "Large glossy black bird"
+  },
+  {
+    "word": "RELAY",
+    "hint": "Pass something along or a team race"
+  },
+  {
+    "word": "RIVER",
+    "hint": "Large natural stream of water"
+  },
+  {
+    "word": "ROUND",
+    "hint": "Circular in shape or one stage of a contest"
+  },
+  {
+    "word": "SABLE",
+    "hint": "Dark marten fur or heraldic black"
+  },
+  {
+    "word": "SABRE",
+    "hint": "Cavalry curved sword"
+  },
+  {
+    "word": "SAINT",
+    "hint": "Person of great holiness"
+  },
+  {
+    "word": "SALAD",
+    "hint": "Tossed greens or cold mix"
+  },
+  {
+    "word": "SALON",
+    "hint": "Stylish studio or salon gathering"
+  },
+  {
+    "word": "SALSA",
+    "hint": "Spicy sauce or Latin dance"
+  },
+  {
+    "word": "SALTY",
+    "hint": "Briny, sharp, or witty"
+  },
+  {
+    "word": "SALVE",
+    "hint": "Soothing balm or remedy"
+  },
+  {
+    "word": "SALVO",
+    "hint": "Simultaneous burst of shots or applause"
+  },
+  {
+    "word": "SAMBA",
+    "hint": "Lively Brazilian dance and rhythm"
+  },
+  {
+    "word": "SANDY",
+    "hint": "Gritty with sand or pale tan"
+  },
+  {
+    "word": "SATED",
+    "hint": "Fully satisfied with food or drink"
+  },
+  {
+    "word": "SATIN",
+    "hint": "Smooth glossy woven fabric"
+  },
+  {
+    "word": "SATYR",
+    "hint": "Goat-legged myth woodland spirit"
+  },
+  {
+    "word": "SAUCE",
+    "hint": "Savory liquid or condiment"
+  },
+  {
+    "word": "SAUNA",
+    "hint": "Dry or steam heat bath"
+  },
+  {
+    "word": "SAUTE",
+    "hint": "Pan-fry quickly in a little fat"
+  },
+  {
+    "word": "SCALE",
+    "hint": "Measuring device or series of musical notes"
+  },
+  {
+    "word": "SHINE",
+    "hint": "Give off or reflect light"
+  },
+  {
+    "word": "SLOPE",
+    "hint": "Inclined surface or rate of rise"
+  },
+  {
+    "word": "STAIR",
+    "hint": "One step in a staircase"
+  },
+  {
+    "word": "STEAM",
+    "hint": "Water vapor produced by heat"
+  },
+  {
+    "word": "STORM",
+    "hint": "Violent weather with wind, rain, or snow"
+  },
+  {
+    "word": "SUGAR",
+    "hint": "Sweet crystalline substance from plants"
+  },
+  {
+    "word": "TABBY",
+    "hint": "Striped or mottled cat"
+  },
+  {
+    "word": "TABLE",
+    "hint": "Flat-topped furniture or grid"
+  },
+  {
+    "word": "TABOO",
+    "hint": "Culturally forbidden"
+  },
+  {
+    "word": "TACIT",
+    "hint": "Understood without words"
+  },
+  {
+    "word": "TACKY",
+    "hint": "Slightly sticky or cheap-looking"
+  },
+  {
+    "word": "TANGO",
+    "hint": "Dramatic Argentine dance"
+  },
+  {
+    "word": "TANGY",
+    "hint": "Sharp, zesty flavor or scent"
+  },
+  {
+    "word": "TAPER",
+    "hint": "Narrow toward one end or thin candle"
+  },
+  {
+    "word": "TAPIR",
+    "hint": "Forest mammal with short snout"
+  },
+  {
+    "word": "TARDY",
+    "hint": "Late"
+  },
+  {
+    "word": "TAROT",
+    "hint": "Fortune-telling card deck"
+  },
+  {
+    "word": "TARRY",
+    "hint": "Linger or delay"
+  },
+  {
+    "word": "TIGER",
+    "hint": "Large striped wild cat"
+  },
+  {
+    "word": "TOAST",
+    "hint": "Bread browned with heat, or a celebratory drink"
+  },
+  {
+    "word": "TOUCH",
+    "hint": "Make physical contact or a sense of feeling"
+  },
+  {
+    "word": "TRACK",
+    "hint": "Path or a course for runners"
+  },
+  {
+    "word": "TRUCK",
+    "hint": "Large road vehicle for carrying cargo"
+  },
+  {
+    "word": "UDDER",
+    "hint": "Milk gland of cow or goat"
+  },
+  {
+    "word": "ULCER",
+    "hint": "Open sore on skin or lining"
+  },
+  {
+    "word": "ULTRA",
+    "hint": "Extreme or beyond"
+  },
+  {
+    "word": "UMBER",
+    "hint": "Dark brown earth pigment"
+  },
+  {
+    "word": "UMBRA",
+    "hint": "Darkest central shadow cone"
+  },
+  {
+    "word": "UNAPT",
+    "hint": "Unfit or unsuitable"
+  },
+  {
+    "word": "UNARM",
+    "hint": "Disarm"
+  },
+  {
+    "word": "UNBAR",
+    "hint": "Unbolt or unlock"
+  },
+  {
+    "word": "UNCLE",
+    "hint": "Parent's brother"
+  },
+  {
+    "word": "UNDER",
+    "hint": "Below or beneath"
+  },
+  {
+    "word": "URBAN",
+    "hint": "Relating to a city"
+  },
+  {
+    "word": "VAGUE",
+    "hint": "Unclear or fuzzy"
+  },
+  {
+    "word": "VALET",
+    "hint": "Attendant or car-parking helper"
+  },
+  {
+    "word": "VALID",
+    "hint": "Sound, logical, or legally good"
+  },
+  {
+    "word": "VALOR",
+    "hint": "Courage in battle"
+  },
+  {
+    "word": "VALUE",
+    "hint": "Worth or numeric quantity"
+  },
+  {
+    "word": "VALVE",
+    "hint": "Flow-controlling gate or heart flap"
+  },
+  {
+    "word": "VAPID",
+    "hint": "Dull and flat"
+  },
+  {
+    "word": "VAPOR",
+    "hint": "Mist, steam, or gas"
+  },
+  {
+    "word": "VAULT",
+    "hint": "Arched ceiling, safe, or leap"
+  },
+  {
+    "word": "WAFER",
+    "hint": "Thin crisp biscuit or chip slice"
+  },
+  {
+    "word": "WAGER",
+    "hint": "Bet"
+  },
+  {
+    "word": "WAGON",
+    "hint": "Four-wheeled hauling cart"
+  },
+  {
+    "word": "WAIST",
+    "hint": "Narrow middle of the torso"
+  },
+  {
+    "word": "WAIVE",
+    "hint": "Give up a right or fee"
+  },
+  {
+    "word": "WAKEN",
+    "hint": "Wake up"
+  },
+  {
+    "word": "WALTZ",
+    "hint": "3/4-time ballroom dance"
+  },
+  {
+    "word": "WHALE",
+    "hint": "Large marine mammal"
+  },
+  {
+    "word": "WHEAT",
+    "hint": "Cereal grain used in flour"
+  },
+  {
+    "word": "WITCH",
+    "hint": "Folklore practitioner of magic"
+  },
+  {
+    "word": "XENON",
+    "hint": "Heavy noble gas used in lamps (Xe)"
+  },
+  {
+    "word": "XERIC",
+    "hint": "Adapted to very dry conditions"
+  },
+  {
+    "word": "XEROX",
+    "hint": "Photocopy"
+  },
+  {
+    "word": "XYLEM",
+    "hint": "Plant tissue carrying water up"
+  },
+  {
+    "word": "YACHT",
+    "hint": "Sleek sailing or motor vessel"
+  },
+  {
+    "word": "YAHOO",
+    "hint": "Rowdy person or myth brute"
+  },
+  {
+    "word": "YEARN",
+    "hint": "Long deeply for"
+  },
+  {
+    "word": "YEAST",
+    "hint": "Fermenting fungus in dough or beer"
+  },
+  {
+    "word": "YIELD",
+    "hint": "Produce, give way, or return"
+  },
+  {
+    "word": "YODEL",
+    "hint": "Sing with quick voice breaks"
+  },
+  {
+    "word": "YUCCA",
+    "hint": "Desert plant with sword leaves"
+  },
+  {
+    "word": "ZEBRA",
+    "hint": "Striped African equine"
+  },
+  {
+    "word": "ZESTY",
+    "hint": "Tangy and full of pep"
+  },
+  {
+    "word": "ZLOTY",
+    "hint": "Polish currency unit"
   }
 ]

@@ -8,7 +8,15 @@ Serve the repository root over HTTP so the browser can load the ES modules:
 python3 -m http.server 8000
 ```
 
-The daily generator is `scripts/generate_daily.py`. It validates that the word pools contain at least 365 entries (and that Links has at least 365 unique words) before generating an edition. `GEMINI_API_KEY` is optional; the curated Links pool is used when Gemini is unavailable.
+The daily generator is `scripts/generate_daily.py`. It validates that each answer pool has at least 365 entries, that Atlas and Links hints are present, and that Links has enough curated categories for a year's worth of unique puzzles. Links editions are selected from the reviewed pool so category hints and word groupings do not depend on unreviewed model output.
+
+Wordsmith answers come from `data/pools/wordsmith_pool.json`; accepted guesses use the separate `data/wordsmith/valid-guesses.txt` word list. The guess list is filtered to five-letter alphabetic words from `an-array-of-english-words` v2.0.0 (MIT-licensed; notice in `data/wordsmith/LICENSE`) and supplemented with the game's answer and crossword pools. It is a broad English guess list, not an official tournament Scrabble lexicon.
+
+Atlas uses Natural Earth 1:10m Admin 0 country boundaries (public domain) converted to Natural Earth 1 projected SVG paths in `data/atlas/country-boundaries.json`. To rebuild the file, download `ne_10m_admin_0_countries.geojson` from [Natural Earth](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/) and run:
+
+```sh
+python3 scripts/build_atlas_map.py /path/to/ne_10m_admin_0_countries.geojson
+```
 
 ## Firebase sign-in
 

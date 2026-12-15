@@ -8,711 +8,598 @@
   "wordsmith": {
     "answer": "FRUIT",
     "validWords": [
+      "ABHOR",
       "ABIDE",
+      "ABODE",
+      "ABORT",
+      "ABOUT",
+      "ABOVE",
+      "ABUSE",
+      "ABYSS",
       "ACORN",
+      "ACTOR",
+      "ACUTE",
       "ADAPT",
+      "ADIEU",
       "ADMIT",
-      "AGILE",
+      "ADOPT",
+      "ADULT",
+      "AEGIS",
+      "AFTER",
+      "AGAIN",
+      "AGATE",
+      "AGAVE",
+      "AGENT",
+      "AGREE",
+      "AHEAD",
+      "AISLE",
       "ALARM",
       "ALBUM",
       "ALERT",
+      "ALIBI",
       "ALIEN",
       "ALIGN",
+      "ALIKE",
+      "ALIVE",
+      "ALLEY",
+      "ALLOY",
       "ALOFT",
+      "ALONG",
+      "ALOOF",
+      "ALPHA",
+      "ALTER",
       "AMBER",
+      "AMONG",
       "AMPLE",
       "ANGEL",
+      "ANGER",
       "ANGLE",
+      "ANGRY",
       "ANKLE",
+      "APART",
+      "APNEA",
       "APPLE",
       "APRON",
-      "ARENA",
+      "ARBOR",
       "ARGUE",
       "ARISE",
       "ARMOR",
-      "AROMA",
+      "AROSE",
+      "ARRAY",
       "ARROW",
+      "ARTSY",
+      "ASCOT",
+      "ASHEN",
+      "ASIDE",
+      "ASKED",
       "ASSET",
+      "ASTER",
       "ATLAS",
-      "ATONE",
-      "AUDIO",
-      "AUDIT",
+      "ATTIC",
+      "AUNTY",
+      "AVAIL",
+      "AVERT",
       "AVOID",
+      "AWAIT",
       "AWAKE",
       "AWARD",
       "AWARE",
+      "AWFUL",
+      "AXIAL",
+      "AXIOM",
+      "BACON",
       "BADGE",
+      "BADLY",
+      "BAGEL",
       "BAKER",
+      "BALDY",
+      "BALER",
+      "BALMY",
+      "BANJO",
+      "BARGE",
+      "BARON",
+      "BASAL",
       "BASIC",
+      "BASIL",
       "BASIN",
       "BATCH",
+      "BATON",
+      "BAYOU",
       "BEACH",
       "BEARD",
       "BEAST",
+      "BEEFY",
+      "BEGAN",
       "BEGIN",
+      "BEGUN",
       "BEING",
+      "BELCH",
+      "BELIE",
+      "BELLE",
+      "BELOW",
       "BENCH",
+      "BERET",
       "BERRY",
+      "BERTH",
+      "BESET",
+      "BETEL",
+      "BEVEL",
+      "BICEP",
+      "BIDDY",
+      "BIGOT",
+      "BILGE",
+      "BILLS",
+      "BILLY",
+      "BINGE",
+      "BINGO",
+      "BIOME",
+      "BIRCH",
+      "BIRDS",
       "BIRTH",
+      "BISON",
+      "BITER",
+      "BITES",
+      "BITTY",
       "BLACK",
       "BLADE",
       "BLAME",
+      "BLAND",
       "BLANK",
+      "BLARE",
       "BLAST",
       "BLAZE",
+      "BLEAK",
+      "BLEAT",
+      "BLEED",
+      "BLEEP",
       "BLEND",
       "BLESS",
+      "BLIMP",
       "BLIND",
+      "BLINK",
+      "BLISS",
+      "BLITZ",
+      "BLOAT",
       "BLOCK",
+      "BLOKE",
+      "BLOND",
+      "BLOOD",
       "BLOOM",
       "BLOWN",
+      "BLOWS",
+      "BLUER",
+      "BLUES",
+      "BLUFF",
+      "BLUNT",
+      "BLURB",
+      "BLURT",
+      "BLUSH",
       "BOARD",
       "BOAST",
+      "BOATS",
+      "BOBBY",
+      "BODED",
+      "BODES",
+      "BOGGY",
+      "BOGUS",
+      "BOILS",
+      "BOLTS",
+      "BOMBS",
+      "BONDS",
+      "BONED",
+      "BONES",
+      "BONEY",
+      "BONGO",
       "BONUS",
-      "BOOST",
+      "BOOTH",
+      "BOOTS",
+      "BOOTY",
+      "BOOZE",
+      "BOOZY",
+      "BORAX",
+      "BORED",
+      "BORER",
+      "BORNE",
+      "BOSOM",
+      "BOSSY",
+      "BOTCH",
+      "BOUGH",
+      "BOULE",
       "BOUND",
+      "BOUTS",
+      "BOWED",
+      "BOWEL",
+      "BOWER",
+      "BOWLS",
+      "BOXED",
+      "BOXER",
+      "BOXES",
+      "BRACE",
+      "BRAID",
       "BRAIN",
       "BRAKE",
       "BRAND",
+      "BRASH",
+      "BRASS",
       "BRAVE",
+      "BRAVO",
+      "BRAWL",
+      "BRAWN",
       "BREAD",
       "BREAK",
       "BREED",
+      "BREVE",
+      "BRIAR",
+      "BRIBE",
       "BRICK",
       "BRIDE",
       "BRIEF",
+      "BRIER",
+      "BRIGS",
+      "BRILL",
+      "BRIMS",
+      "BRINE",
       "BRING",
-      "BRISK",
+      "BRINK",
+      "BRINY",
       "BROAD",
+      "BROIL",
       "BROKE",
+      "BROOD",
       "BROOK",
+      "BROOM",
+      "BROTH",
       "BROWN",
-      "BRUSH",
-      "BUILD",
-      "BUILT",
-      "BURST",
-      "CABIN",
-      "CABLE",
-      "CAMEL",
+      "BROWS",
+      "BRUIN",
+      "BRUNT",
+      "BUGLE",
+      "BULGE",
+      "BULKY",
+      "BURLY",
+      "BUXOM",
+      "BYLAW",
+      "CABAL",
+      "CACHE",
+      "CAIRN",
+      "CAMEO",
       "CANAL",
       "CANDY",
+      "CANNY",
+      "CANON",
+      "CAPER",
+      "CARAT",
       "CARGO",
-      "CARRY",
+      "CAROL",
       "CARVE",
-      "CATCH",
-      "CAUSE",
+      "CASTE",
+      "CAULK",
       "CEDAR",
-      "CHAIN",
-      "CHAIR",
-      "CHALK",
-      "CHAMP",
-      "CHANT",
-      "CHARM",
-      "CHART",
-      "CHASE",
-      "CHEAP",
-      "CHECK",
-      "CHEEK",
-      "CHESS",
-      "CHEST",
-      "CHIEF",
-      "CHILD",
-      "CHILL",
-      "CHOIR",
-      "CHORD",
-      "CIVIC",
-      "CLAIM",
-      "CLASH",
-      "CLASS",
-      "CLEAN",
-      "CLEAR",
-      "CLERK",
-      "CLICK",
-      "CLIFF",
-      "CLIMB",
-      "CLOCK",
-      "CLOSE",
-      "CLOTH",
-      "CLOUD",
-      "COACH",
-      "COAST",
-      "COMET",
-      "CORAL",
-      "COUCH",
-      "COUNT",
-      "COURT",
-      "COVER",
-      "CRAFT",
-      "CRANE",
-      "CRASH",
-      "CRAVE",
-      "CREAM",
-      "CREEK",
-      "CREST",
-      "CRISP",
-      "CROSS",
-      "CROWD",
+      "CHAFE",
+      "CHAOS",
+      "CLOVE",
       "CROWN",
-      "CRUSH",
-      "CURVE",
-      "CYCLE",
+      "DACHA",
+      "DAFFY",
       "DAILY",
+      "DAIRY",
+      "DAISY",
+      "DALLY",
       "DANCE",
+      "DANDY",
+      "DAUNT",
       "DEALT",
       "DEBUG",
+      "DEBUT",
+      "DECAL",
       "DECAY",
       "DECOR",
-      "DELAY",
       "DELTA",
-      "DENSE",
-      "DEPTH",
-      "DERBY",
-      "DIGIT",
-      "DINER",
-      "DITCH",
-      "DIVER",
-      "DODGE",
-      "DOUBT",
-      "DOUGH",
-      "DRAFT",
-      "DRAIN",
-      "DRAMA",
-      "DRANK",
-      "DRAWN",
-      "DREAM",
-      "DRESS",
-      "DRIFT",
-      "DRILL",
-      "DRINK",
-      "DRIVE",
-      "DROVE",
-      "DYING",
       "EAGER",
       "EAGLE",
       "EARLY",
       "EARTH",
+      "EASEL",
+      "EBONY",
+      "ECLAT",
+      "EDICT",
+      "EERIE",
+      "EGRET",
       "EIGHT",
+      "EJECT",
+      "ELATE",
       "ELBOW",
       "ELDER",
-      "ELECT",
-      "ELITE",
-      "EMBER",
-      "EMPTY",
-      "ENEMY",
-      "ENJOY",
-      "ENTER",
-      "ENTRY",
-      "EQUAL",
-      "EQUIP",
-      "ERASE",
-      "ERROR",
-      "EVENT",
-      "EVERY",
-      "EXACT",
-      "EXILE",
-      "EXIST",
-      "EXTRA",
       "FABLE",
+      "FACET",
       "FAINT",
       "FAITH",
-      "FALSE",
       "FANCY",
+      "FARCE",
       "FAULT",
+      "FAUNA",
       "FAVOR",
       "FEAST",
-      "FENCE",
+      "FEIGN",
+      "FEINT",
+      "FEMUR",
+      "FERAL",
       "FERRY",
-      "FEVER",
-      "FIBER",
-      "FIELD",
-      "FIFTH",
-      "FIGHT",
-      "FINAL",
-      "FIRST",
       "FLAME",
-      "FLASH",
-      "FLEET",
-      "FLESH",
-      "FLINT",
-      "FLOAT",
-      "FLOCK",
-      "FLOOD",
-      "FLOOR",
-      "FLORA",
-      "FLOUR",
-      "FLUID",
-      "FLUSH",
-      "FOCAL",
-      "FOCUS",
-      "FORCE",
-      "FORGE",
-      "FORTH",
-      "FOUND",
-      "FRAME",
-      "FRANK",
-      "FRAUD",
-      "FRESH",
-      "FRONT",
-      "FROST",
       "FRUIT",
-      "FULLY",
-      "FUNGI",
+      "GABLE",
+      "GAFFE",
+      "GAMMA",
+      "GAMUT",
+      "GAUDY",
       "GAUGE",
+      "GAUNT",
+      "GAUZE",
+      "GAVEL",
+      "GECKO",
+      "GENIE",
+      "GENRE",
       "GHOST",
+      "GHOUL",
       "GIANT",
-      "GIVEN",
-      "GLADE",
-      "GLASS",
-      "GLEAM",
-      "GLIDE",
-      "GLOBE",
-      "GLOOM",
-      "GLORY",
       "GLOVE",
       "GRACE",
-      "GRADE",
-      "GRAIN",
-      "GRAND",
-      "GRANT",
-      "GRAPE",
-      "GRAPH",
-      "GRASP",
-      "GRASS",
-      "GRAVE",
-      "GREAT",
-      "GREEN",
-      "GREET",
-      "GRIEF",
-      "GRILL",
-      "GRIND",
-      "GROAN",
-      "GROOM",
-      "GROUP",
-      "GROVE",
-      "GROWN",
-      "GUARD",
-      "GUESS",
-      "GUEST",
-      "GUIDE",
-      "GUILD",
       "HABIT",
+      "HADES",
+      "HALAL",
+      "HALVE",
       "HANDY",
       "HAPPY",
+      "HARDY",
+      "HAREM",
+      "HARPY",
       "HARSH",
       "HASTE",
+      "HASTY",
+      "HATCH",
+      "HAUNT",
       "HAVEN",
-      "HEART",
-      "HEAVY",
-      "HEDGE",
-      "HELLO",
-      "HENCE",
-      "HOBBY",
       "HONEY",
-      "HONOR",
-      "HORSE",
-      "HOTEL",
-      "HOUSE",
-      "HUMAN",
-      "HUMOR",
+      "ICILY",
+      "ICING",
       "IDEAL",
+      "IDIOM",
+      "IDLER",
+      "IDYLL",
+      "IGLOO",
       "IMAGE",
-      "INDEX",
-      "INNER",
-      "INPUT",
-      "IRONY",
-      "ISSUE",
+      "IMBUE",
+      "IMPEL",
+      "IMPLY",
+      "INANE",
       "IVORY",
+      "JADED",
+      "JAPED",
+      "JAUNT",
+      "JAZZY",
+      "JEANS",
+      "JEERS",
       "JELLY",
+      "JERKY",
+      "JETTY",
       "JEWEL",
-      "JOINT",
+      "JIFFY",
+      "JINGO",
       "JUDGE",
-      "JUICE",
+      "KABOB",
+      "KARAT",
+      "KARMA",
+      "KAYAK",
+      "KEBAB",
+      "KHAKI",
+      "KIOSK",
+      "KNACK",
+      "KNAVE",
+      "KNEAD",
+      "KNEEL",
+      "KNELL",
       "KNIFE",
-      "KNOCK",
-      "KNOWN",
       "LABEL",
       "LABOR",
+      "LADLE",
       "LANCE",
+      "LAPEL",
+      "LAPSE",
       "LARGE",
+      "LARVA",
       "LASER",
+      "LATCH",
       "LATER",
+      "LATEX",
+      "LATHE",
+      "LATTE",
       "LAUGH",
       "LAYER",
-      "LEARN",
-      "LEASE",
-      "LEAST",
-      "LEAVE",
-      "LEGAL",
       "LEMON",
-      "LEVEL",
-      "LIGHT",
-      "LIMIT",
-      "LINEN",
       "LIVER",
-      "LOCAL",
-      "LODGE",
-      "LOGIC",
-      "LOOSE",
-      "LOVER",
-      "LOWER",
-      "LOYAL",
-      "LUCKY",
       "LUNAR",
-      "LUNCH",
+      "MACAW",
+      "MACHO",
+      "MACRO",
+      "MADAM",
       "MAGIC",
+      "MAGMA",
+      "MAIZE",
       "MAJOR",
       "MAKER",
+      "MAMBA",
+      "MANGA",
+      "MANGO",
+      "MANIA",
+      "MANIC",
+      "MANNA",
       "MANOR",
       "MAPLE",
       "MARCH",
-      "MATCH",
-      "MAYOR",
-      "MEDAL",
-      "MEDIA",
-      "MERCY",
-      "MERGE",
-      "MERIT",
+      "MERRY",
       "METAL",
-      "METER",
-      "MIDST",
-      "MIGHT",
-      "MINOR",
-      "MINUS",
-      "MIXED",
-      "MODEL",
-      "MODEM",
-      "MONEY",
-      "MONTH",
-      "MORAL",
       "MOTOR",
-      "MOUNT",
       "MOUSE",
-      "MOUTH",
-      "MOVIE",
-      "MUSIC",
+      "NACRE",
+      "NADIR",
+      "NAIVE",
+      "NAKED",
+      "NANNY",
+      "NASTY",
+      "NATAL",
       "NAVAL",
-      "NERVE",
-      "NEVER",
-      "NIGHT",
-      "NOBLE",
-      "NOISE",
-      "NORTH",
-      "NOTCH",
-      "NOVEL",
+      "NAVEL",
+      "NEIGH",
+      "NEONS",
+      "NEWTS",
+      "NEXUS",
+      "NICHE",
       "NURSE",
+      "OASIS",
+      "OBESE",
+      "OCCUR",
       "OCEAN",
-      "OFFER",
+      "OCHRE",
+      "OCTET",
       "OFTEN",
       "OLIVE",
+      "OMEGA",
       "ONION",
-      "OPERA",
+      "ONSET",
+      "OPALS",
       "ORBIT",
-      "ORDER",
-      "ORGAN",
-      "OTHER",
-      "OUGHT",
-      "OUTER",
-      "OWNER",
-      "OXIDE",
+      "PACED",
+      "PADDY",
+      "PAGAN",
       "PAINT",
+      "PALMY",
+      "PANDA",
       "PANEL",
       "PANIC",
+      "PANSY",
+      "PANTS",
+      "PAPAL",
       "PAPER",
+      "PARKA",
+      "PARRY",
+      "PARSE",
       "PARTY",
-      "PASTA",
-      "PATCH",
-      "PAUSE",
-      "PEACE",
       "PEACH",
       "PEARL",
-      "PEDAL",
-      "PHASE",
-      "PHONE",
-      "PHOTO",
       "PIANO",
-      "PIECE",
       "PILOT",
-      "PITCH",
-      "PIVOT",
-      "PLACE",
-      "PLAIN",
-      "PLANE",
       "PLANT",
       "PLATE",
-      "PLAZA",
-      "PLEAD",
-      "PLUCK",
-      "POINT",
-      "POLAR",
-      "POUND",
-      "POWER",
-      "PRESS",
-      "PRICE",
       "PRIDE",
-      "PRIME",
-      "PRINT",
-      "PRIOR",
-      "PRIZE",
-      "PROBE",
-      "PRONE",
-      "PROOF",
-      "PROUD",
-      "PROVE",
-      "PULSE",
-      "PUNCH",
-      "PUPIL",
-      "QUEEN",
-      "QUERY",
-      "QUEST",
-      "QUEUE",
-      "QUICK",
-      "QUIET",
-      "QUILT",
-      "QUOTA",
-      "QUOTE",
+      "QUACK",
+      "QUAFF",
+      "QUAIL",
+      "QUAKE",
+      "QUALM",
+      "QUARK",
+      "QUART",
+      "QUASH",
+      "RABBI",
+      "RABID",
+      "RACER",
       "RADAR",
       "RADIO",
-      "RAISE",
       "RALLY",
       "RANCH",
       "RANGE",
+      "RANGY",
       "RAPID",
-      "RATIO",
-      "REACH",
-      "REACT",
-      "READY",
-      "REALM",
-      "REBEL",
-      "REFER",
-      "REIGN",
-      "RELAX",
+      "RAVEN",
       "RELAY",
-      "RELIC",
-      "RENEW",
-      "REPLY",
-      "RIDER",
-      "RIDGE",
-      "RIFLE",
-      "RIGHT",
-      "RIGID",
-      "RIVAL",
       "RIVER",
-      "ROAST",
-      "ROBOT",
-      "ROCKY",
-      "ROUGE",
-      "ROUGH",
       "ROUND",
-      "ROUTE",
-      "ROYAL",
-      "RURAL",
+      "SABLE",
+      "SABRE",
       "SAINT",
       "SALAD",
+      "SALON",
+      "SALSA",
+      "SALTY",
+      "SALVE",
+      "SALVO",
+      "SAMBA",
+      "SANDY",
+      "SATED",
+      "SATIN",
+      "SATYR",
+      "SAUCE",
+      "SAUNA",
+      "SAUTE",
       "SCALE",
-      "SCARE",
-      "SCENE",
-      "SCENT",
-      "SCOPE",
-      "SCORE",
-      "SCOUT",
-      "SCRAP",
-      "SEIZE",
-      "SENSE",
-      "SERVE",
-      "SEVEN",
-      "SHADE",
-      "SHAKE",
-      "SHALL",
-      "SHAME",
-      "SHAPE",
-      "SHARE",
-      "SHARK",
-      "SHARP",
-      "SHEEP",
-      "SHEER",
-      "SHEET",
-      "SHELF",
-      "SHELL",
-      "SHIFT",
       "SHINE",
-      "SHIRT",
-      "SHOCK",
-      "SHOOT",
-      "SHORE",
-      "SHORT",
-      "SHOUT",
-      "SHOWN",
-      "SIGHT",
-      "SINCE",
-      "SKILL",
-      "SLATE",
-      "SLICE",
-      "SLIDE",
       "SLOPE",
-      "SMALL",
-      "SMART",
-      "SMILE",
-      "SMOKE",
-      "SOLAR",
-      "SOLID",
-      "SOLVE",
-      "SOUND",
-      "SOUTH",
-      "SPACE",
-      "SPARE",
-      "SPARK",
-      "SPEAK",
-      "SPEED",
-      "SPELL",
-      "SPEND",
-      "SPICE",
-      "SPIKE",
-      "SPINE",
-      "SPLIT",
-      "SPOKE",
-      "SPORT",
-      "SPRAY",
-      "SQUAD",
-      "STACK",
-      "STAFF",
-      "STAGE",
-      "STAIN",
-      "STAKE",
-      "STAMP",
-      "STAND",
-      "STARE",
-      "START",
-      "STATE",
+      "STAIR",
       "STEAM",
-      "STEEL",
-      "STEEP",
-      "STEER",
-      "STERN",
-      "STICK",
-      "STILL",
-      "STOCK",
-      "STONE",
-      "STOOD",
-      "STORE",
       "STORM",
-      "STORY",
-      "STOVE",
-      "STRAP",
-      "STRAW",
-      "STRIP",
-      "STUCK",
-      "STUDY",
-      "STUFF",
-      "STYLE",
       "SUGAR",
-      "SUITE",
-      "SUNNY",
-      "SUPER",
-      "SURGE",
-      "SWAMP",
-      "SWEAR",
-      "SWEET",
-      "SWIFT",
-      "SWING",
-      "SWORD",
+      "TABBY",
       "TABLE",
-      "TASTE",
-      "TEACH",
-      "TEMPO",
-      "THANK",
-      "THEFT",
-      "THEME",
-      "THERE",
-      "THICK",
-      "THING",
-      "THINK",
-      "THIRD",
-      "THORN",
-      "THREE",
-      "THROW",
-      "THUMB",
+      "TABOO",
+      "TACIT",
+      "TACKY",
+      "TANGO",
+      "TANGY",
+      "TAPER",
+      "TAPIR",
+      "TARDY",
+      "TAROT",
+      "TARRY",
       "TIGER",
-      "TIGHT",
-      "TIMER",
-      "TITLE",
-      "TODAY",
-      "TOKEN",
-      "TOPIC",
-      "TOTAL",
+      "TOAST",
       "TOUCH",
-      "TOUGH",
-      "TOWER",
-      "TRACE",
       "TRACK",
-      "TRADE",
-      "TRAIL",
-      "TRAIN",
-      "TRAIT",
-      "TREAT",
-      "TREND",
-      "TRIAL",
-      "TRIBE",
-      "TRICK",
-      "TROOP",
       "TRUCK",
-      "TRULY",
-      "TRUNK",
-      "TRUST",
-      "TRUTH",
-      "TWICE",
+      "UDDER",
+      "ULCER",
+      "ULTRA",
+      "UMBER",
+      "UMBRA",
+      "UNAPT",
+      "UNARM",
+      "UNBAR",
       "UNCLE",
       "UNDER",
-      "UNION",
-      "UNITE",
-      "UNITY",
-      "UNTIL",
-      "UPPER",
-      "UPSET",
       "URBAN",
-      "USAGE",
-      "USUAL",
+      "VAGUE",
+      "VALET",
       "VALID",
+      "VALOR",
       "VALUE",
       "VALVE",
+      "VAPID",
+      "VAPOR",
       "VAULT",
-      "VENUE",
-      "VERSE",
-      "VIDEO",
-      "VIGOR",
-      "VIRAL",
-      "VISIT",
-      "VITAL",
-      "VIVID",
-      "VOCAL",
-      "VOICE",
-      "VOTER",
+      "WAFER",
+      "WAGER",
       "WAGON",
-      "WATCH",
-      "WATER",
-      "WEAVE",
-      "WHEEL",
-      "WHERE",
-      "WHICH",
-      "WHILE",
-      "WHITE",
-      "WHOLE",
-      "WHOSE",
-      "WIDEN",
-      "WIDTH",
-      "WORLD",
-      "WORRY",
-      "WORSE",
-      "WORST",
-      "WORTH",
-      "WOULD",
-      "WOUND",
-      "WRITE",
-      "WRONG",
+      "WAIST",
+      "WAIVE",
+      "WAKEN",
+      "WALTZ",
+      "WHALE",
+      "WHEAT",
+      "WITCH",
+      "XENON",
+      "XERIC",
+      "XEROX",
+      "XYLEM",
+      "YACHT",
+      "YAHOO",
+      "YEARN",
+      "YEAST",
       "YIELD",
-      "YOUNG",
-      "YOUTH",
-      "ZEBRA"
-    ]
+      "YODEL",
+      "YUCCA",
+      "ZEBRA",
+      "ZESTY",
+      "ZLOTY"
+    ],
+    "hint": "Seed-bearing part of a plant, often eaten as food."
   },
   "links": {
     "categories": [
@@ -724,7 +611,8 @@
           "BISHOP",
           "KNIGHT",
           "PAWN"
-        ]
+        ],
+        "hint": "Pieces that move across a checkered board."
       },
       {
         "level": 1,
@@ -734,7 +622,8 @@
           "COBALT",
           "TEAL",
           "INDIGO"
-        ]
+        ],
+        "hint": "Color terms leaning blue."
       },
       {
         "level": 2,
@@ -744,7 +633,8 @@
           "SAW",
           "ZIPPER",
           "GEAR"
-        ]
+        ],
+        "hint": "Rows of points or cogs that comb, cut, zip, or mesh."
       },
       {
         "level": 3,
@@ -754,7 +644,8 @@
           "SHOULDER",
           "CASE",
           "FRONT"
-        ]
+        ],
+        "hint": "Put 'COLD' right before each word."
       }
     ]
   },
@@ -1527,7 +1418,8 @@
       "name": "Italy",
       "lat": 41.8,
       "lon": 12.5,
-      "tier": 1
+      "tier": 1,
+      "hint": "Major global nation or landmark region · Northern / Eastern hemisphere"
     },
     "countries": [
       {
@@ -1535,581 +1427,3480 @@
         "name": "United States",
         "lat": 39.8,
         "lon": -98.5,
-        "tier": 1
+        "tier": 1,
+        "hint": "Major global nation or landmark region · Northern / Western hemisphere"
       },
       {
         "code": "CAN",
         "name": "Canada",
         "lat": 56.1,
         "lon": -106.3,
-        "tier": 1
+        "tier": 1,
+        "hint": "Major global nation or landmark region · Northern / Western hemisphere"
       },
       {
         "code": "MEX",
         "name": "Mexico",
         "lat": 23.6,
         "lon": -102.5,
-        "tier": 1
+        "tier": 1,
+        "hint": "Major global nation or landmark region · Northern / Western hemisphere"
       },
       {
         "code": "BRA",
         "name": "Brazil",
         "lat": -14.2,
         "lon": -51.9,
-        "tier": 1
+        "tier": 1,
+        "hint": "Major global nation or landmark region · Southern / Western hemisphere"
       },
       {
         "code": "ARG",
         "name": "Argentina",
         "lat": -38.4,
         "lon": -63.6,
-        "tier": 2
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues · Southern / Western hemisphere"
       },
       {
         "code": "CHL",
         "name": "Chile",
         "lat": -35.6,
         "lon": -71.5,
-        "tier": 2
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues · Southern / Western hemisphere"
       },
       {
         "code": "PER",
         "name": "Peru",
         "lat": -9.1,
         "lon": -75.0,
-        "tier": 2
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues · Southern / Western hemisphere"
       },
       {
         "code": "COL",
         "name": "Colombia",
         "lat": 4.5,
         "lon": -74.2,
-        "tier": 2
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues · Northern / Western hemisphere"
       },
       {
         "code": "GBR",
         "name": "United Kingdom",
         "lat": 55.3,
         "lon": -3.4,
-        "tier": 1
+        "tier": 1,
+        "hint": "Major global nation or landmark region · Northern / Western hemisphere"
       },
       {
         "code": "FRA",
         "name": "France",
         "lat": 46.2,
         "lon": 2.2,
-        "tier": 1
+        "tier": 1,
+        "hint": "Major global nation or landmark region · Northern / Eastern hemisphere"
       },
       {
         "code": "DEU",
         "name": "Germany",
         "lat": 51.1,
         "lon": 10.4,
-        "tier": 1
+        "tier": 1,
+        "hint": "Major global nation or landmark region · Northern / Eastern hemisphere"
       },
       {
         "code": "ITA",
         "name": "Italy",
         "lat": 41.8,
         "lon": 12.5,
-        "tier": 1
+        "tier": 1,
+        "hint": "Major global nation or landmark region · Northern / Eastern hemisphere"
       },
       {
         "code": "ESP",
         "name": "Spain",
         "lat": 40.4,
         "lon": -3.7,
-        "tier": 1
+        "tier": 1,
+        "hint": "Major global nation or landmark region · Northern / Western hemisphere"
       },
       {
         "code": "PRT",
         "name": "Portugal",
         "lat": 39.3,
         "lon": -8.2,
-        "tier": 2
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues · Northern / Western hemisphere"
       },
       {
         "code": "NLD",
         "name": "Netherlands",
         "lat": 52.1,
         "lon": 5.2,
-        "tier": 2
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues · Northern / Eastern hemisphere"
       },
       {
         "code": "BEL",
         "name": "Belgium",
         "lat": 50.5,
         "lon": 4.4,
-        "tier": 3
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
       },
       {
         "code": "CHE",
         "name": "Switzerland",
         "lat": 46.8,
         "lon": 8.2,
-        "tier": 2
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues · Northern / Eastern hemisphere"
       },
       {
         "code": "AUT",
         "name": "Austria",
         "lat": 47.5,
         "lon": 14.5,
-        "tier": 3
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
       },
       {
         "code": "POL",
         "name": "Poland",
         "lat": 51.9,
         "lon": 19.1,
-        "tier": 2
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues · Northern / Eastern hemisphere"
       },
       {
         "code": "SWE",
         "name": "Sweden",
         "lat": 60.1,
         "lon": 18.6,
-        "tier": 2
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues · Northern / Eastern hemisphere"
       },
       {
         "code": "NOR",
         "name": "Norway",
         "lat": 60.4,
         "lon": 8.4,
-        "tier": 2
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues · Northern / Eastern hemisphere"
       },
       {
         "code": "FIN",
         "name": "Finland",
         "lat": 61.9,
         "lon": 25.7,
-        "tier": 2
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues · Northern / Eastern hemisphere"
       },
       {
         "code": "ISL",
         "name": "Iceland",
         "lat": 64.9,
         "lon": -19.0,
-        "tier": 2
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues · Northern / Western hemisphere"
       },
       {
         "code": "IRL",
         "name": "Ireland",
         "lat": 53.4,
         "lon": -8.2,
-        "tier": 2
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues · Northern / Western hemisphere"
       },
       {
         "code": "GRC",
         "name": "Greece",
         "lat": 39.0,
         "lon": 21.8,
-        "tier": 2
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues · Northern / Eastern hemisphere"
       },
       {
         "code": "TUR",
         "name": "Turkey",
         "lat": 38.9,
         "lon": 35.2,
-        "tier": 2
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues · Northern / Eastern hemisphere"
       },
       {
         "code": "UKR",
         "name": "Ukraine",
         "lat": 48.3,
         "lon": 31.1,
-        "tier": 2
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues · Northern / Eastern hemisphere"
       },
       {
         "code": "ROU",
         "name": "Romania",
         "lat": 45.9,
         "lon": 24.9,
-        "tier": 3
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
       },
       {
         "code": "CZE",
         "name": "Czechia",
         "lat": 49.8,
         "lon": 15.4,
-        "tier": 3
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
       },
       {
         "code": "HUN",
         "name": "Hungary",
         "lat": 47.1,
         "lon": 19.5,
-        "tier": 3
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
       },
       {
         "code": "EGY",
         "name": "Egypt",
         "lat": 26.8,
         "lon": 30.8,
-        "tier": 1
+        "tier": 1,
+        "hint": "Major global nation or landmark region · Northern / Eastern hemisphere"
       },
       {
         "code": "MAR",
         "name": "Morocco",
         "lat": 31.7,
         "lon": -7.0,
-        "tier": 2
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues · Northern / Western hemisphere"
       },
       {
         "code": "NGA",
         "name": "Nigeria",
         "lat": 9.0,
         "lon": 8.6,
-        "tier": 2
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues · Northern / Eastern hemisphere"
       },
       {
         "code": "KEN",
         "name": "Kenya",
         "lat": -0.02,
         "lon": 37.9,
-        "tier": 2
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues · Southern / Eastern hemisphere"
       },
       {
         "code": "ZAF",
         "name": "South Africa",
         "lat": -30.5,
         "lon": 22.9,
-        "tier": 1
+        "tier": 1,
+        "hint": "Major global nation or landmark region · Southern / Eastern hemisphere"
       },
       {
         "code": "ETH",
         "name": "Ethiopia",
         "lat": 9.1,
         "lon": 40.4,
-        "tier": 3
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
       },
       {
         "code": "GHA",
         "name": "Ghana",
         "lat": 7.9,
         "lon": -1.0,
-        "tier": 4
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Western hemisphere"
       },
       {
         "code": "TZA",
         "name": "Tanzania",
         "lat": -6.3,
         "lon": 34.8,
-        "tier": 3
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Southern / Eastern hemisphere"
       },
       {
         "code": "SAU",
         "name": "Saudi Arabia",
         "lat": 23.8,
         "lon": 45.0,
-        "tier": 2
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues · Northern / Eastern hemisphere"
       },
       {
         "code": "ARE",
         "name": "United Arab Emirates",
         "lat": 23.4,
         "lon": 53.8,
-        "tier": 3
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
       },
       {
         "code": "ISR",
         "name": "Israel",
         "lat": 31.0,
         "lon": 34.8,
-        "tier": 3
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
       },
       {
         "code": "JOR",
         "name": "Jordan",
         "lat": 30.5,
         "lon": 36.2,
-        "tier": 4
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
       },
       {
         "code": "IND",
         "name": "India",
         "lat": 20.5,
         "lon": 78.9,
-        "tier": 1
+        "tier": 1,
+        "hint": "Major global nation or landmark region · Northern / Eastern hemisphere"
       },
       {
         "code": "CHN",
         "name": "China",
         "lat": 35.8,
         "lon": 104.1,
-        "tier": 1
+        "tier": 1,
+        "hint": "Major global nation or landmark region · Northern / Eastern hemisphere"
       },
       {
         "code": "JPN",
         "name": "Japan",
         "lat": 36.2,
         "lon": 138.2,
-        "tier": 1
+        "tier": 1,
+        "hint": "Major global nation or landmark region · Northern / Eastern hemisphere"
       },
       {
         "code": "KOR",
         "name": "South Korea",
         "lat": 35.9,
         "lon": 127.7,
-        "tier": 2
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues · Northern / Eastern hemisphere"
       },
       {
         "code": "THA",
         "name": "Thailand",
         "lat": 15.8,
         "lon": 100.9,
-        "tier": 2
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues · Northern / Eastern hemisphere"
       },
       {
         "code": "VNM",
         "name": "Vietnam",
         "lat": 14.0,
         "lon": 108.2,
-        "tier": 2
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues · Northern / Eastern hemisphere"
       },
       {
         "code": "IDN",
         "name": "Indonesia",
         "lat": -0.7,
         "lon": 113.9,
-        "tier": 2
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues · Southern / Eastern hemisphere"
       },
       {
         "code": "MYS",
         "name": "Malaysia",
         "lat": 4.2,
         "lon": 101.9,
-        "tier": 3
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
       },
       {
         "code": "PHL",
         "name": "Philippines",
         "lat": 12.8,
         "lon": 121.7,
-        "tier": 2
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues · Northern / Eastern hemisphere"
       },
       {
         "code": "PAK",
         "name": "Pakistan",
         "lat": 30.3,
         "lon": 69.3,
-        "tier": 2
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues · Northern / Eastern hemisphere"
       },
       {
         "code": "AUS",
         "name": "Australia",
         "lat": -25.2,
         "lon": 133.7,
-        "tier": 1
+        "tier": 1,
+        "hint": "Major global nation or landmark region · Southern / Eastern hemisphere"
       },
       {
         "code": "NZL",
         "name": "New Zealand",
         "lat": -40.9,
         "lon": 174.8,
-        "tier": 2
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues · Southern / Eastern hemisphere"
       },
       {
         "code": "CUB",
         "name": "Cuba",
         "lat": 21.5,
         "lon": -77.7,
-        "tier": 2
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues · Northern / Western hemisphere"
       },
       {
         "code": "CRI",
         "name": "Costa Rica",
         "lat": 9.7,
         "lon": -83.7,
-        "tier": 3
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Western hemisphere"
       },
       {
         "code": "PAN",
         "name": "Panama",
         "lat": 8.5,
         "lon": -80.7,
-        "tier": 3
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Western hemisphere"
       },
       {
         "code": "VEN",
         "name": "Venezuela",
         "lat": 6.4,
         "lon": -66.5,
-        "tier": 3
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Western hemisphere"
       },
       {
         "code": "ECU",
         "name": "Ecuador",
         "lat": -1.8,
         "lon": -78.1,
-        "tier": 3
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Southern / Western hemisphere"
       },
       {
         "code": "BOL",
         "name": "Bolivia",
         "lat": -16.2,
         "lon": -63.5,
-        "tier": 4
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Southern / Western hemisphere"
       },
       {
         "code": "URY",
         "name": "Uruguay",
         "lat": -32.5,
         "lon": -55.7,
-        "tier": 4
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Southern / Western hemisphere"
       },
       {
         "code": "DNK",
         "name": "Denmark",
         "lat": 56.2,
         "lon": 9.5,
-        "tier": 3
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
       },
       {
         "code": "HRV",
         "name": "Croatia",
         "lat": 45.1,
         "lon": 15.2,
-        "tier": 4
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
       },
       {
         "code": "SRB",
         "name": "Serbia",
         "lat": 44.0,
         "lon": 21.0,
-        "tier": 4
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
       },
       {
         "code": "BGR",
         "name": "Bulgaria",
         "lat": 42.7,
         "lon": 25.4,
-        "tier": 4
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
       },
       {
         "code": "SVK",
         "name": "Slovakia",
         "lat": 48.6,
         "lon": 19.6,
-        "tier": 5
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
       },
       {
         "code": "LTU",
         "name": "Lithuania",
         "lat": 55.1,
         "lon": 23.8,
-        "tier": 5
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
       },
       {
         "code": "LVA",
         "name": "Latvia",
         "lat": 56.8,
         "lon": 24.6,
-        "tier": 5
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
       },
       {
         "code": "EST",
         "name": "Estonia",
         "lat": 58.5,
         "lon": 25.0,
-        "tier": 5
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
       },
       {
         "code": "KAZ",
         "name": "Kazakhstan",
         "lat": 48.0,
         "lon": 66.9,
-        "tier": 3
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
       },
       {
         "code": "MNG",
         "name": "Mongolia",
         "lat": 46.8,
         "lon": 103.8,
-        "tier": 3
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
       },
       {
         "code": "NPL",
         "name": "Nepal",
         "lat": 28.3,
         "lon": 84.1,
-        "tier": 3
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
       },
       {
         "code": "LKA",
         "name": "Sri Lanka",
         "lat": 7.8,
         "lon": 80.7,
-        "tier": 4
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
       },
       {
         "code": "SGP",
         "name": "Singapore",
         "lat": 1.3,
         "lon": 103.8,
-        "tier": 4
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
       },
       {
         "code": "TWN",
         "name": "Taiwan",
         "lat": 23.6,
         "lon": 120.9,
-        "tier": 3
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
       },
       {
         "code": "DZA",
         "name": "Algeria",
         "lat": 28.0,
         "lon": 1.6,
-        "tier": 3
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
       },
       {
         "code": "TUN",
         "name": "Tunisia",
         "lat": 33.8,
         "lon": 9.5,
-        "tier": 4
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
       },
       {
         "code": "SEN",
         "name": "Senegal",
         "lat": 14.4,
         "lon": -14.4,
-        "tier": 5
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
       },
       {
         "code": "UGA",
         "name": "Uganda",
         "lat": 1.3,
         "lon": 32.2,
-        "tier": 4
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
       },
       {
         "code": "ZWE",
         "name": "Zimbabwe",
         "lat": -19.0,
         "lon": 29.1,
-        "tier": 4
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Southern / Eastern hemisphere"
       },
       {
         "code": "NAM",
         "name": "Namibia",
         "lat": -22.9,
         "lon": 18.4,
-        "tier": 5
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
       },
       {
         "code": "BWA",
         "name": "Botswana",
         "lat": -22.3,
         "lon": 24.6,
-        "tier": 5
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
       },
       {
         "code": "MDG",
         "name": "Madagascar",
         "lat": -18.7,
         "lon": 46.8,
-        "tier": 3
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "AFG",
+        "name": "Afghanistan",
+        "lat": 33.9,
+        "lon": 67.7,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "ALB",
+        "name": "Albania",
+        "lat": 41.1,
+        "lon": 20.1,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "AND",
+        "name": "Andorra",
+        "lat": 42.5,
+        "lon": 1.5,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "AGO",
+        "name": "Angola",
+        "lat": -11.2,
+        "lon": 17.8,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "ATG",
+        "name": "Antigua and Barbuda",
+        "lat": 17.0,
+        "lon": -61.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "ARM",
+        "name": "Armenia",
+        "lat": 40.0,
+        "lon": 45.0,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "AZE",
+        "name": "Azerbaijan",
+        "lat": 40.1,
+        "lon": 47.5,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "BHS",
+        "name": "Bahamas",
+        "lat": 25.0,
+        "lon": -77.3,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "BHR",
+        "name": "Bahrain",
+        "lat": 26.0,
+        "lon": 50.5,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "BGD",
+        "name": "Bangladesh",
+        "lat": 23.6,
+        "lon": 90.3,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "BRB",
+        "name": "Barbados",
+        "lat": 13.1,
+        "lon": -59.5,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "BLR",
+        "name": "Belarus",
+        "lat": 53.7,
+        "lon": 27.9,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "BLZ",
+        "name": "Belize",
+        "lat": 17.1,
+        "lon": -88.4,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "BEN",
+        "name": "Benin",
+        "lat": 9.3,
+        "lon": 2.3,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "BTN",
+        "name": "Bhutan",
+        "lat": 27.5,
+        "lon": 90.4,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "BIH",
+        "name": "Bosnia and Herzegovina",
+        "lat": 43.9,
+        "lon": 17.6,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "BRN",
+        "name": "Brunei",
+        "lat": 4.5,
+        "lon": 114.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "BFA",
+        "name": "Burkina Faso",
+        "lat": 12.2,
+        "lon": -1.5,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "BDI",
+        "name": "Burundi",
+        "lat": -3.3,
+        "lon": 29.9,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "CPV",
+        "name": "Cabo Verde",
+        "lat": 16.0,
+        "lon": -24.0,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "KHM",
+        "name": "Cambodia",
+        "lat": 12.5,
+        "lon": 104.9,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "CMR",
+        "name": "Cameroon",
+        "lat": 7.3,
+        "lon": 12.3,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "CAF",
+        "name": "Central African Republic",
+        "lat": 6.6,
+        "lon": 20.9,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "TCD",
+        "name": "Chad",
+        "lat": 15.4,
+        "lon": 18.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "COM",
+        "name": "Comoros",
+        "lat": -11.8,
+        "lon": 43.8,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "COG",
+        "name": "Republic of the Congo",
+        "lat": -0.2,
+        "lon": 15.8,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "COD",
+        "name": "Democratic Republic of the Congo",
+        "lat": -4.0,
+        "lon": 21.7,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "CIV",
+        "name": "Cote d'Ivoire",
+        "lat": 7.5,
+        "lon": -5.5,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "CYP",
+        "name": "Cyprus",
+        "lat": 35.1,
+        "lon": 33.4,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "DJI",
+        "name": "Djibouti",
+        "lat": 11.8,
+        "lon": 42.5,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "DMA",
+        "name": "Dominica",
+        "lat": 15.4,
+        "lon": -61.3,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "DOM",
+        "name": "Dominican Republic",
+        "lat": 18.7,
+        "lon": -70.1,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "SLV",
+        "name": "El Salvador",
+        "lat": 13.7,
+        "lon": -88.8,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "GNQ",
+        "name": "Equatorial Guinea",
+        "lat": 1.6,
+        "lon": 10.2,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "ERI",
+        "name": "Eritrea",
+        "lat": 15.1,
+        "lon": 39.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "SWZ",
+        "name": "Eswatini",
+        "lat": -26.5,
+        "lon": 31.4,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "FJI",
+        "name": "Fiji",
+        "lat": -17.7,
+        "lon": 178.0,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "GAB",
+        "name": "Gabon",
+        "lat": -0.8,
+        "lon": 11.6,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "GMB",
+        "name": "Gambia",
+        "lat": 13.4,
+        "lon": -15.3,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "GEO",
+        "name": "Georgia",
+        "lat": 42.3,
+        "lon": 43.3,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "GRD",
+        "name": "Grenada",
+        "lat": 12.1,
+        "lon": -61.6,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "GTM",
+        "name": "Guatemala",
+        "lat": 15.7,
+        "lon": -90.2,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "GIN",
+        "name": "Guinea",
+        "lat": 9.9,
+        "lon": -9.6,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "GNB",
+        "name": "Guinea-Bissau",
+        "lat": 11.8,
+        "lon": -15.1,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "GUY",
+        "name": "Guyana",
+        "lat": 4.8,
+        "lon": -58.9,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "HTI",
+        "name": "Haiti",
+        "lat": 18.9,
+        "lon": -72.2,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "HND",
+        "name": "Honduras",
+        "lat": 15.2,
+        "lon": -86.2,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "IRQ",
+        "name": "Iraq",
+        "lat": 33.2,
+        "lon": 43.6,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "IRN",
+        "name": "Iran",
+        "lat": 32.4,
+        "lon": 53.6,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "JAM",
+        "name": "Jamaica",
+        "lat": 18.1,
+        "lon": -77.2,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "KWT",
+        "name": "Kuwait",
+        "lat": 29.3,
+        "lon": 47.4,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "KGZ",
+        "name": "Kyrgyzstan",
+        "lat": 41.2,
+        "lon": 74.7,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "LAO",
+        "name": "Laos",
+        "lat": 19.8,
+        "lon": 102.4,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "LBN",
+        "name": "Lebanon",
+        "lat": 33.8,
+        "lon": 35.8,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "LSO",
+        "name": "Lesotho",
+        "lat": -29.6,
+        "lon": 28.2,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "LBR",
+        "name": "Liberia",
+        "lat": 6.4,
+        "lon": -9.4,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "LBY",
+        "name": "Libya",
+        "lat": 26.3,
+        "lon": 17.2,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "LIE",
+        "name": "Liechtenstein",
+        "lat": 47.1,
+        "lon": 9.5,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "LUX",
+        "name": "Luxembourg",
+        "lat": 49.8,
+        "lon": 6.1,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "MWI",
+        "name": "Malawi",
+        "lat": -13.2,
+        "lon": 34.3,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "MDV",
+        "name": "Maldives",
+        "lat": 3.2,
+        "lon": 73.2,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "MLI",
+        "name": "Mali",
+        "lat": 17.5,
+        "lon": -3.9,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "MLT",
+        "name": "Malta",
+        "lat": 35.9,
+        "lon": 14.3,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "MHL",
+        "name": "Marshall Islands",
+        "lat": 7.1,
+        "lon": 171.1,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "MRT",
+        "name": "Mauritania",
+        "lat": 21.0,
+        "lon": -10.9,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "MUS",
+        "name": "Mauritius",
+        "lat": -20.3,
+        "lon": 57.5,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "FSM",
+        "name": "Micronesia",
+        "lat": 7.4,
+        "lon": 150.5,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "MDA",
+        "name": "Moldova",
+        "lat": 47.4,
+        "lon": 28.3,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "MCO",
+        "name": "Monaco",
+        "lat": 43.7,
+        "lon": 7.4,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "MNE",
+        "name": "Montenegro",
+        "lat": 42.7,
+        "lon": 19.3,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "MOZ",
+        "name": "Mozambique",
+        "lat": -18.6,
+        "lon": 35.5,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "MMR",
+        "name": "Myanmar",
+        "lat": 21.9,
+        "lon": 95.9,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "NRU",
+        "name": "Nauru",
+        "lat": -0.5,
+        "lon": 166.9,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "NIC",
+        "name": "Nicaragua",
+        "lat": 12.8,
+        "lon": -85.2,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "NER",
+        "name": "Niger",
+        "lat": 17.6,
+        "lon": 8.0,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "MKD",
+        "name": "North Macedonia",
+        "lat": 41.6,
+        "lon": 21.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "OMN",
+        "name": "Oman",
+        "lat": 21.4,
+        "lon": 55.9,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "PLW",
+        "name": "Palau",
+        "lat": 7.5,
+        "lon": 134.5,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "PRY",
+        "name": "Paraguay",
+        "lat": -23.4,
+        "lon": -58.4,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "QAT",
+        "name": "Qatar",
+        "lat": 25.3,
+        "lon": 51.1,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "RUS",
+        "name": "Russia",
+        "lat": 61.5,
+        "lon": 105.3,
+        "tier": 1,
+        "hint": "Major global nation or landmark region · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "RWA",
+        "name": "Rwanda",
+        "lat": -1.9,
+        "lon": 29.8,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "KNA",
+        "name": "Saint Kitts and Nevis",
+        "lat": 17.3,
+        "lon": -62.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "LCA",
+        "name": "Saint Lucia",
+        "lat": 13.9,
+        "lon": -60.9,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "VCT",
+        "name": "Saint Vincent and the Grenadines",
+        "lat": 12.9,
+        "lon": -61.2,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "WSM",
+        "name": "Samoa",
+        "lat": -13.7,
+        "lon": -172.1,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "SMR",
+        "name": "San Marino",
+        "lat": 43.9,
+        "lon": 12.4,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "STP",
+        "name": "Sao Tome and Principe",
+        "lat": 0.1,
+        "lon": 6.6,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "SLE",
+        "name": "Sierra Leone",
+        "lat": 8.4,
+        "lon": -11.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "SVN",
+        "name": "Slovenia",
+        "lat": 46.1,
+        "lon": 14.9,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "SLB",
+        "name": "Solomon Islands",
+        "lat": -9.6,
+        "lon": 160.1,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "SOM",
+        "name": "Somalia",
+        "lat": 5.1,
+        "lon": 46.1,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "SSD",
+        "name": "South Sudan",
+        "lat": 6.8,
+        "lon": 31.3,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "SDN",
+        "name": "Sudan",
+        "lat": 12.8,
+        "lon": 30.2,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "SUR",
+        "name": "Suriname",
+        "lat": 3.9,
+        "lon": -56.0,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "SYR",
+        "name": "Syria",
+        "lat": 34.8,
+        "lon": 38.9,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "TJK",
+        "name": "Tajikistan",
+        "lat": 38.8,
+        "lon": 71.2,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "TLS",
+        "name": "Timor-Leste",
+        "lat": -8.8,
+        "lon": 125.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "TGO",
+        "name": "Togo",
+        "lat": 8.6,
+        "lon": 0.8,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "TON",
+        "name": "Tonga",
+        "lat": -21.1,
+        "lon": -175.1,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "TTO",
+        "name": "Trinidad and Tobago",
+        "lat": 10.6,
+        "lon": -61.2,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "TKM",
+        "name": "Turkmenistan",
+        "lat": 38.9,
+        "lon": 59.5,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "TUV",
+        "name": "Tuvalu",
+        "lat": -7.1,
+        "lon": 177.6,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "UZB",
+        "name": "Uzbekistan",
+        "lat": 41.3,
+        "lon": 64.5,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "VUT",
+        "name": "Vanuatu",
+        "lat": -15.3,
+        "lon": 166.9,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "VAT",
+        "name": "Vatican City",
+        "lat": 41.9,
+        "lon": 12.4,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "YEM",
+        "name": "Yemen",
+        "lat": 15.5,
+        "lon": 48.5,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "ZMB",
+        "name": "Zambia",
+        "lat": -13.1,
+        "lon": 27.8,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "PRK",
+        "name": "North Korea",
+        "lat": 40.3,
+        "lon": 127.5,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "PSE",
+        "name": "Palestine",
+        "lat": 31.9,
+        "lon": 35.2,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "XKX",
+        "name": "Kosovo",
+        "lat": 42.6,
+        "lon": 20.9,
+        "tier": 4,
+        "hint": "Partially recognized country in the western Balkans · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "GRL",
+        "name": "Greenland",
+        "lat": 71.7,
+        "lon": -42.6,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "PRI",
+        "name": "Puerto Rico",
+        "lat": 18.2,
+        "lon": -66.5,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "GUM",
+        "name": "Guam",
+        "lat": 13.4,
+        "lon": 144.7,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "BMU",
+        "name": "Bermuda",
+        "lat": 32.3,
+        "lon": -64.7,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "CYM",
+        "name": "Cayman Islands",
+        "lat": 19.3,
+        "lon": -81.2,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "ABW",
+        "name": "Aruba",
+        "lat": 12.5,
+        "lon": -69.9,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "CUW",
+        "name": "Curacao",
+        "lat": 12.1,
+        "lon": -68.9,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "SXM",
+        "name": "Sint Maarten",
+        "lat": 18.0,
+        "lon": -63.0,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "VIR",
+        "name": "U.S. Virgin Islands",
+        "lat": 18.3,
+        "lon": -64.8,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "VGB",
+        "name": "British Virgin Islands",
+        "lat": 18.4,
+        "lon": -64.6,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "TCA",
+        "name": "Turks and Caicos Islands",
+        "lat": 21.6,
+        "lon": -71.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "AIA",
+        "name": "Anguilla",
+        "lat": 18.2,
+        "lon": -63.0,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "MSR",
+        "name": "Montserrat",
+        "lat": 16.7,
+        "lon": -62.2,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "GLP",
+        "name": "Guadeloupe",
+        "lat": 16.2,
+        "lon": -61.5,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "MTQ",
+        "name": "Martinique",
+        "lat": 14.6,
+        "lon": -61.0,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "GUF",
+        "name": "French Guiana",
+        "lat": 3.9,
+        "lon": -53.1,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "FLK",
+        "name": "Falkland Islands",
+        "lat": -51.7,
+        "lon": -59.5,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "GIB",
+        "name": "Gibraltar",
+        "lat": 36.1,
+        "lon": -5.3,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "FRO",
+        "name": "Faroe Islands",
+        "lat": 61.8,
+        "lon": -6.9,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "ALA",
+        "name": "Aland Islands",
+        "lat": 60.1,
+        "lon": 19.9,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "SJM",
+        "name": "Svalbard",
+        "lat": 77.8,
+        "lon": 20.9,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "IMN",
+        "name": "Isle of Man",
+        "lat": 54.2,
+        "lon": -4.5,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "JEY",
+        "name": "Jersey",
+        "lat": 49.2,
+        "lon": -2.1,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "GGY",
+        "name": "Guernsey",
+        "lat": 49.4,
+        "lon": -2.5,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "REU",
+        "name": "Reunion",
+        "lat": -21.1,
+        "lon": 55.5,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "MYT",
+        "name": "Mayotte",
+        "lat": -12.8,
+        "lon": 45.1,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "SHN",
+        "name": "Saint Helena",
+        "lat": -15.9,
+        "lon": -5.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "NCL",
+        "name": "New Caledonia",
+        "lat": -20.9,
+        "lon": 165.6,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "PYF",
+        "name": "French Polynesia",
+        "lat": -17.6,
+        "lon": -149.4,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "WLF",
+        "name": "Wallis and Futuna",
+        "lat": -13.7,
+        "lon": -177.1,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "ASM",
+        "name": "American Samoa",
+        "lat": -14.2,
+        "lon": -170.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "COK",
+        "name": "Cook Islands",
+        "lat": -21.2,
+        "lon": -159.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "NIU",
+        "name": "Niue",
+        "lat": -19.0,
+        "lon": -169.8,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "TKL",
+        "name": "Tokelau",
+        "lat": -9.2,
+        "lon": -171.8,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "PCN",
+        "name": "Pitcairn Islands",
+        "lat": -24.7,
+        "lon": -127.4,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "NFK",
+        "name": "Norfolk Island",
+        "lat": -29.0,
+        "lon": 167.9,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "CXR",
+        "name": "Christmas Island",
+        "lat": -10.4,
+        "lon": 105.6,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "CCK",
+        "name": "Cocos Islands",
+        "lat": -12.1,
+        "lon": 96.8,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "ESH",
+        "name": "Western Sahara",
+        "lat": 24.2,
+        "lon": -12.8,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "HKG",
+        "name": "Hong Kong",
+        "lat": 22.3,
+        "lon": 114.1,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "MAC",
+        "name": "Macao",
+        "lat": 22.1,
+        "lon": 113.5,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "SPM",
+        "name": "Saint Pierre and Miquelon",
+        "lat": 46.8,
+        "lon": -56.3,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "BLM",
+        "name": "Saint Barthelemy",
+        "lat": 17.9,
+        "lon": -62.8,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "MAF",
+        "name": "Saint Martin",
+        "lat": 18.0,
+        "lon": -63.0,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "BES",
+        "name": "Bonaire",
+        "lat": 12.1,
+        "lon": -68.2,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "IOT",
+        "name": "British Indian Ocean Territory",
+        "lat": -7.3,
+        "lon": 72.4,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "SGS",
+        "name": "South Georgia",
+        "lat": -54.2,
+        "lon": -36.5,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "ATF",
+        "name": "French Southern Territories",
+        "lat": -49.2,
+        "lon": 69.3,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "HMD",
+        "name": "Heard Island",
+        "lat": -53.0,
+        "lon": 73.5,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "BVT",
+        "name": "Bouvet Island",
+        "lat": -54.4,
+        "lon": 3.3,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "UMI",
+        "name": "U.S. Minor Outlying Islands",
+        "lat": 19.2,
+        "lon": 166.6,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "BZN",
+        "name": "Bozeman Region",
+        "lat": 45.6,
+        "lon": -111.0,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "ZNZ",
+        "name": "Zanzibar",
+        "lat": -6.1,
+        "lon": 39.2,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "SCY",
+        "name": "Sicily",
+        "lat": 37.5,
+        "lon": 14.0,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "CRD",
+        "name": "Corsica",
+        "lat": 42.0,
+        "lon": 9.0,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "BNE",
+        "name": "Balearic Islands",
+        "lat": 39.5,
+        "lon": 2.9,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "CNY",
+        "name": "Canary Islands",
+        "lat": 28.2,
+        "lon": -16.6,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "MDR",
+        "name": "Madeira",
+        "lat": 32.7,
+        "lon": -16.9,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "AZR",
+        "name": "Azores",
+        "lat": 37.7,
+        "lon": -25.6,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "SBT",
+        "name": "Shetland Islands",
+        "lat": 60.3,
+        "lon": -1.2,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "ORK",
+        "name": "Orkney Islands",
+        "lat": 58.9,
+        "lon": -3.0,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "HBD",
+        "name": "Hebrides",
+        "lat": 57.8,
+        "lon": -6.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "KDK",
+        "name": "Kodiak Archipelago",
+        "lat": 57.7,
+        "lon": -152.4,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "ALN",
+        "name": "Aleutian Islands",
+        "lat": 52.5,
+        "lon": -169.0,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "HWD",
+        "name": "Hawaiian Islands",
+        "lat": 19.8,
+        "lon": -155.5,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "GPD",
+        "name": "Galapagos Islands",
+        "lat": -0.9,
+        "lon": -90.9,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "EST2",
+        "name": "Easter Island",
+        "lat": -27.1,
+        "lon": -109.3,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "JFN",
+        "name": "Juan Fernandez Islands",
+        "lat": -33.6,
+        "lon": -78.8,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "CHM",
+        "name": "Chatham Islands",
+        "lat": -44.0,
+        "lon": -176.5,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "MRQ",
+        "name": "Marquesas Islands",
+        "lat": -9.7,
+        "lon": -139.0,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "THT",
+        "name": "Tahiti",
+        "lat": -17.6,
+        "lon": -149.4,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "BBO",
+        "name": "Bora Bora",
+        "lat": -16.5,
+        "lon": -151.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "RRT",
+        "name": "Rarotonga",
+        "lat": -21.2,
+        "lon": -159.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "SBN",
+        "name": "Sabah",
+        "lat": 5.9,
+        "lon": 116.0,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "SRW",
+        "name": "Sarawak",
+        "lat": 1.5,
+        "lon": 110.3,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "SMR2",
+        "name": "Sumatra",
+        "lat": -0.5,
+        "lon": 101.3,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "JVA",
+        "name": "Java",
+        "lat": -7.5,
+        "lon": 110.0,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "BLI",
+        "name": "Bali",
+        "lat": -8.4,
+        "lon": 115.1,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "BNO",
+        "name": "Borneo",
+        "lat": 0.9,
+        "lon": 114.5,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "SLW",
+        "name": "Sulawesi",
+        "lat": -2.2,
+        "lon": 120.1,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "MND",
+        "name": "Mindanao",
+        "lat": 7.2,
+        "lon": 125.0,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "LZN",
+        "name": "Luzon",
+        "lat": 16.0,
+        "lon": 120.5,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "HKK",
+        "name": "Hokkaido",
+        "lat": 43.0,
+        "lon": 141.3,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "KSH",
+        "name": "Kyushu",
+        "lat": 32.7,
+        "lon": 130.7,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "SHK",
+        "name": "Shikoku",
+        "lat": 33.6,
+        "lon": 133.5,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "OKN",
+        "name": "Okinawa",
+        "lat": 26.2,
+        "lon": 127.6,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "JJD",
+        "name": "Jeju Island",
+        "lat": 33.3,
+        "lon": 126.5,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "HNN",
+        "name": "Hainan",
+        "lat": 19.2,
+        "lon": 109.7,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "TMN",
+        "name": "Tasmania",
+        "lat": -42.0,
+        "lon": 146.5,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "KNG",
+        "name": "Kangaroo Island",
+        "lat": -35.7,
+        "lon": 137.2,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "LRS",
+        "name": "Lord Howe Island",
+        "lat": -31.5,
+        "lon": 159.0,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "MCR",
+        "name": "Macquarie Island",
+        "lat": -54.6,
+        "lon": 158.9,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "KGD",
+        "name": "Kerguelen Islands",
+        "lat": -49.3,
+        "lon": 69.5,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "SCD",
+        "name": "Socotra",
+        "lat": 12.4,
+        "lon": 53.8,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "MDF",
+        "name": "Mafia Island",
+        "lat": -7.8,
+        "lon": 39.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "PBA",
+        "name": "Pemba Island",
+        "lat": -5.0,
+        "lon": 39.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "BIO",
+        "name": "Bioko",
+        "lat": 3.6,
+        "lon": 8.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "ANN",
+        "name": "Annobon",
+        "lat": -1.4,
+        "lon": 5.6,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "PRN",
+        "name": "Principe",
+        "lat": 1.6,
+        "lon": 7.3,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "CVR",
+        "name": "Cape Verde",
+        "lat": 15.1,
+        "lon": -23.6,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "GMR",
+        "name": "La Gomera",
+        "lat": 28.1,
+        "lon": -17.2,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "TNR",
+        "name": "Tenerife",
+        "lat": 28.2,
+        "lon": -16.6,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "LNZ",
+        "name": "Lanzarote",
+        "lat": 29.0,
+        "lon": -13.6,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "FTV",
+        "name": "Fuerteventura",
+        "lat": 28.3,
+        "lon": -14.0,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "MNR",
+        "name": "Menorca",
+        "lat": 39.9,
+        "lon": 4.0,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "IBZ",
+        "name": "Ibiza",
+        "lat": 38.9,
+        "lon": 1.4,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "MLR",
+        "name": "Mallorca",
+        "lat": 39.6,
+        "lon": 2.9,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "SRD",
+        "name": "Sardinia",
+        "lat": 40.1,
+        "lon": 9.0,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "ELB",
+        "name": "Elba",
+        "lat": 42.7,
+        "lon": 10.2,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "KRF",
+        "name": "Corfu",
+        "lat": 39.6,
+        "lon": 19.9,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "RHD",
+        "name": "Rhodes",
+        "lat": 36.1,
+        "lon": 27.9,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "KRT",
+        "name": "Crete",
+        "lat": 35.2,
+        "lon": 24.8,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "SAM",
+        "name": "Samos",
+        "lat": 37.7,
+        "lon": 26.8,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "LMB",
+        "name": "Lesbos",
+        "lat": 39.2,
+        "lon": 26.2,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "XOS",
+        "name": "Chios",
+        "lat": 38.3,
+        "lon": 26.1,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "NKS",
+        "name": "Naxos",
+        "lat": 37.1,
+        "lon": 25.4,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "MKN",
+        "name": "Mykonos",
+        "lat": 37.4,
+        "lon": 25.3,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "STR",
+        "name": "Santorini",
+        "lat": 36.3,
+        "lon": 25.4,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "ZKT",
+        "name": "Zakynthos",
+        "lat": 37.7,
+        "lon": 20.8,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "KFL",
+        "name": "Kefalonia",
+        "lat": 38.1,
+        "lon": 20.6,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "THS",
+        "name": "Thasos",
+        "lat": 40.7,
+        "lon": 24.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "LFC",
+        "name": "Lofoten",
+        "lat": 68.2,
+        "lon": 14.5,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "GTD",
+        "name": "Gotland",
+        "lat": 57.5,
+        "lon": 18.4,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "BLH",
+        "name": "Bornholm",
+        "lat": 55.1,
+        "lon": 14.9,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "SYL",
+        "name": "Sylt",
+        "lat": 54.9,
+        "lon": 8.3,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "RGN",
+        "name": "Rugen",
+        "lat": 54.4,
+        "lon": 13.4,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "TXL",
+        "name": "Texel",
+        "lat": 53.0,
+        "lon": 4.8,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "WLT",
+        "name": "Walcheren",
+        "lat": 51.5,
+        "lon": 3.5,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "ARR",
+        "name": "Arran",
+        "lat": 55.5,
+        "lon": -5.2,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "SKY",
+        "name": "Isle of Skye",
+        "lat": 57.2,
+        "lon": -6.2,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "WGH",
+        "name": "Isle of Wight",
+        "lat": 50.6,
+        "lon": -1.3,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "ANL",
+        "name": "Anglesey",
+        "lat": 53.2,
+        "lon": -4.3,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "KNT",
+        "name": "Kintyre",
+        "lat": 55.6,
+        "lon": -5.6,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "MLK",
+        "name": "Mull",
+        "lat": 56.4,
+        "lon": -6.0,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "ISL2",
+        "name": "Islay",
+        "lat": 55.7,
+        "lon": -6.2,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "JRA",
+        "name": "Jura",
+        "lat": 56.0,
+        "lon": -5.9,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "BTD",
+        "name": "Bute",
+        "lat": 55.8,
+        "lon": -5.0,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "LND",
+        "name": "Lundy",
+        "lat": 51.1,
+        "lon": -4.6,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "SLL",
+        "name": "Scilly Isles",
+        "lat": 49.9,
+        "lon": -6.3,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "CHM2",
+        "name": "Channel Islands",
+        "lat": 49.3,
+        "lon": -2.2,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "FYN",
+        "name": "Funen",
+        "lat": 55.3,
+        "lon": 10.3,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "ZLD",
+        "name": "Zealand",
+        "lat": 55.5,
+        "lon": 11.8,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "VND",
+        "name": "Vendsyssel",
+        "lat": 57.3,
+        "lon": 10.0,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "HLD",
+        "name": "Heligoland",
+        "lat": 54.1,
+        "lon": 7.8,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "FEM",
+        "name": "Fehmarn",
+        "lat": 54.4,
+        "lon": 11.1,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "USM",
+        "name": "Usedom",
+        "lat": 53.9,
+        "lon": 14.1,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "WLN",
+        "name": "Wolin",
+        "lat": 53.9,
+        "lon": 14.5,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "KRC",
+        "name": "Krk",
+        "lat": 45.0,
+        "lon": 14.5,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "HVR",
+        "name": "Hvar",
+        "lat": 43.1,
+        "lon": 16.6,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "KRC2",
+        "name": "Korcula",
+        "lat": 42.9,
+        "lon": 16.9,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "MLT2",
+        "name": "Mljet",
+        "lat": 42.7,
+        "lon": 17.5,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "BRK",
+        "name": "Brac",
+        "lat": 43.3,
+        "lon": 16.6,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "PHR",
+        "name": "Pharos",
+        "lat": 31.2,
+        "lon": 29.8,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "DJB",
+        "name": "Djerba",
+        "lat": 33.8,
+        "lon": 10.8,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "KRS",
+        "name": "Kerkennah",
+        "lat": 34.7,
+        "lon": 11.1,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "GNA",
+        "name": "Goree",
+        "lat": 14.6,
+        "lon": -17.4,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "BJB",
+        "name": "Bijagos",
+        "lat": 11.2,
+        "lon": -16.0,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "LMO",
+        "name": "Lamu",
+        "lat": -2.2,
+        "lon": 40.9,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "MBS",
+        "name": "Mombasa Island",
+        "lat": -4.0,
+        "lon": 39.6,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "BDG",
+        "name": "Bazaruto",
+        "lat": -21.6,
+        "lon": 35.4,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "NOS",
+        "name": "Nosy Be",
+        "lat": -13.3,
+        "lon": 48.2,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "RDR",
+        "name": "Rodriguez",
+        "lat": -19.7,
+        "lon": 63.4,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "GMD",
+        "name": "Gomera",
+        "lat": 28.1,
+        "lon": -17.2,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "HRO",
+        "name": "El Hierro",
+        "lat": 27.7,
+        "lon": -18.0,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "LPL",
+        "name": "La Palma",
+        "lat": 28.6,
+        "lon": -17.8,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "TBC",
+        "name": "Taboga",
+        "lat": 8.7,
+        "lon": -79.5,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "CZM",
+        "name": "Cozumel",
+        "lat": 20.4,
+        "lon": -86.9,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "ISL3",
+        "name": "Isla Mujeres",
+        "lat": 21.2,
+        "lon": -86.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "RTM",
+        "name": "Roatan",
+        "lat": 16.3,
+        "lon": -86.5,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "UTL",
+        "name": "Utila",
+        "lat": 16.1,
+        "lon": -86.9,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "AMB",
+        "name": "Ambergris Caye",
+        "lat": 17.9,
+        "lon": -87.9,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "PIN",
+        "name": "Isle of Pines",
+        "lat": 21.6,
+        "lon": -82.8,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "HSP",
+        "name": "Hispaniola",
+        "lat": 19.0,
+        "lon": -71.0,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "ANT",
+        "name": "Antilles",
+        "lat": 17.5,
+        "lon": -62.8,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "BBD",
+        "name": "Barbuda",
+        "lat": 17.6,
+        "lon": -61.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "NEV",
+        "name": "Nevis",
+        "lat": 17.1,
+        "lon": -62.5,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "GRD2",
+        "name": "Grenadines",
+        "lat": 12.6,
+        "lon": -61.4,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "TBG",
+        "name": "Tobago",
+        "lat": 11.2,
+        "lon": -60.6,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "MGR",
+        "name": "Margarita Island",
+        "lat": 10.9,
+        "lon": -63.9,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "GRG",
+        "name": "Gorgona",
+        "lat": 2.9,
+        "lon": -78.1,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "MAL",
+        "name": "Malpelo",
+        "lat": 4.0,
+        "lon": -81.6,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "CNO",
+        "name": "Fernando de Noronha",
+        "lat": -3.8,
+        "lon": -32.4,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "ILH",
+        "name": "Ilhabela",
+        "lat": -23.7,
+        "lon": -45.3,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "CHR",
+        "name": "Chiloe",
+        "lat": -42.6,
+        "lon": -73.9,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "TDF",
+        "name": "Tierra del Fuego",
+        "lat": -54.0,
+        "lon": -68.0,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "STN",
+        "name": "Staten Island",
+        "lat": -54.7,
+        "lon": -64.2,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "KNG2",
+        "name": "King George Island",
+        "lat": -62.0,
+        "lon": -58.4,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "DPT",
+        "name": "Deception Island",
+        "lat": -62.9,
+        "lon": -60.6,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "PTH",
+        "name": "Perth Region",
+        "lat": -31.9,
+        "lon": 115.8,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "KMB",
+        "name": "Kimberley",
+        "lat": -17.0,
+        "lon": 125.0,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "PLB",
+        "name": "Pilbara",
+        "lat": -21.7,
+        "lon": 118.0,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "ARN",
+        "name": "Arnhem Land",
+        "lat": -12.5,
+        "lon": 134.0,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "TTR",
+        "name": "Torres Strait",
+        "lat": -10.2,
+        "lon": 142.2,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "WHL",
+        "name": "Whitsunday Islands",
+        "lat": -20.2,
+        "lon": 149.0,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "FRZ",
+        "name": "Fraser Island",
+        "lat": -25.2,
+        "lon": 153.1,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "BRB2",
+        "name": "Bribie Island",
+        "lat": -27.0,
+        "lon": 153.1,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "MRL",
+        "name": "Moreton Island",
+        "lat": -27.1,
+        "lon": 153.4,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "NTH",
+        "name": "North Island",
+        "lat": -39.0,
+        "lon": 175.5,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "STH",
+        "name": "South Island",
+        "lat": -43.9,
+        "lon": 170.5,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "STW",
+        "name": "Stewart Island",
+        "lat": -47.0,
+        "lon": 167.8,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "BLT",
+        "name": "Baltica",
+        "lat": 58.0,
+        "lon": 22.0,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "KRL",
+        "name": "Karelia",
+        "lat": 62.0,
+        "lon": 32.0,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "KMC",
+        "name": "Kamchatka",
+        "lat": 56.0,
+        "lon": 159.0,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "SKH",
+        "name": "Sakhalin",
+        "lat": 50.5,
+        "lon": 142.8,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "KRL2",
+        "name": "Kuril Islands",
+        "lat": 46.5,
+        "lon": 151.0,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "RYK",
+        "name": "Ryukyu Islands",
+        "lat": 26.5,
+        "lon": 127.8,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "BNN",
+        "name": "Bonin Islands",
+        "lat": 27.0,
+        "lon": 142.2,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "MNR2",
+        "name": "Mariana Islands",
+        "lat": 15.2,
+        "lon": 145.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "YAP",
+        "name": "Yap",
+        "lat": 9.5,
+        "lon": 138.1,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "CHK",
+        "name": "Chuuk",
+        "lat": 7.4,
+        "lon": 151.8,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "KSR",
+        "name": "Kosrae",
+        "lat": 5.3,
+        "lon": 162.9,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "PNI",
+        "name": "Pohnpei",
+        "lat": 6.9,
+        "lon": 158.2,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "KWB",
+        "name": "Kwajalein",
+        "lat": 8.7,
+        "lon": 167.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "MJR",
+        "name": "Majuro",
+        "lat": 7.1,
+        "lon": 171.2,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "BKN",
+        "name": "Bikini Atoll",
+        "lat": 11.5,
+        "lon": 165.5,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "TRW",
+        "name": "Tarawa",
+        "lat": 1.3,
+        "lon": 173.0,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "KRT2",
+        "name": "Kiritimati",
+        "lat": 1.8,
+        "lon": -157.3,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Western hemisphere"
+      },
+      {
+        "code": "VVT",
+        "name": "Vava'u",
+        "lat": -18.6,
+        "lon": -173.9,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "HPI",
+        "name": "Ha'apai",
+        "lat": -19.7,
+        "lon": -174.3,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "SAV",
+        "name": "Savai'i",
+        "lat": -13.6,
+        "lon": -172.4,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "UPL",
+        "name": "Upolu",
+        "lat": -13.9,
+        "lon": -171.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Western hemisphere"
+      },
+      {
+        "code": "TNT",
+        "name": "Tanna",
+        "lat": -19.5,
+        "lon": 169.3,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "EFT",
+        "name": "Efate",
+        "lat": -17.6,
+        "lon": 168.3,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "ESP2",
+        "name": "Espiritu Santo",
+        "lat": -15.2,
+        "lon": 166.9,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "LYL",
+        "name": "Loyalty Islands",
+        "lat": -21.0,
+        "lon": 167.3,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "BSM",
+        "name": "Bass Strait",
+        "lat": -39.8,
+        "lon": 146.0,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "FLN",
+        "name": "Flinders Island",
+        "lat": -40.0,
+        "lon": 148.0,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "KNG3",
+        "name": "King Island",
+        "lat": -39.9,
+        "lon": 143.9,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "LBD",
+        "name": "Labuan",
+        "lat": 5.2,
+        "lon": 115.2,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Northern / Eastern hemisphere"
+      },
+      {
+        "code": "PNG",
+        "name": "Papua New Guinea",
+        "lat": -6.3,
+        "lon": 147.1,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "BGV",
+        "name": "Bougainville",
+        "lat": -6.3,
+        "lon": 155.3,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "NWB",
+        "name": "New Britain",
+        "lat": -5.7,
+        "lon": 150.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "NWI",
+        "name": "New Ireland",
+        "lat": -3.3,
+        "lon": 151.9,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "GDL",
+        "name": "Guadalcanal",
+        "lat": -9.6,
+        "lon": 160.1,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "MLT3",
+        "name": "Malaita",
+        "lat": -8.9,
+        "lon": 161.0,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "SNT",
+        "name": "Santa Cruz Islands",
+        "lat": -10.7,
+        "lon": 165.9,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "RTO",
+        "name": "Rotuma",
+        "lat": -12.5,
+        "lon": 177.0,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "ATA",
+        "name": "Antarctica",
+        "lat": -79.84,
+        "lon": 35.89,
+        "tier": 4,
+        "hint": "The southern polar continent surrounding the South Pole · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "SYC",
+        "name": "Seychelles",
+        "lat": -4.68,
+        "lon": 55.48,
+        "tier": 4,
+        "hint": "Indian Ocean island country northeast of Madagascar · Southern / Eastern hemisphere"
+      },
+      {
+        "code": "KIR",
+        "name": "Kiribati",
+        "lat": 1.82,
+        "lon": -157.38,
+        "tier": 4,
+        "hint": "Pacific island country near the equator and the international date line · Northern / Western hemisphere"
+      },
+      {
+        "code": "MNP",
+        "name": "Northern Mariana Islands",
+        "lat": 15.19,
+        "lon": 145.73,
+        "tier": 4,
+        "hint": "Pacific island chain north of Guam · Northern / Eastern hemisphere"
       }
     ]
   }

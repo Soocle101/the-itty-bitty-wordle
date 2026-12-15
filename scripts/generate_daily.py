@@ -1,7 +1,6 @@
 import json
 import os
 import random
-import urllib.request
 from collections import defaultdict
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -90,10 +89,12 @@ def validate_pools(wordsmith_pool, atlas_pool, links_pool, cw_bank):
                 errors.append(f"atlas_pool[{idx}] ({code}) invalid lon: {lon!r}")
             if not isinstance(tier, int) or not (1 <= tier <= 5):
                 errors.append(f"atlas_pool[{idx}] ({code}) invalid tier: {tier!r}")
+            if not str(c.get("hint", "")).strip():
+                errors.append(f"atlas_pool[{idx}] ({code}) missing hint")
 
     # 3. Links pool
-    if not isinstance(links_pool, list) or len(links_pool) < 16:
-        errors.append("links_pool.json must be a list with at least 16 categories")
+    if not isinstance(links_pool, list) or len(links_pool) < 100:
+        errors.append("links_pool.json must contain at least 100 categories for a year's worth of unique puzzles")
     else:
         seen_titles = set()
         all_words = set()
@@ -104,11 +105,14 @@ def validate_pools(wordsmith_pool, atlas_pool, links_pool, cw_bank):
             title = str(cat.get("title", "")).strip().upper()
             lvl = cat.get("level")
             words = cat.get("words")
+            hint = str(cat.get("hint", "")).strip()
             if not title or title in seen_titles:
                 errors.append(f"links_pool[{idx}] duplicate or missing title: {title!r}")
             seen_titles.add(title)
             if not isinstance(lvl, int) or not (1 <= lvl <= 4):
                 errors.append(f"links_pool[{idx}] ({title}) invalid level: {lvl!r}")
+            if not hint:
+                errors.append(f"links_pool[{idx}] ({title}) missing hint")
             if not isinstance(words, list) or len(words) != 4:
                 errors.append(f"links_pool[{idx}] ({title}) must have exactly 4 words")
             else:
@@ -242,71 +246,6 @@ def generate_links_from_pool(links_pool, level, used_signatures):
             if signature not in used_signatures:
                 return categories
     raise RuntimeError("Unable to select a unique Links puzzle from the category pool")
-
-
-def generate_links_with_gemini(diff_obj):
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key:
-        return None
-    style_hint = {
-        1: "Keep categories straightforward and literal with minimal overlap.",
-        2: "Include 1 or 2 clever double-meaning red herrings.",
-        3: "Include strong cross-category red herrings and compound-word patterns.",
-        4: "Make it challenging: heavy wordplay, homophones, and multiple words fitting 2 categories.",
-        5: "Thursday/Friday brutal peak difficulty: sneaky lateral thinking, hidden words, and deceptive overlaps."
-    }[diff_obj["level"]]
-
-    prompt = (
-        f"Generate a JSON array of 4 categories for a NYT Connections puzzle ({diff_obj['label']}). "
-        f"{style_hint} "
-        "Each object must have: level (1 to 4, easiest to hardest), title (UPPERCASE string), "
-        "words (array of 4 distinct single UPPERCASE English words, no repeats across the 16 words), "
-        "and hint (concise clue without giving away the answer). "
-        "Output ONLY valid JSON array."
-    )
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
-    payload = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
-    req = urllib.request.Request(url, data=payload, headers={"Content-Type": "application/json"})
-    try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            text = data["candidates"][0]["content"]["parts"][0]["text"]
-            text = text.strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip()
-            cats = json.loads(text)
-            if not isinstance(cats, list) or len(cats) != 4:
-                return None
-            all_words = []
-            titles = set()
-            valid = True
-            for cat in cats:
-                if not isinstance(cat, dict):
-                    valid = False
-                    break
-                title = str(cat.get("title", "")).strip().upper()
-                level = cat.get("level")
-                words = cat.get("words")
-                if (
-                    not title or title in titles or
-                    not isinstance(level, int) or not (1 <= level <= 4) or
-                    not isinstance(words, list) or len(words) != 4
-                ):
-                    valid = False
-                    break
-                titles.add(title)
-                norm_words = [str(w).strip().upper() for w in words]
-                if any(not w or not w.isalpha() for w in norm_words) or len(set(norm_words)) != 4:
-                    valid = False
-                    break
-                cat["title"] = title
-                cat["level"] = level
-                cat["words"] = norm_words
-                cat["hint"] = str(cat.get("hint", "")).strip()
-                all_words.extend(norm_words)
-            if valid and len(set(all_words)) == 16:
-                return cats
-    except Exception as e:
-        print("Gemini fallback triggered:", e)
-    return None
 
 
 def build_crossword(size, cw_bank, grid_masks, used_words, diff_level):
@@ -508,9 +447,7 @@ def main():
 
     # 3. Links
     used_link_puzzles = hist.setdefault("links_puzzles", [])
-    links_cats = generate_links_with_gemini(TODAY_DIFF)
-    if not links_cats or links_puzzle_signature(links_cats) in used_link_puzzles:
-        links_cats = generate_links_from_pool(links_pool, lvl, set(used_link_puzzles))
+    links_cats = generate_links_from_pool(links_pool, lvl, set(used_link_puzzles))
     signature = links_puzzle_signature(links_cats)
     used_link_puzzles.append(signature)
     hist["links"] = (hist.get("links") or []) + [c["title"] for c in links_cats]

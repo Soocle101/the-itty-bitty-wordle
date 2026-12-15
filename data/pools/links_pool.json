@@ -2,661 +2,1310 @@
   {
     "level": 1,
     "title": "THINGS WITH RINGS",
-    "words": ["SATURN", "ONION", "TREE", "CIRCUS"],
+    "words": [
+      "SATURN",
+      "ONION",
+      "TREE",
+      "CIRCUS"
+    ],
     "hint": "Look for literal rings in nature, space, food, and entertainment."
   },
   {
     "level": 1,
     "title": "KEYBOARD KEYS",
-    "words": ["SHIFT", "ENTER", "ESCAPE", "TAB"],
+    "words": [
+      "SHIFT",
+      "ENTER",
+      "ESCAPE",
+      "TAB"
+    ],
     "hint": "Keys you press on a computer keyboard."
   },
   {
     "level": 1,
     "title": "COFFEE DRINKS",
-    "words": ["LATTE", "MOCHA", "ESPRESSO", "AMERICANO"],
+    "words": [
+      "LATTE",
+      "MOCHA",
+      "ESPRESSO",
+      "AMERICANO"
+    ],
     "hint": "Espresso-based cafe drinks."
   },
   {
     "level": 1,
     "title": "CHESS PIECES",
-    "words": ["ROOK", "BISHOP", "KNIGHT", "PAWN"],
+    "words": [
+      "ROOK",
+      "BISHOP",
+      "KNIGHT",
+      "PAWN"
+    ],
     "hint": "Pieces that move across a checkered board."
   },
   {
     "level": 1,
     "title": "TYPES OF PASTA",
-    "words": ["PENNE", "FUSILLI", "RIGATONI", "ORZO"],
+    "words": [
+      "PENNE",
+      "FUSILLI",
+      "RIGATONI",
+      "ORZO"
+    ],
     "hint": "Italian noodle shapes."
   },
   {
     "level": 1,
     "title": "CARD GAMES",
-    "words": ["POKER", "BRIDGE", "HEARTS", "SPADES"],
+    "words": [
+      "POKER",
+      "BRIDGE",
+      "HEARTS",
+      "SPADES"
+    ],
     "hint": "Games played with a standard 52-card deck."
   },
   {
     "level": 1,
     "title": "PLANETS",
-    "words": ["MARS", "VENUS", "MERCURY", "NEPTUNE"],
+    "words": [
+      "MARS",
+      "VENUS",
+      "MERCURY",
+      "NEPTUNE"
+    ],
     "hint": "Worlds orbiting our sun."
   },
   {
     "level": 1,
     "title": "SHADES OF BLUE",
-    "words": ["NAVY", "COBALT", "TEAL", "INDIGO"],
+    "words": [
+      "NAVY",
+      "COBALT",
+      "TEAL",
+      "INDIGO"
+    ],
     "hint": "Color terms leaning blue."
   },
   {
     "level": 1,
     "title": "CITRUS FRUITS",
-    "words": ["LEMON", "LIME", "ORANGE", "GRAPEFRUIT"],
+    "words": [
+      "LEMON",
+      "LIME",
+      "ORANGE",
+      "GRAPEFRUIT"
+    ],
     "hint": "Tart or sweet citrus produce."
   },
   {
     "level": 1,
     "title": "WEATHER PHENOMENA",
-    "words": ["RAIN", "SNOW", "HAIL", "SLEET"],
+    "words": [
+      "RAIN",
+      "SNOW",
+      "HAIL",
+      "SLEET"
+    ],
     "hint": "Forms of precipitation."
   },
   {
     "level": 1,
     "title": "PRECIOUS METALS",
-    "words": ["GOLD", "SILVER", "PLATINUM", "PALLADIUM"],
+    "words": [
+      "GOLD",
+      "SILVER",
+      "PLATINUM",
+      "PALLADIUM"
+    ],
     "hint": "Rare metals valued for jewelry and investment."
   },
   {
     "level": 1,
     "title": "BREAKFAST FOODS",
-    "words": ["WAFFLE", "PANCAKE", "BAGEL", "OMELET"],
+    "words": [
+      "WAFFLE",
+      "PANCAKE",
+      "BAGEL",
+      "OMELET"
+    ],
     "hint": "Morning meal staples."
   },
   {
     "level": 1,
     "title": "GEOMETRIC SHAPES",
-    "words": ["CIRCLE", "SQUARE", "TRIANGLE", "HEXAGON"],
+    "words": [
+      "CIRCLE",
+      "SQUARE",
+      "TRIANGLE",
+      "HEXAGON"
+    ],
     "hint": "2D shapes defined by curves or straight sides."
   },
   {
     "level": 1,
     "title": "SEASONS",
-    "words": ["SPRING", "SUMMER", "AUTUMN", "WINTER"],
+    "words": [
+      "SPRING",
+      "SUMMER",
+      "AUTUMN",
+      "WINTER"
+    ],
     "hint": "The four parts of the calendar year."
   },
   {
     "level": 1,
     "title": "METALS",
-    "words": ["IRON", "COPPER", "ZINC", "TIN"],
+    "words": [
+      "IRON",
+      "COPPER",
+      "ZINC",
+      "TIN"
+    ],
     "hint": "Metallic chemical elements."
   },
   {
     "level": 1,
     "title": "TYPES OF CLOUDS",
-    "words": ["CIRRUS", "CUMULUS", "STRATUS", "NIMBUS"],
+    "words": [
+      "CIRRUS",
+      "CUMULUS",
+      "STRATUS",
+      "NIMBUS"
+    ],
     "hint": "Cloud classifications in the sky."
   },
   {
     "level": 1,
     "title": "MUSICAL INSTRUMENTS",
-    "words": ["GUITAR", "VIOLIN", "FLUTE", "DRUMS"],
+    "words": [
+      "GUITAR",
+      "VIOLIN",
+      "FLUTE",
+      "DRUMS"
+    ],
     "hint": "Instruments you strum, bow, blow, or strike."
   },
   {
     "level": 1,
     "title": "BERRIES",
-    "words": ["STRAWBERRY", "BLUEBERRY", "RASPBERRY", "BLACKBERRY"],
+    "words": [
+      "STRAWBERRY",
+      "BLUEBERRY",
+      "RASPBERRY",
+      "BLACKBERRY"
+    ],
     "hint": "Small sweet or tart fruits."
   },
   {
     "level": 1,
     "title": "GEMS",
-    "words": ["RUBY", "EMERALD", "SAPPHIRE", "TOPAZ"],
+    "words": [
+      "RUBY",
+      "EMERALD",
+      "SAPPHIRE",
+      "TOPAZ"
+    ],
     "hint": "Cut and polished precious or semi-precious stones."
   },
   {
     "level": 1,
-    "title": "WIND DIRECTIONS",
-    "words": ["NORTH", "SOUTH", "EAST", "WEST"],
+    "title": "CARDINAL DIRECTIONS",
+    "words": [
+      "NORTH",
+      "SOUTH",
+      "EAST",
+      "WEST"
+    ],
     "hint": "Cardinal points on a compass."
   },
   {
     "level": 2,
     "title": "THINGS YOU CAN PITCH",
-    "words": ["TENT", "IDEA", "BASEBALL", "VOICE"],
+    "words": [
+      "TENT",
+      "IDEA",
+      "BASEBALL",
+      "VOICE"
+    ],
     "hint": "Set up a camp, propose a plan, throw a ball, or sing high/low."
   },
   {
     "level": 2,
     "title": "THINGS THAT ARE SHARP",
-    "words": ["CHEDDAR", "KNIFE", "WIT", "TACK"],
+    "words": [
+      "CHEDDAR",
+      "KNIFE",
+      "WIT",
+      "TACK"
+    ],
     "hint": "Aged cheese, a blade, quick humor, or a pin."
   },
   {
     "level": 2,
     "title": "PARTS OF A BOOK",
-    "words": ["SPINE", "INDEX", "CHAPTER", "JACKET"],
+    "words": [
+      "SPINE",
+      "INDEX",
+      "CHAPTER",
+      "JACKET"
+    ],
     "hint": "Structural or reference parts of a printed book."
   },
   {
     "level": 2,
     "title": "CAR PARTS",
-    "words": ["HOOD", "TRUNK", "CLUTCH", "PISTON"],
+    "words": [
+      "HOOD",
+      "TRUNK",
+      "CLUTCH",
+      "PISTON"
+    ],
     "hint": "Components found under, behind, or inside an automobile."
   },
   {
     "level": 2,
     "title": "THINGS THAT CRASH",
-    "words": ["WAVE", "BROWSER", "PARTY", "MARKET"],
+    "words": [
+      "WAVE",
+      "BROWSER",
+      "PARTY",
+      "MARKET"
+    ],
     "hint": "Shore breakers, frozen apps, uninvited guests, or stocks."
   },
   {
     "level": 2,
     "title": "UNITS OF TIME",
-    "words": ["SECOND", "MINUTE", "ERA", "EPOCH"],
+    "words": [
+      "SECOND",
+      "MINUTE",
+      "ERA",
+      "EPOCH"
+    ],
     "hint": "Measures from seconds up to vast historical stretches."
   },
   {
     "level": 2,
     "title": "THINGS WITH TEETH",
-    "words": ["COMB", "SAW", "ZIPPER", "GEAR"],
+    "words": [
+      "COMB",
+      "SAW",
+      "ZIPPER",
+      "GEAR"
+    ],
     "hint": "Rows of points or cogs that comb, cut, zip, or mesh."
   },
   {
     "level": 2,
     "title": "POKER ACTIONS",
-    "words": ["FOLD", "CALL", "RAISE", "CHECK"],
+    "words": [
+      "FOLD",
+      "CALL",
+      "RAISE",
+      "CHECK"
+    ],
     "hint": "Moves a player makes on their turn at the table."
   },
   {
     "level": 2,
     "title": "THINGS YOU CAN ROLL",
-    "words": ["DICE", "DOUGH", "EYES", "TIRES"],
+    "words": [
+      "DICE",
+      "DOUGH",
+      "EYES",
+      "TIRES"
+    ],
     "hint": "Objects that spin, flatten, or shift side-to-side."
   },
   {
     "level": 2,
     "title": "THINGS THAT STREAM",
-    "words": ["RIVER", "MUSIC", "VIDEO", "SWEAT"],
+    "words": [
+      "RIVER",
+      "MUSIC",
+      "VIDEO",
+      "SWEAT"
+    ],
     "hint": "Flowing water, media feeds, or beads running down skin."
   },
   {
     "level": 2,
     "title": "THINGS WITH HANDS",
-    "words": ["CLOCK", "WATCH", "DEALER", "WORKER"],
-    "hint": "Timepieces or people holding a card/work hand."
+    "words": [
+      "CLOCK",
+      "WATCH",
+      "DEALER",
+      "WORKER"
+    ],
+    "hint": "A clock and watch have pointers; dealers and workers have hands."
   },
   {
     "level": 2,
     "title": "THINGS YOU CAN DRIVE",
-    "words": ["BARGAIN", "NAIL", "GOLF", "WEDGE"],
+    "words": [
+      "BARGAIN",
+      "NAIL",
+      "GOLF",
+      "WEDGE"
+    ],
     "hint": "Negotiate hard, hammer in, or hit off the tee."
   },
   {
     "level": 2,
     "title": "THINGS WITH KEYS",
-    "words": ["PIANO", "MAP", "LOCK", "FLORIDA"],
+    "words": [
+      "PIANO",
+      "MAP",
+      "LOCK",
+      "FLORIDA"
+    ],
     "hint": "Music keys, map legends, tumblers, or southern islands."
   },
   {
     "level": 2,
     "title": "THINGS YOU CAN BRANCH",
-    "words": ["GIT", "RIVER", "TREE", "SKILLS"],
+    "words": [
+      "GIT",
+      "RIVER",
+      "TREE",
+      "SKILLS"
+    ],
     "hint": "Code repos, waterways, limbs, or career paths."
   },
   {
     "level": 2,
     "title": "THINGS THAT FILTER",
-    "words": ["COFFEE", "WATER", "SPAM", "LIGHT"],
+    "words": [
+      "COFFEE",
+      "WATER",
+      "SPAM",
+      "LIGHT"
+    ],
     "hint": "Brewing cones, purifiers, inbox guards, or lenses/films."
   },
   {
     "level": 2,
     "title": "THINGS WITH CORES",
-    "words": ["APPLE", "EARTH", "CPU", "REACTOR"],
+    "words": [
+      "APPLE",
+      "EARTH",
+      "CPU",
+      "REACTOR"
+    ],
     "hint": "Centers of fruit, planets, processors, or power plants."
   },
   {
     "level": 2,
     "title": "THINGS YOU CAN CAST",
-    "words": ["SPELL", "VOTE", "SHADOW", "LINE"],
+    "words": [
+      "SPELL",
+      "VOTE",
+      "SHADOW",
+      "LINE"
+    ],
     "hint": "Magic, ballots, silhouettes, or a fishing rod."
   },
   {
     "level": 2,
-    "title": "THINGS THAT SCALE",
-    "words": ["MAP", "LADDER", "DRAGON", "BUSINESS"],
-    "hint": "Ratio legends, climbing rungs, reptile skin, or growth."
+    "title": "MEANINGS OF 'SCALE'",
+    "words": [
+      "MAP",
+      "LADDER",
+      "DRAGON",
+      "BUSINESS"
+    ],
+    "hint": "The word can mean a map ratio, ladder rungs, reptile skin, or business growth."
   },
   {
     "level": 2,
     "title": "THINGS YOU CAN BANK",
-    "words": ["SHOT", "PLANE", "SAVINGS", "RIVER"],
+    "words": [
+      "SHOT",
+      "PLANE",
+      "SAVINGS",
+      "RIVER"
+    ],
     "hint": "Pool/hoop angles, wing tilts, deposits, or embankments."
   },
   {
     "level": 2,
     "title": "THINGS WITH TRACKS",
-    "words": ["TRAIN", "ALBUM", "RUNNING", "SNOW"],
+    "words": [
+      "TRAIN",
+      "ALBUM",
+      "RUNNING",
+      "SNOW"
+    ],
     "hint": "Rails, song cuts, running lanes, or footprints."
   },
   {
     "level": 3,
     "title": "WORDS BEFORE 'BOARD'",
-    "words": ["SKATE", "CHALK", "DASH", "SPRING"],
+    "words": [
+      "SKATE",
+      "CHALK",
+      "DASH",
+      "SPRING"
+    ],
     "hint": "Put 'BOARD' right after each word."
   },
   {
     "level": 3,
     "title": "WORDS AFTER 'COLD'",
-    "words": ["TURKEY", "SHOULDER", "CASE", "FRONT"],
+    "words": [
+      "TURKEY",
+      "SHOULDER",
+      "CASE",
+      "FRONT"
+    ],
     "hint": "Put 'COLD' right before each word."
   },
   {
     "level": 3,
     "title": "WORDS BEFORE 'LIGHT'",
-    "words": ["FLASH", "SPOT", "MOON", "TRAFFIC"],
+    "words": [
+      "FLASH",
+      "SPOT",
+      "MOON",
+      "TRAFFIC"
+    ],
     "hint": "Put 'LIGHT' right after each word."
   },
   {
     "level": 3,
     "title": "WORDS BEFORE 'STONE'",
-    "words": ["MILE", "KEY", "LIME", "SAND"],
+    "words": [
+      "MILE",
+      "KEY",
+      "LIME",
+      "SAND"
+    ],
     "hint": "Put 'STONE' right after each word."
   },
   {
     "level": 3,
     "title": "WORDS AFTER 'DEAD'",
-    "words": ["END", "LINE", "LOCK", "PAN"],
+    "words": [
+      "END",
+      "LINE",
+      "LOCK",
+      "PAN"
+    ],
     "hint": "Put 'DEAD' right before each word."
   },
   {
     "level": 3,
     "title": "WORDS BEFORE 'HOUSE'",
-    "words": ["GREEN", "POWER", "WARE", "ROUGH"],
+    "words": [
+      "GREEN",
+      "POWER",
+      "WARE",
+      "ROUGH"
+    ],
     "hint": "Put 'HOUSE' right after each word."
   },
   {
     "level": 3,
     "title": "WORDS BEFORE 'SHOT'",
-    "words": ["MUG", "SLING", "LONG", "SNAP"],
+    "words": [
+      "MUG",
+      "SLING",
+      "LONG",
+      "SNAP"
+    ],
     "hint": "Put 'SHOT' right after each word."
   },
   {
     "level": 3,
     "title": "WORDS AFTER 'BLACK'",
-    "words": ["JACK", "SMITH", "BIRD", "OUT"],
+    "words": [
+      "JACK",
+      "SMITH",
+      "BIRD",
+      "OUT"
+    ],
     "hint": "Put 'BLACK' right before each word."
   },
   {
     "level": 3,
     "title": "WORDS BEFORE 'PACK'",
-    "words": ["BACK", "SIX", "JET", "FANNY"],
+    "words": [
+      "BACK",
+      "SIX",
+      "JET",
+      "FANNY"
+    ],
     "hint": "Put 'PACK' right after each word."
   },
   {
     "level": 3,
     "title": "WORDS AFTER 'STAR'",
-    "words": ["LIGHT", "FISH", "DUST", "WARS"],
+    "words": [
+      "LIGHT",
+      "FISH",
+      "DUST",
+      "WARS"
+    ],
     "hint": "Put 'STAR' right before each word."
   },
   {
     "level": 3,
     "title": "WORDS BEFORE 'WALK'",
-    "words": ["SIDE", "CAT", "MOON", "JAY"],
+    "words": [
+      "SIDE",
+      "CAT",
+      "MOON",
+      "JAY"
+    ],
     "hint": "Put 'WALK' right after each word."
   },
   {
     "level": 3,
     "title": "WORDS AFTER 'FIRE'",
-    "words": ["WALL", "DRILL", "FLY", "WORKS"],
+    "words": [
+      "WALL",
+      "DRILL",
+      "FLY",
+      "WORKS"
+    ],
     "hint": "Put 'FIRE' right before each word."
   },
   {
     "level": 3,
     "title": "WORDS BEFORE 'ROOM'",
-    "words": ["BED", "BATH", "SHOW", "COURT"],
+    "words": [
+      "BED",
+      "BATH",
+      "SHOW",
+      "COURT"
+    ],
     "hint": "Put 'ROOM' right after each word."
   },
   {
     "level": 3,
     "title": "WORDS AFTER 'SUN'",
-    "words": ["RISE", "SET", "DIAL", "FLOWER"],
+    "words": [
+      "RISE",
+      "SET",
+      "DIAL",
+      "FLOWER"
+    ],
     "hint": "Put 'SUN' right before each word."
   },
   {
     "level": 3,
     "title": "WORDS BEFORE 'WORK'",
-    "words": ["FIRE", "CLOCK", "NET", "PATCH"],
+    "words": [
+      "FIRE",
+      "CLOCK",
+      "NET",
+      "PATCH"
+    ],
     "hint": "Put 'WORK' right after each word."
   },
   {
     "level": 3,
     "title": "WORDS AFTER 'BLUE'",
-    "words": ["BERRY", "PRINT", "JAY", "MOON"],
+    "words": [
+      "BERRY",
+      "PRINT",
+      "JAY",
+      "MOON"
+    ],
     "hint": "Put 'BLUE' right before each word."
   },
   {
     "level": 3,
     "title": "WORDS BEFORE 'LINE'",
-    "words": ["DEAD", "PUNCH", "BASE", "STORY"],
+    "words": [
+      "DEAD",
+      "PUNCH",
+      "BASE",
+      "STORY"
+    ],
     "hint": "Put 'LINE' right after each word."
   },
   {
     "level": 3,
     "title": "WORDS AFTER 'HIGH'",
-    "words": ["WAY", "TIDE", "FIVE", "LAND"],
+    "words": [
+      "WAY",
+      "TIDE",
+      "FIVE",
+      "LAND"
+    ],
     "hint": "Put 'HIGH' right before each word."
   },
   {
     "level": 3,
     "title": "WORDS BEFORE 'MARK'",
-    "words": ["BENCH", "LAND", "WATER", "POST"],
+    "words": [
+      "BENCH",
+      "LAND",
+      "WATER",
+      "POST"
+    ],
     "hint": "Put 'MARK' right after each word."
   },
   {
     "level": 3,
     "title": "WORDS AFTER 'ICE'",
-    "words": ["CREAM", "BERG", "AGE", "CUBE"],
+    "words": [
+      "CREAM",
+      "BERG",
+      "AGE",
+      "CUBE"
+    ],
     "hint": "Put 'ICE' right before each word."
   },
   {
     "level": 4,
     "title": "HOMOPHONES OF NUMBERS",
-    "words": ["WON", "ATE", "FOR", "TOO"],
+    "words": [
+      "WON",
+      "ATE",
+      "FOR",
+      "TOO"
+    ],
     "hint": "Sounds like a number (One, Eight, Four, Two)."
   },
   {
     "level": 4,
-    "title": "HIDDEN GEMS",
-    "words": ["OPALINE", "RUBYCON", "JADED", "PEARLY"],
-    "hint": "Gemstone names tucked inside longer words."
+    "title": "GEMS AT THE START",
+    "words": [
+      "OPALINE",
+      "GEMSTONE",
+      "JADED",
+      "PEARLY"
+    ],
+    "hint": "A gemstone name appears at the start of each word."
   },
   {
     "level": 4,
     "title": "PALINDROMES",
-    "words": ["RADAR", "LEVEL", "KAYAK", "CIVIC"],
+    "words": [
+      "RADAR",
+      "LEVEL",
+      "KAYAK",
+      "CIVIC"
+    ],
     "hint": "Spelled the same forward and backward."
   },
   {
     "level": 4,
     "title": "STARTS WITH A BODY PART",
-    "words": ["HANDSOME", "LEGEND", "ARMPIT", "HEADWAY"],
+    "words": [
+      "HANDSOME",
+      "LEGEND",
+      "ARMPIT",
+      "HEADWAY"
+    ],
     "hint": "Look at the opening letters of each word."
   },
   {
     "level": 4,
     "title": "SILENT 'K' WORDS",
-    "words": ["KNEE", "KNACK", "KNEAD", "KNOB"],
+    "words": [
+      "KNEE",
+      "KNACK",
+      "KNEAD",
+      "KNOB"
+    ],
     "hint": "Each begins with a silent K."
   },
   {
     "level": 4,
     "title": "ANAGRAMS OF 'STOP'",
-    "words": ["POTS", "TOPS", "SPOT", "OPTS"],
+    "words": [
+      "POTS",
+      "TOPS",
+      "SPOT",
+      "OPTS"
+    ],
     "hint": "Rearrange the letters of STOP."
   },
   {
     "level": 4,
     "title": "GREEK LETTERS",
-    "words": ["ALPHA", "DELTA", "OMEGA", "SIGMA"],
+    "words": [
+      "ALPHA",
+      "DELTA",
+      "OMEGA",
+      "SIGMA"
+    ],
     "hint": "Letters from the Greek alphabet."
   },
   {
     "level": 4,
     "title": "ANAGRAMS OF 'STAR'",
-    "words": ["RATS", "ARTS", "TARS", "TSAR"],
+    "words": [
+      "RATS",
+      "ARTS",
+      "TARS",
+      "TSAR"
+    ],
     "hint": "Rearrange the letters of STAR."
   },
   {
-    "level": 4,
+    "level": 2,
     "title": "HIDDEN COLORS",
-    "words": ["REDWOOD", "INDIGO", "CRIMSON", "PINKNEY"],
-    "hint": "Color names embedded inside each word."
+    "words": [
+      "REDWOOD",
+      "BLUEPRINT",
+      "BLACKBIRD",
+      "PINKISH"
+    ],
+    "hint": "Each word begins with a color name."
   },
   {
     "level": 4,
     "title": "STARTS WITH A CURRENCY",
-    "words": ["EUROPA", "YENNING", "FRANCINE", "POUNDED"],
+    "words": [
+      "EUROPA",
+      "YENNING",
+      "FRANCINE",
+      "POUNDED"
+    ],
     "hint": "Opening letters spell a currency name."
   },
   {
     "level": 4,
     "title": "ENDING IN 'GRAM'",
-    "words": ["ANAGRAM", "DIAGRAM", "PROGRAM", "TELEGRAM"],
+    "words": [
+      "ANAGRAM",
+      "DIAGRAM",
+      "PROGRAM",
+      "TELEGRAM"
+    ],
     "hint": "All four end with -GRAM."
   },
   {
     "level": 4,
     "title": "NATO PHONETIC WORDS",
-    "words": ["BRAVO", "CHARLIE", "DELTA", "ECHO"],
+    "words": [
+      "BRAVO",
+      "CHARLIE",
+      "DELTA",
+      "ECHO"
+    ],
     "hint": "Radio alphabet code words."
   },
   {
     "level": 4,
     "title": "WORDS ENDING IN -RAB",
-    "words": ["CRAB", "DRAB", "GRAB", "SLAB"],
+    "words": [
+      "CRAB",
+      "DRAB",
+      "GRAB",
+      "ARAB"
+    ],
     "hint": "Each word ends with the letters R-A-B."
   },
   {
     "level": 4,
     "title": "HIDDEN ANIMALS",
-    "words": ["CATFISH", "FOXGLOVE", "BEARCAT", "DOGWATCH"],
+    "words": [
+      "CATFISH",
+      "FOXGLOVE",
+      "BEARCAT",
+      "DOGWATCH"
+    ],
     "hint": "Animal names hiding inside each word."
   },
   {
     "level": 4,
     "title": "STARTS WITH A MONTH",
-    "words": ["MARCHING", "MAYBE", "JUNEAU", "AUGUSTINE"],
+    "words": [
+      "MARCHING",
+      "MAYBE",
+      "JUNEAU",
+      "AUGUSTINE"
+    ],
     "hint": "Look at the beginning of each word."
   },
   {
     "level": 4,
-    "title": "HIDDEN MONTHS",
-    "words": ["MAYHEM", "MARCHED", "JUNEBUG", "AUGUSTINE"],
-    "hint": "Month names tucked inside each word."
-  },
-  {
-    "level": 4,
     "title": "HOMOPHONES OF LETTERS",
-    "words": ["ARE", "BEE", "SEA", "WHY"],
+    "words": [
+      "ARE",
+      "BEE",
+      "SEA",
+      "WHY"
+    ],
     "hint": "Sounds like a single letter (R, B, C, Y)."
   },
   {
     "level": 4,
     "title": "DOUBLE DOUBLE-LETTERS",
-    "words": ["BOOKKEEPER", "BALLOONED", "COFFEEHOUSE", "ASSASSIN"],
+    "words": [
+      "BOOKKEEPER",
+      "BALLOONED",
+      "COFFEEHOUSE",
+      "ASSASSIN"
+    ],
     "hint": "Words featuring two pairs of doubled letters."
   },
   {
     "level": 4,
     "title": "WORDS ENDING IN -ONE",
-    "words": ["PHONE", "CLONE", "STONE", "ALONE"],
+    "words": [
+      "PHONE",
+      "CLONE",
+      "STONE",
+      "ALONE"
+    ],
     "hint": "Each word ends with the letters O-N-E."
   },
   {
     "level": 4,
     "title": "WORDS ENDING IN -OWL",
-    "words": ["BOWL", "HOWL", "JOWL", "FOWL"],
+    "words": [
+      "BOWL",
+      "HOWL",
+      "JOWL",
+      "FOWL"
+    ],
     "hint": "Each word ends with the letters O-W-L."
   },
   {
     "level": 1,
     "title": "US COINS",
-    "words": ["PENNY", "NICKEL", "DIME", "QUARTER"],
+    "words": [
+      "PENNY",
+      "NICKEL",
+      "DIME",
+      "QUARTER"
+    ],
     "hint": "Common denominations of United States coins."
   },
   {
     "level": 1,
     "title": "KITCHEN TOOLS",
-    "words": ["SPATULA", "LADLE", "WHISK", "TONGS"],
+    "words": [
+      "SPATULA",
+      "LADLE",
+      "WHISK",
+      "TONGS"
+    ],
     "hint": "Hand tools used to prepare or serve food."
   },
   {
     "level": 1,
     "title": "FASTENERS",
-    "words": ["NAIL", "SCREW", "BOLT", "RIVET"],
+    "words": [
+      "NAIL",
+      "SCREW",
+      "BOLT",
+      "RIVET"
+    ],
     "hint": "Hardware used to join materials."
   },
   {
     "level": 1,
     "title": "CARD SUITS",
-    "words": ["HEARTS", "DIAMONDS", "CLUBS", "SPADES"],
+    "words": [
+      "HEARTS",
+      "DIAMONDS",
+      "CLUBS",
+      "SPADES"
+    ],
     "hint": "The four suits in a standard deck of cards."
   },
   {
     "level": 1,
     "title": "DOG BREEDS",
-    "words": ["BEAGLE", "POODLE", "HUSKY", "TERRIER"],
+    "words": [
+      "BEAGLE",
+      "POODLE",
+      "HUSKY",
+      "TERRIER"
+    ],
     "hint": "Kinds of domesticated dogs."
   },
   {
     "level": 1,
     "title": "BODY JOINTS",
-    "words": ["KNEE", "ELBOW", "WRIST", "ANKLE"],
+    "words": [
+      "KNEE",
+      "ELBOW",
+      "WRIST",
+      "ANKLE"
+    ],
     "hint": "Places where bones meet and bend."
   },
   {
     "level": 1,
     "title": "FARM ANIMALS",
-    "words": ["COW", "PIG", "GOAT", "SHEEP"],
+    "words": [
+      "COW",
+      "PIG",
+      "GOAT",
+      "SHEEP"
+    ],
     "hint": "Animals commonly raised on farms."
   },
   {
     "level": 2,
     "title": "BIRDS OF PREY",
-    "words": ["EAGLE", "HAWK", "FALCON", "OWL"],
+    "words": [
+      "EAGLE",
+      "HAWK",
+      "FALCON",
+      "OWL"
+    ],
     "hint": "Birds that hunt other animals for food."
   },
   {
     "level": 2,
     "title": "OCEAN MAMMALS",
-    "words": ["DOLPHIN", "WHALE", "SEAL", "MANATEE"],
+    "words": [
+      "DOLPHIN",
+      "WHALE",
+      "SEAL",
+      "MANATEE"
+    ],
     "hint": "Mammals that live in marine environments."
   },
   {
     "level": 2,
     "title": "DINOSAURS",
-    "words": ["TRICERATOPS", "STEGOSAURUS", "VELOCIRAPTOR", "BRONTOSAURUS"],
+    "words": [
+      "TRICERATOPS",
+      "STEGOSAURUS",
+      "VELOCIRAPTOR",
+      "BRONTOSAURUS"
+    ],
     "hint": "Well-known prehistoric reptiles."
   },
   {
     "level": 2,
     "title": "BAKING INGREDIENTS",
-    "words": ["FLOUR", "SUGAR", "YEAST", "COCOA"],
+    "words": [
+      "FLOUR",
+      "SUGAR",
+      "YEAST",
+      "COCOA"
+    ],
     "hint": "Common ingredients in baked goods."
   },
   {
     "level": 2,
     "title": "CAMPING GEAR",
-    "words": ["FLASHLIGHT", "CANTEEN", "TARP", "COMPASS"],
+    "words": [
+      "FLASHLIGHT",
+      "CANTEEN",
+      "TARP",
+      "COMPASS"
+    ],
     "hint": "Useful equipment to take on a camping trip."
   },
   {
     "level": 2,
     "title": "DESSERTS",
-    "words": ["BROWNIE", "COBBLER", "PUDDING", "SORBET"],
+    "words": [
+      "BROWNIE",
+      "COBBLER",
+      "PUDDING",
+      "SORBET"
+    ],
     "hint": "Sweet dishes often served after a meal."
   },
   {
     "level": 2,
     "title": "POSITIVE EMOTIONS",
-    "words": ["JOY", "PRIDE", "RELIEF", "CONTENTMENT"],
+    "words": [
+      "JOY",
+      "PRIDE",
+      "RELIEF",
+      "CONTENTMENT"
+    ],
     "hint": "Pleasant feelings or states of mind."
   },
   {
     "level": 2,
     "title": "SPORTS EQUIPMENT",
-    "words": ["BAT", "GLOVE", "HELMET", "CLEATS"],
+    "words": [
+      "BAT",
+      "GLOVE",
+      "HELMET",
+      "CLEATS"
+    ],
     "hint": "Gear worn or used by athletes."
   },
   {
     "level": 2,
     "title": "ARITHMETIC OPERATIONS",
-    "words": ["ADD", "SUBTRACT", "MULTIPLY", "DIVIDE"],
+    "words": [
+      "ADD",
+      "SUBTRACT",
+      "MULTIPLY",
+      "DIVIDE"
+    ],
     "hint": "Basic operations used in arithmetic."
   },
   {
     "level": 2,
     "title": "TREE TYPES",
-    "words": ["OAK", "MAPLE", "PINE", "BIRCH"],
+    "words": [
+      "OAK",
+      "MAPLE",
+      "PINE",
+      "BIRCH"
+    ],
     "hint": "Kinds of trees found in forests and parks."
   },
   {
     "level": 2,
     "title": "FLOWERS",
-    "words": ["ROSE", "TULIP", "DAISY", "LILAC"],
+    "words": [
+      "ROSE",
+      "TULIP",
+      "DAISY",
+      "LILAC"
+    ],
     "hint": "Plants commonly grown for their blooms."
   },
   {
     "level": 2,
     "title": "BEVERAGES",
-    "words": ["TEA", "CIDER", "COLA", "LEMONADE"],
+    "words": [
+      "TEA",
+      "CIDER",
+      "COLA",
+      "LEMONADE"
+    ],
     "hint": "Drinks served hot or cold."
   },
   {
     "level": 2,
     "title": "COOKING METHODS",
-    "words": ["BAKE", "BROIL", "STEAM", "ROAST"],
+    "words": [
+      "BAKE",
+      "BROIL",
+      "STEAM",
+      "ROAST"
+    ],
     "hint": "Ways to cook food using heat."
   },
   {
     "level": 2,
     "title": "COMPUTER LANGUAGES",
-    "words": ["PYTHON", "JAVA", "SWIFT", "RUST"],
+    "words": [
+      "PYTHON",
+      "JAVA",
+      "SWIFT",
+      "RUST"
+    ],
     "hint": "Programming languages."
   },
   {
     "level": 2,
     "title": "KITCHEN APPLIANCES",
-    "words": ["TOASTER", "BLENDER", "KETTLE", "MICROWAVE"],
+    "words": [
+      "TOASTER",
+      "BLENDER",
+      "KETTLE",
+      "MICROWAVE"
+    ],
     "hint": "Electric appliances used in a kitchen."
   },
   {
     "level": 3,
     "title": "SPICES",
-    "words": ["CUMIN", "PAPRIKA", "CINNAMON", "TURMERIC"],
+    "words": [
+      "CUMIN",
+      "PAPRIKA",
+      "CINNAMON",
+      "TURMERIC"
+    ],
     "hint": "Flavorings made from seeds, bark, or roots."
   },
   {
     "level": 3,
     "title": "HUMAN SENSES",
-    "words": ["SIGHT", "HEARING", "SMELL", "TASTE"],
+    "words": [
+      "SIGHT",
+      "HEARING",
+      "SMELL",
+      "TASTE"
+    ],
     "hint": "Ways people perceive their surroundings."
   },
   {
     "level": 3,
     "title": "VERBS FOR SPEAKING",
-    "words": ["SAY", "TELL", "WHISPER", "SHOUT"],
+    "words": [
+      "SAY",
+      "TELL",
+      "WHISPER",
+      "SHOUT"
+    ],
     "hint": "Ways to communicate words aloud."
   },
   {
     "level": 3,
     "title": "VOLCANIC FEATURES",
-    "words": ["CRATER", "CALDERA", "LAVA", "MAGMA"],
+    "words": [
+      "CRATER",
+      "CALDERA",
+      "LAVA",
+      "MAGMA"
+    ],
     "hint": "Landforms and material associated with volcanoes."
   },
   {
     "level": 3,
     "title": "MONTHS HIDDEN IN WORDS",
-    "words": ["MAYHEM", "MARCHED", "JUNEBUG", "AUGUSTINE"],
+    "words": [
+      "MAYHEM",
+      "MARCHED",
+      "JUNEBUG",
+      "AUGUSTINE"
+    ],
     "hint": "A month name appears consecutively inside each word."
   },
   {
     "level": 3,
     "title": "GAS GIANTS",
-    "words": ["JUPITER", "SATURN", "URANUS", "NEPTUNE"],
+    "words": [
+      "JUPITER",
+      "SATURN",
+      "URANUS",
+      "NEPTUNE"
+    ],
     "hint": "The four largest planets in our solar system."
   },
   {
     "level": 3,
     "title": "LIGHT SOURCES",
-    "words": ["CANDLE", "LAMP", "LANTERN", "TORCH"],
+    "words": [
+      "CANDLE",
+      "LAMP",
+      "LANTERN",
+      "TORCH"
+    ],
     "hint": "Objects that produce light."
   },
   {
     "level": 3,
     "title": "PASTRIES",
-    "words": ["CROISSANT", "ECLAIR", "STRUDEL", "TURNOVER"],
+    "words": [
+      "CROISSANT",
+      "ECLAIR",
+      "STRUDEL",
+      "TURNOVER"
+    ],
     "hint": "Baked foods made with pastry dough."
+  },
+  {
+    "level": 3,
+    "title": "WORDS AFTER 'CROSS'",
+    "words": [
+      "WORD",
+      "BOW",
+      "WALK",
+      "ROADS"
+    ],
+    "hint": "Put 'CROSS' before each word to form a compound."
+  },
+  {
+    "level": 2,
+    "title": "WORDS BEFORE 'BALL'",
+    "words": [
+      "BASE",
+      "FOOT",
+      "BASKET",
+      "VOLLEY"
+    ],
+    "hint": "Put 'BALL' after each word to name a sport or object."
+  },
+  {
+    "level": 3,
+    "title": "WINTER OLYMPIC SPORTS",
+    "words": [
+      "CURLING",
+      "LUGE",
+      "BIATHLON",
+      "SKELETON"
+    ],
+    "hint": "Events contested at the Winter Games."
+  },
+  {
+    "level": 2,
+    "title": "PLANETS WITHOUT KNOWN RINGS",
+    "words": [
+      "MERCURY",
+      "VENUS",
+      "EARTH",
+      "MARS"
+    ],
+    "hint": "The four inner planets, none of which has a known ring system."
+  },
+  {
+    "level": 4,
+    "title": "MUSICAL DYNAMICS",
+    "words": [
+      "FORTE",
+      "PIANO",
+      "CRESCENDO",
+      "DIMINUENDO"
+    ],
+    "hint": "Music terms for volume or changes in volume."
+  },
+  {
+    "level": 2,
+    "title": "SILENT INITIAL W",
+    "words": [
+      "WRITE",
+      "WRIST",
+      "WRONG",
+      "WRAP"
+    ],
+    "hint": "The first letter is not pronounced."
+  },
+  {
+    "level": 2,
+    "title": "CURRENCIES",
+    "words": [
+      "YEN",
+      "EURO",
+      "PESO",
+      "DINAR"
+    ],
+    "hint": "Names of currencies used around the world."
+  },
+  {
+    "level": 2,
+    "title": "CUTTING TOOLS",
+    "words": [
+      "SCISSORS",
+      "SHEARS",
+      "SAW",
+      "KNIFE"
+    ],
+    "hint": "Tools with edges or blades for cutting."
+  },
+  {
+    "level": 3,
+    "title": "U.S. STATE CAPITALS",
+    "words": [
+      "AUSTIN",
+      "DENVER",
+      "PHOENIX",
+      "MADISON"
+    ],
+    "hint": "Each is the capital city of a U.S. state."
+  },
+  {
+    "level": 3,
+    "title": "WORDS WITH DOUBLE LETTERS",
+    "words": [
+      "BALLOON",
+      "COFFEE",
+      "LETTER",
+      "BOTTLE"
+    ],
+    "hint": "Each word contains a pair of identical letters next to each other."
   }
 ]

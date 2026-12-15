@@ -1549,7 +1549,7 @@
     "lat": 42.6,
     "lon": 20.9,
     "tier": 4,
-    "hint": "Smaller nation, island group, or territory · Northern / Eastern hemisphere"
+    "hint": "Partially recognized country in the western Balkans · Northern / Eastern hemisphere"
   },
   {
     "code": "GRL",
@@ -3446,5 +3446,37 @@
     "lon": 177.0,
     "tier": 5,
     "hint": "Deep-cut island, archipelago, or remote territory · Southern / Eastern hemisphere"
+  },
+  {
+    "code": "ATA",
+    "name": "Antarctica",
+    "lat": -79.84,
+    "lon": 35.89,
+    "tier": 4,
+    "hint": "The southern polar continent surrounding the South Pole · Southern / Eastern hemisphere"
+  },
+  {
+    "code": "SYC",
+    "name": "Seychelles",
+    "lat": -4.68,
+    "lon": 55.48,
+    "tier": 4,
+    "hint": "Indian Ocean island country northeast of Madagascar · Southern / Eastern hemisphere"
+  },
+  {
+    "code": "KIR",
+    "name": "Kiribati",
+    "lat": 1.82,
+    "lon": -157.38,
+    "tier": 4,
+    "hint": "Pacific island country near the equator and the international date line · Northern / Western hemisphere"
+  },
+  {
+    "code": "MNP",
+    "name": "Northern Mariana Islands",
+    "lat": 15.19,
+    "lon": 145.73,
+    "tier": 4,
+    "hint": "Pacific island chain north of Guam · Northern / Eastern hemisphere"
   }
 ]
