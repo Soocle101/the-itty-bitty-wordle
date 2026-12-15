@@ -10,6 +10,19 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
+  <!-- Maintenance Lock Screen (Shown to visitors when enabled; bypassed when Admin session is unlocked) -->
+  <div id="maintenance-screen" class="maintenance-screen hidden" role="alertdialog" aria-live="assertive">
+    <div class="modal-card maintenance-card">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="maintenance-badge">🛠️ MAINTENANCE MODE</div>
+      <h2>the itty bitty is temporarily down</h2>
+      <p id="maintenance-msg" class="muted">We're tuning up puzzles and systems. Back shortly!</p>
+      <div class="modal-actions">
+        <button id="btn-maintenance-admin" type="button" class="btn-glass">Admin Override</button>
+      </div>
+    </div>
+  </div>
+
   <!-- iOS 28 Liquid Mesh Wallpaper -->
   <div class="ios-wallpaper" aria-hidden="true">
     <div class="mesh-blob blob-1"></div>
@@ -166,10 +179,28 @@
       <div class="modal-header">
         <h2>🛠️ Admin Console</h2>
         <div class="modal-header-actions">
+          <button id="btn-admin-lock" type="button" class="btn-glass">🔒 Lock</button>
           <button id="btn-admin-refresh" type="button" class="btn-glass">↻ Refresh</button>
           <button id="close-admin" type="button" class="btn-glass icon-only" aria-label="Close">✕</button>
         </div>
       </div>
+
+      <div class="admin-maint-box">
+        <div class="admin-maint-top">
+          <label class="admin-maint-toggle">
+            <input type="checkbox" id="toggle-maintenance-mode" />
+            <span><strong>Maintenance Mode</strong></span>
+          </label>
+          <span id="maint-status-pill" class="diff-pill">OFF</span>
+        </div>
+        <label class="field-label">Visitor Notice
+          <input type="text" id="input-maintenance-msg" maxlength="160" placeholder="We're tuning up puzzles and systems. Back shortly!" />
+        </label>
+        <div class="modal-actions">
+          <button id="btn-save-maintenance" type="button" class="btn-primary">Apply Maintenance State</button>
+        </div>
+      </div>
+
       <div class="admin-grid" id="admin-metrics"></div>
       <pre class="admin-log" id="admin-json"></pre>
       <div class="modal-actions">
