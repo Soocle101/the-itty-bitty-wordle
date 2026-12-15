@@ -282,6 +282,12 @@ def build_crossword(size, cw_bank, grid_masks, used_words, diff_level):
 
 
 def main():
+    force = os.environ.get("FORCE_REGEN", "").strip().lower() in ("1", "true", "yes")
+    today_archive = ARCHIVE_DIR / f"{TODAY}.json"
+    if today_archive.exists() and not force:
+        print(f"Archive for {TODAY} already exists; skipping generation.")
+        return
+
     wordsmith_pool = load_json_pool("wordsmith_pool.json")
     atlas_pool = load_json_pool("atlas_pool.json")
     links_pool = load_json_pool("links_pool.json")
@@ -360,7 +366,7 @@ def main():
     }
 
     (DATA_DIR / "daily.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
-    (ARCHIVE_DIR / f"{TODAY}.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    today_archive.write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
     print(
         f"Generated {TODAY_DIFF['label']} puzzles for {TODAY} | "
