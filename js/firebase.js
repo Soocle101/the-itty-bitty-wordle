@@ -2,27 +2,23 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/fireba
 import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore, doc, setDoc, getDocs, collection, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-// REPLACE WITH YOUR FIREBASE PROJECT CONFIG
 const FIREBASE_CONFIG = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyD0bM6IxtA4s-9NkhVfGbUCW9GpkCRELqM",
+  authDomain: "the-itty-bitty-wordle.firebaseapp.com",
+  projectId: "the-itty-bitty-wordle",
+  storageBucket: "the-itty-bitty-wordle.firebasestorage.app",
+  messagingSenderId: "1040007427206",
+  appId: "1:1040007427206:web:32e75fcdb8ed3966af8d07",
+  measurementId: "G-0WDWS95K2C"
 };
 
-let db = null;
-let currentUser = null;
-const isConfigured = FIREBASE_CONFIG.apiKey !== "YOUR_API_KEY";
+const app = initializeApp(FIREBASE_CONFIG);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-if (isConfigured) {
-  const app = initializeApp(FIREBASE_CONFIG);
-  const auth = getAuth(app);
-  db = getFirestore(app);
-  signInAnonymously(auth).catch(console.error);
-  onAuthStateChanged(auth, (user) => { currentUser = user; });
-}
+let currentUser = null;
+signInAnonymously(auth).catch(console.error);
+onAuthStateChanged(auth, (user) => { currentUser = user; });
 
 export function getPlayerName() {
   return localStorage.getItem("dc_player_name") || "Anonymous";
@@ -33,7 +29,7 @@ export function setPlayerName(name) {
 }
 
 export async function syncScoreToLeaderboard(dateStr, gameResults, multiplier = 1.0) {
-  if (!isConfigured || !db || !currentUser) return;
+  if (!db || !currentUser) return;
 
   let baseScore = 0;
   if (gameResults.wordsmith?.solved) baseScore += Math.max(50, 160 - gameResults.wordsmith.guesses * 15);
@@ -56,9 +52,6 @@ export async function syncScoreToLeaderboard(dateStr, gameResults, multiplier = 
 }
 
 export async function fetchLeaderboard(dateStr) {
-  if (!isConfigured || !db) {
-    return { configured: false, rows: [] };
-  }
   const q = query(
     collection(db, "leaderboards", dateStr, "entries"),
     orderBy("totalScore", "desc"),
