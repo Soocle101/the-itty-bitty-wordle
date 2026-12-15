@@ -1,0 +1,28 @@
+name: Cloud service check
+
+on:
+  schedule:
+    - cron: '15 12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check Firebase SDK and public maintenance endpoint
+        run: python3 scripts/check_cloud_services.py
+
+  report-failure:
+    needs: check
+    if: ${{ failure() }}
+    uses: ./.github/workflows/report-failure.yml
+    with:
+      issue_title: Firebase service check failed

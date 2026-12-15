@@ -1,0 +1,23 @@
+name: Report launch check failure
+
+on:
+  workflow_call:
+    inputs:
+      issue_title:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Open a public issue if none exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_TITLE: ${{ inputs.issue_title }}
+        run: bash scripts/report_workflow_failure.sh
