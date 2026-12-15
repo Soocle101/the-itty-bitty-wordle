@@ -1,15 +1,73 @@
 import { showToast, recordGameResult } from "../app.js";
 
+const DICT_CACHE_KEY = "dc_valid_words_v1";
+const DICT_URL = "https://gist.githubusercontent.com/dracos/dd0668f281e685bad51479e5acaadb93/raw/valid-wordle-words.txt";
+
+let globalValidSet = null;
+let dictLoadPromise = null;
+
+async function ensureDictionary(seedWords) {
+  if (globalValidSet) return globalValidSet;
+  const base = new Set(seedWords.map(w => w.toUpperCase()));
+
+  const cached = localStorage.getItem(DICT_CACHE_KEY);
+  if (cached) {
+    cached.split(",").forEach(w => { if (w.length === 5) base.add(w); });
+    globalValidSet = base;
+    return globalValidSet;
+  }
+
+  if (!dictLoadPromise) {
+    dictLoadPromise = fetch(DICT_URL)
+      .then(r => (r.ok ? r.text() : ""))
+      .then(txt => {
+        const words = txt
+          .split(/\r?\n/)
+          .map(w => w.trim().toUpperCase())
+          .filter(w => /^[A-Z]{5}$/.test(w));
+        if (words.length > 5000) {
+          words.forEach(w => base.add(w));
+          try { localStorage.setItem(DICT_CACHE_KEY, words.join(",")); } catch (_) {}
+        }
+        globalValidSet = base;
+        return globalValidSet;
+      })
+      .catch(() => {
+        globalValidSet = base;
+        return globalValidSet;
+      });
+  }
+  return dictLoadPromise;
+}
+
+async function isRealWord(word, validSet) {
+  if (validSet.has(word)) return true;
+  try {
+    const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word.toLowerCase()}`);
+    if (res.ok) {
+      validSet.add(word);
+      return true;
+    }
+  } catch (_) {}
+  return false;
+}
+
 export function initWordsmith(container, data, dateStr) {
   const answer = data.answer.toUpperCase();
-  const validSet = new Set(data.validWords.map(w => w.toUpperCase()));
+  const seedWords = [...(data.validWords || []), answer];
+  const validSet = new Set(seedWords.map(w => w.toUpperCase()));
+  ensureDictionary(seedWords).then(fullSet => fullSet.forEach(w => validSet.add(w)));
+
   const storageKey = `dc_ws_${dateStr}`;
   let state = JSON.parse(localStorage.getItem(storageKey) || '{"guesses":[],"done":false}');
   let current = "";
+  let checking = false;
 
   container.innerHTML = `
-    <div class="ws-board" id="ws-board"></div>
-    <div class="ws-kb" id="ws-kb"></div>
+    <div class="ws-wrap">
+      <div class="ws-board" id="ws-board"></div>
+      <div class="ws-kb" id="ws-kb"></div>
+    </div>
   `;
 
   const board = container.querySelector("#ws-board");
@@ -30,18 +88,28 @@ export function initWordsmith(container, data, dateStr) {
     return res;
   }
 
+  function shakeCurrentRow() {
+    const rowEl = board.children[state.guesses.length];
+    if (!rowEl) return;
+    rowEl.classList.remove("shake");
+    void rowEl.offsetWidth;
+    rowEl.classList.add("shake");
+  }
+
   function render() {
     board.innerHTML = "";
     const keyColors = {};
     for (let r = 0; r < 6; r++) {
       const rowEl = document.createElement("div");
       rowEl.className = "ws-row";
-      const word = state.guesses[r] || (r === state.guesses.length ? current : "");
+      const isCurrentRow = r === state.guesses.length;
+      const word = state.guesses[r] || (isCurrentRow ? current : "");
       const colors = state.guesses[r] ? scoreGuess(state.guesses[r]) : [];
       for (let c = 0; c < 5; c++) {
         const tile = document.createElement("div");
         tile.className = "ws-tile";
         tile.textContent = word[c] || "";
+        if (word[c] && !colors[c]) tile.classList.add("filled");
         if (colors[c]) {
           tile.classList.add(colors[c]);
           const ch = word[c];
@@ -59,28 +127,41 @@ export function initWordsmith(container, data, dateStr) {
     rows.forEach((letters, idx) => {
       const rEl = document.createElement("div");
       rEl.className = "kb-row";
-      if (idx === 2) rEl.appendChild(makeKey("ENTER"));
+      if (idx === 2) rEl.appendChild(makeKey("ENTER", "wide"));
       for (const ch of letters) rEl.appendChild(makeKey(ch, keyColors[ch]));
-      if (idx === 2) rEl.appendChild(makeKey("⌫"));
+      if (idx === 2) rEl.appendChild(makeKey("⌫", "wide"));
       kb.appendChild(rEl);
     });
   }
 
-  function makeKey(label, colorClass = "") {
+  function makeKey(label, extraClass = "") {
     const btn = document.createElement("button");
-    btn.className = `kb-key ${colorClass}`;
+    btn.className = `kb-key ${extraClass}`;
     btn.textContent = label;
     btn.onclick = () => handleInput(label);
     return btn;
   }
 
   async function handleInput(key) {
-    if (state.done) return;
+    if (state.done || checking) return;
     if (key === "⌫" || key === "BACKSPACE") {
       current = current.slice(0, -1);
+      render();
     } else if (key === "ENTER") {
-      if (current.length < 5) return showToast("Not enough letters");
-      if (!validSet.has(current)) return showToast("Not in word list");
+      if (current.length < 5) {
+        shakeCurrentRow();
+        return showToast("Not enough letters");
+      }
+      checking = true;
+      await ensureDictionary(seedWords);
+      globalValidSet.forEach(w => validSet.add(w));
+      const valid = await isRealWord(current, validSet);
+      checking = false;
+
+      if (!valid) {
+        shakeCurrentRow();
+        return showToast("Not in word list");
+      }
       state.guesses.push(current);
       if (current === answer) {
         state.done = true;
@@ -93,10 +174,11 @@ export function initWordsmith(container, data, dateStr) {
       }
       current = "";
       save();
+      render();
     } else if (/^[A-Z]$/.test(key) && current.length < 5) {
       current += key;
+      render();
     }
-    render();
   }
 
   window.onkeydown = (e) => {
