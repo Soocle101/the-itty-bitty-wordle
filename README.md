@@ -22,6 +22,8 @@ python3 scripts/build_atlas_map.py /path/to/ne_10m_admin_0_countries.geojson
 
 Enable **Email/Password**, **Google**, and **Anonymous** under Firebase Authentication → Sign-in method. Anonymous sign-in is used for guest leaderboard entries. Add the deployed host (including `soocle101.github.io` for GitHub Pages) to Authentication → Settings → Authorized domains. Google sign-in also requires a valid OAuth client and Firebase redirect domain.
 
+After signing in, players choose a display name. It is saved in Firebase Authentication and in `players/{uid}/profile/settings` in Firestore, and restored for that account on other devices. The Firestore rules in this repository must be deployed for account-name reads and writes to succeed. Guest names remain on the device.
+
 If the Firebase SDK cannot load, puzzle play and local scores remain available, but sign-in, cloud leaderboard sync, and globally shared maintenance mode are unavailable. The UI reports this rather than blocking all games.
 
 ## Maintenance access

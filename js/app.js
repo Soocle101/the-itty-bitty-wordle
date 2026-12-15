@@ -1,20 +1,20 @@
-import { initWordsmith } from "./games/wordsmith.js?v=20261215-2";
-import { initLinks } from "./games/links.js?v=20261215-2";
-import { initCrossword } from "./games/crosswords.js?v=20261215-2";
-import { initAtlas } from "./games/atlas.js?v=20261215-2";
+import { initWordsmith } from "./games/wordsmith.js?v=20261215-3";
+import { initLinks } from "./games/links.js?v=20261215-3";
+import { initCrossword } from "./games/crosswords.js?v=20261215-3";
+import { initAtlas } from "./games/atlas.js?v=20261215-3";
 
 let firebaseServices;
 let firebaseLoadTimer;
 try {
   firebaseServices = await Promise.race([
-    import("./firebase.js"),
+    import("./firebase.js?v=20261215-3"),
     new Promise((_, reject) => {
       firebaseLoadTimer = setTimeout(() => reject(new Error("Firebase SDK timed out.")), 8000);
     })
   ]);
 } catch (error) {
   console.error("Firebase SDK unavailable; using local-only mode:", error);
-  firebaseServices = await import("./firebase-fallback.js");
+  firebaseServices = await import("./firebase-fallback.js?v=20261215-3");
 } finally {
   clearTimeout(firebaseLoadTimer);
 }
@@ -26,12 +26,13 @@ const {
   getMaintenanceStatus,
   subscribeMaintenanceStatus,
   setMaintenanceMode,
-  getPlayerLabel,
   signInEmail,
   signUpEmail,
   signInGoogle,
+  finishGoogleRedirect,
   switchToAnonymous,
   subscribeAuthState,
+  getAccountDisplayName,
   updateAccountDisplayName,
   isMaintenanceOwner,
   firebaseAvailable
@@ -629,16 +630,86 @@ const emailInput = document.getElementById("input-email");
 const passwordInput = document.getElementById("input-password");
 const authMessage = document.getElementById("auth-message");
 const authStatus = document.getElementById("auth-status");
+const profileHeading = document.getElementById("profile-heading");
+const profileNameSection = document.getElementById("profile-name-section");
+const profileNameDescription = document.getElementById("profile-name-description");
+const usernameInput = document.getElementById("input-username");
+const saveProfileBtn = document.getElementById("save-profile");
+const retryProfileBtn = document.getElementById("retry-profile-load");
+const accountFields = document.getElementById("account-fields");
+const guestButton = document.getElementById("btn-guest-login");
+const GUEST_NAME_KEY = "dc_guest_name_v1";
+let currentAuthUser = null;
+let currentAuthIdentity = null;
+let profileLoadSequence = 0;
+let profileNameState = "guest";
+
+function setProfileLabel(name) {
+  const label = name && name !== "Anonymous" ? name : "Guest";
+  document.getElementById("profile-label").textContent = label;
+  document.getElementById("btn-profile").setAttribute("aria-label", `Profile and account: ${label}`);
+}
+
+function showProfileNameState(state) {
+  profileNameState = state;
+  const signedIn = Boolean(currentAuthUser && !currentAuthUser.isAnonymous);
+  accountFields.classList.toggle("hidden", signedIn);
+  guestButton.classList.toggle("hidden", !signedIn);
+  profileNameSection.classList.remove("hidden");
+  profileHeading.textContent = state === "missing" ? "Choose your display name" : "Profile and account";
+  profileNameDescription.textContent = state === "loading"
+    ? "Loading your saved display name…"
+    : state === "missing"
+      ? "Choose the name other players will see on the leaderboard."
+      : "Your display name appears on the daily leaderboard.";
+  usernameInput.disabled = state === "loading" || state === "error";
+  saveProfileBtn.disabled = state === "loading" || state === "error";
+  retryProfileBtn.classList.toggle("hidden", state !== "error");
+}
+
+async function loadAccountName(user) {
+  const sequence = ++profileLoadSequence;
+  showProfileNameState("loading");
+  try {
+    const name = await getAccountDisplayName(user);
+    if (sequence !== profileLoadSequence || currentAuthUser?.uid !== user.uid) return;
+    if (name) {
+      setPlayerName(name);
+      setProfileLabel(name);
+      usernameInput.value = name;
+      showProfileNameState("ready");
+      const results = getSavedResults(activeDate);
+      if (Object.keys(results).length) {
+        await syncScoreToLeaderboard(activeDate, results, puzzleData?.difficulty?.multiplier || 1.0);
+      }
+    } else {
+      usernameInput.value = (user.displayName || "").trim().slice(0, 20);
+      setProfileLabel("Choose name");
+      showProfileNameState("missing");
+      if (!latestMaintenance?.enabled) openModalSafe(profileModal);
+    }
+  } catch (error) {
+    if (sequence !== profileLoadSequence || currentAuthUser?.uid !== user.uid) return;
+    console.error("Could not load the account display name:", error);
+    showProfileNameState("error");
+    authMessage.textContent = "Could not load your saved name. Check your connection and try again.";
+    authMessage.classList.add("error");
+    if (!latestMaintenance?.enabled) openModalSafe(profileModal);
+  }
+}
 
 function showAuthError(error) {
   const messages = {
     "auth/invalid-email": "Enter a valid email address.",
+    "auth/missing-email": "Enter your email address.",
     "auth/missing-password": "Enter your password.",
     "auth/weak-password": "Choose a password with at least 6 characters.",
     "auth/email-already-in-use": "That email already has an account. Sign in instead.",
     "auth/invalid-credential": "Email or password is incorrect.",
+    "auth/invalid-login-credentials": "Email or password is incorrect.",
     "auth/user-not-found": "Email or password is incorrect.",
     "auth/wrong-password": "Email or password is incorrect.",
+    "auth/user-disabled": "This account has been disabled. Contact the Firebase project administrator.",
     "auth/operation-not-allowed": "This sign-in method is disabled in Firebase Authentication settings.",
     "auth/unauthorized-domain": "This site domain is not authorized in Firebase Authentication settings.",
     "auth/popup-blocked": "Your browser blocked the Google sign-in window.",
@@ -666,19 +737,18 @@ async function runAuthAction(action, successMessage) {
   welcomeMessage.classList.remove("error");
   try {
     const user = await action();
-    const label = getPlayerLabel(user);
-    if (getPlayerName() === "Anonymous" && label !== "Guest") setPlayerName(label);
-    document.getElementById("profile-label").textContent = label;
-    authStatus.textContent = !user || user.isAnonymous
-      ? "Playing as Guest. Sign in to keep the same account across devices."
-      : `Signed in as ${user?.email || label}`;
-    authMessage.textContent = successMessage;
-    authMessage.classList.remove("error");
+    if (user === undefined) return;
+    if (profileNameState !== "error") {
+      authMessage.textContent = successMessage;
+      authMessage.classList.remove("error");
+    }
     welcomeMessage.textContent = successMessage;
     welcomeMessage.classList.remove("error");
     try {
       localStorage.setItem("dc_welcome_done_v1", "1");
     } catch (_) {}
+    passwordInput.value = "";
+    welcomePasswordInput.value = "";
     closeModalSafe(welcomeModal);
     if (profileModal.open && latestMaintenance?.enabled) {
       if (isMaintenanceOwner(user)) {
@@ -688,10 +758,6 @@ async function runAuthAction(action, successMessage) {
         authMessage.textContent = "Signed in, but this is not the owner account.";
         authMessage.classList.add("error");
       }
-    }
-    const results = getSavedResults(activeDate);
-    if (Object.keys(results).length) {
-      await syncScoreToLeaderboard(activeDate, results, puzzleData?.difficulty?.multiplier || 1.0);
     }
   } catch (error) {
     showAuthError(error);
@@ -703,17 +769,44 @@ async function runAuthAction(action, successMessage) {
 }
 
 subscribeAuthState(user => {
-  const label = user?.isAnonymous ? getPlayerName() : getPlayerLabel(user);
+  const identity = user ? `${user.uid}:${user.isAnonymous ? "guest" : "account"}` : "none";
+  if (identity === currentAuthIdentity) return;
+  const previousIdentity = currentAuthIdentity;
+  currentAuthIdentity = identity;
+  currentAuthUser = user;
+  const signedIn = Boolean(user && !user.isAnonymous);
   if (!isMaintenanceOwner(user) && isAdminSessionUnlocked()) {
     setAdminSessionUnlocked(false);
     closeModalSafe(document.getElementById("modal-admin"));
   }
-  document.getElementById("profile-label").textContent = label;
-  authStatus.textContent = user && !user.isAnonymous
-    ? `Signed in as ${user.email || label}`
+  authStatus.textContent = signedIn
+    ? `Signed in as ${user.email || "your account"}`
     : "Playing as Guest. Sign in to keep the same account across devices.";
-  document.getElementById("btn-guest-login").classList.toggle("hidden", Boolean(user?.isAnonymous));
-  if (user?.email && !emailInput.value) emailInput.value = user.email;
+  passwordInput.value = "";
+  welcomePasswordInput.value = "";
+  authMessage.textContent = "";
+  authMessage.classList.remove("error");
+  if (signedIn) {
+    if (previousIdentity?.endsWith(":guest")) {
+      try {
+        if (!localStorage.getItem(GUEST_NAME_KEY)) localStorage.setItem(GUEST_NAME_KEY, getPlayerName());
+      } catch (_) {}
+    }
+    setPlayerName("Anonymous");
+    setProfileLabel("Account");
+    loadAccountName(user);
+  } else {
+    ++profileLoadSequence;
+    if (previousIdentity?.endsWith(":account")) {
+      let guestName = "";
+      try { guestName = localStorage.getItem(GUEST_NAME_KEY) || ""; } catch (_) {}
+      setPlayerName(guestName || "Anonymous");
+    }
+    const name = getPlayerName();
+    setProfileLabel(name);
+    usernameInput.value = name === "Anonymous" ? "" : name;
+    showProfileNameState("guest");
+  }
   if (user) {
     try {
       localStorage.setItem("dc_welcome_done_v1", "1");
@@ -728,6 +821,12 @@ subscribeAuthState(user => {
   }
 });
 
+finishGoogleRedirect().catch(error => {
+  showAuthError(error);
+  welcomeMessage.textContent = authMessage.textContent;
+  welcomeMessage.classList.add("error");
+});
+
 welcomeModal.addEventListener("cancel", event => event.preventDefault());
 welcomeForm.addEventListener("submit", event => {
   event.preventDefault();
@@ -736,6 +835,7 @@ welcomeForm.addEventListener("submit", event => {
   runAuthAction(() => signInEmail(welcomeEmailInput.value, welcomePasswordInput.value), "Signed in successfully.");
 });
 document.getElementById("welcome-signup").addEventListener("click", () => {
+  if (!welcomeForm.reportValidity()) return;
   if (welcomePasswordInput.value.length < 6) {
     welcomeMessage.textContent = "Choose a password with at least 6 characters.";
     welcomeMessage.classList.add("error");
@@ -756,27 +856,55 @@ document.getElementById("welcome-guest").addEventListener("click", () => {
 });
 
 document.getElementById("btn-profile").addEventListener("click", () => {
-  document.getElementById("input-username").value = getPlayerName() === "Anonymous" ? "" : getPlayerName();
-  authMessage.textContent = "";
+  if (profileNameState !== "error") {
+    authMessage.textContent = "";
+    authMessage.classList.remove("error");
+  }
   openModalSafe(profileModal);
 });
 document.getElementById("close-profile").addEventListener("click", () => closeModalSafe(profileModal));
 document.getElementById("save-profile").addEventListener("click", async () => {
-  const val = document.getElementById("input-username").value.trim();
-  if (val) {
-    const cleanName = setPlayerName(val);
-    try {
+  const cleanName = usernameInput.value.trim();
+  if (!cleanName || cleanName.length > 20) {
+    authMessage.textContent = "Choose a display name of up to 20 characters.";
+    authMessage.classList.add("error");
+    usernameInput.focus();
+    return;
+  }
+  const user = currentAuthUser;
+  const signedIn = Boolean(user && !user.isAnonymous);
+  saveProfileBtn.disabled = true;
+  authMessage.textContent = "Saving your name…";
+  authMessage.classList.remove("error");
+  try {
+    if (signedIn) {
       await updateAccountDisplayName(cleanName);
-    } catch (error) {
-      console.warn("Could not update Firebase display name:", error);
-      authMessage.textContent = "Name saved on this device, but Firebase could not update it.";
-      authMessage.classList.add("error");
+      if (currentAuthUser?.uid !== user.uid) throw new Error("The signed-in account changed.");
+    } else {
+      localStorage.setItem(GUEST_NAME_KEY, cleanName);
     }
-    document.getElementById("profile-label").textContent = cleanName;
+    setPlayerName(cleanName);
+    setProfileLabel(cleanName);
+    showProfileNameState(signedIn ? "ready" : "guest");
     const mult = puzzleData?.difficulty?.multiplier || 1.0;
     syncScoreToLeaderboard(activeDate, getSavedResults(activeDate), mult);
     closeModalSafe(profileModal);
     showToast("Display name saved");
+  } catch (error) {
+    console.error("Could not save the display name:", error);
+    authMessage.textContent = signedIn
+      ? "Could not save your name to your account. Check your connection and try again."
+      : "Could not save your guest name on this device.";
+    authMessage.classList.add("error");
+  } finally {
+    saveProfileBtn.disabled = profileNameState === "loading" || profileNameState === "error";
+  }
+});
+retryProfileBtn.addEventListener("click", () => {
+  if (currentAuthUser && !currentAuthUser.isAnonymous) {
+    authMessage.textContent = "";
+    authMessage.classList.remove("error");
+    loadAccountName(currentAuthUser);
   }
 });
 document.getElementById("btn-email-login").addEventListener("click", () => {
@@ -789,7 +917,7 @@ document.getElementById("btn-email-signup").addEventListener("click", () => {
     return;
   }
   runAuthAction(
-    () => signUpEmail(emailInput.value, passwordInput.value, document.getElementById("input-username").value),
+    () => signUpEmail(emailInput.value, passwordInput.value),
     "Account created successfully."
   );
 });

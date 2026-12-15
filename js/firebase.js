@@ -2,7 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
 import {
   getAuth,
-  onAuthStateChanged,
+  onIdTokenChanged,
   signInAnonymously,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
@@ -13,6 +13,7 @@ import {
   signInWithPopup,
   signInWithRedirect,
   signInWithCredential,
+  getRedirectResult,
   updateProfile,
   linkWithRedirect,
   signOut
@@ -101,16 +102,32 @@ export function setPlayerName(name) {
 }
 
 export function subscribeAuthState(callback) {
-  return onAuthStateChanged(auth, callback);
+  return onIdTokenChanged(auth, callback);
+}
+
+export async function getAccountDisplayName(user) {
+  if (!user || user.isAnonymous) throw new Error("A signed-in account is required.");
+  const snapshot = await getDoc(doc(db, "players", user.uid, "profile", "settings"));
+  if (!snapshot.exists()) return null;
+  const name = snapshot.data().displayName;
+  if (typeof name !== "string" || !name.trim() || name.trim().length > 20) {
+    throw new Error("The saved display name is invalid.");
+  }
+  return name.trim();
 }
 
 export async function updateAccountDisplayName(name) {
-  if (auth.currentUser && !auth.currentUser.isAnonymous) {
-    await updateProfile(auth.currentUser, { displayName: String(name || "").trim().slice(0, 20) });
-  }
+  const user = auth.currentUser;
+  const clean = String(name || "").trim();
+  if (!user || user.isAnonymous) throw new Error("A signed-in account is required.");
+  if (!clean || clean.length > 20) throw new Error("Choose a name of up to 20 characters.");
+  await updateProfile(user, { displayName: clean });
+  if (auth.currentUser?.uid !== user.uid) throw new Error("The signed-in account changed.");
+  await setDoc(doc(db, "players", user.uid, "profile", "settings"), { displayName: clean }, { merge: true });
 }
 
 export async function signInEmail(email, password) {
+  await waitForInitialAuth();
   const cleanEmail = String(email || "").trim();
   const current = auth.currentUser;
   if (current?.isAnonymous) {
@@ -127,6 +144,7 @@ export async function signInEmail(email, password) {
 }
 
 export async function signUpEmail(email, password, displayName = "") {
+  await waitForInitialAuth();
   const cleanEmail = String(email || "").trim();
   const name = String(displayName || "").trim().slice(0, 20);
   const current = auth.currentUser;
@@ -142,6 +160,7 @@ export async function signUpEmail(email, password, displayName = "") {
 }
 
 export async function signInGoogle() {
+  await waitForInitialAuth();
   const current = auth.currentUser;
   if (current?.isAnonymous) {
     try {
@@ -149,7 +168,7 @@ export async function signInGoogle() {
     } catch (error) {
       if (error?.code === "auth/popup-blocked" || error?.code === "auth/operation-not-supported-in-this-environment") {
         await linkWithRedirect(current, googleProvider);
-        return current;
+        return;
       }
       if (error?.code !== "auth/credential-already-in-use" && error?.code !== "auth/email-already-in-use") {
         throw error;
@@ -164,13 +183,18 @@ export async function signInGoogle() {
   } catch (error) {
     if (error?.code === "auth/popup-blocked" || error?.code === "auth/operation-not-supported-in-this-environment") {
       await signInWithRedirect(auth, googleProvider);
-      return auth.currentUser;
+      return;
     }
     throw error;
   }
 }
 
+export async function finishGoogleRedirect() {
+  return (await getRedirectResult(auth))?.user || null;
+}
+
 export async function switchToAnonymous() {
+  await waitForInitialAuth();
   if (auth.currentUser && !auth.currentUser.isAnonymous) await signOut(auth);
   return (await signInAnonymously(auth)).user;
 }
@@ -208,14 +232,26 @@ function writeLocalLeaderboardEntry(dateStr, entry) {
   } catch (_) {}
 }
 
+let anonymousAuthPromise;
+
+async function waitForInitialAuth() {
+  await auth.authStateReady();
+  if (anonymousAuthPromise) await anonymousAuthPromise;
+}
+
 async function ensureAnonAuth() {
+  await auth.authStateReady();
   if (auth.currentUser) return auth.currentUser;
-  try {
-    const cred = await signInAnonymously(auth);
-    return cred.user;
-  } catch (_) {
-    return null;
+  if (!anonymousAuthPromise) {
+    anonymousAuthPromise = signInAnonymously(auth)
+      .then(credential => credential.user)
+      .catch(error => {
+        console.warn("Anonymous sign-in unavailable:", error);
+        return null;
+      })
+      .finally(() => { anonymousAuthPromise = null; });
   }
+  return anonymousAuthPromise;
 }
 
 export async function syncScoreToLeaderboard(dateStr, gameResults = {}, multiplier = 1.0) {

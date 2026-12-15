@@ -335,6 +335,13 @@ button:disabled {
   border-color: transparent;
 }
 .icon-only { padding: 7px 10px; }
+.profile-chip { min-width: 0; }
+.profile-chip #profile-label {
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 
 .date-chip { position: relative; padding: 5px 10px; }
 .date-chip input[type="date"] {
@@ -531,10 +538,13 @@ body.dark .tab.active {
   width: 100%;
 }
 .ws-board {
+  --ws-tile-size: clamp(36px, calc((100vw - 120px) / 5), 56px);
   display: grid;
-  grid-template-rows: repeat(6, clamp(46px, 12.5vw, 56px));
+  grid-template-rows: repeat(6, var(--ws-tile-size));
   gap: 7px;
-  margin-bottom: 16px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 16px;
   padding: 14px;
   border-radius: 28px;
   background: var(--glass);
@@ -546,7 +556,7 @@ body.dark .tab.active {
 }
 .ws-row {
   display: grid;
-  grid-template-columns: repeat(5, clamp(46px, 12.5vw, 56px));
+  grid-template-columns: repeat(5, var(--ws-tile-size));
   gap: 7px;
 }
 .ws-row.shake { animation: rowShake 0.36s var(--spring); }
@@ -591,6 +601,7 @@ body.dark .tab.active {
   align-items: center;
   width: 100%;
   max-width: 490px;
+  margin-inline: auto;
   padding: 10px;
   border-radius: 24px;
   background: var(--glass);
@@ -1267,6 +1278,8 @@ body.maintenance-active > :not(#maintenance-screen):not(dialog[open]#modal-profi
 }
 .account-fields { display: grid; gap: 12px; }
 .account-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.profile-name-section { display: grid; gap: 12px; }
+.profile-name-section button { justify-content: center; }
 .auth-message { min-height: 1.4em; color: var(--ios-green); font-size: 0.84rem; }
 .auth-message.error { color: var(--ios-red); }
 .profile-divider { width: 100%; border: 0; border-top: 1px solid var(--border-subtle); }
@@ -1311,6 +1324,7 @@ body.maintenance-active > :not(#maintenance-screen):not(dialog[open]#modal-profi
     gap: 4px;
   }
   .island-controls .glass-chip { padding: 6px 7px; }
+  .profile-chip #profile-label { max-width: 72px; }
   .date-chip { padding: 6px 9px !important; gap: 0; }
   .date-chip input[type="date"] {
     position: absolute;

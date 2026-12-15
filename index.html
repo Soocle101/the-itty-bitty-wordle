@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>the itty bitty</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261215-2" />
+  <link rel="stylesheet" href="css/styles.css?v=20261215-3" />
 </head>
 <body>
   <!-- Maintenance Lock Screen (Shown to visitors when enabled; bypassed when Admin session is unlocked) -->
@@ -73,8 +73,8 @@
           <span aria-hidden="true">📅</span>
           <input type="date" id="archive-picker" aria-label="Archive date" />
         </label>
-        <button id="btn-profile" type="button" class="glass-chip icon-only" title="Profile and sign-in" aria-label="Profile and sign-in">
-          <span aria-hidden="true">👤</span><span id="profile-label" class="sr-only">Guest</span>
+        <button id="btn-profile" type="button" class="glass-chip profile-chip" title="Profile and account">
+          <span aria-hidden="true">👤</span><span id="profile-label">Guest</span>
         </button>
         <button id="btn-colorblind" type="button" class="glass-chip icon-only" title="Toggle colorblind colors" aria-label="Toggle colorblind colors" aria-pressed="false">
           <span aria-hidden="true">👁️</span>
@@ -147,7 +147,7 @@
         <p id="welcome-message" class="auth-message" role="status" aria-live="polite"></p>
         <div class="welcome-divider"><span>or</span></div>
         <button type="button" id="welcome-guest" class="btn-guest">Play as guest</button>
-        <p class="welcome-footnote">Sign in to sync your name and scores across devices.</p>
+        <p class="welcome-footnote">Sign in to keep your display name across devices.</p>
       </form>
     </div>
   </dialog>
@@ -184,11 +184,11 @@
     <form method="dialog" class="modal-card profile-card">
       <div class="sheet-grabber" aria-hidden="true"></div>
       <div class="modal-header">
-        <h2>Profile and account</h2>
+        <h2 id="profile-heading">Profile and account</h2>
         <button type="button" id="close-profile" class="btn-glass icon-only" aria-label="Close">✕</button>
       </div>
       <p id="auth-status" class="muted" role="status">Playing as Guest</p>
-      <div class="account-fields">
+      <div id="account-fields" class="account-fields">
         <label class="field-label">Email
           <input type="email" id="input-email" autocomplete="username" placeholder="you@example.com" />
         </label>
@@ -199,19 +199,18 @@
           <button type="button" id="btn-email-login" class="btn-primary">Sign in</button>
           <button type="button" id="btn-email-signup" class="btn-secondary">Create account</button>
           <button type="button" id="btn-google-login" class="btn-secondary"><span aria-hidden="true">G</span> Continue with Google</button>
-          <button type="button" id="btn-guest-login" class="btn-secondary hidden">Switch to Guest</button>
         </div>
-        <p id="auth-message" class="auth-message" role="status" aria-live="polite"></p>
       </div>
-      <hr class="profile-divider" />
-      <p class="muted">Your display name appears on the daily leaderboard.</p>
-      <label class="field-label">Display Name
-        <input type="text" id="input-username" maxlength="20" placeholder="e.g. Jared" required />
-      </label>
-      <div class="modal-actions">
-        <button value="cancel" class="btn-glass">Cancel</button>
-        <button type="button" id="save-profile" class="btn-primary">Save Name</button>
+      <div id="profile-name-section" class="profile-name-section">
+        <p id="profile-name-description" class="muted">Your display name appears on the daily leaderboard.</p>
+        <label class="field-label">Display name
+          <input type="text" id="input-username" maxlength="20" autocomplete="nickname" placeholder="Choose a name" />
+        </label>
+        <button type="button" id="save-profile" class="btn-primary">Save name</button>
       </div>
+      <p id="auth-message" class="auth-message" role="status" aria-live="polite"></p>
+      <button type="button" id="retry-profile-load" class="btn-secondary hidden">Retry loading name</button>
+      <button type="button" id="btn-guest-login" class="btn-secondary hidden">Sign out and play as guest</button>
     </form>
   </dialog>
 
@@ -288,6 +287,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="js/app.js?v=20261215-2"></script>
+  <script type="module" src="js/app.js?v=20261215-3"></script>
 </body>
 </html>
