@@ -1,5 +1,6 @@
-import { recordGameResult, getSavedResults, showToast, shareResultText } from "../app.js?v=20261215-10";
-import { loadWordsmithDictionary } from "../wordsmith-dictionary.js?v=20261215-10";
+import { recordGameResult, getSavedResults, showToast, shareResultText, saveGameState, reportGameStorageError } from "../app.js?v=20261215-11";
+import { cleanShareGrid } from "../share-cards.js?v=20261215-11";
+import { loadWordsmithDictionary } from "../wordsmith-dictionary.js?v=20261215-11";
 
 const MAX_GUESSES = 6;
 const WORD_LEN = 5;
@@ -53,7 +54,7 @@ export function initWordsmith(container, puzzle, dateStr, storageKey = `dc_ws_${
     if (raw && Array.isArray(raw.guesses)) {
       state = { ...state, ...raw };
     }
-  } catch (_) {}
+  } catch (error) { reportGameStorageError(error); }
   state.guesses = state.guesses
     .filter(word => typeof word === "string" && /^[A-Z]{5}$/i.test(word))
     .slice(0, MAX_GUESSES)
@@ -64,8 +65,8 @@ export function initWordsmith(container, puzzle, dateStr, storageKey = `dc_ws_${
   state.solved = Boolean(state.solved);
   state.over = Boolean(state.over) || state.guesses.length >= MAX_GUESSES;
 
-  if (savedPrior?.solved) {
-    state.solved = true;
+  if (savedPrior) {
+    state.solved = Boolean(savedPrior.solved);
     state.over = true;
   }
 
@@ -90,23 +91,25 @@ export function initWordsmith(container, puzzle, dateStr, storageKey = `dc_ws_${
   let keyboardSignature = null;
 
   function persistState() {
-    try {
-      localStorage.setItem(storageKey, JSON.stringify({
-        guesses: state.guesses,
-        current: state.current,
-        solved: state.solved,
-        over: state.over
-      }));
-    } catch (_) {}
+    saveGameState(storageKey, {
+      guesses: state.guesses,
+      current: state.current,
+      solved: state.solved,
+      over: state.over
+    });
   }
 
   function buildShareCard() {
-    const scoreLabel = state.solved ? `${state.guesses.length}/${MAX_GUESSES}` : `X/${MAX_GUESSES}`;
-    const rows = state.guesses.map(g => {
+    const scoreLabel = state.solved ? `${state.guesses.length || savedPrior?.guesses || "?"}/${MAX_GUESSES}` : `X/${MAX_GUESSES}`;
+    const rows = shareGrid();
+    return [`🐞 Wordsmith (${dateStr}) — ${scoreLabel}`, rows || cleanShareGrid(savedPrior?.share) || "Guess history unavailable"].join("\n");
+  }
+
+  function shareGrid() {
+    return state.guesses.map(g => {
       const marks = evaluateGuess(g, answer);
       return marks.map(m => (m === "correct" ? "🟩" : m === "present" ? "🟨" : "⬛")).join("");
-    });
-    return [`🐞 Wordsmith (${dateStr}) — ${scoreLabel}`, ...rows].join("\n");
+    }).join("\n");
   }
 
   function render() {
@@ -165,7 +168,7 @@ export function initWordsmith(container, puzzle, dateStr, storageKey = `dc_ws_${
     if (state.over) {
       shareBtn.classList.remove("hidden");
       statusEl.textContent = state.solved
-        ? `Solved in ${state.guesses.length}/${MAX_GUESSES}!`
+        ? `Solved in ${state.guesses.length || savedPrior?.guesses || "?"}/${MAX_GUESSES}!`
         : `Out of guesses — answer was ${answer}.`;
     } else if (!dictionaryReady) {
       shareBtn.classList.add("hidden");
@@ -203,13 +206,13 @@ export function initWordsmith(container, puzzle, dateStr, storageKey = `dc_ws_${
       state.over = true;
       persistState();
       render();
-      await recordGameResult("wordsmith", { solved: true, guesses: state.guesses.length });
+      await recordGameResult("wordsmith", { solved: true, guesses: state.guesses.length, share: shareGrid() });
     } else if (state.guesses.length >= MAX_GUESSES) {
       state.solved = false;
       state.over = true;
       persistState();
       render();
-      await recordGameResult("wordsmith", { solved: false, guesses: state.guesses.length });
+      await recordGameResult("wordsmith", { solved: false, guesses: state.guesses.length, share: shareGrid() });
     } else {
       persistState();
       render();

@@ -1,4 +1,5 @@
-import { recordGameResult, getSavedResults, showToast, shareResultText } from "../app.js?v=20261215-10";
+import { recordGameResult, getSavedResults, showToast, shareResultText, saveGameState, reportGameStorageError } from "../app.js?v=20261215-11";
+import { cleanShareGrid, linksGuessRow } from "../share-cards.js?v=20261215-11";
 
 const MAX_MISTAKES = 4;
 
@@ -31,6 +32,7 @@ export function initLinks(container, puzzle, dateStr, storageKey = `dc_links_${d
     mistakes: 0,
     over: false,
     lost: false,
+    shareRows: [],
     hintIndex: 0,
     activeHint: ""
   };
@@ -40,7 +42,9 @@ export function initLinks(container, puzzle, dateStr, storageKey = `dc_links_${d
     if (raw && Array.isArray(raw.order)) {
       state = { ...state, ...raw };
     }
-  } catch (_) {}
+  } catch (error) {
+    reportGameStorageError(error);
+  }
   const validTitles = new Set(categories.map(category => category.title));
   state.order = Array.isArray(state.order) &&
     state.order.length === allWords.length &&
@@ -57,9 +61,15 @@ export function initLinks(container, puzzle, dateStr, storageKey = `dc_links_${d
   state.mistakes = Number.isFinite(Number(state.mistakes))
     ? Math.max(0, Math.min(MAX_MISTAKES, Number(state.mistakes)))
     : 0;
+  state.historyComplete = typeof state.historyComplete === "boolean"
+    ? state.historyComplete
+    : !(state.mistakes || state.solvedTitles.length) || Boolean(state.shareRows?.length);
   state.hintIndex = Number.isInteger(Number(state.hintIndex)) ? Math.max(0, Number(state.hintIndex)) : 0;
   state.activeHint = typeof state.activeHint === "string" ? state.activeHint : "";
   state.lost = Boolean(state.lost);
+  state.shareRows = Array.isArray(state.shareRows)
+    ? state.shareRows.filter(row => cleanShareGrid(row) && [...row].length === 4 && !row.includes("\n")).slice(0, 8)
+    : [];
   state.over = Boolean(state.over) || state.lost || state.mistakes >= MAX_MISTAKES;
 
   if (savedPrior?.solved) {
@@ -67,8 +77,9 @@ export function initLinks(container, puzzle, dateStr, storageKey = `dc_links_${d
     state.mistakes = savedPrior.mistakes ?? state.mistakes;
     state.over = true;
     state.lost = false;
-  } else if (savedPrior && state.over) {
+  } else if (savedPrior) {
     state.lost = true;
+    state.over = true;
     if (state.solvedTitles.length === categories.length) state.solvedTitles = [];
   }
 
@@ -107,28 +118,25 @@ export function initLinks(container, puzzle, dateStr, storageKey = `dc_links_${d
   hintBox.textContent = state.activeHint;
 
   function persistState() {
-    try {
-      localStorage.setItem(storageKey, JSON.stringify({
-        order: state.order,
-        selected: state.selected,
-        solvedTitles: state.solvedTitles,
-        mistakes: state.mistakes,
-        over: state.over,
-        lost: state.lost,
-        hintIndex: state.hintIndex,
-        activeHint: state.activeHint
-      }));
-    } catch (_) {}
+    saveGameState(storageKey, {
+      order: state.order,
+      selected: state.selected,
+      solvedTitles: state.solvedTitles,
+      mistakes: state.mistakes,
+      over: state.over,
+      lost: state.lost,
+      shareRows: state.shareRows,
+      historyComplete: state.historyComplete,
+      hintIndex: state.hintIndex,
+      activeHint: state.activeHint
+    });
   }
 
   function buildShareCard() {
     const livesLeft = Math.max(0, MAX_MISTAKES - state.mistakes);
-    const lines = [`🐞 Links (${dateStr}) — ${state.solvedTitles.length}/4 groups (${state.lost ? "revealed" : `${livesLeft} lives left`})`];
-    categories.forEach(c => {
-      const emoji = c.level === 1 ? "🟨" : c.level === 2 ? "🟩" : c.level === 3 ? "🟦" : "🟪";
-      lines.push(`${emoji.repeat(4)} ${c.title}`);
-    });
-    return lines.join("\n");
+    const header = `🐞 Links (${dateStr}) — ${state.solvedTitles.length}/4 groups (${state.lost ? "not solved" : `${livesLeft} lives left`})`;
+    const history = state.shareRows.join("\n") || cleanShareGrid(savedPrior?.share) || "Guess history unavailable";
+    return [header, history, ...(!state.historyComplete && state.shareRows.length ? ["Earlier guesses unavailable"] : [])].join("\n");
   }
 
   function render() {
@@ -211,6 +219,8 @@ export function initLinks(container, puzzle, dateStr, storageKey = `dc_links_${d
   async function handleSubmit() {
     if (state.over || state.selected.length !== 4) return;
     const selSet = new Set(state.selected);
+    const row = linksGuessRow(state.selected, categories);
+    if (row) state.shareRows.push(row);
     const matched = categories.find(
       c => !state.solvedTitles.includes(c.title) &&
         c.words.length === 4 &&
@@ -225,7 +235,7 @@ export function initLinks(container, puzzle, dateStr, storageKey = `dc_links_${d
         state.over = true;
         persistState();
         render();
-        await recordGameResult("links", { solved: true, mistakes: state.mistakes });
+        await recordGameResult("links", { solved: true, mistakes: state.mistakes, share: state.historyComplete ? state.shareRows.join("\n") : "" });
         return;
       }
       persistState();
@@ -246,7 +256,7 @@ export function initLinks(container, puzzle, dateStr, storageKey = `dc_links_${d
       showToast("No mistakes left");
       persistState();
       render();
-      await recordGameResult("links", { solved: false, mistakes: state.mistakes });
+      await recordGameResult("links", { solved: false, mistakes: state.mistakes, share: state.historyComplete ? state.shareRows.join("\n") : "" });
     } else {
       showToast(oneAway ? "One away!" : "Not a match");
       persistState();

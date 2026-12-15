@@ -22,14 +22,26 @@ const assert = require("node:assert/strict");
   const word = "dc_ws_2026-12-15";
   const result = "dc_results_2026-12-15";
   data.set(word, "legacy word");
-  data.set(result, "legacy result");
+  data.set(result, JSON.stringify({ wordsmith: { solved: true }, links: { solved: true } }));
+  data.set("dc_links_2026-12-15", "legacy links");
   assert.equal(importSaves(storage, "legacy", alice), 1);
   assert.equal(data.get(playerSaveKey(alice, word)), "legacy word");
   assert.equal(data.get(word), "legacy word");
   assert.equal(data.get(playerSaveKey(bob, word)), undefined);
   data.set(playerSaveKey(bob, word), "bob progress");
+  assert.equal(importSaves(storage, "legacy", bob), 1);
+  assert.equal(data.get(playerSaveKey(bob, word)), "bob progress");
+  assert.equal(data.get(playerSaveKey(bob, "dc_links_2026-12-15")), "legacy links");
+  assert.deepEqual(JSON.parse(data.get(playerSaveKey(bob, result))), { links: { solved: true } });
   assert.equal(importSaves(storage, "legacy", bob), 0);
-  assert.equal(data.get(playerSaveKey(bob, result)), undefined);
+  data.set("dc_ws_2026-12-13", "older word");
+  data.set("dc_results_2026-12-13", JSON.stringify({ wordsmith: { solved: true }, mini: { solved: true } }));
+  data.set(playerSaveKey(bob, "dc_results_2026-12-13"), JSON.stringify({ wordsmith: { solved: false } }));
+  assert.equal(importSaves(storage, "legacy", bob), 1);
+  assert.equal(data.get(playerSaveKey(bob, "dc_ws_2026-12-13")), undefined);
+  assert.deepEqual(JSON.parse(data.get(playerSaveKey(bob, "dc_results_2026-12-13"))), {
+    wordsmith: { solved: false }, mini: { solved: true }
+  });
   data.set(playerSaveKey(guest, "dc_links_2026-12-14"), "guest");
   assert.equal(importSaves(storage, guest, alice), 1);
   assert.equal(data.get(playerSaveKey(alice, "dc_links_2026-12-14")), "guest");
@@ -54,4 +66,23 @@ const assert = require("node:assert/strict");
   };
   assert.throws(() => restoreEditionSaves(failingStorage, bob, "2026-12-16", payload), /quota/);
   assert.equal(data.has(playerSaveKey(bob, "dc_ws_2026-12-16")), false);
+
+  const importData = new Map([
+    ["dc_ws_2026-12-20", '{"current":"A"}'],
+    ["dc_results_2026-12-20", '{"wordsmith":{"solved":true}}']
+  ]);
+  let importWrites = 0;
+  const interruptedImport = {
+    get length() { return importData.size; },
+    key(i) { return [...importData.keys()][i]; },
+    getItem: key => importData.get(key) ?? null,
+    setItem(key, value) {
+      if (++importWrites === 2) throw new Error("quota");
+      importData.set(key, value);
+    },
+    removeItem: key => importData.delete(key)
+  };
+  assert.throws(() => importSaves(interruptedImport, "legacy", bob), /quota/);
+  assert.equal(importData.has(playerSaveKey(bob, "dc_ws_2026-12-20")), false);
+  assert.equal(importData.get("dc_ws_2026-12-20"), '{"current":"A"}');
 })();

@@ -34,6 +34,8 @@ const container = new Element();
 const ownButton = {};
 container.contains = target => target === ownButton;
 const storage = new Map();
+let priorResults = {};
+let shared = "";
 const localStorage = {
   getItem: key => storage.get(key) || null,
   setItem: (key, value) => storage.set(key, value)
@@ -51,9 +53,13 @@ function keydown(key) {
     ? new vm.SyntheticModule(["loadWordsmithDictionary"], function () {
       this.setExport("loadWordsmithDictionary", async () => []);
     }, { context })
-    : new vm.SyntheticModule(["recordGameResult", "getSavedResults", "showToast", "shareResultText"], function () {
-      this.setExport("getSavedResults", () => ({}));
-      for (const name of ["recordGameResult", "showToast", "shareResultText"])
+    : specifier.includes("share-cards")
+      ? new vm.SourceTextModule(fs.readFileSync("js/share-cards.js", "utf8"), { context })
+    : new vm.SyntheticModule(["recordGameResult", "getSavedResults", "showToast", "shareResultText", "saveGameState", "reportGameStorageError"], function () {
+      this.setExport("getSavedResults", () => priorResults);
+      this.setExport("shareResultText", text => { shared = text; });
+      this.setExport("saveGameState", (key, state) => localStorage.setItem(key, JSON.stringify(state)));
+      for (const name of ["recordGameResult", "showToast", "reportGameStorageError"])
         this.setExport(name, () => {});
     }, { context }));
   await module.evaluate();
@@ -82,4 +88,16 @@ function keydown(key) {
   assert.equal(storage.get("dc_ws_2026-12-14"), before);
   assert.equal(JSON.parse(storage.get("dc_ws_2026-12-15")).current, "Z");
   assert.ok(keyboardReused);
+  priorResults = { wordsmith: { solved: false, guesses: 6 } };
+  module.namespace.initWordsmith(container, { answer: "HELLO" }, "2026-12-16");
+  keydown("z");
+  assert.equal(storage.has("dc_ws_2026-12-16"), false);
+  priorResults = {};
+  storage.set("dc_ws_2026-12-17", JSON.stringify({
+    guesses: ["ALLEY", "HELLO"], current: "", solved: true, over: true
+  }));
+  module.namespace.initWordsmith(container, { answer: "HELLO" }, "2026-12-17");
+  container.querySelector("#ws-share-btn").dispatchEvent(new Event("click"));
+  assert.match(shared, /⬛🟨🟩🟨⬛\n🟩🟩🟩🟩🟩/u);
+  assert.doesNotMatch(shared, /ALLEY|HELLO/);
 })().catch(error => { console.error(error); process.exitCode = 1; });

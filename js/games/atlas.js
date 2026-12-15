@@ -1,4 +1,5 @@
-import { recordGameResult, getSavedResults, showToast, shareResultText } from "../app.js?v=20261215-10";
+import { recordGameResult, getSavedResults, showToast, shareResultText, saveGameState, reportGameStorageError } from "../app.js?v=20261215-11";
+import { atlasGuessGrid, cleanShareGrid } from "../share-cards.js?v=20261215-11";
 
 function haversineKm(lat1, lon1, lat2, lon2) {
   const R = 6371;
@@ -43,7 +44,7 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
     if (raw && Array.isArray(raw.guesses)) {
       state = { ...state, ...raw };
     }
-  } catch (_) {}
+  } catch (error) { reportGameStorageError(error); }
   const countryByCode = new Map(countries.map(country => [country.code, country]));
   state.guesses = Array.isArray(state.guesses)
     ? state.guesses.filter(guess =>
@@ -138,13 +139,11 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
   });
 
   function persistState() {
-    try {
-      localStorage.setItem(storageKey, JSON.stringify({
-        guesses: state.guesses,
-        solved: state.solved,
-        hintShown: state.hintShown
-      }));
-    } catch (_) {}
+    saveGameState(storageKey, {
+      guesses: state.guesses,
+      solved: state.solved,
+      hintShown: state.hintShown
+    });
   }
 
   function project(lon, lat) {
@@ -348,7 +347,7 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
 
   async function loadBoundaries() {
     try {
-      const response = await fetch("data/atlas/country-boundaries.json?v=20261215-10", { signal });
+      const response = await fetch("data/atlas/country-boundaries.json?v=20261215-11", { signal });
       if (!response.ok) throw new Error(`Map data request failed (${response.status}).`);
       const mapData = await response.json();
       if (signal.aborted) return;
@@ -369,8 +368,12 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
   }
 
   function buildShareCard() {
-    const count = state.guesses.length;
-    return `🐞 Atlas (${dateStr}) — Solved in ${count} ${count === 1 ? "guess" : "guesses"} 🌍`;
+    const count = state.guesses.length || savedPrior?.guesses || 0;
+    const grid = atlasGuessGrid(state.guesses, target?.code) || cleanShareGrid(savedPrior?.share);
+    return [`🐞 Atlas (${dateStr}) — ${count} ${count === 1 ? "guess" : "guesses"} 🌍`,
+      grid || "Guess history unavailable",
+      "🟥 <500 km · 🟧 <2,000 km · 🟨 <5,000 km · ⬜ farther · 🟩 found",
+      "Distances use country reference points."].join("\n");
   }
 
   function isBordering(code) {
@@ -407,7 +410,8 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
       shareBtn.classList.remove("hidden");
       inputEl.disabled = true;
       submitBtn.disabled = true;
-      statusEl.textContent = `Found ${target?.name || "target"} in ${state.guesses.length} ${state.guesses.length === 1 ? "guess" : "guesses"}!`;
+      const count = state.guesses.length || savedPrior?.guesses || 0;
+      statusEl.textContent = `Found ${target?.name || "target"} in ${count} ${count === 1 ? "guess" : "guesses"}!`;
     } else {
       shareBtn.classList.add("hidden");
       inputEl.disabled = false;
@@ -461,7 +465,7 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
       state.solved = true;
       persistState();
       render();
-      await recordGameResult("atlas", { solved: true, guesses: state.guesses.length });
+      await recordGameResult("atlas", { solved: true, guesses: state.guesses.length, share: atlasGuessGrid(state.guesses, target?.code) });
     } else {
       persistState();
       render();

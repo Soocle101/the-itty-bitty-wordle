@@ -65,30 +65,66 @@ export function playerSaveKey(scope, key) {
 export function importSaves(storage, sourceScope, targetScope) {
   if (sourceScope === targetScope) throw new Error("Cannot import saves into the same profile");
   const grouped = new Map();
-  const existingDates = new Set();
-  const targetPrefix = `${PREFIX}${targetScope}:`;
-  for (let i = 0; i < storage.length; i++) {
-    const key = storage.key(i);
-    if (key?.startsWith(targetPrefix) && LEGACY_KEY.test(key.slice(targetPrefix.length))) {
-      existingDates.add(key.slice(-10));
-    }
-  }
   for (let i = 0; i < storage.length; i++) {
     const storedKey = storage.key(i);
     const prefix = sourceScope === "legacy" ? "" : `${PREFIX}${sourceScope}:`;
     if (!storedKey?.startsWith(prefix)) continue;
     const key = storedKey.slice(prefix.length);
     if (!LEGACY_KEY.test(key)) continue;
+    const value = storage.getItem(storedKey);
+    if (value === null) continue;
     const date = key.slice(-10);
-    if (!existingDates.has(date)) {
-      if (!grouped.has(date)) grouped.set(date, []);
-      grouped.get(date).push([playerSaveKey(targetScope, key), storage.getItem(storedKey)]);
+    if (!grouped.has(date)) grouped.set(date, new Map());
+    grouped.get(date).set(key, value);
+  }
+  const games = {
+    ws: "wordsmith", links: "links", atlas: "atlas",
+    cw_mini: "mini", cw_midi: "midi", cw_daily: "daily"
+  };
+  const parseResults = value => {
+    const results = value === null ? {} : JSON.parse(value);
+    if (!results || typeof results !== "object" || Array.isArray(results)) {
+      throw new Error("Invalid saved results.");
     }
+    return results;
+  };
+  let importedDates = 0;
+  for (const [date, entries] of grouped) {
+    const resultKey = `dc_results_${date}`;
+    const targetResultKey = playerSaveKey(targetScope, resultKey);
+    const oldResults = storage.getItem(targetResultKey);
+    const destinationResults = parseResults(oldResults);
+    const sourceResults = parseResults(entries.get(resultKey) ?? null);
+    const writes = [];
+    let resultsChanged = false;
+    for (const [part, game] of Object.entries(games)) {
+      const key = `dc_${part}_${date}`;
+      const target = playerSaveKey(targetScope, key);
+      const existing = storage.getItem(target);
+      if (existing !== null || Object.hasOwn(destinationResults, game)) continue;
+      if (entries.has(key)) writes.push([target, entries.get(key), null]);
+      if (Object.hasOwn(sourceResults, game)) {
+        destinationResults[game] = sourceResults[game];
+        resultsChanged = true;
+      }
+    }
+    if (resultsChanged) writes.push([targetResultKey, JSON.stringify(destinationResults), oldResults]);
+    const applied = [];
+    try {
+      for (const [key, value, previous] of writes) {
+        storage.setItem(key, value);
+        applied.push([key, previous]);
+      }
+    } catch (error) {
+      for (const [key, previous] of applied.reverse()) {
+        if (previous === null) storage.removeItem(key);
+        else storage.setItem(key, previous);
+      }
+      throw error;
+    }
+    if (writes.length) importedDates++;
   }
-  for (const entries of grouped.values()) {
-    for (const [key, value] of entries) storage.setItem(key, value);
-  }
-  return grouped.size;
+  return importedDates;
 }
 
 export function resultDates(storage, scope) {

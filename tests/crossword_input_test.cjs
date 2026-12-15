@@ -48,6 +48,9 @@ container.querySelector = selector => {
   return nodes.get(selector);
 };
 const storage = new Map();
+let priorResults = {};
+let shared = "";
+let timerTick;
 const localStorage = {
   getItem: key => storage.get(key) || null,
   setItem: (key, value) => storage.set(key, value)
@@ -61,14 +64,19 @@ function event(type, props = {}) {
 (async () => {
   const context = vm.createContext({
     document, window, localStorage, AbortController, setTimeout, clearTimeout,
-    setInterval: () => 1, clearInterval: () => {}
+    setInterval: callback => { timerTick = callback; return 1; }, clearInterval: () => {}
   });
   const module = new vm.SourceTextModule(fs.readFileSync("js/games/crosswords.js", "utf8"), { context });
-  await module.link(() => new vm.SyntheticModule(
-    ["showToast", "recordGameResult", "shareResultText"],
+  await module.link(specifier => specifier.includes("share-cards")
+    ? new vm.SourceTextModule(fs.readFileSync("js/share-cards.js", "utf8"), { context })
+    : new vm.SyntheticModule(
+    ["showToast", "recordGameResult", "getSavedResults", "shareResultText", "saveGameState", "reportGameStorageError"],
     function () {
-      for (const name of ["showToast", "recordGameResult", "shareResultText"])
+      for (const name of ["showToast", "recordGameResult", "reportGameStorageError"])
         this.setExport(name, () => {});
+      this.setExport("getSavedResults", () => priorResults);
+      this.setExport("saveGameState", (key, state) => localStorage.setItem(key, JSON.stringify(state)));
+      this.setExport("shareResultText", text => { shared = text; });
     }, { context }
   ));
   await module.evaluate();
@@ -80,6 +88,11 @@ function event(type, props = {}) {
   const proxy = nodes.get("#cw-kb-proxy-mini");
   proxy.focus();
   const entries = () => JSON.parse(storage.get("dc_cw_mini_2026-12-15")).entries;
+
+  timerTick();
+  assert.equal(storage.has("dc_cw_mini_2026-12-15"), false);
+  window.dispatchEvent(event("pagehide"));
+  assert.equal(JSON.parse(storage.get("dc_cw_mini_2026-12-15")).seconds, 1);
 
   document.dispatchEvent(event("keydown", { key: "a" }));
   proxy.value = "a";
@@ -112,4 +125,16 @@ function event(type, props = {}) {
   document.closest = selector => selector === "button" ? ownButton : null;
   document.dispatchEvent(event("keydown", { key: "z" }));
   assert.deepEqual(entries(), { "0,0": "A", "0,1": "B", "0,2": "Z" });
+  priorResults = { mini: { solved: true, seconds: 42 } };
+  module.namespace.initCrossword(container, {
+    size: 3, grid: ["CAT", "ARE", "TEN"],
+    across: [{ row: 0, col: 0, answer: "CAT", num: 1, clue: "First" }],
+    down: [{ row: 0, col: 0, answer: "CAT", num: 1, clue: "Down" }]
+  }, "mini", "2026-12-16");
+  assert.match(nodes.get("#cw-bar-mini").textContent, /Completed in 0:42/);
+  nodes.get("#cw-share-mini").onclick();
+  assert.match(shared, /🟩🟩🟩\n🟩⬛⬛\n🟩⬛⬛/u);
+  assert.doesNotMatch(shared, /CAT|ARE|TEN/);
+  document.dispatchEvent(event("keydown", { key: "x" }));
+  assert.equal(storage.has("dc_cw_mini_2026-12-16"), false);
 })().catch(error => { console.error(error); process.exitCode = 1; });

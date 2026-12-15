@@ -1,4 +1,5 @@
-import { showToast, recordGameResult, shareResultText } from "../app.js?v=20261215-10";
+import { showToast, recordGameResult, getSavedResults, shareResultText, saveGameState, reportGameStorageError } from "../app.js?v=20261215-11";
+import { crosswordShareGrid } from "../share-cards.js?v=20261215-11";
 
 const MODE_LABELS = {
   mini: "The Mini",
@@ -7,11 +8,12 @@ const MODE_LABELS = {
 };
 
 export function initCrossword(container, cwData, modeKey, dateStr, storageKey = `dc_cw_${modeKey}_${dateStr}`) {
+  container._flushCrossword?.();
   const size = cwData.size;
   let state = null;
   try {
     state = JSON.parse(localStorage.getItem(storageKey) || "null");
-  } catch (_) {}
+  } catch (error) { reportGameStorageError(error); }
   if (!state || typeof state !== "object") {
     state = {
       entries: {},
@@ -35,6 +37,16 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
   cwData.down.forEach(cl => {
     for (let i = 0; i < cl.answer.length; i++) playableCells.add(`${cl.row + i},${cl.col}`);
   });
+  const savedPrior = getSavedResults(dateStr)?.[modeKey];
+  if (savedPrior?.solved) {
+    state.solved = true;
+    state.revealed = false;
+    if (Number.isFinite(Number(savedPrior.seconds))) state.seconds = Math.max(0, Number(savedPrior.seconds));
+    for (const cell of playableCells) {
+      const [row, col] = cell.split(",").map(Number);
+      state.entries[cell] = cwData.grid[row][col];
+    }
+  }
 
   function isBlock(r, c) {
     return cwData.grid[r][c] === "#" || !playableCells.has(`${r},${c}`);
@@ -181,15 +193,18 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
     if (state.seconds % 5 === 0) save();
   }, 1000);
 
-  function save() { localStorage.setItem(storageKey, JSON.stringify(state)); }
+  function save() { saveGameState(storageKey, state); }
+  container._flushCrossword = () => {
+    if (state.seconds || Object.keys(state.entries).length || state.solved || state.revealed) save();
+  };
 
   function buildShareText() {
     const title = MODE_LABELS[modeKey] || "Crossword";
     if (state.revealed) {
-      return `The Daily Chronicle — ${title} (${dateStr})\n🔍 Revealed (${formatTime(state.seconds)})`;
+      return `🐞 ${title} (${dateStr})\n🔍 Revealed (${formatTime(state.seconds)})\n${crosswordShareGrid(size, playableCells, true)}`;
     }
     const checkNote = state.checksUsed ? ` · ${state.checksUsed} check${state.checksUsed > 1 ? "s" : ""}` : " · Clean solve";
-    return `The Daily Chronicle — ${title} (${dateStr})\n⏱️ Solved in ${formatTime(state.seconds)}${checkNote}`;
+    return `🐞 ${title} (${dateStr})\n⏱️ Solved in ${formatTime(state.seconds)}${checkNote}\n${crosswordShareGrid(size, playableCells, false)}`;
   }
 
   shareBtn.onclick = () => shareResultText(buildShareText());
@@ -272,7 +287,7 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
     save();
     render();
     showToast(`Solved in ${formatTime(state.seconds)}!`);
-    await recordGameResult(modeKey, { solved: true, revealed: false, seconds: state.seconds });
+    await recordGameResult(modeKey, { solved: true, revealed: false, seconds: state.seconds, share: crosswordShareGrid(size, playableCells, false) });
   }
 
   function applyLetter(ch) {
@@ -374,6 +389,10 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
   if (container._abortCtrl) container._abortCtrl.abort();
   container._abortCtrl = new AbortController();
   const { signal } = container._abortCtrl;
+  window.addEventListener("pagehide", container._flushCrossword, { signal });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) container._flushCrossword();
+  }, { signal });
 
   document.addEventListener("keydown", (e) => {
     if (!container.classList.contains("active") || document.body.classList.contains("maintenance-active")) return;

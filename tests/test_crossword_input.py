@@ -7,6 +7,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class CrosswordInputTests(unittest.TestCase):
+    def test_share_cards_preserve_real_guess_history(self):
+        result = subprocess.run(
+            ["node", "--no-warnings", "--experimental-vm-modules", "tests/share_cards_test.cjs"],
+            cwd=ROOT, capture_output=True, text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_keyboard_input_is_not_duplicated(self):
         result = subprocess.run(
             ["node", "--no-warnings", "--experimental-vm-modules", "tests/crossword_input_test.cjs"],

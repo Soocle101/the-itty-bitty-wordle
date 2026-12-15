@@ -1,26 +1,27 @@
-import { initWordsmith } from "./games/wordsmith.js?v=20261215-10";
-import { initLinks } from "./games/links.js?v=20261215-10";
-import { initCrossword } from "./games/crosswords.js?v=20261215-10";
-import { initAtlas } from "./games/atlas.js?v=20261215-10";
-import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261215-10";
-import { clearLocalGameData } from "./local-data.js?v=20261215-10";
+import { initWordsmith } from "./games/wordsmith.js?v=20261215-11";
+import { initLinks } from "./games/links.js?v=20261215-11";
+import { initCrossword } from "./games/crosswords.js?v=20261215-11";
+import { initAtlas } from "./games/atlas.js?v=20261215-11";
+import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261215-11";
+import { clearLocalGameData } from "./local-data.js?v=20261215-11";
+import { cleanShareGrid } from "./share-cards.js?v=20261215-11";
 import {
   playerScope, playerSaveKey, importSaves, resultDates, readEditionSaves,
   validateEditionSaves, restoreEditionSaves
-} from "./player-saves.js?v=20261215-10";
+} from "./player-saves.js?v=20261215-11";
 
 let firebaseServices;
 let firebaseLoadTimer;
 try {
   firebaseServices = await Promise.race([
-    import("./firebase.js?v=20261215-10"),
+    import("./firebase.js?v=20261215-11"),
     new Promise((_, reject) => {
       firebaseLoadTimer = setTimeout(() => reject(new Error("Firebase SDK timed out.")), 8000);
     })
   ]);
 } catch (error) {
   console.error("Firebase SDK unavailable; using local-only mode:", error);
-  firebaseServices = await import("./firebase-fallback.js?v=20261215-10");
+  firebaseServices = await import("./firebase-fallback.js?v=20261215-11");
 } finally {
   clearTimeout(firebaseLoadTimer);
 }
@@ -211,6 +212,23 @@ export function showToast(msg) {
   el._timer = setTimeout(() => el.classList.add("hidden"), 2500);
 }
 
+export function reportGameStorageError(error) {
+  console.error("Could not read or save puzzle progress:", error);
+  const alert = document.getElementById("save-alert");
+  alert.textContent = "This browser could not read or save puzzle progress. Your changes may be lost on reload. Check browser storage and available space.";
+  alert.classList.remove("hidden");
+}
+
+export function saveGameState(key, state) {
+  try {
+    localStorage.setItem(key, JSON.stringify(state));
+    return true;
+  } catch (error) {
+    reportGameStorageError(error);
+    return false;
+  }
+}
+
 export async function shareResultText(text) {
   try {
     if (navigator.clipboard && window.isSecureContext) {
@@ -243,7 +261,8 @@ export function getSavedResults(dateStr) {
   let raw = {};
   try {
     raw = JSON.parse(localStorage.getItem(playerSaveKey(saveScope, `dc_results_${dateStr}`)) || "{}");
-  } catch (_) {
+  } catch (error) {
+    reportGameStorageError(error);
     return {};
   }
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
@@ -430,8 +449,8 @@ function formatPlayerScorecardText(playerName, rawPts, dateStr, diffObj, res) {
   if (pts > 0) lines.push(`🏆 Points: ${pts}`);
 
   const gameLines = [];
-  if (res?.wordsmith?.solved) gameLines.push(`• Wordsmith: ${res.wordsmith.guesses}/6`);
-  if (res?.links?.solved) gameLines.push(`• Links: ${4 - res.links.mistakes}/4 lives`);
+  if (res?.wordsmith) gameLines.push(`• Wordsmith: ${res.wordsmith.solved ? `${res.wordsmith.guesses}/6` : "X/6"}`);
+  if (res?.links) gameLines.push(`• Links: ${res.links.solved ? `${4 - res.links.mistakes}/4 lives` : "not solved"}`);
   if (res?.mini?.solved) gameLines.push(`• The Mini: ${res.mini.seconds}s`);
   if (res?.midi?.solved) gameLines.push(`• The Midi: ${res.midi.seconds}s`);
   if (res?.daily?.solved) gameLines.push(`• Daily Crossword: ${res.daily.seconds}s`);
@@ -441,6 +460,10 @@ function formatPlayerScorecardText(playerName, rawPts, dateStr, diffObj, res) {
     lines.push(...gameLines);
   } else {
     lines.push("• No completed puzzles recorded yet");
+  }
+  for (const key of GAME_KEYS) {
+    const grid = cleanShareGrid(res?.[key]?.share);
+    if (grid) lines.push("", `${GAME_NAMES[key]}:`, grid);
   }
   return lines.join("\n");
 }
@@ -454,24 +477,25 @@ export async function recordGameResult(gameKey, resultObj) {
   const cleanObj = {
     solved: Boolean(resultObj.solved),
     revealed: false,
-    ...(resultObj.guesses !== undefined ? { guesses: boundedNumber(resultObj.guesses, 1, 20, 1) } : {}),
+    ...(resultObj.guesses !== undefined ? { guesses: boundedNumber(resultObj.guesses, 1, gameKey === "atlas" ? 1000 : 20, 1) } : {}),
     ...(resultObj.mistakes !== undefined ? { mistakes: boundedNumber(resultObj.mistakes, 0, 4, 0) } : {}),
-    ...(resultObj.seconds !== undefined ? { seconds: boundedNumber(resultObj.seconds, 1, Number.MAX_SAFE_INTEGER, 1) } : {})
+    ...(resultObj.seconds !== undefined ? { seconds: boundedNumber(resultObj.seconds, 1, Number.MAX_SAFE_INTEGER, 1) } : {}),
+    ...(cleanShareGrid(resultObj.share) ? { share: cleanShareGrid(resultObj.share) } : {})
   };
   cleanObj.sig = computeSignature(activeDate, gameKey, cleanObj);
 
   const current = getSavedResults(activeDate);
   current[gameKey] = cleanObj;
-  localStorage.setItem(playerSaveKey(saveScope, `dc_results_${activeDate}`), JSON.stringify(current));
+  const savedLocally = saveGameState(playerSaveKey(saveScope, `dc_results_${activeDate}`), current);
   updateBadges();
   const mult = puzzleData?.difficulty?.multiplier || 1.0;
   try {
     if (!await syncScoreToLeaderboard(activeDate, current, mult)) {
-      showToast("Score saved on this device only; cloud leaderboard sync failed.");
+      showToast(savedLocally ? "Score saved on this device only; cloud leaderboard sync failed." : "Score could not be saved locally or to the cloud.");
     }
   } catch (error) {
     console.error("Could not submit score:", error);
-    showToast("Score saved on this device only; account changed before sync.");
+    showToast(savedLocally ? "Score saved on this device only; account changed before sync." : "Score could not be saved locally; account changed before cloud sync.");
   }
 }
 
@@ -499,6 +523,7 @@ function mountTab(gameKey) {
 function refreshPlayerGames() {
   for (const key of GAME_KEYS) {
     const el = document.getElementById(`view-${key}`);
+    el._flushCrossword?.();
     el._wordsmithAbortCtrl?.abort();
     el._atlasAbortCtrl?.abort();
     el._abortCtrl?.abort();
@@ -508,6 +533,12 @@ function refreshPlayerGames() {
   mountedTabs.clear();
   updateBadges();
   mountTab(activeTab);
+}
+
+function flushCrosswords() {
+  for (const key of ["mini", "midi", "daily"]) {
+    document.getElementById(`view-${key}`)._flushCrossword?.();
+  }
 }
 
 function isValidDateString(value) {
@@ -688,17 +719,36 @@ function closeModalSafe(dialogEl) {
 const settingsModal = document.getElementById("modal-settings");
 document.getElementById("btn-settings").addEventListener("click", () => openModalSafe(settingsModal));
 document.getElementById("close-settings").addEventListener("click", () => closeModalSafe(settingsModal));
+document.getElementById("report-game").addEventListener("click", event => {
+  const game = GAME_NAMES[activeTab];
+  const date = activeDate || "Unknown";
+  const subject = `Game report: ${game} (${date})`;
+  const body = [
+    `Game: ${game}`,
+    `Edition: ${date}`,
+    "",
+    "What happened?",
+    "",
+    "Steps to reproduce:",
+    "",
+    "Device and browser (optional):",
+    "",
+    "Please do not include passwords or sensitive information."
+  ].join("\r\n");
+  event.currentTarget.href = `mailto:soocledevcorp@googlegroups.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+});
 for (const [id, source] of [["btn-import-legacy", "legacy"], ["btn-import-guest", "guest"]]) {
   document.getElementById(id).addEventListener("click", () => {
     if (source === "guest" && saveScope === "guest") {
       showToast("Sign in to an account before importing guest saves.");
       return;
     }
-    if (!confirm("Copy saves from this device into the current profile? Dates with any existing saves are skipped. Older saves can belong to another person on this device.")) return;
+    if (!confirm("Copy saves from this device into the current profile? Games with existing saves or results are skipped. Older saves can belong to another person on this device.")) return;
     try {
+      flushCrosswords();
       const count = importSaves(localStorage, source, saveScope);
       refreshPlayerGames();
-      showToast(`Imported ${count} edition${count === 1 ? "" : "s"}; existing editions were left unchanged.`);
+      showToast(`Imported saves from ${count} edition${count === 1 ? "" : "s"}; existing game progress was left unchanged.`);
     } catch (error) {
       console.error("Could not import saves:", error);
       showToast("Could not import all saves. Existing source saves were not removed.");
@@ -709,6 +759,12 @@ document.getElementById("btn-clear-local-data").addEventListener("click", () => 
   if (!confirm("Clear game saves, scores, names and settings on this device? This cannot be undone. Your Firebase account and cloud leaderboard entries will not be deleted.")) return;
   try {
     clearLocalGameData(localStorage);
+    for (const key of ["mini", "midi", "daily"]) {
+      const el = document.getElementById(`view-${key}`);
+      el._abortCtrl?.abort();
+      clearInterval(el._timer);
+      delete el._flushCrossword;
+    }
     location.reload();
   } catch (error) {
     console.error("Could not clear local game data:", error);
@@ -765,6 +821,7 @@ async function handleProgressBackup(action) {
   deleteBackupButton.disabled = true;
   backupStatus.textContent = "Checking cloud backup…";
   try {
+    flushCrosswords();
     const local = readEditionSaves(localStorage, scope, date);
     if (action === "restore" && Object.keys(local).length) throw new Error("This edition already has local progress. Restore will not overwrite it.");
     if (action === "backup") validateEditionSaves(local, date);
@@ -778,6 +835,7 @@ async function handleProgressBackup(action) {
         backupStatus.textContent = "Restore cancelled.";
         return;
       }
+      flushCrosswords();
       restoreEditionSaves(localStorage, scope, date, backup.saves);
       refreshPlayerGames();
       backupStatus.textContent = `Restored ${date} to this device.`;
@@ -794,6 +852,7 @@ async function handleProgressBackup(action) {
         backupStatus.textContent = "Backup cancelled.";
         return;
       }
+      flushCrosswords();
       if (JSON.stringify(readEditionSaves(localStorage, scope, date)) !== JSON.stringify(local)) {
         throw new Error("Local progress changed while checking the backup. Try again.");
       }
@@ -957,6 +1016,22 @@ subscribeAuthState(user => {
   identityReady = true;
   if (mustRefresh) refreshPlayerGames();
   const signedIn = Boolean(user && !user.isAnonymous);
+  try {
+    const identityAlert = document.getElementById("identity-alert");
+    if (firebaseAvailable) {
+      localStorage.setItem("dc_last_identity_v1", signedIn ? "account" : "guest");
+      identityAlert.classList.add("hidden");
+    } else {
+      const lastIdentity = localStorage.getItem("dc_last_identity_v1");
+      const hasAccountSaves = lastIdentity === null && Object.keys(localStorage).some(key => key.startsWith("dc_save_v1:account:"));
+      if (lastIdentity === "account" || hasAccountSaves) {
+        identityAlert.textContent = "Sign-in is unavailable, so only guest saves are shown. Account saves on this device are separate; reconnect and reload to access them.";
+        identityAlert.classList.remove("hidden");
+      }
+    }
+  } catch (error) {
+    reportGameStorageError(error);
+  }
   document.getElementById("btn-link-google").classList.toggle("hidden", !signedIn || user.providerData?.some(provider => provider.providerId === "google.com"));
   if (!isMaintenanceOwner(user) && isAdminSessionUnlocked()) {
     setAdminSessionUnlocked(false);
