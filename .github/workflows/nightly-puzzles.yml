@@ -3,7 +3,7 @@ name: Nightly Daily Puzzles
 on:
   schedule:
     - cron: '5 8 * * *'   # 12:05 AM PST (08:05 UTC)
-    - cron: '5 9 * * *'   # 1:05 AM PST backup catch-up if 08:05 UTC is delayed/dropped
+    - cron: '5 9 * * *'   # 1:05 AM PST backup catch-up if 08:05 UTC is delayed or dropped
   workflow_dispatch:
     inputs:
       force_regen:
