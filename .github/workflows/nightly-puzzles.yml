@@ -2,8 +2,10 @@ name: Nightly Daily Puzzles
 
 on:
   schedule:
-    - cron: '5 8 * * *'   # 12:05 AM Pacific standard time, 1:05 AM daylight time
-    - cron: '5 9 * * *'   # Backup catch-up
+    - cron: '7,27,47 0-1 * * *'
+      timezone: 'America/Los_Angeles'
+    - cron: '7 2-3 * * *'
+      timezone: 'America/Los_Angeles'
   workflow_dispatch:
     inputs:
       force_regen:
@@ -28,6 +30,8 @@ jobs:
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -43,14 +47,32 @@ jobs:
         run: python3 scripts/check_daily.py
 
       - name: Commit and push daily puzzles
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/daily.json data/archive/ scripts/used_history.json
-          git diff --staged --quiet || git commit -m "chore: generate daily puzzles $(date -u +%Y-%m-%d)"
-          git push
+          if git diff --staged --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "chore: generate daily puzzles $(date -u +%Y-%m-%d)"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check published edition
+        if: steps.commit.outputs.changed == 'false'
+        id: published
+        run: |
+          if python3 scripts/check_daily.py --url 'https://soocle101.github.io/the-itty-bitty-wordle/data/daily.json'; then
+            echo "rebuild=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Published edition is unavailable or invalid; requesting a Pages rebuild."
+            echo "rebuild=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Request Pages rebuild
+        if: steps.commit.outputs.changed == 'true' || steps.published.outputs.rebuild == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
