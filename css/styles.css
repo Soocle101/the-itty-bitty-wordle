@@ -1370,6 +1370,12 @@ html:not([data-account-ready]) body.puzzle-app > :not(#auth-boot-status):not(#ma
 .auth-message.error { color: var(--ios-red); }
 .profile-divider { width: 100%; border: 0; border-top: 1px solid var(--border-subtle); }
 .modal-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.scoring-guide { border: 1px solid var(--border-subtle); border-radius: 14px; padding: 12px 14px; font-size: 0.9rem; }
+.scoring-guide summary { cursor: pointer; font-weight: 700; }
+.scoring-guide-content { display: grid; gap: 10px; padding-top: 12px; line-height: 1.5; }
+.scoring-guide-content p, .scoring-guide-content ul { margin: 0; }
+.scoring-guide-content ul { padding-left: 1.25em; }
+.scoring-guide-content li + li { margin-top: 6px; }
 .table-scroll { overflow-x: auto; }
 .lb-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
 .lb-table th, .lb-table td { padding: 10px 11px; border-bottom: 1px solid var(--border-subtle); text-align: left; white-space: nowrap; }

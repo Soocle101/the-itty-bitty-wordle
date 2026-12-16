@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>the itty bitty</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261215-28" />
+  <link rel="stylesheet" href="css/styles.css?v=20261215-29" />
 </head>
 <body class="puzzle-app">
   <script>
@@ -307,6 +307,22 @@
         </div>
       </div>
       <div id="lb-status" class="muted"></div>
+      <details class="scoring-guide">
+        <summary>How are points calculated?</summary>
+        <div class="scoring-guide-content">
+          <p>Each solved game earns base points. Add those points, multiply by the edition's difficulty multiplier, then round the total to the nearest point. Unsolved games and revealed crosswords earn 0 points.</p>
+          <ul>
+            <li><strong>Wordsmith:</strong> 160 minus 15 per guess, including the correct guess. A solve earns 70–145 points.</li>
+            <li><strong>Links:</strong> 150 minus 20 per mistake. Four mistakes loses the game; a solve earns 90–150 points.</li>
+            <li><strong>The Mini:</strong> 150 minus 1 per complete 3 seconds, minimum 50.</li>
+            <li><strong>The Midi:</strong> 200 minus 1 per complete 6 seconds, minimum 75.</li>
+            <li><strong>Daily Crossword:</strong> 300 minus 1 per complete 10 seconds, minimum 100.</li>
+            <li><strong>Atlas:</strong> 160 minus 12 per guess, including the correct guess, minimum 50. A first-guess solve earns 148.</li>
+          </ul>
+          <p>For example, a Mini solved in 10 seconds earns 147 base points. If it is your only solved game and the multiplier is 1.25×, your total is 184 points. Hints and crossword checks have no direct point penalty.</p>
+          <p>The difficulty badge shows the selected edition's multiplier. The current schedule is Saturday 1.0×, Sunday 1.1×, Monday 1.2×, Tuesday 1.25×, Wednesday 1.35×, and Thursday and Friday 1.5×. Older editions may differ.</p>
+        </div>
+      </details>
       <div class="table-scroll">
         <table class="lb-table">
           <thead>
