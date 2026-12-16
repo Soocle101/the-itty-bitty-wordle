@@ -1,6 +1,6 @@
-import { recordGameResult, getSavedResults, showToast, shareResultText, saveGameState, reportGameStorageError } from "../app.js?v=20261215-26";
-import { cleanShareGrid } from "../share-cards.js?v=20261215-26";
-import { loadWordsmithDictionary } from "../wordsmith-dictionary.js?v=20261215-26";
+import { recordGameResult, getSavedResults, showToast, shareResultText, saveGameState, reportGameStorageError } from "../app.js?v=20261215-27";
+import { cleanShareGrid } from "../share-cards.js?v=20261215-27";
+import { loadWordsmithDictionary } from "../wordsmith-dictionary.js?v=20261215-27";
 
 const MAX_GUESSES = 6;
 const WORD_LEN = 5;

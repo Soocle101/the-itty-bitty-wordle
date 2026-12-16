@@ -50,9 +50,9 @@ class Element extends EventTarget {
   });
   const module = new vm.SourceTextModule(fs.readFileSync("js/games/atlas.js", "utf8"), { context });
   await module.link(specifier => specifier.includes("share-cards")
-    ? new vm.SyntheticModule(["atlasGuessGrid", "cleanShareGrid"], function () {
+    ? new vm.SyntheticModule(["atlasGuessGrid", "formatAtlasShareGrid"], function () {
       this.setExport("atlasGuessGrid", () => "");
-      this.setExport("cleanShareGrid", () => "");
+      this.setExport("formatAtlasShareGrid", () => "");
     }, { context })
     : new vm.SyntheticModule(
       ["recordGameResult", "getSavedResults", "showToast", "shareResultText", "saveGameState", "reportGameStorageError"],

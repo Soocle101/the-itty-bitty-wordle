@@ -24,7 +24,11 @@ export function atlasGuessGrid(guesses, targetCode) {
     if (guess.km < 2000) return "🟧";
     if (guess.km < 5000) return "🟨";
     return "⬜";
-  }).join("\n");
+  }).join("");
+}
+
+export function formatAtlasShareGrid(value) {
+  return cleanShareGrid(value).replace(/\n/g, "");
 }
 
 export function crosswordShareGrid(size, playableCells, revealed) {
@@ -37,9 +41,8 @@ export function crosswordShareGrid(size, playableCells, revealed) {
 
 export function formatGameScorecards(date, results) {
   const cards = [];
-  const add = (title, result, summary) => {
+  const add = (title, result, summary, grid = cleanShareGrid(result?.share)) => {
     if (!result) return;
-    const grid = cleanShareGrid(result.share);
     cards.push([`🐞 ${title} (${date}) — ${summary}`, ...(grid ? [grid] : ["Emoji history unavailable"])].join("\n"));
   };
   if (results?.wordsmith) {
@@ -56,8 +59,9 @@ export function formatGameScorecards(date, results) {
   }
   if (results?.atlas?.solved) {
     const r = results.atlas;
-    add("Atlas", r, `${r.guesses ?? "?"} ${r.guesses === 1 ? "guess" : "guesses"} 🌍`);
-    if (cleanShareGrid(r.share)) cards.push("🟥 <500 km · 🟧 <2,000 km · 🟨 <5,000 km · ⬜ farther · 🟩 found\nDistances use country reference points.");
+    const grid = formatAtlasShareGrid(r.share);
+    add("Atlas", r, `${r.guesses ?? "?"} ${r.guesses === 1 ? "guess" : "guesses"} 🌍`, grid);
+    if (grid) cards.push("🟥 <500 km · 🟧 <2,000 km · 🟨 <5,000 km · ⬜ farther · 🟩 found\nDistances use country reference points.");
   }
   return cards;
 }

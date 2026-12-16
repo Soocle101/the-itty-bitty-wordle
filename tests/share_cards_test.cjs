@@ -38,7 +38,7 @@ class Element extends EventTarget {
   const cards = new vm.SourceTextModule(fs.readFileSync("js/share-cards.js", "utf8"), { context });
   await cards.link(() => {});
   await cards.evaluate();
-  const { cleanShareGrid, linksGuessRow, atlasGuessGrid, crosswordShareGrid, formatGameScorecards } = cards.namespace;
+  const { cleanShareGrid, linksGuessRow, atlasGuessGrid, formatAtlasShareGrid, crosswordShareGrid, formatGameScorecards } = cards.namespace;
   assert.equal(cleanShareGrid("🟩⬛\n🟨🟦"), "🟩⬛\n🟨🟦");
   assert.equal(cleanShareGrid("🟩\nanswer"), "");
   assert.equal(cleanShareGrid("🟩\n"), "");
@@ -51,7 +51,9 @@ class Element extends EventTarget {
   assert.equal(atlasGuessGrid([
     { code: "A", km: 499 }, { code: "B", km: 500 }, { code: "C", km: 2000 },
     { code: "D", km: 5000 }, { code: "X", km: 0 }
-  ], "X"), "🟥\n🟧\n🟨\n⬜\n🟩");
+  ], "X"), "🟥🟧🟨⬜🟩");
+  assert.equal(formatAtlasShareGrid("⬜🟧🟩"), "⬜🟧🟩");
+  assert.equal(formatAtlasShareGrid("⬜\nsecret\n🟩"), "");
   assert.equal(crosswordShareGrid(2, new Set(["0,0", "1,1"]), true), "⬜⬛\n⬛⬜");
   const scorecards = [...formatGameScorecards("2026-12-15", {
     wordsmith: { solved: true, guesses: 1, share: "🟩🟩🟩🟩🟩" },
@@ -60,7 +62,7 @@ class Element extends EventTarget {
   })].join("\n\n");
   assert.match(scorecards, /🐞 Wordsmith \(2026-12-15\) — 1\/6\n🟩🟩🟩🟩🟩/u);
   assert.match(scorecards, /🐞 Links \(2026-12-15\) — not solved\n🟨🟩🟦🟪/u);
-  assert.match(scorecards, /🐞 Atlas \(2026-12-15\) — 3 guesses 🌍\n⬜\n🟧\n🟩/u);
+  assert.match(scorecards, /🐞 Atlas \(2026-12-15\) — 3 guesses 🌍\n⬜🟧🟩/u);
 
   let shared = "";
   let result;
@@ -133,7 +135,8 @@ class Element extends EventTarget {
       this.setExport("recordGameResult", (key, value) => { result = value; });
       this.setExport("getSavedResults", () => priorResults);
       this.setExport("saveGameState", (key, state) => localStorage.setItem(key, JSON.stringify(state)));
-      for (const name of ["showToast", "shareResultText", "reportGameStorageError"]) {
+      this.setExport("shareResultText", text => { shared = text; });
+      for (const name of ["showToast", "reportGameStorageError"]) {
         this.setExport(name, () => {});
       }
     }, { context }));
@@ -152,6 +155,11 @@ class Element extends EventTarget {
   priorResults = { atlas: { solved: true, guesses: 1 } };
   atlas.namespace.initAtlas(new Element(), atlasPuzzle, "2026-12-18");
   assert.equal(result, undefined);
+  priorResults = { atlas: { solved: true, guesses: 3, share: "⬜\n🟧\n🟩" } };
+  const savedAtlas = new Element();
+  atlas.namespace.initAtlas(savedAtlas, atlasPuzzle, "2026-12-20");
+  savedAtlas.querySelector("#atlas-share-btn").dispatchEvent(new Event("click"));
+  assert.match(shared, /🌍\n⬜🟧🟩\n/u);
   priorResults = {};
   data.set("dc_atlas_2026-12-19", JSON.stringify({
     solved: true, guesses: []
