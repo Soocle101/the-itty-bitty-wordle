@@ -36,7 +36,7 @@ The scoreboard reads `dailyLeaderboard/{YYYY-MM-DD}/entries/{uid}`. The date doc
 
 New game results include spoiler-free emoji grids in leaderboard entries so their scorecards can be shared. When an older solved cloud result has no grid, a later sync can add one from the same result on this device without changing its score. Older results may lack guess history and cannot reconstruct it. Atlas colors represent approximate distances between country reference points; crossword grids show their shape rather than letters.
 
-After finishing a game, **Share result** shares that game's spoiler-free card using the device's share sheet when available, or copies it to the clipboard. In the leaderboard, **Share My Scores** shares this device's results for the current edition; select a row and use **Share Selected** to share that player's scorecard, including cloud results. Device results and cloud standings may differ.
+After finishing a game, **Share result** shares that game's spoiler-free card using the device's share sheet when available, or copies it to the clipboard. If the share sheet is cancelled or copying is unavailable, the scorecard is shown for manual copying. In the leaderboard, **Share My Scores** shares this device's results for the current edition; select a row and use **Share Selected** to share that player's scorecard, including cloud results. Device results and cloud standings may differ.
 
 If the Firebase SDK cannot load, sign-in and play are unavailable until Firebase can be reached. Existing local account saves remain on the device.
 

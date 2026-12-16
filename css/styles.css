@@ -1329,6 +1329,16 @@ html:not([data-account-ready]) body.puzzle-app > :not(#auth-boot-status):not(#ma
 }
 .welcome-footnote a { color: var(--primary); }
 .modal-card { padding: 14px 22px 22px; display: flex; flex-direction: column; gap: 14px; }
+.share-fallback-text {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border-glass);
+  border-radius: 14px;
+  background: var(--glass-solid);
+  color: var(--text);
+  resize: vertical;
+  font: inherit;
+}
 .sheet-grabber {
   width: 38px;
   height: 5px;

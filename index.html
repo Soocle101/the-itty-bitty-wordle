@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>the itty bitty</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261215-23" />
+  <link rel="stylesheet" href="css/styles.css?v=20261215-24" />
 </head>
 <body class="puzzle-app">
   <script>
@@ -131,6 +131,19 @@
   </main>
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <dialog id="modal-share-fallback" class="modal" aria-labelledby="share-fallback-heading">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="share-fallback-heading">Share result</h2>
+        <button id="close-share-fallback" type="button" class="btn-glass icon-only" aria-label="Close">✕</button>
+      </div>
+      <p class="muted">Copy this scorecard and paste it wherever you want to share it.</p>
+      <textarea id="share-fallback-text" class="share-fallback-text" rows="8" readonly aria-label="Scorecard to copy"></textarea>
+      <button id="copy-share-fallback" type="button" class="btn-primary">Copy scorecard</button>
+      <p id="share-fallback-status" class="auth-message" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
 
   <dialog id="modal-settings" class="modal" aria-labelledby="settings-heading">
     <div class="modal-card">
@@ -294,6 +307,7 @@
         </div>
       </div>
       <div id="lb-status" class="muted"></div>
+      <p id="lb-share-status" class="auth-message" role="status" aria-live="polite"></p>
       <div class="table-scroll">
         <table class="lb-table">
           <thead>
@@ -363,6 +377,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="js/app.js?v=20261215-23"></script>
+  <script type="module" src="js/app.js?v=20261215-24"></script>
 </body>
 </html>
