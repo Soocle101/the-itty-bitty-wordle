@@ -1,28 +1,28 @@
-import { initWordsmith } from "./games/wordsmith.js?v=20261215-24";
-import { initLinks } from "./games/links.js?v=20261215-24";
-import { initCrossword } from "./games/crosswords.js?v=20261215-24";
-import { initAtlas } from "./games/atlas.js?v=20261215-24";
-import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261215-24";
-import { clearLocalGameData } from "./local-data.js?v=20261215-24";
-import { cleanShareGrid, formatGameScorecards } from "./share-cards.js?v=20261215-24";
-import { createAutomaticBackup, isSignificantSaveChange } from "./automatic-backup.js?v=20261215-24";
+import { initWordsmith } from "./games/wordsmith.js?v=20261215-25";
+import { initLinks } from "./games/links.js?v=20261215-25";
+import { initCrossword } from "./games/crosswords.js?v=20261215-25";
+import { initAtlas } from "./games/atlas.js?v=20261215-25";
+import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261215-25";
+import { clearLocalGameData } from "./local-data.js?v=20261215-25";
+import { cleanShareGrid, formatGameScorecards } from "./share-cards.js?v=20261215-25";
+import { createAutomaticBackup, isSignificantSaveChange } from "./automatic-backup.js?v=20261215-25";
 import {
   playerScope, playerSaveKey, clearPlayerScope, importSaves, resultDates, readEditionSaves,
   validateEditionSaves, restoreEditionSaves
-} from "./player-saves.js?v=20261215-24";
+} from "./player-saves.js?v=20261215-25";
 
 let firebaseServices;
 let firebaseLoadTimer;
 try {
   firebaseServices = await Promise.race([
-    import("./firebase.js?v=20261215-24"),
+    import("./firebase.js?v=20261215-25"),
     new Promise((_, reject) => {
       firebaseLoadTimer = setTimeout(() => reject(new Error("Firebase SDK timed out.")), 8000);
     })
   ]);
 } catch (error) {
   console.error("Firebase SDK unavailable; using local-only mode:", error);
-  firebaseServices = await import("./firebase-fallback.js?v=20261215-24");
+  firebaseServices = await import("./firebase-fallback.js?v=20261215-25");
 } finally {
   clearTimeout(firebaseLoadTimer);
 }
@@ -245,63 +245,14 @@ export function saveGameState(key, state) {
   }
 }
 
-export async function shareResultText(text) {
-  const showShareMessage = message => {
-    const leaderboard = document.getElementById("modal-leaderboard");
-    if (leaderboard?.open) document.getElementById("lb-share-status").textContent = message;
-    else showToast(message);
-  };
-  const showManualCopy = () => {
-    const dialog = document.getElementById("modal-share-fallback");
-    const field = document.getElementById("share-fallback-text");
-    field.value = text;
-    document.getElementById("share-fallback-status").textContent = "";
-    if (!dialog.open) openModalSafe(dialog);
-    field.focus();
-    field.select();
-  };
-  if (navigator.share) {
-    try {
-      await navigator.share({ text });
-      return;
-    } catch (error) {
-      if (error?.name === "AbortError") {
-        showManualCopy();
-        return;
-      }
-      console.warn("Native sharing failed; trying the clipboard:", error);
-    }
-  }
-
-  try {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-      showShareMessage("Scorecard copied to clipboard!");
-      return;
-    }
-  } catch (error) {
-    console.warn("Clipboard access failed; trying the copy fallback:", error);
-  }
-
-  const ta = document.createElement("textarea");
-  ta.value = text;
-  ta.setAttribute("readonly", "");
-  ta.style.position = "fixed";
-  ta.style.opacity = "0";
-  const previousFocus = document.activeElement;
-  const parent = document.querySelector("dialog[open]") || document.body;
-  parent.appendChild(ta);
-  try {
-    ta.select();
-    if (!document.execCommand("copy")) throw new Error("Copy command was rejected.");
-    showShareMessage("Scorecard copied to clipboard!");
-  } catch (error) {
-    console.error("Could not copy scorecard:", error);
-    showManualCopy();
-  } finally {
-    parent.removeChild(ta);
-    if (!document.getElementById("modal-share-fallback")?.open) previousFocus?.focus();
-  }
+export function shareResultText(text) {
+  const dialog = document.getElementById("modal-share-fallback");
+  const field = document.getElementById("share-fallback-text");
+  field.value = text;
+  document.getElementById("share-fallback-status").textContent = "";
+  if (!dialog.open) openModalSafe(dialog);
+  field.focus();
+  field.select();
 }
 
 export function getSavedResults(dateStr) {
@@ -833,7 +784,7 @@ document.getElementById("copy-share-fallback").addEventListener("click", async (
     status.textContent = "Scorecard copied.";
   } catch (error) {
     console.error("Could not copy scorecard:", error);
-    status.textContent = "Copy the selected text using your device's copy command.";
+    status.textContent = "Copy didn't work automatically. Select the text above and use your device's copy command.";
   }
 });
 
@@ -1503,7 +1454,6 @@ document.getElementById("btn-share-all").addEventListener("click", () => {
 document.getElementById("btn-leaderboard").addEventListener("click", async () => {
   if (!activeDate) return;
   selectedLeaderboardRow = null;
-  document.getElementById("lb-share-status").textContent = "";
   document.getElementById("btn-share-all").disabled = true;
   document.getElementById("lb-date").textContent = activeDate;
   const tbody = document.getElementById("lb-body");
