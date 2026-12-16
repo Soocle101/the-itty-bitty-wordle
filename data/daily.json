@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "difficulty": {
-    "level": 3,
-    "label": "Tuesday Workup",
-    "multiplier": 1.25
+    "level": 4,
+    "label": "Wednesday Push",
+    "multiplier": 1.35
   },
   "wordsmith": {
-    "answer": "BOMBS",
+    "answer": "NAVAL",
     "validWords": [
       "ABHOR",
       "ABIDE",
@@ -603,48 +603,48 @@
   "links": {
     "categories": [
       {
-        "level": 1,
-        "title": "TYPES OF CLOUDS",
-        "words": [
-          "CIRRUS",
-          "CUMULUS",
-          "STRATUS",
-          "NIMBUS"
-        ],
-        "hint": "Cloud classifications in the sky."
-      },
-      {
         "level": 2,
-        "title": "HIDDEN COLORS",
+        "title": "THINGS THAT ARE SHARP",
         "words": [
-          "REDWOOD",
-          "BLUEPRINT",
-          "BLACKBIRD",
-          "PINKISH"
+          "CHEDDAR",
+          "KNIFE",
+          "WIT",
+          "TACK"
         ],
-        "hint": "Each word begins with a color name."
+        "hint": "Aged cheese, a blade, quick humor, or a pin."
       },
       {
         "level": 3,
-        "title": "WORDS AFTER 'STAR'",
+        "title": "HUMAN SENSES",
         "words": [
-          "LIGHT",
-          "FISH",
-          "DUST",
-          "WARS"
+          "SIGHT",
+          "HEARING",
+          "SMELL",
+          "TASTE"
         ],
-        "hint": "Put 'STAR' right before each word."
+        "hint": "Ways people perceive their surroundings."
       },
       {
         "level": 4,
-        "title": "GEMS AT THE START",
+        "title": "ANAGRAMS OF 'STOP'",
         "words": [
-          "OPALINE",
-          "GEMSTONE",
-          "JADED",
-          "PEARLY"
+          "POTS",
+          "TOPS",
+          "SPOT",
+          "OPTS"
         ],
-        "hint": "A gemstone name appears at the start of each word."
+        "hint": "Rearrange the letters of STOP."
+      },
+      {
+        "level": 4,
+        "title": "STARTS WITH A BODY PART",
+        "words": [
+          "HANDSOME",
+          "LEGEND",
+          "ARMPIT",
+          "HEADWAY"
+        ],
+        "hint": "Look at the opening letters of each word."
       }
     ]
   },
@@ -652,205 +652,212 @@
     "mini": {
       "size": 5,
       "grid": [
-        "BOG##",
-        "OVEN#",
-        "XENON",
-        "#RIDE",
-        "##E#T"
+        "#RAFT",
+        "#ALOE",
+        "ADORE",
+        "SINK#",
+        "HOG##"
       ],
       "across": [
         {
           "num": 1,
           "row": 0,
-          "col": 0,
-          "answer": "BOG",
-          "clue": "Wet, spongy ground"
+          "col": 1,
+          "answer": "RAFT",
+          "clue": "Inflatable boat"
         },
         {
-          "num": 4,
+          "num": 5,
           "row": 1,
-          "col": 0,
-          "answer": "OVEN",
-          "clue": "Baking chamber"
+          "col": 1,
+          "answer": "ALOE",
+          "clue": "Soothing succulent gel"
         },
         {
           "num": 6,
           "row": 2,
           "col": 0,
-          "answer": "XENON",
-          "clue": "Heavy noble gas used in lamps (Xe)"
+          "answer": "ADORE",
+          "clue": "Love deeply"
+        },
+        {
+          "num": 7,
+          "row": 3,
+          "col": 0,
+          "answer": "SINK",
+          "clue": "Kitchen basin"
         },
         {
           "num": 8,
-          "row": 3,
-          "col": 1,
-          "answer": "RIDE",
-          "clue": "Commute"
+          "row": 4,
+          "col": 0,
+          "answer": "HOG",
+          "clue": "Barnyard pig"
         }
       ],
       "down": [
         {
           "num": 1,
           "row": 0,
-          "col": 0,
-          "answer": "BOX",
-          "clue": "Cardboard carton or spar"
+          "col": 1,
+          "answer": "RADIO",
+          "clue": "Wireless audio broadcast or set"
         },
         {
           "num": 2,
           "row": 0,
-          "col": 1,
-          "answer": "OVER",
-          "clue": "Finished"
+          "col": 2,
+          "answer": "ALONG",
+          "clue": "Moving forward on a path"
         },
         {
           "num": 3,
           "row": 0,
-          "col": 2,
-          "answer": "GENIE",
-          "clue": "Bottle-dwelling wish spirit"
-        },
-        {
-          "num": 5,
-          "row": 1,
           "col": 3,
-          "answer": "NOD",
-          "clue": "Head-dip agreement"
+          "answer": "FORK",
+          "clue": "Four-pronged utensil or road split"
         },
         {
-          "num": 7,
-          "row": 2,
+          "num": 4,
+          "row": 0,
           "col": 4,
-          "answer": "NET",
-          "clue": "Mesh trap or profit after costs"
+          "answer": "TEE",
+          "clue": "Small peg used to support a golf ball"
+        },
+        {
+          "num": 6,
+          "row": 2,
+          "col": 0,
+          "answer": "ASH",
+          "clue": "Fireplace powder or tree"
         }
       ]
     },
     "midi": {
       "size": 9,
       "grid": [
-        "DECK#SLOW",
-        "ICON#HAVE",
-        "SHOE#EVER",
-        "HOLE##ARE",
-        "###LUG###",
-        "BID##ALTO",
-        "ARID#MOOD",
-        "CONE#USED",
-        "KNEW#TT#S"
+        "WIPE#ABLE",
+        "IDLE#LEAD",
+        "SEAL#SAW#",
+        "HAY#BORNE",
+        "####U####",
+        "BOOTY#NUN",
+        "ENVY#WORE",
+        "STEP#EDGE",
+        "TONE#DEED"
       ],
       "across": [
         {
           "num": 1,
           "row": 0,
           "col": 0,
-          "answer": "DECK",
-          "clue": "Ship floor or 52 cards"
+          "answer": "WIPE",
+          "clue": "Clean off"
         },
         {
           "num": 5,
           "row": 0,
           "col": 5,
-          "answer": "SLOW",
-          "clue": "Unrushed"
+          "answer": "ABLE",
+          "clue": "Capable and skilled"
         },
         {
           "num": 9,
           "row": 1,
           "col": 0,
-          "answer": "ICON",
-          "clue": "App screen symbol"
+          "answer": "IDLE",
+          "clue": "Engine running in neutral"
         },
         {
           "num": 10,
           "row": 1,
           "col": 5,
-          "answer": "HAVE",
-          "clue": "Possess"
+          "answer": "LEAD",
+          "clue": "Guide the way"
         },
         {
           "num": 11,
           "row": 2,
           "col": 0,
-          "answer": "SHOE",
-          "clue": "Sneaker"
+          "answer": "SEAL",
+          "clue": "Arctic marine mammal"
         },
         {
           "num": 12,
           "row": 2,
           "col": 5,
-          "answer": "EVER",
-          "clue": "At any time"
+          "answer": "SAW",
+          "clue": "Toothed cutting blade"
         },
         {
           "num": 13,
           "row": 3,
           "col": 0,
-          "answer": "HOLE",
-          "clue": "Hollow opening"
+          "answer": "HAY",
+          "clue": "Dried grass used as animal feed"
         },
         {
           "num": 14,
           "row": 3,
-          "col": 6,
-          "answer": "ARE",
-          "clue": "Plural form of the verb 'be'"
+          "col": 4,
+          "answer": "BORNE",
+          "clue": "Carried or supported"
         },
         {
           "num": 15,
-          "row": 4,
-          "col": 3,
-          "answer": "LUG",
-          "clue": "Carry or pull with effort"
-        },
-        {
-          "num": 17,
           "row": 5,
           "col": 0,
-          "answer": "BID",
-          "clue": "Offer at an auction"
+          "answer": "BOOTY",
+          "clue": "Plunder or slang for rear"
         },
         {
-          "num": 20,
+          "num": 19,
           "row": 5,
+          "col": 6,
+          "answer": "NUN",
+          "clue": "Member of a religious sisterhood"
+        },
+        {
+          "num": 22,
+          "row": 6,
+          "col": 0,
+          "answer": "ENVY",
+          "clue": "Resentment of another person's good fortune"
+        },
+        {
+          "num": 23,
+          "row": 6,
           "col": 5,
-          "answer": "ALTO",
-          "clue": "Lower female choir voice"
+          "answer": "WORE",
+          "clue": "Had on"
         },
         {
           "num": 24,
-          "row": 6,
+          "row": 7,
           "col": 0,
-          "answer": "ARID",
-          "clue": "Desert-dry"
+          "answer": "STEP",
+          "clue": "Stair tread"
+        },
+        {
+          "num": 25,
+          "row": 7,
+          "col": 5,
+          "answer": "EDGE",
+          "clue": "Outer rim"
         },
         {
           "num": 26,
-          "row": 6,
-          "col": 5,
-          "answer": "MOOD",
-          "clue": "Emotional vibe"
+          "row": 8,
+          "col": 0,
+          "answer": "TONE",
+          "clue": "Musical pitch"
         },
         {
           "num": 27,
-          "row": 7,
-          "col": 0,
-          "answer": "CONE",
-          "clue": "Ice cream holder or pine seed"
-        },
-        {
-          "num": 28,
-          "row": 7,
-          "col": 5,
-          "answer": "USED",
-          "clue": "Pre-owned"
-        },
-        {
-          "num": 29,
           "row": 8,
-          "col": 0,
-          "answer": "KNEW",
-          "clue": "Was aware of"
+          "col": 5,
+          "answer": "DEED",
+          "clue": "An action or legal document"
         }
       ],
       "down": [
@@ -858,350 +865,350 @@
           "num": 1,
           "row": 0,
           "col": 0,
-          "answer": "DISH",
-          "clue": "Serving plate"
+          "answer": "WISH",
+          "clue": "Desire"
         },
         {
           "num": 2,
           "row": 0,
           "col": 1,
-          "answer": "ECHO",
-          "clue": "Canyon sound bounce"
+          "answer": "IDEA",
+          "clue": "Bright concept"
         },
         {
           "num": 3,
           "row": 0,
           "col": 2,
-          "answer": "COOL",
-          "clue": "Moderately cold or stylish"
+          "answer": "PLAY",
+          "clue": "Stage drama"
         },
         {
           "num": 4,
           "row": 0,
           "col": 3,
-          "answer": "KNEEL",
-          "clue": "Drop onto one or both knees"
+          "answer": "EEL",
+          "clue": "Snake-like fish"
         },
         {
           "num": 5,
           "row": 0,
           "col": 5,
-          "answer": "SHE",
-          "clue": "Female pronoun"
+          "answer": "ALSO",
+          "clue": "In addition"
         },
         {
           "num": 6,
           "row": 0,
           "col": 6,
-          "answer": "LAVA",
-          "clue": "Molten volcanic flow"
+          "answer": "BEAR",
+          "clue": "Grizzly or polar mammal"
         },
         {
           "num": 7,
           "row": 0,
           "col": 7,
-          "answer": "OVER",
-          "clue": "Finished"
+          "answer": "LAWN",
+          "clue": "Front grass yard"
         },
         {
-          "num": 8,
-          "row": 0,
-          "col": 8,
-          "answer": "WERE",
-          "clue": "Existed"
+          "num": 14,
+          "row": 3,
+          "col": 4,
+          "answer": "BUY",
+          "clue": "Get in exchange for money"
+        },
+        {
+          "num": 15,
+          "row": 5,
+          "col": 0,
+          "answer": "BEST",
+          "clue": "Highest-rated"
         },
         {
           "num": 16,
-          "row": 4,
-          "col": 5,
-          "answer": "GAMUT",
-          "clue": "Complete range or scale"
+          "row": 5,
+          "col": 1,
+          "answer": "ONTO",
+          "clue": "Upon"
         },
         {
           "num": 17,
           "row": 5,
-          "col": 0,
-          "answer": "BACK",
-          "clue": "Rear side"
+          "col": 2,
+          "answer": "OVEN",
+          "clue": "Baking chamber"
         },
         {
           "num": 18,
           "row": 5,
-          "col": 1,
-          "answer": "IRON",
-          "clue": "Clothes presser or heavy metal"
+          "col": 3,
+          "answer": "TYPE",
+          "clue": "Keyboard entry"
         },
         {
           "num": 19,
           "row": 5,
-          "col": 2,
-          "answer": "DINE",
-          "clue": "Eat dinner"
+          "col": 6,
+          "answer": "NODE",
+          "clue": "Network connection point"
+        },
+        {
+          "num": 20,
+          "row": 5,
+          "col": 7,
+          "answer": "URGE",
+          "clue": "Strong impulse"
         },
         {
           "num": 21,
           "row": 5,
-          "col": 6,
-          "answer": "LOST",
-          "clue": "Off the map"
-        },
-        {
-          "num": 22,
-          "row": 5,
-          "col": 7,
-          "answer": "TOE",
-          "clue": "Foot digit"
+          "col": 8,
+          "answer": "NEED",
+          "clue": "Require"
         },
         {
           "num": 23,
-          "row": 5,
-          "col": 8,
-          "answer": "ODDS",
-          "clue": "Probability ratio"
-        },
-        {
-          "num": 25,
           "row": 6,
-          "col": 3,
-          "answer": "DEW",
-          "clue": "Morning grass moisture"
+          "col": 5,
+          "answer": "WED",
+          "clue": "Marry"
         }
       ]
     },
     "daily": {
       "size": 13,
       "grid": [
-        "WADE#SET#GOAL",
-        "EDIT#OAR#HUGE",
-        "BOP##DRY##ROD",
+        "SPAN#YET#BODY",
+        "ARTS#ARE#TRUE",
+        "WOE##PAN##BOW",
         "#############",
-        "RABID#B#KABOB",
-        "IDOL#FEE#CUBE",
-        "SIR##IRE##GET",
-        "KEEN#GEL#ELSE",
-        "#URGE#T#STEEL",
+        "BALDY#B#DECAL",
+        "ORAL#ILL#YOGA",
+        "AMP##TOE##MAY",
+        "ROSE#SAG#KITE",
+        "DREAM#T#RACER",
         "#############",
-        "ELF##LAB##NAP",
-        "BIAS#EWE#SOLE",
-        "BETA#TEE#STEP"
+        "ZIP##HID##BUN",
+        "ACID#ACE#EASE",
+        "#YES#SEW#STEW"
       ],
       "across": [
         {
           "num": 1,
           "row": 0,
           "col": 0,
-          "answer": "WADE",
-          "clue": "Walk in shallow water"
+          "answer": "SPAN",
+          "clue": "Bridge length"
         },
         {
           "num": 5,
           "row": 0,
           "col": 5,
-          "answer": "SET",
-          "clue": "Collection or harden"
+          "answer": "YET",
+          "clue": "Up to now"
         },
         {
           "num": 8,
           "row": 0,
           "col": 9,
-          "answer": "GOAL",
-          "clue": "Soccer net or ambition"
+          "answer": "BODY",
+          "clue": "Physical torso"
         },
         {
           "num": 12,
           "row": 1,
           "col": 0,
-          "answer": "EDIT",
-          "clue": "Revise and polish text"
+          "answer": "ARTS",
+          "clue": "Fine ___"
         },
         {
           "num": 13,
           "row": 1,
           "col": 5,
-          "answer": "OAR",
-          "clue": "Rowboat paddle"
+          "answer": "ARE",
+          "clue": "Plural form of the verb 'be'"
         },
         {
           "num": 14,
           "row": 1,
           "col": 9,
-          "answer": "HUGE",
-          "clue": "Colossal"
+          "answer": "TRUE",
+          "clue": "Factually accurate"
         },
         {
           "num": 15,
           "row": 2,
           "col": 0,
-          "answer": "BOP",
-          "clue": "Lively style of jazz"
+          "answer": "WOE",
+          "clue": "Deep sorrow"
         },
         {
           "num": 16,
           "row": 2,
           "col": 5,
-          "answer": "DRY",
-          "clue": "Arid or free of moisture"
+          "answer": "PAN",
+          "clue": "Skillet"
         },
         {
           "num": 17,
           "row": 2,
           "col": 10,
-          "answer": "ROD",
-          "clue": "Fishing pole"
+          "answer": "BOW",
+          "clue": "Bend at the waist"
         },
         {
           "num": 18,
           "row": 4,
           "col": 0,
-          "answer": "RABID",
-          "clue": "Extreme, fanatical, or having rabies"
+          "answer": "BALDY",
+          "clue": "Somewhat bald"
         },
         {
           "num": 23,
           "row": 4,
           "col": 8,
-          "answer": "KABOB",
-          "clue": "Skewered grilled meat and veggies"
+          "answer": "DECAL",
+          "clue": "Transfer sticker graphic"
         },
         {
           "num": 28,
           "row": 5,
           "col": 0,
-          "answer": "IDOL",
-          "clue": "Adored star"
+          "answer": "ORAL",
+          "clue": "Spoken"
         },
         {
           "num": 29,
           "row": 5,
           "col": 5,
-          "answer": "FEE",
-          "clue": "Charge for a service"
+          "answer": "ILL",
+          "clue": "Unwell"
         },
         {
           "num": 31,
           "row": 5,
           "col": 9,
-          "answer": "CUBE",
-          "clue": "Six-sided equal box"
+          "answer": "YOGA",
+          "clue": "Mat stretch practice"
         },
         {
           "num": 32,
           "row": 6,
           "col": 0,
-          "answer": "SIR",
-          "clue": "Formal address for a man"
+          "answer": "AMP",
+          "clue": "Unit of electric current, informally"
         },
         {
           "num": 33,
           "row": 6,
           "col": 5,
-          "answer": "IRE",
-          "clue": "Anger or indignation"
+          "answer": "TOE",
+          "clue": "Foot digit"
         },
         {
           "num": 34,
           "row": 6,
           "col": 10,
-          "answer": "GET",
-          "clue": "Obtain or receive"
+          "answer": "MAY",
+          "clue": "Might possibly"
         },
         {
           "num": 35,
           "row": 7,
           "col": 0,
-          "answer": "KEEN",
-          "clue": "Eager and sharp"
+          "answer": "ROSE",
+          "clue": "Thorny bloom"
         },
         {
           "num": 37,
           "row": 7,
           "col": 5,
-          "answer": "GEL",
-          "clue": "Semisolid hair product"
+          "answer": "SAG",
+          "clue": "Sink or droop"
         },
         {
           "num": 38,
           "row": 7,
           "col": 9,
-          "answer": "ELSE",
-          "clue": "Otherwise"
+          "answer": "KITE",
+          "clue": "String-flown wind toy"
         },
         {
           "num": 39,
           "row": 8,
-          "col": 1,
-          "answer": "URGE",
-          "clue": "Strong impulse"
+          "col": 0,
+          "answer": "DREAM",
+          "clue": "Images or stories experienced while asleep"
         },
         {
           "num": 40,
           "row": 8,
           "col": 8,
-          "answer": "STEEL",
-          "clue": "Strong alloy of iron and carbon"
+          "answer": "RACER",
+          "clue": "Speed competitor or vehicle"
         },
         {
           "num": 41,
           "row": 10,
           "col": 0,
-          "answer": "ELF",
-          "clue": "Small mythical being"
+          "answer": "ZIP",
+          "clue": "Fasten jacket or move fast"
         },
         {
           "num": 44,
           "row": 10,
           "col": 5,
-          "answer": "LAB",
-          "clue": "Science testing room"
+          "answer": "HID",
+          "clue": "Put out of sight"
         },
         {
           "num": 47,
           "row": 10,
           "col": 10,
-          "answer": "NAP",
-          "clue": "Short daytime sleep"
+          "answer": "BUN",
+          "clue": "Small round bread roll"
         },
         {
           "num": 50,
           "row": 11,
           "col": 0,
-          "answer": "BIAS",
-          "clue": "Unfair preference"
+          "answer": "ACID",
+          "clue": "pH below 7"
         },
         {
           "num": 52,
           "row": 11,
           "col": 5,
-          "answer": "EWE",
-          "clue": "Adult female sheep"
+          "answer": "ACE",
+          "clue": "Top playing card or expert pilot"
         },
         {
           "num": 53,
           "row": 11,
           "col": 9,
-          "answer": "SOLE",
-          "clue": "Shoe bottom"
+          "answer": "EASE",
+          "clue": "Comfort and simplicity"
         },
         {
           "num": 54,
           "row": 12,
-          "col": 0,
-          "answer": "BETA",
-          "clue": "Second Greek letter"
+          "col": 1,
+          "answer": "YES",
+          "clue": "Affirmative reply"
         },
         {
           "num": 55,
           "row": 12,
           "col": 5,
-          "answer": "TEE",
-          "clue": "Small peg used to support a golf ball"
+          "answer": "SEW",
+          "clue": "Stitch with needle and thread"
         },
         {
           "num": 56,
           "row": 12,
           "col": 9,
-          "answer": "STEP",
-          "clue": "Stair tread"
+          "answer": "STEW",
+          "clue": "Hearty slow-cooked dish"
         }
       ],
       "down": [
@@ -1209,202 +1216,195 @@
           "num": 1,
           "row": 0,
           "col": 0,
-          "answer": "WEB",
-          "clue": "Spider snare or internet"
+          "answer": "SAW",
+          "clue": "Toothed cutting blade"
         },
         {
           "num": 2,
           "row": 0,
           "col": 1,
-          "answer": "ADO",
-          "clue": "A fuss or commotion"
+          "answer": "PRO",
+          "clue": "Seasoned expert"
         },
         {
           "num": 3,
           "row": 0,
           "col": 2,
-          "answer": "DIP",
-          "clue": "Briefly put into liquid"
+          "answer": "ATE",
+          "clue": "Finished a meal"
         },
         {
           "num": 5,
           "row": 0,
           "col": 5,
-          "answer": "SOD",
-          "clue": "Rolled lawn turf"
+          "answer": "YAP",
+          "clue": "Bark noisily"
         },
         {
           "num": 6,
           "row": 0,
           "col": 6,
-          "answer": "EAR",
-          "clue": "Hearing organ or corn cob"
+          "answer": "ERA",
+          "clue": "Major historical period"
         },
         {
           "num": 7,
           "row": 0,
           "col": 7,
-          "answer": "TRY",
-          "clue": "Make an attempt"
+          "answer": "TEN",
+          "clue": "Decade count"
         },
         {
           "num": 9,
           "row": 0,
           "col": 10,
-          "answer": "OUR",
-          "clue": "Belonging to us"
+          "answer": "ORB",
+          "clue": "Glowing sphere"
         },
         {
           "num": 10,
           "row": 0,
           "col": 11,
-          "answer": "AGO",
-          "clue": "In the past"
+          "answer": "DUO",
+          "clue": "Pair of performers"
         },
         {
           "num": 11,
           "row": 0,
           "col": 12,
-          "answer": "LED",
-          "clue": "Guided or directed"
+          "answer": "YEW",
+          "clue": "Evergreen tree with red berries"
         },
         {
           "num": 18,
           "row": 4,
           "col": 0,
-          "answer": "RISK",
-          "clue": "Calculated gamble"
+          "answer": "BOARD",
+          "clue": "Flat plank, committee, or get on"
         },
         {
           "num": 19,
           "row": 4,
           "col": 1,
-          "answer": "ADIEU",
-          "clue": "Parting word or farewell"
+          "answer": "ARMOR",
+          "clue": "Protective battle gear"
         },
         {
           "num": 20,
           "row": 4,
           "col": 2,
-          "answer": "BORER",
-          "clue": "Wood-boring insect or drill"
+          "answer": "LAPSE",
+          "clue": "Brief slip or passage of time"
         },
         {
           "num": 22,
           "row": 4,
           "col": 6,
-          "answer": "BERET",
-          "clue": "Soft round flat cap"
+          "answer": "BLOAT",
+          "clue": "Swollen puffiness"
         },
         {
           "num": 25,
           "row": 4,
           "col": 10,
-          "answer": "BUGLE",
-          "clue": "Brass horn"
+          "answer": "COMIC",
+          "clue": "Funny, or a performer who tells jokes"
         },
         {
           "num": 26,
           "row": 4,
           "col": 11,
-          "answer": "OBESE",
-          "clue": "Very overweight"
+          "answer": "AGATE",
+          "clue": "Banded quartz gemstone"
         },
         {
           "num": 27,
           "row": 4,
           "col": 12,
-          "answer": "BETEL",
-          "clue": "Chewed leaf in South or SE Asia"
+          "answer": "LAYER",
+          "clue": "Single sheet or level"
         },
         {
           "num": 29,
           "row": 5,
           "col": 5,
-          "answer": "FIG",
-          "clue": "Sweet Mediterranean fruit"
+          "answer": "ITS",
+          "clue": "Belonging to it"
         },
         {
           "num": 30,
           "row": 5,
           "col": 7,
-          "answer": "EEL",
-          "clue": "Snake-like fish"
-        },
-        {
-          "num": 41,
-          "row": 10,
-          "col": 0,
-          "answer": "EBB",
-          "clue": "Recede, as a tide"
+          "answer": "LEG",
+          "clue": "Walking limb or table support"
         },
         {
           "num": 42,
           "row": 10,
           "col": 1,
-          "answer": "LIE",
-          "clue": "Recline or tell an untruth"
+          "answer": "ICY",
+          "clue": "Frosty and slick"
         },
         {
           "num": 43,
           "row": 10,
           "col": 2,
-          "answer": "FAT",
-          "clue": "Having substantial body mass"
+          "answer": "PIE",
+          "clue": "Baked crust dessert"
         },
         {
           "num": 44,
           "row": 10,
           "col": 5,
-          "answer": "LET",
-          "clue": "Allow to do"
+          "answer": "HAS",
+          "clue": "Possesses"
         },
         {
           "num": 45,
           "row": 10,
           "col": 6,
-          "answer": "AWE",
-          "clue": "Reverent wonder"
+          "answer": "ICE",
+          "clue": "Frozen water"
         },
         {
           "num": 46,
           "row": 10,
           "col": 7,
-          "answer": "BEE",
-          "clue": "Honey-making pollinator"
+          "answer": "DEW",
+          "clue": "Morning grass moisture"
         },
         {
           "num": 47,
           "row": 10,
           "col": 10,
-          "answer": "NOT",
-          "clue": "Word expressing negation"
+          "answer": "BAT",
+          "clue": "Nocturnal flyer or baseball club"
         },
         {
           "num": 48,
           "row": 10,
           "col": 11,
-          "answer": "ALE",
-          "clue": "Brewed alcoholic drink"
+          "answer": "USE",
+          "clue": "Put to work"
         },
         {
           "num": 49,
           "row": 10,
           "col": 12,
-          "answer": "PEP",
-          "clue": "Energy and liveliness"
+          "answer": "NEW",
+          "clue": "Fresh and unused"
         }
       ]
     }
   },
   "atlas": {
     "target": {
-      "code": "QAT",
-      "name": "Qatar",
-      "lat": 25.3,
-      "lon": 51.1,
-      "tier": 3,
-      "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+      "code": "AZR",
+      "name": "Azores",
+      "lat": 37.7,
+      "lon": -25.6,
+      "tier": 4,
+      "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
     },
     "countries": [
       {
