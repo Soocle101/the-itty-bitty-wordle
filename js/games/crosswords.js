@@ -1,5 +1,4 @@
-import { showToast, recordGameResult, getSavedResults, shareResultText, saveGameState, reportGameStorageError } from "../app.js?v=20261215-27";
-import { crosswordShareGrid } from "../share-cards.js?v=20261215-27";
+import { showToast, recordGameResult, getSavedResults, shareResultText, saveGameState, reportGameStorageError } from "../app.js?v=20261215-28";
 
 const MODE_LABELS = {
   mini: "The Mini",
@@ -202,10 +201,9 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
   function buildShareText() {
     const title = MODE_LABELS[modeKey] || "Crossword";
     if (state.revealed) {
-      return `🐞 ${title} (${dateStr})\n🔍 Revealed (${formatTime(state.seconds)})\n${crosswordShareGrid(size, playableCells, true)}`;
+      return `🐞 ${title} (${dateStr})\n🔍 Revealed (${formatTime(state.seconds)})`;
     }
-    const checkNote = state.checksUsed ? ` · ${state.checksUsed} check${state.checksUsed > 1 ? "s" : ""}` : " · Clean solve";
-    return `🐞 ${title} (${dateStr})\n⏱️ Solved in ${formatTime(state.seconds)}${checkNote}\n${crosswordShareGrid(size, playableCells, false)}`;
+    return `🐞 ${title} (${dateStr})\n⏱️ Solved in ${formatTime(state.seconds)}`;
   }
 
   shareBtn.onclick = () => shareResultText(buildShareText());
@@ -288,7 +286,7 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
     save();
     render();
     showToast(`Solved in ${formatTime(state.seconds)}!`);
-    await recordGameResult(modeKey, { solved: true, revealed: false, seconds: state.seconds, share: crosswordShareGrid(size, playableCells, false) });
+    await recordGameResult(modeKey, { solved: true, revealed: false, seconds: state.seconds });
   }
 
   function applyLetter(ch) {
@@ -428,8 +426,7 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
         return state.entries[key] === cwData.grid[row][col];
       })) {
     void recordGameResult(modeKey, {
-      solved: true, revealed: false, seconds: state.seconds,
-      share: crosswordShareGrid(size, playableCells, false)
+      solved: true, revealed: false, seconds: state.seconds
     });
   }
 }

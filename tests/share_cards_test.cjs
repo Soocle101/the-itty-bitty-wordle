@@ -38,7 +38,7 @@ class Element extends EventTarget {
   const cards = new vm.SourceTextModule(fs.readFileSync("js/share-cards.js", "utf8"), { context });
   await cards.link(() => {});
   await cards.evaluate();
-  const { cleanShareGrid, linksGuessRow, atlasGuessGrid, formatAtlasShareGrid, crosswordShareGrid, formatGameScorecards } = cards.namespace;
+  const { cleanShareGrid, linksGuessRow, atlasGuessGrid, formatAtlasShareGrid, formatGameScorecards } = cards.namespace;
   assert.equal(cleanShareGrid("🟩⬛\n🟨🟦"), "🟩⬛\n🟨🟦");
   assert.equal(cleanShareGrid("🟩\nanswer"), "");
   assert.equal(cleanShareGrid("🟩\n"), "");
@@ -54,7 +54,6 @@ class Element extends EventTarget {
   ], "X"), "🟥🟧🟨⬜🟩");
   assert.equal(formatAtlasShareGrid("⬜🟧🟩"), "⬜🟧🟩");
   assert.equal(formatAtlasShareGrid("⬜\nsecret\n🟩"), "");
-  assert.equal(crosswordShareGrid(2, new Set(["0,0", "1,1"]), true), "⬜⬛\n⬛⬜");
   const scorecards = [...formatGameScorecards("2026-12-15", {
     wordsmith: { solved: true, guesses: 1, share: "🟩🟩🟩🟩🟩" },
     links: { solved: false, mistakes: 4, share: "🟨🟩🟦🟪" },
@@ -63,6 +62,16 @@ class Element extends EventTarget {
   assert.match(scorecards, /🐞 Wordsmith \(2026-12-15\) — 1\/6\n🟩🟩🟩🟩🟩/u);
   assert.match(scorecards, /🐞 Links \(2026-12-15\) — not solved\n🟨🟩🟦🟪/u);
   assert.match(scorecards, /🐞 Atlas \(2026-12-15\) — 3 guesses 🌍\n⬜🟧🟩/u);
+  const crosswordCards = [...formatGameScorecards("2026-12-15", {
+    mini: { solved: true, seconds: 42, share: "🟩⬛" },
+    midi: { solved: true, seconds: 120 },
+    daily: { solved: true, seconds: 315, share: "⬜⬛" }
+  })];
+  assert.deepEqual(crosswordCards, [
+    "🐞 The Mini (2026-12-15) — ⏱️ 42s",
+    "🐞 The Midi (2026-12-15) — ⏱️ 120s",
+    "🐞 Daily Crossword (2026-12-15) — ⏱️ 315s"
+  ]);
 
   let shared = "";
   let result;

@@ -31,14 +31,6 @@ export function formatAtlasShareGrid(value) {
   return cleanShareGrid(value).replace(/\n/g, "");
 }
 
-export function crosswordShareGrid(size, playableCells, revealed) {
-  return Array.from({ length: size }, (_, row) =>
-    Array.from({ length: size }, (_, col) =>
-      playableCells.has(`${row},${col}`) ? (revealed ? "⬜" : "🟩") : "⬛"
-    ).join("")
-  ).join("\n");
-}
-
 export function formatGameScorecards(date, results) {
   const cards = [];
   const add = (title, result, summary, grid = cleanShareGrid(result?.share)) => {
@@ -55,7 +47,7 @@ export function formatGameScorecards(date, results) {
   }
   for (const [key, title] of [["mini", "The Mini"], ["midi", "The Midi"], ["daily", "Daily Crossword"]]) {
     const r = results?.[key];
-    if (r?.solved) add(title, r, `⏱️ ${r.seconds}s`);
+    if (r?.solved) cards.push(`🐞 ${title} (${date}) — ⏱️ ${r.seconds}s`);
   }
   if (results?.atlas?.solved) {
     const r = results.atlas;

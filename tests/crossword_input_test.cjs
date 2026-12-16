@@ -135,7 +135,7 @@ function event(type, props = {}) {
   }, "mini", "2026-12-16");
   assert.match(nodes.get("#cw-bar-mini").textContent, /Completed in 0:42/);
   nodes.get("#cw-share-mini").onclick();
-  assert.match(shared, /🟩🟩🟩\n🟩⬛⬛\n🟩⬛⬛/u);
+  assert.equal(shared, "🐞 The Mini (2026-12-16)\n⏱️ Solved in 0:42");
   assert.doesNotMatch(shared, /CAT|ARE|TEN/);
   assert.equal(nodes.has("#cw-share-scores-mini"), false);
   document.dispatchEvent(event("keydown", { key: "x" }));
@@ -154,7 +154,7 @@ function event(type, props = {}) {
   assert.equal(recovered.length, 1);
   assert.equal(recovered[0].key, "mini");
   assert.equal(recovered[0].result.seconds, 42);
-  assert.match(recovered[0].result.share, /🟩🟩🟩\n🟩⬛⬛\n🟩⬛⬛/u);
+  assert.equal(recovered[0].result.share, undefined);
   priorResults = { mini: { solved: true, seconds: 42 } };
   module.namespace.initCrossword(container, puzzle, "mini", "2026-12-17");
   assert.equal(recovered.length, 1);
@@ -164,4 +164,17 @@ function event(type, props = {}) {
   }));
   module.namespace.initCrossword(container, puzzle, "mini", "2026-12-18");
   assert.equal(recovered.length, 1);
+  for (const [mode, title] of [["midi", "The Midi"], ["daily", "Daily Crossword"]]) {
+    priorResults = { [mode]: { solved: true, seconds: 125 } };
+    module.namespace.initCrossword(container, puzzle, mode, "2026-12-19");
+    nodes.get(`#cw-share-${mode}`).onclick();
+    assert.equal(shared, `🐞 ${title} (2026-12-19)\n⏱️ Solved in 2:05`);
+  }
+  priorResults = {};
+  storage.set("dc_cw_mini_2026-12-20", JSON.stringify({
+    entries: {}, seconds: 65, solved: false, revealed: true
+  }));
+  module.namespace.initCrossword(container, puzzle, "mini", "2026-12-20");
+  nodes.get("#cw-share-mini").onclick();
+  assert.equal(shared, "🐞 The Mini (2026-12-20)\n🔍 Revealed (1:05)");
 })().catch(error => { console.error(error); process.exitCode = 1; });
