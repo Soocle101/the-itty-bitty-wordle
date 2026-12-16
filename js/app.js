@@ -1,28 +1,28 @@
-import { initWordsmith } from "./games/wordsmith.js?v=20261215-25";
-import { initLinks } from "./games/links.js?v=20261215-25";
-import { initCrossword } from "./games/crosswords.js?v=20261215-25";
-import { initAtlas } from "./games/atlas.js?v=20261215-25";
-import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261215-25";
-import { clearLocalGameData } from "./local-data.js?v=20261215-25";
-import { cleanShareGrid, formatGameScorecards } from "./share-cards.js?v=20261215-25";
-import { createAutomaticBackup, isSignificantSaveChange } from "./automatic-backup.js?v=20261215-25";
+import { initWordsmith } from "./games/wordsmith.js?v=20261215-26";
+import { initLinks } from "./games/links.js?v=20261215-26";
+import { initCrossword } from "./games/crosswords.js?v=20261215-26";
+import { initAtlas } from "./games/atlas.js?v=20261215-26";
+import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261215-26";
+import { clearLocalGameData } from "./local-data.js?v=20261215-26";
+import { cleanShareGrid, formatGameScorecards } from "./share-cards.js?v=20261215-26";
+import { createAutomaticBackup, isSignificantSaveChange } from "./automatic-backup.js?v=20261215-26";
 import {
   playerScope, playerSaveKey, clearPlayerScope, importSaves, resultDates, readEditionSaves,
   validateEditionSaves, restoreEditionSaves
-} from "./player-saves.js?v=20261215-25";
+} from "./player-saves.js?v=20261215-26";
 
 let firebaseServices;
 let firebaseLoadTimer;
 try {
   firebaseServices = await Promise.race([
-    import("./firebase.js?v=20261215-25"),
+    import("./firebase.js?v=20261215-26"),
     new Promise((_, reject) => {
       firebaseLoadTimer = setTimeout(() => reject(new Error("Firebase SDK timed out.")), 8000);
     })
   ]);
 } catch (error) {
   console.error("Firebase SDK unavailable; using local-only mode:", error);
-  firebaseServices = await import("./firebase-fallback.js?v=20261215-25");
+  firebaseServices = await import("./firebase-fallback.js?v=20261215-26");
 } finally {
   clearTimeout(firebaseLoadTimer);
 }

@@ -1,5 +1,5 @@
-import { recordGameResult, getSavedResults, showToast, shareResultText, saveGameState, reportGameStorageError } from "../app.js?v=20261215-25";
-import { atlasGuessGrid, cleanShareGrid } from "../share-cards.js?v=20261215-25";
+import { recordGameResult, getSavedResults, showToast, shareResultText, saveGameState, reportGameStorageError } from "../app.js?v=20261215-26";
+import { atlasGuessGrid, cleanShareGrid } from "../share-cards.js?v=20261215-26";
 
 function haversineKm(lat1, lon1, lat2, lon2) {
   const R = 6371;
@@ -65,6 +65,7 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
   if (savedPrior?.solved) {
     state.solved = true;
   }
+  const guessedCodes = new Set(state.guesses.map(guess => guess.code));
 
   container.innerHTML = `
     <div class="game-card atlas-card">
@@ -132,6 +133,7 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
   let boundaryFeatures = null;
   let borderIndex = null;
   let borderLoadFailed = false;
+  const countryPaths = new Map();
   const hintBtn = container.querySelector("#atlas-hint-btn");
   const hintBox = container.querySelector("#atlas-hint-box");
   const shareBtn = container.querySelector("#atlas-share-btn");
@@ -316,43 +318,56 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
   function renderBoundaries() {
     if (!boundaryFeatures) return;
     const guessedByCode = new Map(state.guesses.map(guess => [guess.code, guess]));
-    const playableByCode = new Map(countries.map(country => [country.code, country]));
     const fragment = document.createDocumentFragment();
     for (const feature of boundaryFeatures) {
       const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
       const guess = guessedByCode.get(feature.code);
       path.setAttribute("d", feature.path);
       path.setAttribute("data-country-code", feature.code);
-      path.setAttribute("class", guess
-        ? guess.code === target?.code ? "atlas-country atlas-country-target" : isBordering(guess.code) || guess.km < 1500 ? "atlas-country atlas-country-close" : "atlas-country atlas-country-guessed"
-        : "atlas-country");
-      path.setAttribute("aria-label", feature.name + (guess ? ` · ${guessDescription(guess)}` : ""));
-      if (playableByCode.has(feature.code) && !state.solved && !guess) {
+      const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+      path.appendChild(title);
+      countryPaths.set(feature.code, { path, title, name: feature.name });
+      updateCountry(feature.code, guess);
+      if (countryByCode.has(feature.code) && !state.solved && !guess) {
         path.setAttribute("tabindex", "0");
         path.setAttribute("role", "button");
         const makeGuess = () => {
-          inputEl.value = playableByCode.get(feature.code).name;
+          if (state.solved || guessedCodes.has(feature.code)) return;
+          inputEl.value = countryByCode.get(feature.code).name;
           formEl.requestSubmit();
         };
         path.addEventListener("click", makeGuess);
         path.addEventListener("keydown", event => {
-          if (event.key === "Enter" || event.key === " ") {
+          if ((event.key === "Enter" || event.key === " ") && !state.solved && !guessedCodes.has(feature.code)) {
             event.preventDefault();
             makeGuess();
           }
         });
       }
-      const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
-      title.textContent = feature.name + (guess ? ` · ${guessDescription(guess)}` : "");
-      path.appendChild(title);
       fragment.appendChild(path);
     }
     boundariesEl.replaceChildren(fragment);
   }
 
+  function updateCountry(code, guess) {
+    const country = countryPaths.get(code);
+    if (!country) return;
+    const { path, title, name } = country;
+    const label = name + (guess ? ` · ${guessDescription(guess)}` : "");
+    path.setAttribute("class", guess
+      ? guess.code === target?.code ? "atlas-country atlas-country-target" : isBordering(guess.code) || guess.km < 1500 ? "atlas-country atlas-country-close" : "atlas-country atlas-country-guessed"
+      : "atlas-country");
+    path.setAttribute("aria-label", label);
+    title.textContent = label;
+    if (guess) {
+      path.removeAttribute("tabindex");
+      path.removeAttribute("role");
+    }
+  }
+
   async function loadBoundaries() {
     try {
-      const response = await fetch("data/atlas/country-boundaries.json?v=20261215-25", { signal });
+      const response = await fetch("data/atlas/country-boundaries.json?v=20261215-26", { signal });
       if (!response.ok) throw new Error(`Map data request failed (${response.status}).`);
       const mapData = await response.json();
       if (signal.aborted) return;
@@ -361,6 +376,7 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
       }
       boundaryFeatures = mapData.countries;
       borderIndex = new Map(boundaryFeatures.map(country => [country.code, new Set(country.neighbors)]));
+      renderBoundaries();
       render();
     } catch (error) {
       if (signal.aborted) return;
@@ -395,7 +411,6 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
   }
 
   function render() {
-    renderBoundaries();
     listEl.innerHTML = "";
     const rank = guess => guess.code === target?.code ? 0 : isBordering(guess.code) ? 1 : 2;
     [...state.guesses].sort((a, b) => rank(a) - rank(b) || a.km - b.km || a.name.localeCompare(b.name)).forEach(g => {
@@ -463,17 +478,23 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
       : haversineKm(match.lat, match.lon, target.lat, target.lon);
     const dir = correct ? "🎯" : compassBearing(match.lat, match.lon, target.lat, target.lon);
 
-    state.guesses.push({ code: match.code, name: match.name, km, dir });
+    const guess = { code: match.code, name: match.name, km, dir };
+    state.guesses.push(guess);
+    guessedCodes.add(match.code);
     inputEl.value = "";
 
     if (correct) {
       state.solved = true;
-      persistState();
-      render();
+      for (const { path } of countryPaths.values()) {
+        path.removeAttribute("tabindex");
+        path.removeAttribute("role");
+      }
+    }
+    updateCountry(match.code, guess);
+    persistState();
+    render();
+    if (correct) {
       await recordGameResult("atlas", { solved: true, guesses: state.guesses.length, share: atlasGuessGrid(state.guesses, target?.code) });
-    } else {
-      persistState();
-      render();
     }
   });
 
