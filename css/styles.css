@@ -1152,6 +1152,9 @@ body.colorblind .atlas-country-target { fill: #bc9fe0; stroke: #332257; stroke-w
 .admin-maint-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .admin-maint-toggle { display: flex; align-items: center; gap: 10px; }
 .admin-maint-toggle input { width: auto; }
+.admin-answers { display: block; }
+.admin-answers summary { cursor: pointer; font-weight: 700; }
+.admin-answers .admin-log { max-height: none; }
 .admin-entry-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; overflow-wrap: anywhere; }
 .maintenance-screen {
   position: fixed;

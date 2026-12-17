@@ -1,28 +1,28 @@
-import { initWordsmith } from "./games/wordsmith.js?v=20261217-30";
-import { initLinks } from "./games/links.js?v=20261217-30";
-import { initCrossword } from "./games/crosswords.js?v=20261217-30";
-import { initAtlas } from "./games/atlas.js?v=20261217-30";
-import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261217-30";
-import { clearLocalGameData } from "./local-data.js?v=20261217-30";
-import { cleanShareGrid, formatGameScorecards } from "./share-cards.js?v=20261217-30";
-import { createAutomaticBackup, isSignificantSaveChange } from "./automatic-backup.js?v=20261217-30";
+import { initWordsmith } from "./games/wordsmith.js?v=20261217-31";
+import { initLinks } from "./games/links.js?v=20261217-31";
+import { initCrossword } from "./games/crosswords.js?v=20261217-31";
+import { initAtlas } from "./games/atlas.js?v=20261217-31";
+import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261217-31";
+import { clearLocalGameData } from "./local-data.js?v=20261217-31";
+import { cleanShareGrid, formatGameScorecards } from "./share-cards.js?v=20261217-31";
+import { createAutomaticBackup, isSignificantSaveChange } from "./automatic-backup.js?v=20261217-31";
 import {
   playerScope, playerSaveKey, clearPlayerScope, importSaves, resultDates, readEditionSaves,
   validateEditionSaves, restoreEditionSaves
-} from "./player-saves.js?v=20261217-30";
+} from "./player-saves.js?v=20261217-31";
 
 let firebaseServices;
 let firebaseLoadTimer;
 try {
   firebaseServices = await Promise.race([
-    import("./firebase.js?v=20261217-30"),
+    import("./firebase.js?v=20261217-31"),
     new Promise((_, reject) => {
       firebaseLoadTimer = setTimeout(() => reject(new Error("Firebase SDK timed out.")), 8000);
     })
   ]);
 } catch (error) {
   console.error("Firebase SDK unavailable; using local-only mode:", error);
-  firebaseServices = await import("./firebase-fallback.js?v=20261217-30");
+  firebaseServices = await import("./firebase-fallback.js?v=20261217-31");
 } finally {
   clearTimeout(firebaseLoadTimer);
 }
@@ -653,6 +653,7 @@ async function loadEdition(dateOverride = null, forceFresh = false) {
 
   mountTab(activeTab);
   setAutomaticBackupContext();
+  if (document.getElementById("modal-admin").open) renderAdminPanel();
 }
 
 function showEditionLoadError(date, message) {
@@ -1523,9 +1524,31 @@ const adminModal = document.getElementById("modal-admin");
 const maintToggleEl = document.getElementById("toggle-maintenance-mode");
 const maintMsgInput = document.getElementById("input-maintenance-msg");
 
+function renderAdminAnswers(data) {
+  const dateEl = document.getElementById("admin-answers-date");
+  const contentEl = document.getElementById("admin-answers-content");
+  if (!data) {
+    dateEl.textContent = "No edition loaded.";
+    contentEl.textContent = "";
+    return;
+  }
+  dateEl.textContent = `Edition: ${data.date}`;
+  const categories = data.links.categories.map(category =>
+    `${category.title || "Unnamed category"}: ${category.words.join(", ")}`
+  );
+  contentEl.textContent = [
+    `Wordsmith: ${data.wordsmith.answer}`,
+    `Atlas: ${data.atlas.target.name || "Answer unavailable"}`,
+    "",
+    "Links:",
+    ...categories
+  ].join("\n");
+}
+
 function renderAdminPanel() {
   if (!isAdminSessionUnlocked()) return;
   applyMaintenanceView();
+  renderAdminAnswers(puzzleData);
 
   const metricsEl = document.getElementById("admin-metrics");
   const jsonEl = document.getElementById("admin-json");
@@ -1665,6 +1688,11 @@ document.getElementById("btn-admin-lock")?.addEventListener("click", () => {
 
 document.getElementById("btn-maintenance-admin")?.addEventListener("click", requestAdminAccess);
 document.documentElement.dataset.maintenanceReady = "true";
+adminModal.addEventListener("close", () => {
+  document.getElementById("admin-answers").open = false;
+  document.getElementById("admin-answers-date").textContent = "";
+  document.getElementById("admin-answers-content").textContent = "";
+});
 document.getElementById("close-admin").addEventListener("click", () => closeModalSafe(adminModal));
 document.getElementById("btn-admin").addEventListener("click", () => {
   closeModalSafe(settingsModal);

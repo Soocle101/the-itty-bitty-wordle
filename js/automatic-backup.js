@@ -1,4 +1,4 @@
-import { readEditionSaves, restoreEditionSaves, validateEditionSaves } from "./player-saves.js?v=20261217-30";
+import { readEditionSaves, restoreEditionSaves, validateEditionSaves } from "./player-saves.js?v=20261217-31";
 
 const BACKUP_INTERVAL_MS = 30000;
 const RETRY_INTERVAL_MS = 60000;
