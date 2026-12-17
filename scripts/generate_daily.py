@@ -192,8 +192,13 @@ def save_history(hist):
 def pick_by_difficulty(pool, used_list, target_level, score_fn, key_fn=lambda x: x):
     available = [x for x in pool if key_fn(x) not in used_list]
     if not available:
-        used_list.clear()
-        available = list(pool)
+        previous = used_list[-1] if used_list else None
+        available = [x for x in pool if key_fn(x) != previous]
+        if available:
+            used_list[:] = [previous]
+        else:
+            used_list.clear()
+            available = list(pool)
 
     for tolerance in (0, 1, 2, 5):
         band = [x for x in available if abs(score_fn(x) - target_level) <= tolerance]

@@ -1,9 +1,11 @@
 import contextlib
+import datetime
 import io
 import json
 import os
 import random
 import re
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -124,6 +126,18 @@ class PuzzlePoolTests(unittest.TestCase):
             self.assertEqual((len(set(words)), len(set(locations)), len(links)), (365, 365, 365))
         finally:
             random.setstate(random_state)
+
+    def test_pool_rollover_does_not_repeat_yesterdays_answer(self):
+        from scripts.generate_daily import pick_by_difficulty
+
+        used = ["B", "A"]
+        with mock.patch("scripts.generate_daily.random.choice", side_effect=lambda choices: choices[0]):
+            selected = pick_by_difficulty(["A", "B"], used, 1, lambda _: 1)
+        self.assertEqual(selected, "B")
+        self.assertEqual(used, ["A", "B"])
+
+        used = ["A"]
+        self.assertEqual(pick_by_difficulty(["A"], used, 1, lambda _: 1), "A")
 
     def test_sunday_crossword_has_unique_valid_answers_and_avoids_recent_grid(self):
         from scripts.generate_daily import build_crossword
@@ -333,6 +347,48 @@ class EditionIntegrityTests(unittest.TestCase):
                 history = load_json(root / "history.json")
                 self.assertEqual(len(history["cw_grids"]), 6)
                 self.assertEqual(len(history["cw_layouts"]), 4)
+        finally:
+            random.setstate(random_state)
+
+    def test_consecutive_editions_vary_with_current_history(self):
+        import scripts.generate_daily as generator
+        from scripts.check_daily import validate_edition
+
+        random_state = random.getstate()
+        try:
+            random.seed(20261216)
+            with tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                archive = root / "archive"
+                shutil.copytree(ROOT / "data/archive", archive)
+                shutil.copy2(ROOT / "scripts/used_history.json", root / "history.json")
+                previous = load_json(ROOT / "data/daily.json")
+                first_date = datetime.date.fromisoformat(previous["date"])
+                for day_offset in range(1, 11):
+                    date = first_date + datetime.timedelta(days=day_offset)
+                    with mock.patch.multiple(
+                        generator, DATA_DIR=root, ARCHIVE_DIR=archive, HISTORY_FILE=root / "history.json",
+                        TODAY=date.isoformat(), WEEKDAY=date.weekday(),
+                        TODAY_DIFF=generator.DIFFICULTY_SCHEDULE[date.weekday()],
+                    ), mock.patch.dict(os.environ, {"FORCE_REGEN": "false"}), contextlib.redirect_stdout(io.StringIO()):
+                        generator.main()
+                    current = load_json(root / "daily.json")
+                    validate_edition(current, date.isoformat())
+                    self.assertEqual(current, load_json(archive / f"{date.isoformat()}.json"))
+                    self.assertNotEqual(current["wordsmith"]["answer"], previous["wordsmith"]["answer"])
+                    self.assertNotEqual(current["atlas"]["target"]["code"], previous["atlas"]["target"]["code"])
+                    self.assertNotEqual(
+                        generator.links_puzzle_signature(current["links"]["categories"]),
+                        generator.links_puzzle_signature(previous["links"]["categories"]),
+                    )
+                    for mode, puzzle in current["crosswords"].items():
+                        old = previous["crosswords"][mode]
+                        new_words = [clue["answer"] for direction in ("across", "down") for clue in puzzle[direction]]
+                        old_words = {clue["answer"] for direction in ("across", "down") for clue in old[direction]}
+                        self.assertEqual(len(new_words), len(set(new_words)))
+                        self.assertTrue(set(new_words).isdisjoint(old_words), f"{date} {mode}")
+                        self.assertNotEqual(generator.crossword_layout(puzzle["grid"]), generator.crossword_layout(old["grid"]), f"{date} {mode}")
+                    previous = current
         finally:
             random.setstate(random_state)
 
