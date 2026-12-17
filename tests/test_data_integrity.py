@@ -30,9 +30,9 @@ class PuzzlePoolTests(unittest.TestCase):
             encoding="utf-8"
         ).splitlines()
 
-    def test_each_answer_pool_has_at_least_a_year_of_entries(self):
+    def test_answer_pools_have_expected_sizes(self):
         self.assertGreaterEqual(len(self.wordsmith), 365)
-        self.assertGreaterEqual(len(self.atlas), 365)
+        self.assertEqual(len(self.atlas), 197)
         self.assertGreaterEqual(len(self.links), 100)
         self.assertGreaterEqual(len({word for category in self.links for word in category["words"]}), 365)
         for word_length in ("3", "4", "5"):
@@ -80,13 +80,30 @@ class PuzzlePoolTests(unittest.TestCase):
                 self.assertNotRegex(clue, rf"(?i)\b{re.escape(answer)}\b")
                 self.assertNotRegex(clue, r"(?i)\b\d+-letter word\b")
 
+    def test_atlas_pool_contains_countries_not_territories(self):
+        # 193 UN member states, the two observer states, Taiwan and Kosovo.
+        expected = set("""
+            AFG AGO ALB AND ARE ARG ARM ATG AUS AUT AZE BDI BEL BEN BFA BGD BGR BHR BHS
+            BIH BLR BLZ BOL BRA BRB BRN BTN BWA CAF CAN CHE CHL CHN CIV CMR COD COG COL
+            COM CPV CRI CUB CYP CZE DEU DJI DMA DNK DOM DZA ECU EGY ERI ESP EST ETH FIN
+            FJI FRA FSM GAB GBR GEO GHA GIN GMB GNB GNQ GRC GRD GTM GUY HND HRV HTI HUN
+            IDN IND IRL IRN IRQ ISL ISR ITA JAM JOR JPN KAZ KEN KGZ KHM KIR KNA KOR KWT
+            LAO LBN LBR LBY LCA LIE LKA LSO LTU LUX LVA MAR MCO MDA MDG MDV MEX MHL MKD
+            MLI MLT MMR MNE MNG MOZ MRT MUS MWI MYS NAM NER NGA NIC NLD NOR NPL NRU NZL
+            OMN PAK PAN PER PHL PLW PNG POL PRK PRT PRY PSE QAT ROU RUS RWA SAU SDN SEN
+            SGP SLB SLE SLV SMR SOM SRB SSD STP SUR SVK SVN SWE SWZ SYC SYR TCD TGO THA
+            TJK TKM TLS TON TTO TUN TUR TUV TWN TZA UGA UKR URY USA UZB VAT VCT VEN VNM
+            VUT WSM XKX YEM ZAF ZMB ZWE
+        """.split())
+        self.assertEqual({country["code"] for country in self.atlas}, expected)
+
     def test_atlas_map_covers_the_world_country_pool(self):
         map_data = load_json(ROOT / "data/atlas/country-boundaries.json")
         map_codes = [country["code"] for country in map_data["countries"]]
         pool_codes = {country["code"] for country in self.atlas}
         self.assertGreaterEqual(len(map_codes), 230)
         self.assertEqual(len(map_codes), len(set(map_codes)))
-        self.assertTrue(set(map_codes).issubset(pool_codes))
+        self.assertTrue(pool_codes.issubset(set(map_codes)))
         self.assertEqual(map_data["projection"], "Natural Earth 1")
         self.assertTrue(all(country["path"].startswith("M") for country in map_data["countries"]))
         borders = {country["code"]: set(country["neighbors"]) for country in map_data["countries"]}
@@ -113,17 +130,20 @@ class PuzzlePoolTests(unittest.TestCase):
         random_state = random.getstate()
         try:
             random.seed(2026)
-            words, locations, links = [], [], set()
+            words, locations, location_picks, links = [], [], [], set()
             for day in range(365):
                 level = (3, 3, 4, 5, 5, 1, 2)[day % 7]
                 pick_by_difficulty(self.wordsmith, words, level,
                                    lambda item: word_hardness(item["word"]), lambda item: item["word"])
-                pick_by_difficulty(self.atlas, locations, level,
-                                   lambda item: item["tier"], lambda item: item["code"])
+                location_picks.append(pick_by_difficulty(
+                    self.atlas, locations, level, lambda item: item["tier"], lambda item: item["code"]
+                )["code"])
                 categories = generate_links_from_pool(self.links, level, links)
                 self.assertEqual(len({word for category in categories for word in category["words"]}), 16)
                 links.add(links_puzzle_signature(categories))
-            self.assertEqual((len(set(words)), len(set(locations)), len(links)), (365, 365, 365))
+            self.assertEqual((len(set(words)), len(set(location_picks)), len(links)), (365, 197, 365))
+            self.assertEqual(len(set(location_picks[:197])), 197)
+            self.assertTrue(all(a != b for a, b in zip(location_picks, location_picks[1:])))
         finally:
             random.setstate(random_state)
 
@@ -291,9 +311,8 @@ class EditionIntegrityTests(unittest.TestCase):
                 countries = edition["atlas"]["countries"]
                 country_codes = {country["code"] for country in countries}
                 self.assertIn(edition["atlas"]["target"]["code"], country_codes)
-                self.assertEqual(country_codes, {country["code"] for country in self.atlas})
                 expected_atlas_hint = next(
-                    entry["hint"] for entry in self.atlas if entry["code"] == edition["atlas"]["target"]["code"]
+                    entry["hint"] for entry in countries if entry["code"] == edition["atlas"]["target"]["code"]
                 )
                 self.assertEqual(edition["atlas"]["target"].get("hint"), expected_atlas_hint)
 
@@ -375,6 +394,8 @@ class EditionIntegrityTests(unittest.TestCase):
                     current = load_json(root / "daily.json")
                     validate_edition(current, date.isoformat())
                     self.assertEqual(current, load_json(archive / f"{date.isoformat()}.json"))
+                    self.assertEqual(current["atlas"]["countries"], self.atlas)
+                    self.assertIn(current["atlas"]["target"], self.atlas)
                     self.assertNotEqual(current["wordsmith"]["answer"], previous["wordsmith"]["answer"])
                     self.assertNotEqual(current["atlas"]["target"]["code"], previous["atlas"]["target"]["code"])
                     self.assertNotEqual(

@@ -1,5 +1,8 @@
-import { recordGameResult, getSavedResults, showToast, shareResultText, saveGameState, reportGameStorageError } from "../app.js?v=20261215-28";
-import { atlasGuessGrid, formatAtlasShareGrid } from "../share-cards.js?v=20261215-28";
+import { recordGameResult, getSavedResults, showToast, shareResultText, saveGameState, reportGameStorageError } from "../app.js?v=20261217-30";
+import { atlasGuessGrid, formatAtlasShareGrid } from "../share-cards.js?v=20261217-30";
+
+const MIN_MAP_WIDTH = 15;
+const MAX_MAP_WIDTH = 960;
 
 function haversineKm(lat1, lon1, lat2, lon2) {
   const R = 6371;
@@ -170,7 +173,7 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
   }
 
   function setViewBox({ x, y, width }) {
-    const nextWidth = Math.max(120, Math.min(960, width));
+    const nextWidth = Math.max(MIN_MAP_WIDTH, Math.min(MAX_MAP_WIDTH, width));
     const nextHeight = nextWidth * (548 / 960);
     const nextX = Math.max(0, Math.min(960 - nextWidth, x));
     const nextY = Math.max(0, Math.min(548 - nextHeight, y));
@@ -186,7 +189,7 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
 
   function zoomAt(factor, point) {
     const viewBox = getViewBox();
-    const width = Math.max(120, Math.min(960, viewBox.width * factor));
+    const width = Math.max(MIN_MAP_WIDTH, Math.min(MAX_MAP_WIDTH, viewBox.width * factor));
     const ratio = width / viewBox.width;
     setViewBox({
       x: point.x - (point.x - viewBox.x) * ratio,
@@ -251,7 +254,7 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
       const [first, second] = [...activePointers.values()];
       const distance = Math.hypot(first.x - second.x, first.y - second.y);
       if (gesture.distance > 0) {
-        const width = gesture.viewBox.width * gesture.distance / distance;
+        const width = Math.max(MIN_MAP_WIDTH, Math.min(MAX_MAP_WIDTH, gesture.viewBox.width * gesture.distance / distance));
         const ratio = width / gesture.viewBox.width;
         setViewBox({
           x: gesture.anchor.x - (gesture.anchor.x - gesture.viewBox.x) * ratio,
@@ -367,7 +370,7 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
 
   async function loadBoundaries() {
     try {
-      const response = await fetch("data/atlas/country-boundaries.json?v=20261215-28", { signal });
+      const response = await fetch("data/atlas/country-boundaries.json?v=20261217-30", { signal });
       if (!response.ok) throw new Error(`Map data request failed (${response.status}).`);
       const mapData = await response.json();
       if (signal.aborted) return;

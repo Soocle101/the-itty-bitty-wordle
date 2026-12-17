@@ -71,6 +71,47 @@ class Element extends EventTarget {
   const map = container.querySelector("#atlas-map");
   const boundaries = container.querySelector("#atlas-boundaries");
   const [alpha, beta, gamma] = boundaries.children;
+  map.setAttribute("viewBox", "0 0 960 548");
+  Object.defineProperty(map, "viewBox", {
+    get() {
+      const [x, y, width, height] = map.getAttribute("viewBox").split(" ").map(Number);
+      return { baseVal: { x, y, width, height } };
+    }
+  });
+  map.getBoundingClientRect = () => ({ left: 0, top: 0, width: 960, height: 548 });
+  map.getScreenCTM = () => ({ inverse: () => null });
+  map.createSVGPoint = () => ({
+    x: 0, y: 0,
+    matrixTransform() {
+      const viewBox = map.viewBox.baseVal;
+      return { x: viewBox.x + this.x * viewBox.width / 960, y: viewBox.y + this.y * viewBox.height / 548 };
+    }
+  });
+  for (let i = 0; i < 30; i++) container.querySelector("#atlas-zoom-in").dispatchEvent(new Event("click"));
+  assert.equal(map.viewBox.baseVal.width, 15);
+  const clampedView = map.getAttribute("viewBox");
+  container.querySelector("#atlas-zoom-in").dispatchEvent(new Event("click"));
+  assert.equal(map.getAttribute("viewBox"), clampedView);
+  container.querySelector("#atlas-zoom-out").dispatchEvent(new Event("click"));
+  assert.ok(map.viewBox.baseVal.width > 15);
+  container.querySelector("#atlas-zoom-reset").dispatchEvent(new Event("click"));
+  assert.equal(map.getAttribute("viewBox"), "0 0 960 548");
+  map.setAttribute("viewBox", "100 50 30 17.125");
+  map.closest = () => null;
+  const pointer = (target, type, id, x, y) => {
+    const event = new Event(type, { cancelable: true });
+    Object.assign(event, { button: 0, pointerId: id, clientX: x, clientY: y });
+    target.dispatchEvent(event);
+  };
+  pointer(map, "pointerdown", 1, 200, 200);
+  pointer(map, "pointerdown", 2, 300, 200);
+  pointer(context.window, "pointermove", 2, 400, 200);
+  assert.equal(map.viewBox.baseVal.width, 15);
+  const pinchedView = map.getAttribute("viewBox");
+  pointer(context.window, "pointermove", 2, 600, 200);
+  assert.equal(map.getAttribute("viewBox"), pinchedView);
+  pointer(context.window, "pointerup", 1, 200, 200);
+  pointer(context.window, "pointerup", 2, 600, 200);
   map.setAttribute("viewBox", "100 50 480 274");
   beta.dispatchEvent(new Event("click"));
   assert.equal(boundaries.children[1], beta);

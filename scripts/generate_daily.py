@@ -65,8 +65,8 @@ def validate_pools(wordsmith_pool, atlas_pool, links_pool, cw_bank):
                 errors.append(f"wordsmith_pool[{idx}] ({w}) missing hint")
 
     # 2. Atlas pool
-    if not isinstance(atlas_pool, list) or len(atlas_pool) < 365:
-        errors.append("atlas_pool.json must contain at least 365 locations")
+    if not isinstance(atlas_pool, list) or len(atlas_pool) != 197:
+        errors.append("atlas_pool.json must contain 197 countries")
     else:
         seen_codes = set()
         seen_names = set()
@@ -725,6 +725,8 @@ def main():
     all_valid_ws = sorted({item["word"] for item in wordsmith_pool})
 
     # 2. Atlas
+    atlas_codes = {country["code"] for country in atlas_pool}
+    hist["atlas"] = [code for code in hist["atlas"] if code in atlas_codes]
     atlas_target = pick_by_difficulty(
         atlas_pool,
         hist["atlas"],
