@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "difficulty": {
-    "level": 4,
-    "label": "Wednesday Push",
-    "multiplier": 1.35
+    "level": 5,
+    "label": "Thursday Peak",
+    "multiplier": 1.5
   },
   "wordsmith": {
-    "answer": "NAVAL",
+    "answer": "TACKY",
     "validWords": [
       "ABHOR",
       "ABIDE",
@@ -603,48 +603,48 @@
   "links": {
     "categories": [
       {
-        "level": 2,
-        "title": "THINGS THAT ARE SHARP",
-        "words": [
-          "CHEDDAR",
-          "KNIFE",
-          "WIT",
-          "TACK"
-        ],
-        "hint": "Aged cheese, a blade, quick humor, or a pin."
-      },
-      {
         "level": 3,
-        "title": "HUMAN SENSES",
+        "title": "WORDS BEFORE 'LIGHT'",
         "words": [
-          "SIGHT",
-          "HEARING",
-          "SMELL",
-          "TASTE"
-        ],
-        "hint": "Ways people perceive their surroundings."
-      },
-      {
-        "level": 4,
-        "title": "ANAGRAMS OF 'STOP'",
-        "words": [
-          "POTS",
-          "TOPS",
+          "FLASH",
           "SPOT",
-          "OPTS"
+          "MOON",
+          "TRAFFIC"
         ],
-        "hint": "Rearrange the letters of STOP."
+        "hint": "Put 'LIGHT' right after each word."
       },
       {
         "level": 4,
-        "title": "STARTS WITH A BODY PART",
+        "title": "ENDING IN 'GRAM'",
         "words": [
-          "HANDSOME",
-          "LEGEND",
-          "ARMPIT",
-          "HEADWAY"
+          "ANAGRAM",
+          "DIAGRAM",
+          "PROGRAM",
+          "TELEGRAM"
         ],
-        "hint": "Look at the opening letters of each word."
+        "hint": "All four end with -GRAM."
+      },
+      {
+        "level": 4,
+        "title": "GREEK LETTERS",
+        "words": [
+          "ALPHA",
+          "DELTA",
+          "OMEGA",
+          "SIGMA"
+        ],
+        "hint": "Letters from the Greek alphabet."
+      },
+      {
+        "level": 4,
+        "title": "ANAGRAMS OF 'STAR'",
+        "words": [
+          "RATS",
+          "ARTS",
+          "TARS",
+          "TSAR"
+        ],
+        "hint": "Rearrange the letters of STAR."
       }
     ]
   },
@@ -652,212 +652,212 @@
     "mini": {
       "size": 5,
       "grid": [
-        "#RAFT",
-        "#ALOE",
-        "ADORE",
-        "SINK#",
-        "HOG##"
+        "BIAS#",
+        "IDEA#",
+        "BOGUS",
+        "#LINK",
+        "##SAY"
       ],
       "across": [
         {
           "num": 1,
           "row": 0,
-          "col": 1,
-          "answer": "RAFT",
-          "clue": "Inflatable boat"
+          "col": 0,
+          "answer": "BIAS",
+          "clue": "Unfair preference"
         },
         {
           "num": 5,
           "row": 1,
-          "col": 1,
-          "answer": "ALOE",
-          "clue": "Soothing succulent gel"
+          "col": 0,
+          "answer": "IDEA",
+          "clue": "Bright concept"
         },
         {
           "num": 6,
           "row": 2,
           "col": 0,
-          "answer": "ADORE",
-          "clue": "Love deeply"
-        },
-        {
-          "num": 7,
-          "row": 3,
-          "col": 0,
-          "answer": "SINK",
-          "clue": "Kitchen basin"
+          "answer": "BOGUS",
+          "clue": "Fake or counterfeit"
         },
         {
           "num": 8,
+          "row": 3,
+          "col": 1,
+          "answer": "LINK",
+          "clue": "Web hyperlink"
+        },
+        {
+          "num": 9,
           "row": 4,
-          "col": 0,
-          "answer": "HOG",
-          "clue": "Barnyard pig"
+          "col": 2,
+          "answer": "SAY",
+          "clue": "Speak or express"
         }
       ],
       "down": [
         {
           "num": 1,
           "row": 0,
-          "col": 1,
-          "answer": "RADIO",
-          "clue": "Wireless audio broadcast or set"
+          "col": 0,
+          "answer": "BIB",
+          "clue": "Garment protecting a baby's clothes"
         },
         {
           "num": 2,
           "row": 0,
-          "col": 2,
-          "answer": "ALONG",
-          "clue": "Moving forward on a path"
+          "col": 1,
+          "answer": "IDOL",
+          "clue": "Adored star"
         },
         {
           "num": 3,
           "row": 0,
-          "col": 3,
-          "answer": "FORK",
-          "clue": "Four-pronged utensil or road split"
+          "col": 2,
+          "answer": "AEGIS",
+          "clue": "Protective shield or sponsorship"
         },
         {
           "num": 4,
           "row": 0,
-          "col": 4,
-          "answer": "TEE",
-          "clue": "Small peg used to support a golf ball"
+          "col": 3,
+          "answer": "SAUNA",
+          "clue": "Dry or steam heat bath"
         },
         {
-          "num": 6,
+          "num": 7,
           "row": 2,
-          "col": 0,
-          "answer": "ASH",
-          "clue": "Fireplace powder or tree"
+          "col": 4,
+          "answer": "SKY",
+          "clue": "Atmosphere overhead"
         }
       ]
     },
     "midi": {
       "size": 9,
       "grid": [
-        "WIPE#ABLE",
-        "IDLE#LEAD",
-        "SEAL#SAW#",
-        "HAY#BORNE",
-        "####U####",
-        "BOOTY#NUN",
-        "ENVY#WORE",
-        "STEP#EDGE",
-        "TONE#DEED"
+        "USED#FOLK",
+        "STAR#IRON",
+        "EASY#RAGE",
+        "RYE#BELOW",
+        "####A####",
+        "BLOWN#HER",
+        "RIPE#LIVE",
+        "AMEN#AREA",
+        "TENT#BEND"
       ],
       "across": [
         {
           "num": 1,
           "row": 0,
           "col": 0,
-          "answer": "WIPE",
-          "clue": "Clean off"
+          "answer": "USED",
+          "clue": "Pre-owned"
         },
         {
           "num": 5,
           "row": 0,
           "col": 5,
-          "answer": "ABLE",
-          "clue": "Capable and skilled"
+          "answer": "FOLK",
+          "clue": "Traditional music or people"
         },
         {
           "num": 9,
           "row": 1,
           "col": 0,
-          "answer": "IDLE",
-          "clue": "Engine running in neutral"
+          "answer": "STAR",
+          "clue": "Celestial sun"
         },
         {
           "num": 10,
           "row": 1,
           "col": 5,
-          "answer": "LEAD",
-          "clue": "Guide the way"
+          "answer": "IRON",
+          "clue": "Clothes presser or heavy metal"
         },
         {
           "num": 11,
           "row": 2,
           "col": 0,
-          "answer": "SEAL",
-          "clue": "Arctic marine mammal"
+          "answer": "EASY",
+          "clue": "Effortless"
         },
         {
           "num": 12,
           "row": 2,
           "col": 5,
-          "answer": "SAW",
-          "clue": "Toothed cutting blade"
+          "answer": "RAGE",
+          "clue": "Fury"
         },
         {
           "num": 13,
           "row": 3,
           "col": 0,
-          "answer": "HAY",
-          "clue": "Dried grass used as animal feed"
+          "answer": "RYE",
+          "clue": "Hearty bread grain"
         },
         {
           "num": 14,
           "row": 3,
           "col": 4,
-          "answer": "BORNE",
-          "clue": "Carried or supported"
+          "answer": "BELOW",
+          "clue": "Under or lower in rank"
         },
         {
           "num": 15,
           "row": 5,
           "col": 0,
-          "answer": "BOOTY",
-          "clue": "Plunder or slang for rear"
+          "answer": "BLOWN",
+          "clue": "Pushed by wind or exploded"
         },
         {
           "num": 19,
           "row": 5,
           "col": 6,
-          "answer": "NUN",
-          "clue": "Member of a religious sisterhood"
+          "answer": "HER",
+          "clue": "Belonging to a woman or girl"
         },
         {
           "num": 22,
           "row": 6,
           "col": 0,
-          "answer": "ENVY",
-          "clue": "Resentment of another person's good fortune"
+          "answer": "RIPE",
+          "clue": "Ready to harvest"
         },
         {
           "num": 23,
           "row": 6,
           "col": 5,
-          "answer": "WORE",
-          "clue": "Had on"
+          "answer": "LIVE",
+          "clue": "Broadcast in real time"
         },
         {
           "num": 24,
           "row": 7,
           "col": 0,
-          "answer": "STEP",
-          "clue": "Stair tread"
+          "answer": "AMEN",
+          "clue": "Closing word of many prayers"
         },
         {
           "num": 25,
           "row": 7,
           "col": 5,
-          "answer": "EDGE",
-          "clue": "Outer rim"
+          "answer": "AREA",
+          "clue": "Region or length times width"
         },
         {
           "num": 26,
           "row": 8,
           "col": 0,
-          "answer": "TONE",
-          "clue": "Musical pitch"
+          "answer": "TENT",
+          "clue": "Camping shelter"
         },
         {
           "num": 27,
           "row": 8,
           "col": 5,
-          "answer": "DEED",
-          "clue": "An action or legal document"
+          "answer": "BEND",
+          "clue": "Curve smoothly"
         }
       ],
       "down": [
@@ -865,350 +865,322 @@
           "num": 1,
           "row": 0,
           "col": 0,
-          "answer": "WISH",
-          "clue": "Desire"
+          "answer": "USER",
+          "clue": "Account holder"
         },
         {
           "num": 2,
           "row": 0,
           "col": 1,
-          "answer": "IDEA",
-          "clue": "Bright concept"
+          "answer": "STAY",
+          "clue": "Remain"
         },
         {
           "num": 3,
           "row": 0,
           "col": 2,
-          "answer": "PLAY",
-          "clue": "Stage drama"
+          "answer": "EASE",
+          "clue": "Comfort and simplicity"
         },
         {
           "num": 4,
           "row": 0,
           "col": 3,
-          "answer": "EEL",
-          "clue": "Snake-like fish"
+          "answer": "DRY",
+          "clue": "Arid or free of moisture"
         },
         {
           "num": 5,
           "row": 0,
           "col": 5,
-          "answer": "ALSO",
-          "clue": "In addition"
+          "answer": "FIRE",
+          "clue": "Blazing flames"
         },
         {
           "num": 6,
           "row": 0,
           "col": 6,
-          "answer": "BEAR",
-          "clue": "Grizzly or polar mammal"
+          "answer": "ORAL",
+          "clue": "Spoken"
         },
         {
           "num": 7,
           "row": 0,
           "col": 7,
-          "answer": "LAWN",
-          "clue": "Front grass yard"
+          "answer": "LOGO",
+          "clue": "Brand emblem"
+        },
+        {
+          "num": 8,
+          "row": 0,
+          "col": 8,
+          "answer": "KNEW",
+          "clue": "Was aware of"
         },
         {
           "num": 14,
           "row": 3,
           "col": 4,
-          "answer": "BUY",
-          "clue": "Get in exchange for money"
+          "answer": "BAN",
+          "clue": "Official prohibition"
         },
         {
           "num": 15,
           "row": 5,
           "col": 0,
-          "answer": "BEST",
-          "clue": "Highest-rated"
+          "answer": "BRAT",
+          "clue": "Badly behaved child"
         },
         {
           "num": 16,
           "row": 5,
           "col": 1,
-          "answer": "ONTO",
-          "clue": "Upon"
+          "answer": "LIME",
+          "clue": "Tart green citrus"
         },
         {
           "num": 17,
           "row": 5,
           "col": 2,
-          "answer": "OVEN",
-          "clue": "Baking chamber"
+          "answer": "OPEN",
+          "clue": "Unlocked"
         },
         {
           "num": 18,
           "row": 5,
           "col": 3,
-          "answer": "TYPE",
-          "clue": "Keyboard entry"
+          "answer": "WENT",
+          "clue": "Departed"
         },
         {
           "num": 19,
           "row": 5,
           "col": 6,
-          "answer": "NODE",
-          "clue": "Network connection point"
+          "answer": "HIRE",
+          "clue": "Bring onto payroll"
         },
         {
           "num": 20,
           "row": 5,
           "col": 7,
-          "answer": "URGE",
-          "clue": "Strong impulse"
+          "answer": "EVEN",
+          "clue": "Flat or divisible by two"
         },
         {
           "num": 21,
           "row": 5,
           "col": 8,
-          "answer": "NEED",
-          "clue": "Require"
+          "answer": "READ",
+          "clue": "Peruse a book"
         },
         {
           "num": 23,
           "row": 6,
           "col": 5,
-          "answer": "WED",
-          "clue": "Marry"
+          "answer": "LAB",
+          "clue": "Science testing room"
         }
       ]
     },
     "daily": {
       "size": 13,
       "grid": [
-        "SPAN#YET#BODY",
-        "ARTS#ARE#TRUE",
-        "WOE##PAN##BOW",
-        "#############",
-        "BALDY#B#DECAL",
-        "ORAL#ILL#YOGA",
-        "AMP##TOE##MAY",
-        "ROSE#SAG#KITE",
-        "DREAM#T#RACER",
-        "#############",
-        "ZIP##HID##BUN",
-        "ACID#ACE#EASE",
-        "#YES#SEW#STEW"
+        "AHA#BADGE#JIG",
+        "NAG#AGILE#ADO",
+        "EVE#CEDAR#MEN",
+        "WE##OD#DI##AE",
+        "####N###E####",
+        "NOW##HEM##PIN",
+        "SPA#PAGAN#ORE",
+        "#TY##DOT##PET",
+        "####Y###P####",
+        "AV##UW#NA##LS",
+        "BEG#CABIN#WON",
+        "LIE#CRANE#AGO",
+        "ELM#ANGEL#SOW"
       ],
       "across": [
         {
           "num": 1,
           "row": 0,
           "col": 0,
-          "answer": "SPAN",
-          "clue": "Bridge length"
+          "answer": "AHA",
+          "clue": "Exclamation of sudden understanding"
         },
         {
-          "num": 5,
+          "num": 4,
           "row": 0,
-          "col": 5,
-          "answer": "YET",
-          "clue": "Up to now"
+          "col": 4,
+          "answer": "BADGE",
+          "clue": "Emblem of rank, duty, or achievement"
         },
         {
-          "num": 8,
+          "num": 9,
           "row": 0,
-          "col": 9,
-          "answer": "BODY",
-          "clue": "Physical torso"
+          "col": 10,
+          "answer": "JIG",
+          "clue": "Lively folk dance"
         },
         {
           "num": 12,
           "row": 1,
           "col": 0,
-          "answer": "ARTS",
-          "clue": "Fine ___"
+          "answer": "NAG",
+          "clue": "Repeatedly remind or complain"
         },
         {
           "num": 13,
           "row": 1,
-          "col": 5,
-          "answer": "ARE",
-          "clue": "Plural form of the verb 'be'"
+          "col": 4,
+          "answer": "AGILE",
+          "clue": "Able to move quickly and easily"
         },
         {
           "num": 14,
           "row": 1,
-          "col": 9,
-          "answer": "TRUE",
-          "clue": "Factually accurate"
+          "col": 10,
+          "answer": "ADO",
+          "clue": "A fuss or commotion"
         },
         {
           "num": 15,
           "row": 2,
           "col": 0,
-          "answer": "WOE",
-          "clue": "Deep sorrow"
+          "answer": "EVE",
+          "clue": "Night before a holiday"
         },
         {
           "num": 16,
           "row": 2,
-          "col": 5,
-          "answer": "PAN",
-          "clue": "Skillet"
+          "col": 4,
+          "answer": "CEDAR",
+          "clue": "Fragrant reddish evergreen wood"
         },
         {
           "num": 17,
           "row": 2,
           "col": 10,
-          "answer": "BOW",
-          "clue": "Bend at the waist"
+          "answer": "MEN",
+          "clue": "Adult male people"
         },
         {
-          "num": 18,
-          "row": 4,
+          "num": 22,
+          "row": 5,
           "col": 0,
-          "answer": "BALDY",
-          "clue": "Somewhat bald"
+          "answer": "NOW",
+          "clue": "At the present time"
         },
         {
-          "num": 23,
-          "row": 4,
-          "col": 8,
-          "answer": "DECAL",
-          "clue": "Transfer sticker graphic"
+          "num": 25,
+          "row": 5,
+          "col": 5,
+          "answer": "HEM",
+          "clue": "Folded edge of fabric"
         },
         {
           "num": 28,
           "row": 5,
-          "col": 0,
-          "answer": "ORAL",
-          "clue": "Spoken"
-        },
-        {
-          "num": 29,
-          "row": 5,
-          "col": 5,
-          "answer": "ILL",
-          "clue": "Unwell"
+          "col": 10,
+          "answer": "PIN",
+          "clue": "Bowling target or sewing needle"
         },
         {
           "num": 31,
-          "row": 5,
-          "col": 9,
-          "answer": "YOGA",
-          "clue": "Mat stretch practice"
+          "row": 6,
+          "col": 0,
+          "answer": "SPA",
+          "clue": "Relaxation resort"
         },
         {
           "num": 32,
           "row": 6,
-          "col": 0,
-          "answer": "AMP",
-          "clue": "Unit of electric current, informally"
+          "col": 4,
+          "answer": "PAGAN",
+          "clue": "Non-Abrahamic or nature worshipper"
         },
         {
           "num": 33,
           "row": 6,
-          "col": 5,
-          "answer": "TOE",
-          "clue": "Foot digit"
-        },
-        {
-          "num": 34,
-          "row": 6,
           "col": 10,
-          "answer": "MAY",
-          "clue": "Might possibly"
+          "answer": "ORE",
+          "clue": "Metal-bearing rock"
         },
         {
           "num": 35,
           "row": 7,
-          "col": 0,
-          "answer": "ROSE",
-          "clue": "Thorny bloom"
-        },
-        {
-          "num": 37,
-          "row": 7,
           "col": 5,
-          "answer": "SAG",
-          "clue": "Sink or droop"
+          "answer": "DOT",
+          "clue": "Tiny round spot"
         },
         {
-          "num": 38,
+          "num": 36,
           "row": 7,
-          "col": 9,
-          "answer": "KITE",
-          "clue": "String-flown wind toy"
-        },
-        {
-          "num": 39,
-          "row": 8,
-          "col": 0,
-          "answer": "DREAM",
-          "clue": "Images or stories experienced while asleep"
-        },
-        {
-          "num": 40,
-          "row": 8,
-          "col": 8,
-          "answer": "RACER",
-          "clue": "Speed competitor or vehicle"
-        },
-        {
-          "num": 41,
-          "row": 10,
-          "col": 0,
-          "answer": "ZIP",
-          "clue": "Fasten jacket or move fast"
-        },
-        {
-          "num": 44,
-          "row": 10,
-          "col": 5,
-          "answer": "HID",
-          "clue": "Put out of sight"
-        },
-        {
-          "num": 47,
-          "row": 10,
           "col": 10,
-          "answer": "BUN",
-          "clue": "Small round bread roll"
+          "answer": "PET",
+          "clue": "Companion animal"
+        },
+        {
+          "num": 46,
+          "row": 10,
+          "col": 0,
+          "answer": "BEG",
+          "clue": "Ask earnestly"
+        },
+        {
+          "num": 48,
+          "row": 10,
+          "col": 4,
+          "answer": "CABIN",
+          "clue": "Small, simple dwelling"
         },
         {
           "num": 50,
+          "row": 10,
+          "col": 10,
+          "answer": "WON",
+          "clue": "Came out victorious"
+        },
+        {
+          "num": 51,
           "row": 11,
           "col": 0,
-          "answer": "ACID",
-          "clue": "pH below 7"
+          "answer": "LIE",
+          "clue": "Recline or tell an untruth"
         },
         {
           "num": 52,
           "row": 11,
-          "col": 5,
-          "answer": "ACE",
-          "clue": "Top playing card or expert pilot"
+          "col": 4,
+          "answer": "CRANE",
+          "clue": "Tall machine for lifting heavy objects"
         },
         {
           "num": 53,
           "row": 11,
-          "col": 9,
-          "answer": "EASE",
-          "clue": "Comfort and simplicity"
+          "col": 10,
+          "answer": "AGO",
+          "clue": "In the past"
         },
         {
           "num": 54,
           "row": 12,
-          "col": 1,
-          "answer": "YES",
-          "clue": "Affirmative reply"
+          "col": 0,
+          "answer": "ELM",
+          "clue": "Shade street tree"
         },
         {
           "num": 55,
           "row": 12,
-          "col": 5,
-          "answer": "SEW",
-          "clue": "Stitch with needle and thread"
+          "col": 4,
+          "answer": "ANGEL",
+          "clue": "Winged messenger or kind soul"
         },
         {
           "num": 56,
           "row": 12,
-          "col": 9,
-          "answer": "STEW",
-          "clue": "Hearty slow-cooked dish"
+          "col": 10,
+          "answer": "SOW",
+          "clue": "Plant seeds"
         }
       ],
       "down": [
@@ -1216,195 +1188,223 @@
           "num": 1,
           "row": 0,
           "col": 0,
-          "answer": "SAW",
-          "clue": "Toothed cutting blade"
+          "answer": "ANEW",
+          "clue": "All over again"
         },
         {
           "num": 2,
           "row": 0,
           "col": 1,
-          "answer": "PRO",
-          "clue": "Seasoned expert"
+          "answer": "HAVE",
+          "clue": "Possess"
         },
         {
           "num": 3,
           "row": 0,
           "col": 2,
-          "answer": "ATE",
-          "clue": "Finished a meal"
+          "answer": "AGE",
+          "clue": "Historical era or years lived"
+        },
+        {
+          "num": 4,
+          "row": 0,
+          "col": 4,
+          "answer": "BACON",
+          "clue": "Crispy cured pork strips"
         },
         {
           "num": 5,
           "row": 0,
           "col": 5,
-          "answer": "YAP",
-          "clue": "Bark noisily"
+          "answer": "AGED",
+          "clue": "Matured over time"
         },
         {
           "num": 6,
           "row": 0,
           "col": 6,
-          "answer": "ERA",
-          "clue": "Major historical period"
+          "answer": "DID",
+          "clue": "Past tense of 'do'"
         },
         {
           "num": 7,
           "row": 0,
           "col": 7,
-          "answer": "TEN",
-          "clue": "Decade count"
+          "answer": "GLAD",
+          "clue": "Pleased"
+        },
+        {
+          "num": 8,
+          "row": 0,
+          "col": 8,
+          "answer": "EERIE",
+          "clue": "Spooky and uncanny"
         },
         {
           "num": 9,
           "row": 0,
           "col": 10,
-          "answer": "ORB",
-          "clue": "Glowing sphere"
+          "answer": "JAM",
+          "clue": "Fruit spread or traffic snarl"
         },
         {
           "num": 10,
           "row": 0,
           "col": 11,
-          "answer": "DUO",
-          "clue": "Pair of performers"
+          "answer": "IDEA",
+          "clue": "Bright concept"
         },
         {
           "num": 11,
           "row": 0,
           "col": 12,
-          "answer": "YEW",
-          "clue": "Evergreen tree with red berries"
+          "answer": "GONE",
+          "clue": "Departed"
         },
         {
-          "num": 18,
-          "row": 4,
-          "col": 0,
-          "answer": "BOARD",
-          "clue": "Flat plank, committee, or get on"
-        },
-        {
-          "num": 19,
-          "row": 4,
+          "num": 23,
+          "row": 5,
           "col": 1,
-          "answer": "ARMOR",
-          "clue": "Protective battle gear"
+          "answer": "OPT",
+          "clue": "Choose from alternatives"
         },
         {
-          "num": 20,
-          "row": 4,
+          "num": 24,
+          "row": 5,
           "col": 2,
-          "answer": "LAPSE",
-          "clue": "Brief slip or passage of time"
-        },
-        {
-          "num": 22,
-          "row": 4,
-          "col": 6,
-          "answer": "BLOAT",
-          "clue": "Swollen puffiness"
+          "answer": "WAY",
+          "clue": "Route or method"
         },
         {
           "num": 25,
-          "row": 4,
-          "col": 10,
-          "answer": "COMIC",
-          "clue": "Funny, or a performer who tells jokes"
+          "row": 5,
+          "col": 5,
+          "answer": "HAD",
+          "clue": "Possessed in the past"
         },
         {
           "num": 26,
-          "row": 4,
-          "col": 11,
-          "answer": "AGATE",
-          "clue": "Banded quartz gemstone"
+          "row": 5,
+          "col": 6,
+          "answer": "EGO",
+          "clue": "A person's sense of self"
         },
         {
           "num": 27,
-          "row": 4,
-          "col": 12,
-          "answer": "LAYER",
-          "clue": "Single sheet or level"
+          "row": 5,
+          "col": 7,
+          "answer": "MAT",
+          "clue": "Doorway floor pad"
+        },
+        {
+          "num": 28,
+          "row": 5,
+          "col": 10,
+          "answer": "POP",
+          "clue": "Burst with a sharp sound"
         },
         {
           "num": 29,
           "row": 5,
-          "col": 5,
-          "answer": "ITS",
-          "clue": "Belonging to it"
+          "col": 11,
+          "answer": "IRE",
+          "clue": "Anger or indignation"
         },
         {
           "num": 30,
           "row": 5,
-          "col": 7,
-          "answer": "LEG",
-          "clue": "Walking limb or table support"
+          "col": 12,
+          "answer": "NET",
+          "clue": "Mesh trap or profit after costs"
+        },
+        {
+          "num": 37,
+          "row": 8,
+          "col": 4,
+          "answer": "YUCCA",
+          "clue": "Desert plant with sword leaves"
+        },
+        {
+          "num": 38,
+          "row": 8,
+          "col": 8,
+          "answer": "PANEL",
+          "clue": "Flat section or judges' group"
+        },
+        {
+          "num": 39,
+          "row": 9,
+          "col": 0,
+          "answer": "ABLE",
+          "clue": "Capable and skilled"
+        },
+        {
+          "num": 40,
+          "row": 9,
+          "col": 1,
+          "answer": "VEIL",
+          "clue": "Bridal covering"
         },
         {
           "num": 42,
-          "row": 10,
-          "col": 1,
-          "answer": "ICY",
-          "clue": "Frosty and slick"
+          "row": 9,
+          "col": 5,
+          "answer": "WARN",
+          "clue": "Alert"
         },
         {
           "num": 43,
-          "row": 10,
-          "col": 2,
-          "answer": "PIE",
-          "clue": "Baked crust dessert"
+          "row": 9,
+          "col": 7,
+          "answer": "NINE",
+          "clue": "Baseball team count"
         },
         {
           "num": 44,
-          "row": 10,
-          "col": 5,
-          "answer": "HAS",
-          "clue": "Possesses"
+          "row": 9,
+          "col": 11,
+          "answer": "LOGO",
+          "clue": "Brand emblem"
         },
         {
           "num": 45,
-          "row": 10,
-          "col": 6,
-          "answer": "ICE",
-          "clue": "Frozen water"
-        },
-        {
-          "num": 46,
-          "row": 10,
-          "col": 7,
-          "answer": "DEW",
-          "clue": "Morning grass moisture"
+          "row": 9,
+          "col": 12,
+          "answer": "SNOW",
+          "clue": "Winter flakes"
         },
         {
           "num": 47,
           "row": 10,
-          "col": 10,
-          "answer": "BAT",
-          "clue": "Nocturnal flyer or baseball club"
-        },
-        {
-          "num": 48,
-          "row": 10,
-          "col": 11,
-          "answer": "USE",
-          "clue": "Put to work"
+          "col": 2,
+          "answer": "GEM",
+          "clue": "Cut precious stone"
         },
         {
           "num": 49,
           "row": 10,
-          "col": 12,
-          "answer": "NEW",
-          "clue": "Fresh and unused"
+          "col": 6,
+          "answer": "BAG",
+          "clue": "Tote or sack"
+        },
+        {
+          "num": 50,
+          "row": 10,
+          "col": 10,
+          "answer": "WAS",
+          "clue": "Past tense of 'be'"
         }
       ]
     }
   },
   "atlas": {
     "target": {
-      "code": "AZR",
-      "name": "Azores",
-      "lat": 37.7,
-      "lon": -25.6,
-      "tier": 4,
-      "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
+      "code": "BWA",
+      "name": "Botswana",
+      "lat": -22.3,
+      "lon": 24.6,
+      "tier": 5,
+      "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
     },
     "countries": [
       {
@@ -2960,1908 +2960,12 @@
         "hint": "Partially recognized country in the western Balkans \u00b7 Northern / Eastern hemisphere"
       },
       {
-        "code": "GRL",
-        "name": "Greenland",
-        "lat": 71.7,
-        "lon": -42.6,
-        "tier": 3,
-        "hint": "Regional country, island, or notable territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "PRI",
-        "name": "Puerto Rico",
-        "lat": 18.2,
-        "lon": -66.5,
-        "tier": 3,
-        "hint": "Regional country, island, or notable territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "GUM",
-        "name": "Guam",
-        "lat": 13.4,
-        "lon": 144.7,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "BMU",
-        "name": "Bermuda",
-        "lat": 32.3,
-        "lon": -64.7,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "CYM",
-        "name": "Cayman Islands",
-        "lat": 19.3,
-        "lon": -81.2,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "ABW",
-        "name": "Aruba",
-        "lat": 12.5,
-        "lon": -69.9,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "CUW",
-        "name": "Curacao",
-        "lat": 12.1,
-        "lon": -68.9,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "SXM",
-        "name": "Sint Maarten",
-        "lat": 18.0,
-        "lon": -63.0,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "VIR",
-        "name": "U.S. Virgin Islands",
-        "lat": 18.3,
-        "lon": -64.8,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "VGB",
-        "name": "British Virgin Islands",
-        "lat": 18.4,
-        "lon": -64.6,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "TCA",
-        "name": "Turks and Caicos Islands",
-        "lat": 21.6,
-        "lon": -71.7,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "AIA",
-        "name": "Anguilla",
-        "lat": 18.2,
-        "lon": -63.0,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "MSR",
-        "name": "Montserrat",
-        "lat": 16.7,
-        "lon": -62.2,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "GLP",
-        "name": "Guadeloupe",
-        "lat": 16.2,
-        "lon": -61.5,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "MTQ",
-        "name": "Martinique",
-        "lat": 14.6,
-        "lon": -61.0,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "GUF",
-        "name": "French Guiana",
-        "lat": 3.9,
-        "lon": -53.1,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "FLK",
-        "name": "Falkland Islands",
-        "lat": -51.7,
-        "lon": -59.5,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Western hemisphere"
-      },
-      {
-        "code": "GIB",
-        "name": "Gibraltar",
-        "lat": 36.1,
-        "lon": -5.3,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "FRO",
-        "name": "Faroe Islands",
-        "lat": 61.8,
-        "lon": -6.9,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "ALA",
-        "name": "Aland Islands",
-        "lat": 60.1,
-        "lon": 19.9,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "SJM",
-        "name": "Svalbard",
-        "lat": 77.8,
-        "lon": 20.9,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "IMN",
-        "name": "Isle of Man",
-        "lat": 54.2,
-        "lon": -4.5,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "JEY",
-        "name": "Jersey",
-        "lat": 49.2,
-        "lon": -2.1,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "GGY",
-        "name": "Guernsey",
-        "lat": 49.4,
-        "lon": -2.5,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "REU",
-        "name": "Reunion",
-        "lat": -21.1,
-        "lon": 55.5,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "MYT",
-        "name": "Mayotte",
-        "lat": -12.8,
-        "lon": 45.1,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "SHN",
-        "name": "Saint Helena",
-        "lat": -15.9,
-        "lon": -5.7,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Western hemisphere"
-      },
-      {
-        "code": "NCL",
-        "name": "New Caledonia",
-        "lat": -20.9,
-        "lon": 165.6,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "PYF",
-        "name": "French Polynesia",
-        "lat": -17.6,
-        "lon": -149.4,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Southern / Western hemisphere"
-      },
-      {
-        "code": "WLF",
-        "name": "Wallis and Futuna",
-        "lat": -13.7,
-        "lon": -177.1,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Western hemisphere"
-      },
-      {
-        "code": "ASM",
-        "name": "American Samoa",
-        "lat": -14.2,
-        "lon": -170.7,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Western hemisphere"
-      },
-      {
-        "code": "COK",
-        "name": "Cook Islands",
-        "lat": -21.2,
-        "lon": -159.7,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Western hemisphere"
-      },
-      {
-        "code": "NIU",
-        "name": "Niue",
-        "lat": -19.0,
-        "lon": -169.8,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Western hemisphere"
-      },
-      {
-        "code": "TKL",
-        "name": "Tokelau",
-        "lat": -9.2,
-        "lon": -171.8,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Western hemisphere"
-      },
-      {
-        "code": "PCN",
-        "name": "Pitcairn Islands",
-        "lat": -24.7,
-        "lon": -127.4,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Western hemisphere"
-      },
-      {
-        "code": "NFK",
-        "name": "Norfolk Island",
-        "lat": -29.0,
-        "lon": 167.9,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "CXR",
-        "name": "Christmas Island",
-        "lat": -10.4,
-        "lon": 105.6,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "CCK",
-        "name": "Cocos Islands",
-        "lat": -12.1,
-        "lon": 96.8,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "ESH",
-        "name": "Western Sahara",
-        "lat": 24.2,
-        "lon": -12.8,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "HKG",
-        "name": "Hong Kong",
-        "lat": 22.3,
-        "lon": 114.1,
-        "tier": 3,
-        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "MAC",
-        "name": "Macao",
-        "lat": 22.1,
-        "lon": 113.5,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "SPM",
-        "name": "Saint Pierre and Miquelon",
-        "lat": 46.8,
-        "lon": -56.3,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "BLM",
-        "name": "Saint Barthelemy",
-        "lat": 17.9,
-        "lon": -62.8,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "MAF",
-        "name": "Saint Martin",
-        "lat": 18.0,
-        "lon": -63.0,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "BES",
-        "name": "Bonaire",
-        "lat": 12.1,
-        "lon": -68.2,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "IOT",
-        "name": "British Indian Ocean Territory",
-        "lat": -7.3,
-        "lon": 72.4,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "SGS",
-        "name": "South Georgia",
-        "lat": -54.2,
-        "lon": -36.5,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Western hemisphere"
-      },
-      {
-        "code": "ATF",
-        "name": "French Southern Territories",
-        "lat": -49.2,
-        "lon": 69.3,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "HMD",
-        "name": "Heard Island",
-        "lat": -53.0,
-        "lon": 73.5,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "BVT",
-        "name": "Bouvet Island",
-        "lat": -54.4,
-        "lon": 3.3,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "UMI",
-        "name": "U.S. Minor Outlying Islands",
-        "lat": 19.2,
-        "lon": 166.6,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "BZN",
-        "name": "Bozeman Region",
-        "lat": 45.6,
-        "lon": -111.0,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "ZNZ",
-        "name": "Zanzibar",
-        "lat": -6.1,
-        "lon": 39.2,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "SCY",
-        "name": "Sicily",
-        "lat": 37.5,
-        "lon": 14.0,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "CRD",
-        "name": "Corsica",
-        "lat": 42.0,
-        "lon": 9.0,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "BNE",
-        "name": "Balearic Islands",
-        "lat": 39.5,
-        "lon": 2.9,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "CNY",
-        "name": "Canary Islands",
-        "lat": 28.2,
-        "lon": -16.6,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "MDR",
-        "name": "Madeira",
-        "lat": 32.7,
-        "lon": -16.9,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "AZR",
-        "name": "Azores",
-        "lat": 37.7,
-        "lon": -25.6,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "SBT",
-        "name": "Shetland Islands",
-        "lat": 60.3,
-        "lon": -1.2,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "ORK",
-        "name": "Orkney Islands",
-        "lat": 58.9,
-        "lon": -3.0,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "HBD",
-        "name": "Hebrides",
-        "lat": 57.8,
-        "lon": -6.7,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "KDK",
-        "name": "Kodiak Archipelago",
-        "lat": 57.7,
-        "lon": -152.4,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "ALN",
-        "name": "Aleutian Islands",
-        "lat": 52.5,
-        "lon": -169.0,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "HWD",
-        "name": "Hawaiian Islands",
-        "lat": 19.8,
-        "lon": -155.5,
-        "tier": 3,
-        "hint": "Regional country, island, or notable territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "GPD",
-        "name": "Galapagos Islands",
-        "lat": -0.9,
-        "lon": -90.9,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Southern / Western hemisphere"
-      },
-      {
-        "code": "EST2",
-        "name": "Easter Island",
-        "lat": -27.1,
-        "lon": -109.3,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Southern / Western hemisphere"
-      },
-      {
-        "code": "JFN",
-        "name": "Juan Fernandez Islands",
-        "lat": -33.6,
-        "lon": -78.8,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Western hemisphere"
-      },
-      {
-        "code": "CHM",
-        "name": "Chatham Islands",
-        "lat": -44.0,
-        "lon": -176.5,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Western hemisphere"
-      },
-      {
-        "code": "MRQ",
-        "name": "Marquesas Islands",
-        "lat": -9.7,
-        "lon": -139.0,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Western hemisphere"
-      },
-      {
-        "code": "THT",
-        "name": "Tahiti",
-        "lat": -17.6,
-        "lon": -149.4,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Southern / Western hemisphere"
-      },
-      {
-        "code": "BBO",
-        "name": "Bora Bora",
-        "lat": -16.5,
-        "lon": -151.7,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Western hemisphere"
-      },
-      {
-        "code": "RRT",
-        "name": "Rarotonga",
-        "lat": -21.2,
-        "lon": -159.7,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Western hemisphere"
-      },
-      {
-        "code": "SBN",
-        "name": "Sabah",
-        "lat": 5.9,
-        "lon": 116.0,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "SRW",
-        "name": "Sarawak",
-        "lat": 1.5,
-        "lon": 110.3,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "SMR2",
-        "name": "Sumatra",
-        "lat": -0.5,
-        "lon": 101.3,
-        "tier": 3,
-        "hint": "Regional country, island, or notable territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "JVA",
-        "name": "Java",
-        "lat": -7.5,
-        "lon": 110.0,
-        "tier": 3,
-        "hint": "Regional country, island, or notable territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "BLI",
-        "name": "Bali",
-        "lat": -8.4,
-        "lon": 115.1,
-        "tier": 3,
-        "hint": "Regional country, island, or notable territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "BNO",
-        "name": "Borneo",
-        "lat": 0.9,
-        "lon": 114.5,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "SLW",
-        "name": "Sulawesi",
-        "lat": -2.2,
-        "lon": 120.1,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "MND",
-        "name": "Mindanao",
-        "lat": 7.2,
-        "lon": 125.0,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "LZN",
-        "name": "Luzon",
-        "lat": 16.0,
-        "lon": 120.5,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "HKK",
-        "name": "Hokkaido",
-        "lat": 43.0,
-        "lon": 141.3,
-        "tier": 3,
-        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "KSH",
-        "name": "Kyushu",
-        "lat": 32.7,
-        "lon": 130.7,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "SHK",
-        "name": "Shikoku",
-        "lat": 33.6,
-        "lon": 133.5,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "OKN",
-        "name": "Okinawa",
-        "lat": 26.2,
-        "lon": 127.6,
-        "tier": 3,
-        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "JJD",
-        "name": "Jeju Island",
-        "lat": 33.3,
-        "lon": 126.5,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "HNN",
-        "name": "Hainan",
-        "lat": 19.2,
-        "lon": 109.7,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "TMN",
-        "name": "Tasmania",
-        "lat": -42.0,
-        "lon": 146.5,
-        "tier": 3,
-        "hint": "Regional country, island, or notable territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "KNG",
-        "name": "Kangaroo Island",
-        "lat": -35.7,
-        "lon": 137.2,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "LRS",
-        "name": "Lord Howe Island",
-        "lat": -31.5,
-        "lon": 159.0,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "MCR",
-        "name": "Macquarie Island",
-        "lat": -54.6,
-        "lon": 158.9,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "KGD",
-        "name": "Kerguelen Islands",
-        "lat": -49.3,
-        "lon": 69.5,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "SCD",
-        "name": "Socotra",
-        "lat": 12.4,
-        "lon": 53.8,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "MDF",
-        "name": "Mafia Island",
-        "lat": -7.8,
-        "lon": 39.7,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "PBA",
-        "name": "Pemba Island",
-        "lat": -5.0,
-        "lon": 39.7,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "BIO",
-        "name": "Bioko",
-        "lat": 3.6,
-        "lon": 8.7,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "ANN",
-        "name": "Annobon",
-        "lat": -1.4,
-        "lon": 5.6,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "PRN",
-        "name": "Principe",
-        "lat": 1.6,
-        "lon": 7.3,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "CVR",
-        "name": "Cape Verde",
-        "lat": 15.1,
-        "lon": -23.6,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "GMR",
-        "name": "La Gomera",
-        "lat": 28.1,
-        "lon": -17.2,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "TNR",
-        "name": "Tenerife",
-        "lat": 28.2,
-        "lon": -16.6,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "LNZ",
-        "name": "Lanzarote",
-        "lat": 29.0,
-        "lon": -13.6,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "FTV",
-        "name": "Fuerteventura",
-        "lat": 28.3,
-        "lon": -14.0,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "MNR",
-        "name": "Menorca",
-        "lat": 39.9,
-        "lon": 4.0,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "IBZ",
-        "name": "Ibiza",
-        "lat": 38.9,
-        "lon": 1.4,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "MLR",
-        "name": "Mallorca",
-        "lat": 39.6,
-        "lon": 2.9,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "SRD",
-        "name": "Sardinia",
-        "lat": 40.1,
-        "lon": 9.0,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "ELB",
-        "name": "Elba",
-        "lat": 42.7,
-        "lon": 10.2,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "KRF",
-        "name": "Corfu",
-        "lat": 39.6,
-        "lon": 19.9,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "RHD",
-        "name": "Rhodes",
-        "lat": 36.1,
-        "lon": 27.9,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "KRT",
-        "name": "Crete",
-        "lat": 35.2,
-        "lon": 24.8,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "SAM",
-        "name": "Samos",
-        "lat": 37.7,
-        "lon": 26.8,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "LMB",
-        "name": "Lesbos",
-        "lat": 39.2,
-        "lon": 26.2,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "XOS",
-        "name": "Chios",
-        "lat": 38.3,
-        "lon": 26.1,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "NKS",
-        "name": "Naxos",
-        "lat": 37.1,
-        "lon": 25.4,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "MKN",
-        "name": "Mykonos",
-        "lat": 37.4,
-        "lon": 25.3,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "STR",
-        "name": "Santorini",
-        "lat": 36.3,
-        "lon": 25.4,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "ZKT",
-        "name": "Zakynthos",
-        "lat": 37.7,
-        "lon": 20.8,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "KFL",
-        "name": "Kefalonia",
-        "lat": 38.1,
-        "lon": 20.6,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "THS",
-        "name": "Thasos",
-        "lat": 40.7,
-        "lon": 24.7,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "LFC",
-        "name": "Lofoten",
-        "lat": 68.2,
-        "lon": 14.5,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "GTD",
-        "name": "Gotland",
-        "lat": 57.5,
-        "lon": 18.4,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "BLH",
-        "name": "Bornholm",
-        "lat": 55.1,
-        "lon": 14.9,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "SYL",
-        "name": "Sylt",
-        "lat": 54.9,
-        "lon": 8.3,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "RGN",
-        "name": "Rugen",
-        "lat": 54.4,
-        "lon": 13.4,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "TXL",
-        "name": "Texel",
-        "lat": 53.0,
-        "lon": 4.8,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "WLT",
-        "name": "Walcheren",
-        "lat": 51.5,
-        "lon": 3.5,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "ARR",
-        "name": "Arran",
-        "lat": 55.5,
-        "lon": -5.2,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "SKY",
-        "name": "Isle of Skye",
-        "lat": 57.2,
-        "lon": -6.2,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "WGH",
-        "name": "Isle of Wight",
-        "lat": 50.6,
-        "lon": -1.3,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "ANL",
-        "name": "Anglesey",
-        "lat": 53.2,
-        "lon": -4.3,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "KNT",
-        "name": "Kintyre",
-        "lat": 55.6,
-        "lon": -5.6,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "MLK",
-        "name": "Mull",
-        "lat": 56.4,
-        "lon": -6.0,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "ISL2",
-        "name": "Islay",
-        "lat": 55.7,
-        "lon": -6.2,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "JRA",
-        "name": "Jura",
-        "lat": 56.0,
-        "lon": -5.9,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "BTD",
-        "name": "Bute",
-        "lat": 55.8,
-        "lon": -5.0,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "LND",
-        "name": "Lundy",
-        "lat": 51.1,
-        "lon": -4.6,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "SLL",
-        "name": "Scilly Isles",
-        "lat": 49.9,
-        "lon": -6.3,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "CHM2",
-        "name": "Channel Islands",
-        "lat": 49.3,
-        "lon": -2.2,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "FYN",
-        "name": "Funen",
-        "lat": 55.3,
-        "lon": 10.3,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "ZLD",
-        "name": "Zealand",
-        "lat": 55.5,
-        "lon": 11.8,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "VND",
-        "name": "Vendsyssel",
-        "lat": 57.3,
-        "lon": 10.0,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "HLD",
-        "name": "Heligoland",
-        "lat": 54.1,
-        "lon": 7.8,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "FEM",
-        "name": "Fehmarn",
-        "lat": 54.4,
-        "lon": 11.1,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "USM",
-        "name": "Usedom",
-        "lat": 53.9,
-        "lon": 14.1,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "WLN",
-        "name": "Wolin",
-        "lat": 53.9,
-        "lon": 14.5,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "KRC",
-        "name": "Krk",
-        "lat": 45.0,
-        "lon": 14.5,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "HVR",
-        "name": "Hvar",
-        "lat": 43.1,
-        "lon": 16.6,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "KRC2",
-        "name": "Korcula",
-        "lat": 42.9,
-        "lon": 16.9,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "MLT2",
-        "name": "Mljet",
-        "lat": 42.7,
-        "lon": 17.5,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "BRK",
-        "name": "Brac",
-        "lat": 43.3,
-        "lon": 16.6,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "PHR",
-        "name": "Pharos",
-        "lat": 31.2,
-        "lon": 29.8,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "DJB",
-        "name": "Djerba",
-        "lat": 33.8,
-        "lon": 10.8,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "KRS",
-        "name": "Kerkennah",
-        "lat": 34.7,
-        "lon": 11.1,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "GNA",
-        "name": "Goree",
-        "lat": 14.6,
-        "lon": -17.4,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "BJB",
-        "name": "Bijagos",
-        "lat": 11.2,
-        "lon": -16.0,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "LMO",
-        "name": "Lamu",
-        "lat": -2.2,
-        "lon": 40.9,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "MBS",
-        "name": "Mombasa Island",
-        "lat": -4.0,
-        "lon": 39.6,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "BDG",
-        "name": "Bazaruto",
-        "lat": -21.6,
-        "lon": 35.4,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "NOS",
-        "name": "Nosy Be",
-        "lat": -13.3,
-        "lon": 48.2,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "RDR",
-        "name": "Rodriguez",
-        "lat": -19.7,
-        "lon": 63.4,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "GMD",
-        "name": "Gomera",
-        "lat": 28.1,
-        "lon": -17.2,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "HRO",
-        "name": "El Hierro",
-        "lat": 27.7,
-        "lon": -18.0,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "LPL",
-        "name": "La Palma",
-        "lat": 28.6,
-        "lon": -17.8,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "TBC",
-        "name": "Taboga",
-        "lat": 8.7,
-        "lon": -79.5,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "CZM",
-        "name": "Cozumel",
-        "lat": 20.4,
-        "lon": -86.9,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "ISL3",
-        "name": "Isla Mujeres",
-        "lat": 21.2,
-        "lon": -86.7,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "RTM",
-        "name": "Roatan",
-        "lat": 16.3,
-        "lon": -86.5,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "UTL",
-        "name": "Utila",
-        "lat": 16.1,
-        "lon": -86.9,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "AMB",
-        "name": "Ambergris Caye",
-        "lat": 17.9,
-        "lon": -87.9,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "PIN",
-        "name": "Isle of Pines",
-        "lat": 21.6,
-        "lon": -82.8,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "HSP",
-        "name": "Hispaniola",
-        "lat": 19.0,
-        "lon": -71.0,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "ANT",
-        "name": "Antilles",
-        "lat": 17.5,
-        "lon": -62.8,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "BBD",
-        "name": "Barbuda",
-        "lat": 17.6,
-        "lon": -61.7,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "NEV",
-        "name": "Nevis",
-        "lat": 17.1,
-        "lon": -62.5,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "GRD2",
-        "name": "Grenadines",
-        "lat": 12.6,
-        "lon": -61.4,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "TBG",
-        "name": "Tobago",
-        "lat": 11.2,
-        "lon": -60.6,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "MGR",
-        "name": "Margarita Island",
-        "lat": 10.9,
-        "lon": -63.9,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "GRG",
-        "name": "Gorgona",
-        "lat": 2.9,
-        "lon": -78.1,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "MAL",
-        "name": "Malpelo",
-        "lat": 4.0,
-        "lon": -81.6,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "CNO",
-        "name": "Fernando de Noronha",
-        "lat": -3.8,
-        "lon": -32.4,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Southern / Western hemisphere"
-      },
-      {
-        "code": "ILH",
-        "name": "Ilhabela",
-        "lat": -23.7,
-        "lon": -45.3,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Western hemisphere"
-      },
-      {
-        "code": "CHR",
-        "name": "Chiloe",
-        "lat": -42.6,
-        "lon": -73.9,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Southern / Western hemisphere"
-      },
-      {
-        "code": "TDF",
-        "name": "Tierra del Fuego",
-        "lat": -54.0,
-        "lon": -68.0,
-        "tier": 3,
-        "hint": "Regional country, island, or notable territory \u00b7 Southern / Western hemisphere"
-      },
-      {
-        "code": "STN",
-        "name": "Staten Island",
-        "lat": -54.7,
-        "lon": -64.2,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Western hemisphere"
-      },
-      {
-        "code": "KNG2",
-        "name": "King George Island",
-        "lat": -62.0,
-        "lon": -58.4,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Western hemisphere"
-      },
-      {
-        "code": "DPT",
-        "name": "Deception Island",
-        "lat": -62.9,
-        "lon": -60.6,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Western hemisphere"
-      },
-      {
-        "code": "PTH",
-        "name": "Perth Region",
-        "lat": -31.9,
-        "lon": 115.8,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "KMB",
-        "name": "Kimberley",
-        "lat": -17.0,
-        "lon": 125.0,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "PLB",
-        "name": "Pilbara",
-        "lat": -21.7,
-        "lon": 118.0,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "ARN",
-        "name": "Arnhem Land",
-        "lat": -12.5,
-        "lon": 134.0,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "TTR",
-        "name": "Torres Strait",
-        "lat": -10.2,
-        "lon": 142.2,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "WHL",
-        "name": "Whitsunday Islands",
-        "lat": -20.2,
-        "lon": 149.0,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "FRZ",
-        "name": "Fraser Island",
-        "lat": -25.2,
-        "lon": 153.1,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "BRB2",
-        "name": "Bribie Island",
-        "lat": -27.0,
-        "lon": 153.1,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "MRL",
-        "name": "Moreton Island",
-        "lat": -27.1,
-        "lon": 153.4,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "NTH",
-        "name": "North Island",
-        "lat": -39.0,
-        "lon": 175.5,
-        "tier": 3,
-        "hint": "Regional country, island, or notable territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "STH",
-        "name": "South Island",
-        "lat": -43.9,
-        "lon": 170.5,
-        "tier": 3,
-        "hint": "Regional country, island, or notable territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "STW",
-        "name": "Stewart Island",
-        "lat": -47.0,
-        "lon": 167.8,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "BLT",
-        "name": "Baltica",
-        "lat": 58.0,
-        "lon": 22.0,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "KRL",
-        "name": "Karelia",
-        "lat": 62.0,
-        "lon": 32.0,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "KMC",
-        "name": "Kamchatka",
-        "lat": 56.0,
-        "lon": 159.0,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "SKH",
-        "name": "Sakhalin",
-        "lat": 50.5,
-        "lon": 142.8,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "KRL2",
-        "name": "Kuril Islands",
-        "lat": 46.5,
-        "lon": 151.0,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "RYK",
-        "name": "Ryukyu Islands",
-        "lat": 26.5,
-        "lon": 127.8,
-        "tier": 4,
-        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "BNN",
-        "name": "Bonin Islands",
-        "lat": 27.0,
-        "lon": 142.2,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "MNR2",
-        "name": "Mariana Islands",
-        "lat": 15.2,
-        "lon": 145.7,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "YAP",
-        "name": "Yap",
-        "lat": 9.5,
-        "lon": 138.1,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "CHK",
-        "name": "Chuuk",
-        "lat": 7.4,
-        "lon": 151.8,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "KSR",
-        "name": "Kosrae",
-        "lat": 5.3,
-        "lon": 162.9,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "PNI",
-        "name": "Pohnpei",
-        "lat": 6.9,
-        "lon": 158.2,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "KWB",
-        "name": "Kwajalein",
-        "lat": 8.7,
-        "lon": 167.7,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "MJR",
-        "name": "Majuro",
-        "lat": 7.1,
-        "lon": 171.2,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "BKN",
-        "name": "Bikini Atoll",
-        "lat": 11.5,
-        "lon": 165.5,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "TRW",
-        "name": "Tarawa",
-        "lat": 1.3,
-        "lon": 173.0,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
-        "code": "KRT2",
-        "name": "Kiritimati",
-        "lat": 1.8,
-        "lon": -157.3,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "VVT",
-        "name": "Vava'u",
-        "lat": -18.6,
-        "lon": -173.9,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Western hemisphere"
-      },
-      {
-        "code": "HPI",
-        "name": "Ha'apai",
-        "lat": -19.7,
-        "lon": -174.3,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Western hemisphere"
-      },
-      {
-        "code": "SAV",
-        "name": "Savai'i",
-        "lat": -13.6,
-        "lon": -172.4,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Western hemisphere"
-      },
-      {
-        "code": "UPL",
-        "name": "Upolu",
-        "lat": -13.9,
-        "lon": -171.7,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Western hemisphere"
-      },
-      {
-        "code": "TNT",
-        "name": "Tanna",
-        "lat": -19.5,
-        "lon": 169.3,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "EFT",
-        "name": "Efate",
-        "lat": -17.6,
-        "lon": 168.3,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "ESP2",
-        "name": "Espiritu Santo",
-        "lat": -15.2,
-        "lon": 166.9,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "LYL",
-        "name": "Loyalty Islands",
-        "lat": -21.0,
-        "lon": 167.3,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "BSM",
-        "name": "Bass Strait",
-        "lat": -39.8,
-        "lon": 146.0,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "FLN",
-        "name": "Flinders Island",
-        "lat": -40.0,
-        "lon": 148.0,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "KNG3",
-        "name": "King Island",
-        "lat": -39.9,
-        "lon": 143.9,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "LBD",
-        "name": "Labuan",
-        "lat": 5.2,
-        "lon": 115.2,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
-      },
-      {
         "code": "PNG",
         "name": "Papua New Guinea",
         "lat": -6.3,
         "lon": 147.1,
         "tier": 3,
         "hint": "Regional country, island, or notable territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "BGV",
-        "name": "Bougainville",
-        "lat": -6.3,
-        "lon": 155.3,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "NWB",
-        "name": "New Britain",
-        "lat": -5.7,
-        "lon": 150.7,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "NWI",
-        "name": "New Ireland",
-        "lat": -3.3,
-        "lon": 151.9,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "GDL",
-        "name": "Guadalcanal",
-        "lat": -9.6,
-        "lon": 160.1,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "MLT3",
-        "name": "Malaita",
-        "lat": -8.9,
-        "lon": 161.0,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "SNT",
-        "name": "Santa Cruz Islands",
-        "lat": -10.7,
-        "lon": 165.9,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "RTO",
-        "name": "Rotuma",
-        "lat": -12.5,
-        "lon": 177.0,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
-      },
-      {
-        "code": "ATA",
-        "name": "Antarctica",
-        "lat": -79.84,
-        "lon": 35.89,
-        "tier": 4,
-        "hint": "The southern polar continent surrounding the South Pole \u00b7 Southern / Eastern hemisphere"
       },
       {
         "code": "SYC",
@@ -4878,14 +2982,6 @@
         "lon": -157.38,
         "tier": 4,
         "hint": "Pacific island country near the equator and the international date line \u00b7 Northern / Western hemisphere"
-      },
-      {
-        "code": "MNP",
-        "name": "Northern Mariana Islands",
-        "lat": 15.19,
-        "lon": 145.73,
-        "tier": 4,
-        "hint": "Pacific island chain north of Guam \u00b7 Northern / Eastern hemisphere"
       }
     ]
   }
