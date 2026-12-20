@@ -326,34 +326,55 @@ def fill_rectangular_crossword(mask, components, bank, used_words, diff_level):
         ))
         choices[length] = candidates
 
-    assigned = []
-    taken = set()
+    word_masks = {length: defaultdict(int) for length in choices}
+    for length, candidates in choices.items():
+        for index, (_, words) in enumerate(candidates):
+            for word in words:
+                word_masks[length][word] |= 1 << index
+    available = {length: (1 << len(candidates)) - 1 for length, candidates in choices.items()}
+    remaining = {
+        length: sum(max(height, width) == length for _, _, height, width in components)
+        for length in choices
+    }
+    assigned = {length: [] for length in choices}
     steps = 0
 
-    def select(index, start=0):
+    def select(available):
         nonlocal steps
-        if index == len(components):
+        if not any(remaining.values()):
             return True
-        length = max(components[index][2:])
-        for choice_index in range(start, len(choices[length])):
-            words, word_set = choices[length][choice_index]
-            if word_set.isdisjoint(taken):
-                steps += 1
-                if steps > 100_000:
-                    raise CrosswordGenerationError("Crossword rectangle search exceeded its limit")
-                taken.update(word_set)
-                assigned.append(words)
-                same_length = index + 1 < len(components) and max(components[index + 1][2:]) == length
-                if select(index + 1, choice_index + 1 if same_length else 0):
-                    return True
-                assigned.pop()
-                taken.difference_update(word_set)
+        if any(available[length].bit_count() < count for length, count in remaining.items()):
+            return False
+        length = min(
+            (length for length, count in remaining.items() if count),
+            key=lambda item: available[item].bit_count() / remaining[item],
+        )
+        candidates = available[length]
+        while candidates:
+            bit = candidates & -candidates
+            candidates -= bit
+            steps += 1
+            if steps > 2_000:
+                raise CrosswordGenerationError("Crossword rectangle search exceeded its limit")
+            words, word_set = choices[length][bit.bit_length() - 1]
+            next_available = dict(available)
+            next_available[length] = candidates
+            for other in choices:
+                for word in word_set:
+                    next_available[other] &= ~word_masks[other].get(word, 0)
+            remaining[length] -= 1
+            assigned[length].append(words)
+            if select(next_available):
+                return True
+            assigned[length].pop()
+            remaining[length] += 1
         return False
 
-    if not select(0):
+    if not select(available):
         raise CrosswordGenerationError("Could not fill crossword rectangles without repeating an answer")
     grid = [list(row) for row in mask]
-    for (top, left, height, width), words in zip(components, assigned):
+    for top, left, height, width in components:
+        words = assigned[max(height, width)].pop()
         if width == 3:
             for row, word in enumerate(words[3:]):
                 grid[top + row][left:left + 3] = word
@@ -636,6 +657,20 @@ def generate_varied_crossword(size, bank, masks, history, level, excluded_words)
     last_layout = history["cw_layouts"].get(str(size))
     layouts = [layout for layout in layouts if crossword_layout(layout) != last_layout]
     random.shuffle(layouts)
+    if size == 15:
+        original_layouts = layouts
+        layouts = original_layouts[:6]
+        for removed_count in (2, 3):
+            for layout in original_layouts[:6]:
+                squares = [component for component in rectangular_components(layout)
+                           if component[2:] == (3, 3)]
+                changed = [list(row) for row in layout]
+                for row, col, height, width in random.sample(squares, removed_count):
+                    for r in range(row, row + height):
+                        changed[r][col:col + width] = "#" * width
+                shortened = tuple("".join(row) for row in changed)
+                if crossword_layout(shortened) != last_layout:
+                    layouts.append(shortened)
     failures = []
     for layout in layouts:
         try:
@@ -690,15 +725,17 @@ def main():
     seed_layouts = "cw_layouts" not in hist
     hist.setdefault("cw_grids", [])
     hist.setdefault("cw_layouts", {})
-    previous_words = {}
+    excluded_words = set()
     if seed_grids or seed_layouts or archive_paths:
         for path in archive_paths if seed_grids or seed_layouts else archive_paths[-1:]:
             archived = json.loads(path.read_text(encoding="utf-8"))
             if path == archive_paths[-1]:
-                previous_words = {
-                    mode: {clue["answer"] for direction in ("across", "down") for clue in crossword[direction]}
-                    for mode, crossword in archived["crosswords"].items()
-                }
+                excluded_words.update(
+                    clue["answer"]
+                    for crossword in archived["crosswords"].values()
+                    for direction in ("across", "down")
+                    for clue in crossword[direction]
+                )
             for crossword in archived["crosswords"].values():
                 cells = {
                     (clue["row"] + (offset if direction == "down" else 0),
@@ -744,9 +781,9 @@ def main():
 
     # 4. Crosswords
     daily_size = 15 if WEEKDAY == 6 else 13
-    cw_mini = generate_varied_crossword(5, cw_bank, grid_masks, hist, lvl, previous_words.get("mini", set()))
-    cw_midi = generate_varied_crossword(9, cw_bank, grid_masks, hist, lvl, previous_words.get("midi", set()))
-    cw_daily = generate_varied_crossword(daily_size, cw_bank, grid_masks, hist, lvl, previous_words.get("daily", set()))
+    cw_daily = generate_varied_crossword(daily_size, cw_bank, grid_masks, hist, lvl, excluded_words)
+    cw_midi = generate_varied_crossword(9, cw_bank, grid_masks, hist, lvl, excluded_words)
+    cw_mini = generate_varied_crossword(5, cw_bank, grid_masks, hist, lvl, excluded_words)
 
     hist["cw_words"] = hist["cw_words"][-2000:]
     hist["cw_grids"] = hist["cw_grids"][-1095:]

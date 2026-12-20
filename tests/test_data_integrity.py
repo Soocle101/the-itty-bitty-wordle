@@ -261,6 +261,36 @@ class PuzzlePoolTests(unittest.TestCase):
         finally:
             random.setstate(random_state)
 
+    def test_sunday_uses_smaller_layout_if_full_layouts_cannot_be_filled(self):
+        import scripts.generate_daily as generator
+
+        random_state = random.getstate()
+        try:
+            random.seed(2026)
+            history = {"cw_words": [], "cw_grids": [], "cw_layouts": {}}
+            excluded = {"AGE", "ATE", "SEA"}
+            build = generator.build_crossword
+
+            def reject_full_layouts(*args):
+                if len(generator.rectangular_components(args[-1])) == 13:
+                    raise generator.CrosswordGenerationError("Full layout unavailable")
+                return build(*args)
+
+            with mock.patch.object(generator, "build_crossword", side_effect=reject_full_layouts):
+                puzzle = generator.generate_varied_crossword(
+                    15, self.crosswords, self.crosswords["gridMasks"], history, 2, excluded
+                )
+            answers = [clue["answer"] for direction in ("across", "down") for clue in puzzle[direction]]
+            self.assertEqual(puzzle["size"], 15)
+            self.assertEqual(len(answers), len(set(answers)))
+            self.assertTrue(set(answers).isdisjoint({"AGE", "ATE", "SEA"}))
+            self.assertTrue(set(answers).issubset(excluded))
+            self.assertEqual(len(generator.rectangular_components(
+                tuple(generator.crossword_layout(puzzle["grid"]).split("|"))
+            )), 11)
+        finally:
+            random.setstate(random_state)
+
     def test_links_categories_have_unique_and_accurate_word_patterns(self):
         signatures = [tuple(sorted(category["words"])) for category in self.links]
         self.assertEqual(len(signatures), len(set(signatures)))
@@ -351,14 +381,17 @@ class EditionIntegrityTests(unittest.TestCase):
                     generator.main()
                 current = load_json(root / "daily.json")
                 self.assertEqual(current, load_json(archive / "2026-12-20.json"))
+                old_words = {
+                    clue["answer"] for crossword in previous["crosswords"].values()
+                    for direction in ("across", "down") for clue in crossword[direction]
+                }
+                seen_words = set()
                 for mode, puzzle in current["crosswords"].items():
                     words = [clue["answer"] for direction in ("across", "down") for clue in puzzle[direction]]
-                    old_words = {
-                        clue["answer"] for direction in ("across", "down")
-                        for clue in previous["crosswords"][mode][direction]
-                    }
                     self.assertEqual(len(words), len(set(words)))
                     self.assertTrue(set(words).isdisjoint(old_words))
+                    self.assertTrue(set(words).isdisjoint(seen_words))
+                    seen_words.update(words)
                     self.assertNotEqual(
                         generator.crossword_layout(puzzle["grid"]),
                         generator.crossword_layout(previous["crosswords"][mode]["grid"]),
@@ -383,7 +416,7 @@ class EditionIntegrityTests(unittest.TestCase):
                 shutil.copy2(ROOT / "scripts/used_history.json", root / "history.json")
                 previous = load_json(ROOT / "data/daily.json")
                 first_date = datetime.date.fromisoformat(previous["date"])
-                for day_offset in range(1, 11):
+                for day_offset in range(1, 16):
                     date = first_date + datetime.timedelta(days=day_offset)
                     with mock.patch.multiple(
                         generator, DATA_DIR=root, ARCHIVE_DIR=archive, HISTORY_FILE=root / "history.json",
@@ -402,16 +435,48 @@ class EditionIntegrityTests(unittest.TestCase):
                         generator.links_puzzle_signature(current["links"]["categories"]),
                         generator.links_puzzle_signature(previous["links"]["categories"]),
                     )
+                    old_words = {
+                        clue["answer"] for old in previous["crosswords"].values()
+                        for direction in ("across", "down") for clue in old[direction]
+                    }
+                    seen_words = set()
                     for mode, puzzle in current["crosswords"].items():
                         old = previous["crosswords"][mode]
                         new_words = [clue["answer"] for direction in ("across", "down") for clue in puzzle[direction]]
-                        old_words = {clue["answer"] for direction in ("across", "down") for clue in old[direction]}
                         self.assertEqual(len(new_words), len(set(new_words)))
                         self.assertTrue(set(new_words).isdisjoint(old_words), f"{date} {mode}")
+                        self.assertTrue(set(new_words).isdisjoint(seen_words), f"{date} {mode}")
+                        seen_words.update(new_words)
                         self.assertNotEqual(generator.crossword_layout(puzzle["grid"]), generator.crossword_layout(old["grid"]), f"{date} {mode}")
                     previous = current
         finally:
             random.setstate(random_state)
+
+    def test_crossword_generation_failure_preserves_existing_edition(self):
+        import scripts.generate_daily as generator
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            archive = root / "archive"
+            shutil.copytree(ROOT / "data/archive", archive)
+            shutil.copy2(ROOT / "data/daily.json", root / "daily.json")
+            shutil.copy2(ROOT / "scripts/used_history.json", root / "history.json")
+            original_daily = (root / "daily.json").read_bytes()
+            original_history = (root / "history.json").read_bytes()
+            today = (datetime.date.fromisoformat(load_json(root / "daily.json")["date"])
+                     + datetime.timedelta(days=1))
+            with mock.patch.multiple(
+                generator, DATA_DIR=root, ARCHIVE_DIR=archive, HISTORY_FILE=root / "history.json",
+                TODAY=today.isoformat(), WEEKDAY=today.weekday(),
+                TODAY_DIFF=generator.DIFFICULTY_SCHEDULE[today.weekday()],
+            ), mock.patch.dict(os.environ, {"FORCE_REGEN": "false"}), mock.patch.object(
+                generator, "generate_varied_crossword",
+                side_effect=generator.CrosswordGenerationError("No valid layout"),
+            ), self.assertRaises(generator.CrosswordGenerationError):
+                generator.main()
+            self.assertEqual((root / "daily.json").read_bytes(), original_daily)
+            self.assertEqual((root / "history.json").read_bytes(), original_history)
+            self.assertFalse((archive / f"{today.isoformat()}.json").exists())
 
     def test_existing_archive_recovers_missing_stale_or_invalid_daily_without_regeneration(self):
         import scripts.generate_daily as generator
