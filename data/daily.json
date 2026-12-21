@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "difficulty": {
-    "level": 2,
-    "label": "Sunday Warmup",
-    "multiplier": 1.1
+    "level": 3,
+    "label": "Monday Workup",
+    "multiplier": 1.2
   },
   "wordsmith": {
-    "answer": "MOTOR",
+    "answer": "AUNTY",
     "validWords": [
       "ABHOR",
       "ABIDE",
@@ -604,47 +604,47 @@
     "categories": [
       {
         "level": 1,
-        "title": "FASTENERS",
+        "title": "DOG BREEDS",
         "words": [
-          "NAIL",
-          "SCREW",
-          "BOLT",
-          "RIVET"
+          "BEAGLE",
+          "POODLE",
+          "HUSKY",
+          "TERRIER"
         ],
-        "hint": "Hardware used to join materials."
-      },
-      {
-        "level": 1,
-        "title": "TYPES OF PASTA",
-        "words": [
-          "PENNE",
-          "FUSILLI",
-          "RIGATONI",
-          "ORZO"
-        ],
-        "hint": "Italian noodle shapes."
+        "hint": "Kinds of domesticated dogs."
       },
       {
         "level": 2,
-        "title": "THINGS WITH KEYS",
+        "title": "HIDDEN COLORS",
         "words": [
-          "PIANO",
-          "MAP",
-          "LOCK",
-          "FLORIDA"
+          "REDWOOD",
+          "BLUEPRINT",
+          "BLACKBIRD",
+          "PINKISH"
         ],
-        "hint": "Music keys, map legends, tumblers, or southern islands."
+        "hint": "Each word begins with a color name."
       },
       {
         "level": 3,
-        "title": "WORDS AFTER 'HIGH'",
+        "title": "WORDS BEFORE 'ROOM'",
         "words": [
-          "WAY",
-          "TIDE",
-          "FIVE",
-          "LAND"
+          "BED",
+          "BATH",
+          "SHOW",
+          "COURT"
         ],
-        "hint": "Put 'HIGH' right before each word."
+        "hint": "Put 'ROOM' right after each word."
+      },
+      {
+        "level": 4,
+        "title": "GEMS AT THE START",
+        "words": [
+          "OPALINE",
+          "GEMSTONE",
+          "JADED",
+          "PEARLY"
+        ],
+        "hint": "A gemstone name appears at the start of each word."
       }
     ]
   },
@@ -652,205 +652,219 @@
     "mini": {
       "size": 5,
       "grid": [
-        "MAN##",
-        "ORAL#",
-        "DECAY",
-        "#ARM#",
-        "##EBB"
+        "##OLD",
+        "IGLOO",
+        "NAIVE",
+        "FIVE#",
+        "ONE##"
       ],
       "across": [
         {
           "num": 1,
           "row": 0,
-          "col": 0,
-          "answer": "MAN",
-          "clue": "Adult male person"
+          "col": 2,
+          "answer": "OLD",
+          "clue": "Aged or antique"
         },
         {
           "num": 4,
           "row": 1,
           "col": 0,
-          "answer": "ORAL",
-          "clue": "Spoken"
+          "answer": "IGLOO",
+          "clue": "Dome shelter built of snow blocks"
         },
         {
           "num": 6,
           "row": 2,
           "col": 0,
-          "answer": "DECAY",
-          "clue": "Rot or gradual decline"
+          "answer": "NAIVE",
+          "clue": "Innocent or trusting"
         },
         {
           "num": 7,
           "row": 3,
-          "col": 1,
-          "answer": "ARM",
-          "clue": "Upper limb or weapon"
+          "col": 0,
+          "answer": "FIVE",
+          "clue": "Quintet count"
         },
         {
           "num": 8,
           "row": 4,
-          "col": 2,
-          "answer": "EBB",
-          "clue": "Recede, as a tide"
+          "col": 0,
+          "answer": "ONE",
+          "clue": "Single unit"
         }
       ],
       "down": [
         {
           "num": 1,
           "row": 0,
-          "col": 0,
-          "answer": "MOD",
-          "clue": "Game modification"
+          "col": 2,
+          "answer": "OLIVE",
+          "clue": "Mediterranean fruit or muted green"
         },
         {
           "num": 2,
           "row": 0,
-          "col": 1,
-          "answer": "AREA",
-          "clue": "Region or length times width"
+          "col": 3,
+          "answer": "LOVE",
+          "clue": "Deep affection"
         },
         {
           "num": 3,
           "row": 0,
-          "col": 2,
-          "answer": "NACRE",
-          "clue": "Iridescent mother-of-pearl"
+          "col": 4,
+          "answer": "DOE",
+          "clue": "Female deer"
+        },
+        {
+          "num": 4,
+          "row": 1,
+          "col": 0,
+          "answer": "INFO",
+          "clue": "Helpful details"
         },
         {
           "num": 5,
           "row": 1,
-          "col": 3,
-          "answer": "LAMB",
-          "clue": "Young sheep"
+          "col": 1,
+          "answer": "GAIN",
+          "clue": "Profit or increase"
         }
       ]
     },
     "midi": {
       "size": 9,
       "grid": [
-        "ARC##SWIM",
-        "GOAT#AIDE",
-        "EASE#TREE",
-        "DREAM#EAT",
-        "####U####",
-        "TIP#GAMMA",
-        "ACID#REAL",
-        "NONE#EAST",
-        "KNEW#ALSO"
+        "SNAP#ABLE",
+        "TONE#ROAD",
+        "EVEN#ION#",
+        "PAW##STEM",
+        "###ARE###",
+        "SHOP##HIM",
+        "LAVA#FIRE",
+        "OVER#IDOL",
+        "TENT#RENT"
       ],
       "across": [
         {
           "num": 1,
           "row": 0,
           "col": 0,
-          "answer": "ARC",
-          "clue": "Curved path or circle segment"
+          "answer": "SNAP",
+          "clue": "Break sharply"
         },
         {
-          "num": 4,
+          "num": 5,
           "row": 0,
           "col": 5,
-          "answer": "SWIM",
-          "clue": "Pool lap"
+          "answer": "ABLE",
+          "clue": "Capable and skilled"
         },
         {
-          "num": 8,
+          "num": 9,
           "row": 1,
           "col": 0,
-          "answer": "GOAT",
-          "clue": "Sure-footed mountain climber"
+          "answer": "TONE",
+          "clue": "Musical pitch"
         },
         {
           "num": 10,
           "row": 1,
           "col": 5,
-          "answer": "AIDE",
-          "clue": "Trusted assistant"
+          "answer": "ROAD",
+          "clue": "Paved highway"
         },
         {
           "num": 11,
           "row": 2,
           "col": 0,
-          "answer": "EASE",
-          "clue": "Comfort and simplicity"
+          "answer": "EVEN",
+          "clue": "Flat or divisible by two"
         },
         {
           "num": 12,
           "row": 2,
           "col": 5,
-          "answer": "TREE",
-          "clue": "Oak or pine"
+          "answer": "ION",
+          "clue": "Electrically charged atom"
         },
         {
           "num": 13,
           "row": 3,
           "col": 0,
-          "answer": "DREAM",
-          "clue": "Images or stories experienced while asleep"
+          "answer": "PAW",
+          "clue": "Dog or cat foot"
+        },
+        {
+          "num": 14,
+          "row": 3,
+          "col": 5,
+          "answer": "STEM",
+          "clue": "Flower stalk"
         },
         {
           "num": 15,
-          "row": 3,
-          "col": 6,
-          "answer": "EAT",
-          "clue": "Consume food"
+          "row": 4,
+          "col": 3,
+          "answer": "ARE",
+          "clue": "Plural form of the verb 'be'"
         },
         {
           "num": 16,
           "row": 5,
           "col": 0,
-          "answer": "TIP",
-          "clue": "Gratuity or pointed end"
+          "answer": "SHOP",
+          "clue": "Retail store"
         },
         {
           "num": 19,
           "row": 5,
-          "col": 4,
-          "answer": "GAMMA",
-          "clue": "Third Greek letter or ray type"
+          "col": 6,
+          "answer": "HIM",
+          "clue": "Referring to a male person"
+        },
+        {
+          "num": 22,
+          "row": 6,
+          "col": 0,
+          "answer": "LAVA",
+          "clue": "Molten volcanic flow"
+        },
+        {
+          "num": 23,
+          "row": 6,
+          "col": 5,
+          "answer": "FIRE",
+          "clue": "Blazing flames"
         },
         {
           "num": 24,
-          "row": 6,
+          "row": 7,
           "col": 0,
-          "answer": "ACID",
-          "clue": "pH below 7"
+          "answer": "OVER",
+          "clue": "Finished"
+        },
+        {
+          "num": 25,
+          "row": 7,
+          "col": 5,
+          "answer": "IDOL",
+          "clue": "Adored star"
         },
         {
           "num": 26,
-          "row": 6,
-          "col": 5,
-          "answer": "REAL",
-          "clue": "Authentic"
+          "row": 8,
+          "col": 0,
+          "answer": "TENT",
+          "clue": "Camping shelter"
         },
         {
           "num": 27,
-          "row": 7,
-          "col": 0,
-          "answer": "NONE",
-          "clue": "Zero"
-        },
-        {
-          "num": 28,
-          "row": 7,
-          "col": 5,
-          "answer": "EAST",
-          "clue": "Sunrise direction"
-        },
-        {
-          "num": 29,
-          "row": 8,
-          "col": 0,
-          "answer": "KNEW",
-          "clue": "Was aware of"
-        },
-        {
-          "num": 30,
           "row": 8,
           "col": 5,
-          "answer": "ALSO",
-          "clue": "In addition"
+          "answer": "RENT",
+          "clue": "Apartment lease"
         }
       ],
       "down": [
@@ -858,758 +872,539 @@
           "num": 1,
           "row": 0,
           "col": 0,
-          "answer": "AGED",
-          "clue": "Matured over time"
+          "answer": "STEP",
+          "clue": "Stair tread"
         },
         {
           "num": 2,
           "row": 0,
           "col": 1,
-          "answer": "ROAR",
-          "clue": "Lion sound"
+          "answer": "NOVA",
+          "clue": "Bright exploding star"
         },
         {
           "num": 3,
           "row": 0,
           "col": 2,
-          "answer": "CASE",
-          "clue": "Suitcase or detective mystery"
+          "answer": "ANEW",
+          "clue": "All over again"
         },
         {
           "num": 4,
           "row": 0,
-          "col": 5,
-          "answer": "SAT",
-          "clue": "Rested in a chair"
+          "col": 3,
+          "answer": "PEN",
+          "clue": "Ink writing tool"
         },
         {
           "num": 5,
           "row": 0,
-          "col": 6,
-          "answer": "WIRE",
-          "clue": "Copper conductor"
+          "col": 5,
+          "answer": "ARISE",
+          "clue": "Get up or come into being"
         },
         {
           "num": 6,
           "row": 0,
-          "col": 7,
-          "answer": "IDEA",
-          "clue": "Bright concept"
+          "col": 6,
+          "answer": "BOOT",
+          "clue": "Ankle footwear or trunk"
         },
         {
           "num": 7,
           "row": 0,
-          "col": 8,
-          "answer": "MEET",
-          "clue": "Gather together"
+          "col": 7,
+          "answer": "LANE",
+          "clue": "Highway strip"
         },
         {
-          "num": 9,
-          "row": 1,
+          "num": 15,
+          "row": 4,
           "col": 3,
-          "answer": "TEA",
-          "clue": "Steeped leaf drink"
-        },
-        {
-          "num": 14,
-          "row": 3,
-          "col": 4,
-          "answer": "MUG",
-          "clue": "Handled coffee cup"
+          "answer": "APART",
+          "clue": "Separated in space or time"
         },
         {
           "num": 16,
           "row": 5,
           "col": 0,
-          "answer": "TANK",
-          "clue": "Fuel reservoir"
+          "answer": "SLOT",
+          "clue": "Coin opening"
         },
         {
           "num": 17,
           "row": 5,
           "col": 1,
-          "answer": "ICON",
-          "clue": "App screen symbol"
+          "answer": "HAVE",
+          "clue": "Possess"
         },
         {
           "num": 18,
           "row": 5,
           "col": 2,
-          "answer": "PINE",
-          "clue": "Evergreen tree"
+          "answer": "OVEN",
+          "clue": "Baking chamber"
+        },
+        {
+          "num": 19,
+          "row": 5,
+          "col": 6,
+          "answer": "HIDE",
+          "clue": "Conceal from view"
         },
         {
           "num": 20,
           "row": 5,
-          "col": 5,
-          "answer": "AREA",
-          "clue": "Region or length times width"
+          "col": 7,
+          "answer": "IRON",
+          "clue": "Clothes presser or heavy metal"
         },
         {
           "num": 21,
           "row": 5,
-          "col": 6,
-          "answer": "MEAL",
-          "clue": "Dinner or lunch"
-        },
-        {
-          "num": 22,
-          "row": 5,
-          "col": 7,
-          "answer": "MASS",
-          "clue": "Physics quantity"
+          "col": 8,
+          "answer": "MELT",
+          "clue": "Thaw into liquid"
         },
         {
           "num": 23,
-          "row": 5,
-          "col": 8,
-          "answer": "ALTO",
-          "clue": "Lower female choir voice"
-        },
-        {
-          "num": 25,
           "row": 6,
-          "col": 3,
-          "answer": "DEW",
-          "clue": "Morning grass moisture"
+          "col": 5,
+          "answer": "FIR",
+          "clue": "Evergreen needle tree"
         }
       ]
     },
     "daily": {
-      "size": 15,
+      "size": 13,
       "grid": [
-        "SPA#TAD########",
-        "URN#HUE#####ODD",
-        "BOY#ATE#WAG#BAR",
-        "####TOP#EGO#ERA",
-        "EVE#####BED#YEW",
-        "BIG#AMP########",
-        "BAG#GEL#CAB#ELF",
-        "####EMU#AGO#MAR",
-        "JAB#DOG#RAW#ICE",
-        "USE#####VIE#TEE",
-        "THE#PAR#END####",
-        "####ALE#####WHO",
-        "OFF#ITS#ZEN#HEN",
-        "PAL#ROT#AWE#ART",
-        "TRY#####PET#TOO"
+        "#DS#AGATE#FOG",
+        "MOP#DACHA#APE",
+        "ICY#ALTER#TEN",
+        "XK##PE#NT##NE",
+        "####T###H####",
+        "ROB##OWN##SAD",
+        "IRE#BROOM#ODE",
+        "PEG##BET##WON",
+        "####K###S####",
+        "FT##EM#BA##SR",
+        "LIE#BESET#ZOO",
+        "ALL#ANKLE#ILL",
+        "GEM#BUILD#TOE"
       ],
       "across": [
         {
-          "num": 1,
-          "row": 0,
-          "col": 0,
-          "answer": "SPA",
-          "clue": "Relaxation resort"
-        },
-        {
-          "num": 4,
+          "num": 3,
           "row": 0,
           "col": 4,
-          "answer": "TAD",
-          "clue": "A small amount"
-        },
-        {
-          "num": 7,
-          "row": 1,
-          "col": 0,
-          "answer": "URN",
-          "clue": "Pedestal vase or coffee dispenser"
+          "answer": "AGATE",
+          "clue": "Banded quartz gemstone"
         },
         {
           "num": 8,
-          "row": 1,
-          "col": 4,
-          "answer": "HUE",
-          "clue": "A color or shade"
+          "row": 0,
+          "col": 10,
+          "answer": "FOG",
+          "clue": "Thick ground mist"
         },
         {
-          "num": 9,
+          "num": 11,
           "row": 1,
-          "col": 12,
-          "answer": "ODD",
-          "clue": "Peculiar or not divisible by two"
+          "col": 0,
+          "answer": "MOP",
+          "clue": "Floor-washing swab"
         },
         {
           "num": 12,
-          "row": 2,
-          "col": 0,
-          "answer": "BOY",
-          "clue": "Young male person"
+          "row": 1,
+          "col": 4,
+          "answer": "DACHA",
+          "clue": "Russian country cottage"
         },
         {
           "num": 13,
-          "row": 2,
-          "col": 4,
-          "answer": "ATE",
-          "clue": "Finished a meal"
+          "row": 1,
+          "col": 10,
+          "answer": "APE",
+          "clue": "Tailless primate"
         },
         {
           "num": 14,
           "row": 2,
-          "col": 8,
-          "answer": "WAG",
-          "clue": "Dog tail motion"
+          "col": 0,
+          "answer": "ICY",
+          "clue": "Frosty and slick"
         },
         {
-          "num": 17,
+          "num": 15,
           "row": 2,
-          "col": 12,
-          "answer": "BAR",
-          "clue": "Pub or metal rod"
-        },
-        {
-          "num": 18,
-          "row": 3,
           "col": 4,
-          "answer": "TOP",
-          "clue": "Highest point or spinning toy"
+          "answer": "ALTER",
+          "clue": "Change or modify"
         },
         {
-          "num": 19,
-          "row": 3,
-          "col": 8,
-          "answer": "EGO",
-          "clue": "A person's sense of self"
-        },
-        {
-          "num": 20,
-          "row": 3,
-          "col": 12,
-          "answer": "ERA",
-          "clue": "Major historical period"
+          "num": 16,
+          "row": 2,
+          "col": 10,
+          "answer": "TEN",
+          "clue": "Decade count"
         },
         {
           "num": 21,
-          "row": 4,
+          "row": 5,
           "col": 0,
-          "answer": "EVE",
-          "clue": "Night before a holiday"
+          "answer": "ROB",
+          "clue": "Steal from"
         },
         {
           "num": 24,
-          "row": 4,
-          "col": 8,
-          "answer": "BED",
-          "clue": "Mattress frame or garden plot"
-        },
-        {
-          "num": 25,
-          "row": 4,
-          "col": 12,
-          "answer": "YEW",
-          "clue": "Evergreen tree with red berries"
-        },
-        {
-          "num": 26,
           "row": 5,
-          "col": 0,
-          "answer": "BIG",
-          "clue": "Large in size"
+          "col": 5,
+          "answer": "OWN",
+          "clue": "Possess as property"
         },
         {
           "num": 27,
           "row": 5,
-          "col": 4,
-          "answer": "AMP",
-          "clue": "Unit of electric current, informally"
+          "col": 10,
+          "answer": "SAD",
+          "clue": "Melancholy"
         },
         {
           "num": 30,
           "row": 6,
           "col": 0,
-          "answer": "BAG",
-          "clue": "Tote or sack"
+          "answer": "IRE",
+          "clue": "Anger or indignation"
         },
         {
           "num": 31,
           "row": 6,
           "col": 4,
-          "answer": "GEL",
-          "clue": "Semisolid hair product"
+          "answer": "BROOM",
+          "clue": "Sweeping brush on long handle"
         },
         {
           "num": 32,
           "row": 6,
-          "col": 8,
-          "answer": "CAB",
-          "clue": "Taxi or truck compartment"
+          "col": 10,
+          "answer": "ODE",
+          "clue": "Short lyric poem"
+        },
+        {
+          "num": 33,
+          "row": 7,
+          "col": 0,
+          "answer": "PEG",
+          "clue": "Small pin or fastener"
+        },
+        {
+          "num": 34,
+          "row": 7,
+          "col": 5,
+          "answer": "BET",
+          "clue": "Wager"
         },
         {
           "num": 35,
-          "row": 6,
-          "col": 12,
-          "answer": "ELF",
-          "clue": "Small mythical being"
-        },
-        {
-          "num": 38,
           "row": 7,
-          "col": 4,
-          "answer": "EMU",
-          "clue": "Large flightless Australian bird"
-        },
-        {
-          "num": 39,
-          "row": 7,
-          "col": 8,
-          "answer": "AGO",
-          "clue": "In the past"
-        },
-        {
-          "num": 40,
-          "row": 7,
-          "col": 12,
-          "answer": "MAR",
-          "clue": "Damage or spoil"
-        },
-        {
-          "num": 41,
-          "row": 8,
-          "col": 0,
-          "answer": "JAB",
-          "clue": "Quick, sharp punch"
-        },
-        {
-          "num": 44,
-          "row": 8,
-          "col": 4,
-          "answer": "DOG",
-          "clue": "Loyal canine"
+          "col": 10,
+          "answer": "WON",
+          "clue": "Came out victorious"
         },
         {
           "num": 45,
-          "row": 8,
-          "col": 8,
-          "answer": "RAW",
-          "clue": "Uncooked"
-        },
-        {
-          "num": 46,
-          "row": 8,
-          "col": 12,
-          "answer": "ICE",
-          "clue": "Frozen water"
+          "row": 10,
+          "col": 0,
+          "answer": "LIE",
+          "clue": "Recline or tell an untruth"
         },
         {
           "num": 47,
-          "row": 9,
-          "col": 0,
-          "answer": "USE",
-          "clue": "Put to work"
-        },
-        {
-          "num": 48,
-          "row": 9,
-          "col": 8,
-          "answer": "VIE",
-          "clue": "Compete eagerly"
+          "row": 10,
+          "col": 4,
+          "answer": "BESET",
+          "clue": "Trouble or surround persistently"
         },
         {
           "num": 49,
-          "row": 9,
-          "col": 12,
-          "answer": "TEE",
-          "clue": "Small peg used to support a golf ball"
+          "row": 10,
+          "col": 10,
+          "answer": "ZOO",
+          "clue": "Wildlife park"
         },
         {
           "num": 50,
-          "row": 10,
+          "row": 11,
           "col": 0,
-          "answer": "THE",
-          "clue": "Definite article"
+          "answer": "ALL",
+          "clue": "The whole amount"
         },
         {
           "num": 51,
-          "row": 10,
+          "row": 11,
           "col": 4,
-          "answer": "PAR",
-          "clue": "Standard number of strokes on a golf hole"
+          "answer": "ANKLE",
+          "clue": "Joint connecting foot to leg"
+        },
+        {
+          "num": 52,
+          "row": 11,
+          "col": 10,
+          "answer": "ILL",
+          "clue": "Unwell"
+        },
+        {
+          "num": 53,
+          "row": 12,
+          "col": 0,
+          "answer": "GEM",
+          "clue": "Cut precious stone"
         },
         {
           "num": 54,
-          "row": 10,
-          "col": 8,
-          "answer": "END",
-          "clue": "Finish line"
+          "row": 12,
+          "col": 4,
+          "answer": "BUILD",
+          "clue": "Construct or assemble"
         },
         {
           "num": 55,
-          "row": 11,
-          "col": 4,
-          "answer": "ALE",
-          "clue": "Brewed alcoholic drink"
-        },
-        {
-          "num": 56,
-          "row": 11,
-          "col": 12,
-          "answer": "WHO",
-          "clue": "Which person"
-        },
-        {
-          "num": 59,
           "row": 12,
-          "col": 0,
-          "answer": "OFF",
-          "clue": "Not operating"
-        },
-        {
-          "num": 62,
-          "row": 12,
-          "col": 4,
-          "answer": "ITS",
-          "clue": "Belonging to it"
-        },
-        {
-          "num": 63,
-          "row": 12,
-          "col": 8,
-          "answer": "ZEN",
-          "clue": "Calm mindful state"
-        },
-        {
-          "num": 66,
-          "row": 12,
-          "col": 12,
-          "answer": "HEN",
-          "clue": "Egg-laying chicken"
-        },
-        {
-          "num": 67,
-          "row": 13,
-          "col": 0,
-          "answer": "PAL",
-          "clue": "Close friend"
-        },
-        {
-          "num": 68,
-          "row": 13,
-          "col": 4,
-          "answer": "ROT",
-          "clue": "Decay"
-        },
-        {
-          "num": 69,
-          "row": 13,
-          "col": 8,
-          "answer": "AWE",
-          "clue": "Reverent wonder"
-        },
-        {
-          "num": 70,
-          "row": 13,
-          "col": 12,
-          "answer": "ART",
-          "clue": "Gallery painting or sculpture"
-        },
-        {
-          "num": 71,
-          "row": 14,
-          "col": 0,
-          "answer": "TRY",
-          "clue": "Make an attempt"
-        },
-        {
-          "num": 72,
-          "row": 14,
-          "col": 8,
-          "answer": "PET",
-          "clue": "Companion animal"
-        },
-        {
-          "num": 73,
-          "row": 14,
-          "col": 12,
-          "answer": "TOO",
-          "clue": "Also or excessively"
+          "col": 10,
+          "answer": "TOE",
+          "clue": "Foot digit"
         }
       ],
       "down": [
         {
           "num": 1,
           "row": 0,
-          "col": 0,
-          "answer": "SUB",
-          "clue": "Hoagie sandwich or underwater boat"
+          "col": 1,
+          "answer": "DOCK",
+          "clue": "Boat pier"
         },
         {
           "num": 2,
           "row": 0,
-          "col": 1,
-          "answer": "PRO",
-          "clue": "Seasoned expert"
+          "col": 2,
+          "answer": "SPY",
+          "clue": "Secret intelligence agent"
         },
         {
           "num": 3,
           "row": 0,
-          "col": 2,
-          "answer": "ANY",
-          "clue": "One or some, without specifying which"
+          "col": 4,
+          "answer": "ADAPT",
+          "clue": "Adjust to new conditions"
         },
         {
           "num": 4,
           "row": 0,
-          "col": 4,
-          "answer": "THAT",
-          "clue": "Demonstrative"
+          "col": 5,
+          "answer": "GALE",
+          "clue": "Strong wind"
         },
         {
           "num": 5,
           "row": 0,
-          "col": 5,
-          "answer": "AUTO",
-          "clue": "Motor car"
+          "col": 6,
+          "answer": "ACT",
+          "clue": "Stage play division or take action"
         },
         {
           "num": 6,
           "row": 0,
-          "col": 6,
-          "answer": "DEEP",
-          "clue": "Extending far down"
+          "col": 7,
+          "answer": "THEN",
+          "clue": "Next in sequence"
+        },
+        {
+          "num": 7,
+          "row": 0,
+          "col": 8,
+          "answer": "EARTH",
+          "clue": "Our planet or fertile soil"
+        },
+        {
+          "num": 8,
+          "row": 0,
+          "col": 10,
+          "answer": "FAT",
+          "clue": "Having substantial body mass"
         },
         {
           "num": 9,
-          "row": 1,
-          "col": 12,
-          "answer": "OBEY",
-          "clue": "Follow orders"
+          "row": 0,
+          "col": 11,
+          "answer": "OPEN",
+          "clue": "Unlocked"
         },
         {
           "num": 10,
-          "row": 1,
-          "col": 13,
-          "answer": "DARE",
-          "clue": "Bold challenge"
+          "row": 0,
+          "col": 12,
+          "answer": "GENE",
+          "clue": "DNA heredity unit"
         },
         {
           "num": 11,
           "row": 1,
-          "col": 14,
-          "answer": "DRAW",
-          "clue": "Sketch with pencil"
-        },
-        {
-          "num": 14,
-          "row": 2,
-          "col": 8,
-          "answer": "WEB",
-          "clue": "Spider snare or internet"
-        },
-        {
-          "num": 15,
-          "row": 2,
-          "col": 9,
-          "answer": "AGE",
-          "clue": "Historical era or years lived"
-        },
-        {
-          "num": 16,
-          "row": 2,
-          "col": 10,
-          "answer": "GOD",
-          "clue": "Deity"
+          "col": 0,
+          "answer": "MIX",
+          "clue": "Blend together"
         },
         {
           "num": 21,
-          "row": 4,
+          "row": 5,
           "col": 0,
-          "answer": "EBB",
-          "clue": "Recede, as a tide"
+          "answer": "RIP",
+          "clue": "Tear apart"
         },
         {
           "num": 22,
-          "row": 4,
+          "row": 5,
           "col": 1,
-          "answer": "VIA",
-          "clue": "By way of"
+          "answer": "ORE",
+          "clue": "Metal-bearing rock"
         },
         {
           "num": 23,
-          "row": 4,
+          "row": 5,
           "col": 2,
-          "answer": "EGG",
-          "clue": "Omelet starter"
+          "answer": "BEG",
+          "clue": "Ask earnestly"
+        },
+        {
+          "num": 24,
+          "row": 5,
+          "col": 5,
+          "answer": "ORB",
+          "clue": "Glowing sphere"
+        },
+        {
+          "num": 25,
+          "row": 5,
+          "col": 6,
+          "answer": "WOE",
+          "clue": "Deep sorrow"
+        },
+        {
+          "num": 26,
+          "row": 5,
+          "col": 7,
+          "answer": "NOT",
+          "clue": "Word expressing negation"
         },
         {
           "num": 27,
           "row": 5,
-          "col": 4,
-          "answer": "AGED",
-          "clue": "Matured over time"
+          "col": 10,
+          "answer": "SOW",
+          "clue": "Plant seeds"
         },
         {
           "num": 28,
           "row": 5,
-          "col": 5,
-          "answer": "MEMO",
-          "clue": "Office note"
+          "col": 11,
+          "answer": "ADO",
+          "clue": "A fuss or commotion"
         },
         {
           "num": 29,
           "row": 5,
-          "col": 6,
-          "answer": "PLUG",
-          "clue": "Wall outlet prong"
-        },
-        {
-          "num": 32,
-          "row": 6,
-          "col": 8,
-          "answer": "CARVE",
-          "clue": "Cut or shape wood, stone, or roast"
-        },
-        {
-          "num": 33,
-          "row": 6,
-          "col": 9,
-          "answer": "AGAIN",
-          "clue": "Once more"
-        },
-        {
-          "num": 34,
-          "row": 6,
-          "col": 10,
-          "answer": "BOWED",
-          "clue": "Bent forward or played with bow"
-        },
-        {
-          "num": 35,
-          "row": 6,
           "col": 12,
-          "answer": "EMIT",
-          "clue": "Give off light or gas"
+          "answer": "DEN",
+          "clue": "Fox burrow or cozy study"
         },
         {
           "num": 36,
-          "row": 6,
-          "col": 13,
-          "answer": "LACE",
-          "clue": "Sneaker string"
+          "row": 8,
+          "col": 4,
+          "answer": "KEBAB",
+          "clue": "Skewered roasted meat"
         },
         {
           "num": 37,
-          "row": 6,
-          "col": 14,
-          "answer": "FREE",
-          "clue": "Zero cost"
+          "row": 8,
+          "col": 8,
+          "answer": "SATED",
+          "clue": "Fully satisfied with food or drink"
+        },
+        {
+          "num": 38,
+          "row": 9,
+          "col": 0,
+          "answer": "FLAG",
+          "clue": "National banner"
+        },
+        {
+          "num": 39,
+          "row": 9,
+          "col": 1,
+          "answer": "TILE",
+          "clue": "Floor square"
         },
         {
           "num": 41,
-          "row": 8,
-          "col": 0,
-          "answer": "JUT",
-          "clue": "Stick out"
+          "row": 9,
+          "col": 5,
+          "answer": "MENU",
+          "clue": "Restaurant list"
         },
         {
           "num": 42,
-          "row": 8,
-          "col": 1,
-          "answer": "ASH",
-          "clue": "Fireplace powder or tree"
+          "row": 9,
+          "col": 7,
+          "answer": "BELL",
+          "clue": "Ringing chime"
         },
         {
           "num": 43,
-          "row": 8,
+          "row": 9,
+          "col": 11,
+          "answer": "SOLO",
+          "clue": "Flying alone"
+        },
+        {
+          "num": 44,
+          "row": 9,
+          "col": 12,
+          "answer": "ROLE",
+          "clue": "Discord badge or actor part"
+        },
+        {
+          "num": 46,
+          "row": 10,
           "col": 2,
-          "answer": "BEE",
-          "clue": "Honey-making pollinator"
+          "answer": "ELM",
+          "clue": "Shade street tree"
         },
         {
-          "num": 51,
-          "row": 10,
-          "col": 4,
-          "answer": "PAIR",
-          "clue": "Matched duo"
-        },
-        {
-          "num": 52,
-          "row": 10,
-          "col": 5,
-          "answer": "ALTO",
-          "clue": "Lower female choir voice"
-        },
-        {
-          "num": 53,
+          "num": 48,
           "row": 10,
           "col": 6,
-          "answer": "REST",
-          "clue": "Relax"
+          "answer": "SKI",
+          "clue": "Snow gliding runner"
         },
         {
-          "num": 56,
-          "row": 11,
-          "col": 12,
-          "answer": "WHAT",
-          "clue": "Question word"
-        },
-        {
-          "num": 57,
-          "row": 11,
-          "col": 13,
-          "answer": "HERO",
-          "clue": "Brave champion"
-        },
-        {
-          "num": 58,
-          "row": 11,
-          "col": 14,
-          "answer": "ONTO",
-          "clue": "Upon"
-        },
-        {
-          "num": 59,
-          "row": 12,
-          "col": 0,
-          "answer": "OPT",
-          "clue": "Choose from alternatives"
-        },
-        {
-          "num": 60,
-          "row": 12,
-          "col": 1,
-          "answer": "FAR",
-          "clue": "Distant"
-        },
-        {
-          "num": 61,
-          "row": 12,
-          "col": 2,
-          "answer": "FLY",
-          "clue": "Soar through air"
-        },
-        {
-          "num": 63,
-          "row": 12,
-          "col": 8,
-          "answer": "ZAP",
-          "clue": "Hit with electric spark"
-        },
-        {
-          "num": 64,
-          "row": 12,
-          "col": 9,
-          "answer": "EWE",
-          "clue": "Adult female sheep"
-        },
-        {
-          "num": 65,
-          "row": 12,
+          "num": 49,
+          "row": 10,
           "col": 10,
-          "answer": "NET",
-          "clue": "Mesh trap or profit after costs"
+          "answer": "ZIT",
+          "clue": "Pimple, informally"
         }
       ]
     }
   },
   "atlas": {
     "target": {
-      "code": "POL",
-      "name": "Poland",
-      "lat": 51.9,
-      "lon": 19.1,
-      "tier": 2,
-      "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+      "code": "GTM",
+      "name": "Guatemala",
+      "lat": 15.7,
+      "lon": -90.2,
+      "tier": 3,
+      "hint": "Regional country, island, or notable territory \u00b7 Northern / Western hemisphere"
     },
     "countries": [
       {
