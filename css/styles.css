@@ -313,13 +313,15 @@ body {
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--text-secondary);
+  white-space: nowrap;
 }
 
 .diff-pill {
   font-size: 0.68rem;
   font-weight: 700;
-  padding: 1px 8px;
+  padding: 2px 9px;
   border-radius: 999px;
+  white-space: nowrap;
   letter-spacing: 0.01em;
 }
 .diff-1 { background: rgba(34, 197, 94, 0.22); color: #166534; }
@@ -423,9 +425,17 @@ button:disabled {
   cursor: pointer;
   max-width: 112px;
 }
-body.dark .date-chip input[type="date"] { color-scheme: dark; }
+body.dark .date-chip input[type="date"],
+body.evil-mode .date-chip input[type="date"] { color-scheme: dark; }
 
-@media (max-width: 850px) {
+body.evil-mode .dynamic-island {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "brand account" "meta meta" "tools tools";
+  gap: 8px 16px;
+}
+body.evil-mode .header-center-actions { justify-content: flex-start; flex-wrap: wrap; }
+
+@media (max-width: 1120px) {
   .dynamic-island {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas: "brand account" "meta meta" "tools tools";
