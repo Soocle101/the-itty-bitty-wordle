@@ -676,18 +676,20 @@ function updateBadges() {
 function mountTab(gameKey) {
   if (!identityReady || !puzzleData || mountedTabs.has(gameKey)) return;
   const el = document.getElementById(`view-${gameKey}`);
+  const isEvil = typeof evilMode !== "undefined" && Boolean(evilMode);
   const modeOpts = {
-    evilMode: typeof evilMode !== "undefined" && Boolean(evilMode),
+    evilMode: isEvil,
     mercyMode: typeof mercyMode !== "undefined" && Boolean(mercyMode)
   };
+  const activePuzzles = isEvil && puzzleData.evil ? puzzleData.evil : puzzleData;
   const keyFor = (part, fallbackPrefix) => (typeof modeKey === "function" ? modeKey(part, activeDate) : `${fallbackPrefix}_${activeDate}`);
   try {
-    if (gameKey === "wordsmith") initWordsmith(el, puzzleData.wordsmith, activeDate, playerSaveKey(saveScope, keyFor("ws", "dc_ws")), modeOpts);
-    else if (gameKey === "links") initLinks(el, puzzleData.links, activeDate, playerSaveKey(saveScope, keyFor("links", "dc_links")), modeOpts);
-    else if (gameKey === "mini") initCrossword(el, puzzleData.crosswords.mini, "mini", activeDate, playerSaveKey(saveScope, keyFor("cw_mini", "dc_cw_mini")), modeOpts);
-    else if (gameKey === "midi") initCrossword(el, puzzleData.crosswords.midi, "midi", activeDate, playerSaveKey(saveScope, keyFor("cw_midi", "dc_cw_midi")), modeOpts);
-    else if (gameKey === "daily") initCrossword(el, puzzleData.crosswords.daily, "daily", activeDate, playerSaveKey(saveScope, keyFor("cw_daily", "dc_cw_daily")), modeOpts);
-    else if (gameKey === "atlas") initAtlas(el, puzzleData.atlas, activeDate, playerSaveKey(saveScope, keyFor("atlas", "dc_atlas")), modeOpts);
+    if (gameKey === "wordsmith") initWordsmith(el, activePuzzles.wordsmith, activeDate, playerSaveKey(saveScope, keyFor("ws", "dc_ws")), modeOpts);
+    else if (gameKey === "links") initLinks(el, activePuzzles.links, activeDate, playerSaveKey(saveScope, keyFor("links", "dc_links")), modeOpts);
+    else if (gameKey === "mini") initCrossword(el, activePuzzles.crosswords.mini, "mini", activeDate, playerSaveKey(saveScope, keyFor("cw_mini", "dc_cw_mini")), modeOpts);
+    else if (gameKey === "midi") initCrossword(el, activePuzzles.crosswords.midi, "midi", activeDate, playerSaveKey(saveScope, keyFor("cw_midi", "dc_cw_midi")), modeOpts);
+    else if (gameKey === "daily") initCrossword(el, activePuzzles.crosswords.daily, "daily", activeDate, playerSaveKey(saveScope, keyFor("cw_daily", "dc_cw_daily")), modeOpts);
+    else if (gameKey === "atlas") initAtlas(el, activePuzzles.atlas, activeDate, playerSaveKey(saveScope, keyFor("atlas", "dc_atlas")), modeOpts);
     else return;
     mountedTabs.add(gameKey);
   } catch (error) {

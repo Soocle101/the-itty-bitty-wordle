@@ -68,6 +68,47 @@ def validate_edition(data, expected_date):
                     raise ValueError(f"Invalid {mode} {direction} answer placement")
         seen_cw_words.update(mode_words)
 
+    if "evil" in data:
+        evil = data["evil"]
+        if not isinstance(evil, dict):
+            raise ValueError("Invalid evil puzzle block")
+        evil_ans = evil.get("wordsmith", {}).get("answer", "")
+        if not isinstance(evil_ans, str) or len(evil_ans) != 5 or not evil_ans.isascii() or not evil_ans.isalpha() or not evil_ans.isupper():
+            raise ValueError("Invalid evil Wordsmith answer")
+        if evil_ans == answer:
+            raise ValueError("Evil Wordsmith answer must differ from normal")
+        evil_cats = evil.get("links", {}).get("categories", [])
+        if len(evil_cats) != 4 or any(len(c.get("words", [])) != 4 for c in evil_cats):
+            raise ValueError("Invalid evil Links categories")
+        evil_words = [w for c in evil_cats for w in c["words"]]
+        if len(set(evil_words)) != 16 or (set(evil_words) & set(words)):
+            raise ValueError("Evil Links words must be unique and distinct from normal")
+        evil_target = evil.get("atlas", {}).get("target", {}).get("code")
+        if not evil_target or evil_target == target_code or not any(c.get("code") == evil_target for c in evil.get("atlas", {}).get("countries", [])):
+            raise ValueError("Evil Atlas target must be valid and distinct from normal")
+        for mode in ("mini", "midi", "daily"):
+            puzzle = evil.get("crosswords", {}).get(mode, {})
+            size = puzzle.get("size")
+            grid = puzzle.get("grid", [])
+            if not isinstance(size, int) or size <= 0 or len(grid) != size or any(not isinstance(row, str) or len(row) != size for row in grid):
+                raise ValueError(f"Invalid evil {mode} crossword grid")
+            mode_words = set()
+            for direction in ("across", "down"):
+                clues = puzzle.get(direction)
+                if not isinstance(clues, list) or not clues:
+                    raise ValueError(f"Missing evil {mode} {direction} clues")
+                for clue in clues:
+                    row, col, word = clue.get("row"), clue.get("col"), clue.get("answer")
+                    if not isinstance(row, int) or not isinstance(col, int) or not isinstance(word, str) or not word:
+                        raise ValueError(f"Invalid evil {mode} {direction} clue")
+                    if strict_mode and (word in mode_words or word in seen_cw_words):
+                        raise ValueError(f"Duplicate crossword word {word!r} in evil {mode}")
+                    mode_words.add(word)
+                    cells = [(row + (i if direction == "down" else 0), col + (i if direction == "across" else 0)) for i in range(len(word))]
+                    if any(r < 0 or c < 0 or r >= size or c >= size for r, c in cells) or "".join(grid[r][c] for r, c in cells) != word:
+                        raise ValueError(f"Invalid evil {mode} {direction} answer placement")
+            seen_cw_words.update(mode_words)
+
 
 def main():
     parser = argparse.ArgumentParser(description="Check today's puzzle edition")

@@ -370,7 +370,7 @@ def fill_rectangular_crossword(mask, components, bank, used_words, diff_level):
             bit = candidates & -candidates
             candidates -= bit
             steps += 1
-            if steps > 2_000:
+            if steps > 8_000:
                 raise CrosswordGenerationError("Crossword rectangle search exceeded its limit")
             words, word_set = choices[length][bit.bit_length() - 1]
             next_available = dict(available)
@@ -806,10 +806,57 @@ def main():
     cw_midi = generate_varied_crossword(9, cw_bank, grid_masks, hist, lvl, excluded_words)
     cw_mini = generate_varied_crossword(5, cw_bank, grid_masks, hist, lvl, excluded_words)
 
+    # 5. Evil Bitty (completely distinct answers from Normal mode)
+    evil_ws_hist = hist.setdefault("evil_wordsmith", [])
+    evil_ws_choice = pick_by_difficulty(
+        [item for item in wordsmith_pool if item["word"] != ws_choice["word"]],
+        evil_ws_hist,
+        max(lvl, 4),
+        score_fn=lambda item: word_hardness(item["word"]),
+        key_fn=lambda item: item["word"],
+    )
+
+    evil_atlas_hist = [code for code in hist.setdefault("evil_atlas", []) if code in atlas_codes]
+    evil_atlas_target = pick_by_difficulty(
+        [c for c in atlas_pool if c["code"] != atlas_target["code"]],
+        evil_atlas_hist,
+        max(lvl, 4),
+        score_fn=lambda c: c["tier"],
+        key_fn=lambda c: c["code"],
+    )
+    hist["evil_atlas"] = evil_atlas_hist
+
+    normal_link_titles = {c["title"] for c in links_cats}
+    normal_link_words = {w for c in links_cats for w in c["words"]}
+    evil_links_pool = [
+        c for c in links_pool
+        if c["title"] not in normal_link_titles and not (set(c["words"]) & normal_link_words)
+    ]
+    used_evil_links = hist.setdefault("evil_links_puzzles", [])
+    evil_links_cats = generate_links_from_pool(evil_links_pool, max(lvl, 4), set(used_evil_links))
+    used_evil_links.append(links_puzzle_signature(evil_links_cats))
+
+    evil_excluded_words = {
+        clue["answer"]
+        for cw in (cw_daily, cw_midi, cw_mini)
+        for direction in ("across", "down")
+        for clue in cw[direction]
+    }
+    evil_hist = {
+        "cw_words": list(hist["cw_words"]),
+        "cw_grids": list(hist["cw_grids"]),
+        "cw_layouts": dict(hist.get("evil_cw_layouts", {})),
+    }
+    evil_cw_daily = generate_varied_crossword(daily_size, cw_bank, grid_masks, evil_hist, max(lvl, 4), evil_excluded_words)
+    evil_cw_midi = generate_varied_crossword(9, cw_bank, grid_masks, evil_hist, max(lvl, 4), evil_excluded_words)
+    evil_cw_mini = generate_varied_crossword(5, cw_bank, grid_masks, evil_hist, max(lvl, 4), evil_excluded_words)
+    hist["evil_cw_layouts"] = evil_hist["cw_layouts"]
+
     hist["cw_words"] = hist["cw_words"][-2000:]
     hist["cw_grids"] = hist["cw_grids"][-1095:]
     hist["links"] = hist["links"][-2000:]
     hist["links_puzzles"] = hist["links_puzzles"][-365:]
+    hist["evil_links_puzzles"] = hist["evil_links_puzzles"][-365:]
 
     payload = {
         "date": TODAY,
@@ -821,6 +868,15 @@ def main():
         "links": {"categories": links_cats},
         "crosswords": {"mini": cw_mini, "midi": cw_midi, "daily": cw_daily},
         "atlas": {"target": atlas_target, "countries": atlas_pool},
+        "evil": {
+            "wordsmith": {
+                "answer": evil_ws_choice["word"],
+                "validWords": all_valid_ws,
+            },
+            "links": {"categories": evil_links_cats},
+            "crosswords": {"mini": evil_cw_mini, "midi": evil_cw_midi, "daily": evil_cw_daily},
+            "atlas": {"target": evil_atlas_target, "countries": atlas_pool},
+        },
     }
 
     (DATA_DIR / "daily.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
