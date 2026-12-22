@@ -57,6 +57,35 @@ const MAINTENANCE_OWNER_UID = "LOmSHmx5p7bj4vAA0fzedGX1O6C2";
 const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: "select_account" });
 
+function normalizePlayerName(value, collapse = true) {
+  const normalized = value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[013457@$!]/g, character => ({
+      "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t",
+      "@": "a", "$": "s", "!": "i"
+    })[character])
+    .replace(/[^a-z]/g, "");
+  return collapse ? normalized.replace(/(.)\1+/g, "$1") : normalized;
+}
+
+const blockedNameParts = [
+  "fuck", "shit", "bitch", "dick", "cock", "pussy", "whore",
+  "nigger", "nigga", "faggot", "retard", "kike", "spic", "chink"
+].map(word => normalizePlayerName(word));
+const blockedWholeNames = ["ass", "cunt", "tit", "tits", "slut", "porn", "nazi"]
+  .map(word => normalizePlayerName(word, false));
+
+function isAppropriatePlayerName(value) {
+  if (typeof value !== "string" || !value.trim() || value.trim().length > 20) return false;
+  const joined = normalizePlayerName(value);
+  const parts = value.split(/[^a-zA-Z0-9@$!]+/).filter(Boolean).map(word => normalizePlayerName(word, false));
+  return !blockedNameParts.some(word => joined.includes(word)) &&
+    !blockedWholeNames.includes(normalizePlayerName(value, false)) && !parts.some(word => blockedWholeNames.includes(word));
+}
+
+function safePlayerName(name) {
+  return isAppropriatePlayerName(name) ? name.trim() : "Anonymous";
+}
+
 function getClientId() {
   if (auth.currentUser) return auth.currentUser.uid;
   try {
@@ -85,14 +114,14 @@ export function getPlayerLabel(user = auth.currentUser) {
 export function getPlayerName() {
   try {
     const saved = (localStorage.getItem(PLAYER_NAME_KEY) || "").trim();
-    return saved || "Anonymous";
+    return safePlayerName(saved);
   } catch (_) {
     return "Anonymous";
   }
 }
 
 export function setPlayerName(name) {
-  const clean = String(name || "").trim().slice(0, 20) || "Anonymous";
+  const clean = safePlayerName(String(name || "").trim().slice(0, 20));
   try {
     localStorage.setItem(PLAYER_NAME_KEY, clean);
   } catch (_) {}
@@ -166,6 +195,9 @@ export async function getAccountDisplayName(user) {
   if (typeof name !== "string" || !name.trim() || name.trim().length > 20) {
     throw new Error("The saved display name is invalid.");
   }
+  if (!isAppropriatePlayerName(name)) {
+    throw Object.assign(new Error("Choose a different display name."), { code: "display-name/inappropriate" });
+  }
   return name.trim();
 }
 
@@ -174,6 +206,9 @@ export async function updateAccountDisplayName(name) {
   const clean = String(name || "").trim();
   if (!user || user.isAnonymous) throw new Error("A signed-in account is required.");
   if (!clean || clean.length > 20) throw new Error("Choose a name of up to 20 characters.");
+  if (!isAppropriatePlayerName(clean)) {
+    throw Object.assign(new Error("Choose a different display name."), { code: "display-name/inappropriate" });
+  }
   await updateProfile(user, { displayName: clean });
   if (auth.currentUser?.uid !== user.uid) throw new Error("The signed-in account changed.");
   await setDoc(doc(db, "players", user.uid, "profile", "settings"), { displayName: clean }, { merge: true });
@@ -399,7 +434,7 @@ export async function fetchLeaderboard(dateStr) {
   if (!dateStr) return { rows: [] };
   const localRows = readLocalLeaderboard(dateStr);
   const byId = new Map();
-  localRows.forEach(r => byId.set(r.id || r.name, { ...r, localOnly: true }));
+  localRows.forEach(r => byId.set(r.id || r.name, { ...r, name: safePlayerName(r.name), localOnly: true }));
 
   let cloudAvailable = false;
   try {
@@ -408,7 +443,7 @@ export async function fetchLeaderboard(dateStr) {
     cloudAvailable = true;
     snap.forEach(d => {
       const data = d.data();
-      byId.set(d.id, { ...data, id: d.id, localOnly: false });
+      byId.set(d.id, { ...data, id: d.id, name: safePlayerName(data.name), localOnly: false });
     });
   } catch (err) {
     console.warn("Firestore leaderboard read fallback:", err);

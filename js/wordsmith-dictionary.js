@@ -28,7 +28,7 @@ export function loadWordsmithDictionary() {
         console.warn("Could not read the cached Wordsmith dictionary:", error);
       }
 
-      const response = await fetch("data/wordsmith/valid-guesses.txt?v=20261217-31");
+      const response = await fetch("data/wordsmith/valid-guesses.txt?v=20261222-33");
       if (!response.ok) throw new Error(`Wordsmith dictionary request failed (${response.status}).`);
       const text = await response.text();
       const words = parseDictionary(text);

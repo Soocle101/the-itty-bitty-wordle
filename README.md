@@ -30,6 +30,8 @@ An account is required to play. Enable **Email/Password** and **Google** under F
 
 After signing in, players choose a display name. It is saved in Firebase Authentication and in `players/{uid}/profile/settings` in Firestore, and restored for that account on other devices. The Firestore rules in this repository must be deployed for account-name reads and writes to succeed.
 
+The website checks display names against a basic list of offensive terms and common substitutions, and displays detected names on the leaderboard as Anonymous. Existing names are checked when the profile loads; the owner can delete individual leaderboard entries. This browser-side filter can be bypassed, misses some terms, and can reject harmless names. It does not remove existing names from Firestore or filter direct database access.
+
 Puzzle saves and results are separated on each device by account. Existing guest and unscoped saves are preserved but not automatically assigned to any player. In Settings, **Import older device saves** copies unscoped saves into the active profile; **Import guest saves into account** copies earlier guest saves after signing in. Each game is skipped if the destination already has a save or result for that game; other games from the same edition can still be imported. The source remains untouched. Old shared-device saves may belong to another person, so import deliberately.
 
 When a finished board was saved but its local result was interrupted, reopening the game can recover the result from a complete, matching saved board. Recovery cannot restore missing board data and does not guarantee cloud submission; a failed cloud sync is reported.

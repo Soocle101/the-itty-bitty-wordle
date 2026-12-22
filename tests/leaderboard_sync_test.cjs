@@ -62,6 +62,8 @@ const assert = require("node:assert/strict");
   const online = await api.fetchLeaderboard("2026-12-15");
   assert.equal(online.cloudAvailable, true);
   assert.equal(online.rows[0].localOnly, false);
+  cloud.name = "sh1t";
+  assert.equal((await api.fetchLeaderboard("2026-12-15")).rows[0].name, "Anonymous");
   fail = true;
   assert.equal(await api.syncScoreToLeaderboard("2026-12-15", {
     atlas: { solved: true, guesses: 2 }

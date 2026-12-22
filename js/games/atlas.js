@@ -1,5 +1,5 @@
-import { recordGameResult, getSavedResults, showToast, shareResultText, saveGameState, reportGameStorageError } from "../app.js?v=20261217-31";
-import { atlasGuessGrid, formatAtlasShareGrid } from "../share-cards.js?v=20261217-31";
+import { recordGameResult, getSavedResults, showToast, shareResultText, saveGameState, reportGameStorageError } from "../app.js?v=20261222-33";
+import { atlasGuessGrid, formatAtlasShareGrid } from "../share-cards.js?v=20261222-33";
 
 const MIN_MAP_WIDTH = 15;
 const MAX_MAP_WIDTH = 960;
@@ -370,7 +370,7 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
 
   async function loadBoundaries() {
     try {
-      const response = await fetch("data/atlas/country-boundaries.json?v=20261217-31", { signal });
+      const response = await fetch("data/atlas/country-boundaries.json?v=20261222-33", { signal });
       if (!response.ok) throw new Error(`Map data request failed (${response.status}).`);
       const mapData = await response.json();
       if (signal.aborted) return;

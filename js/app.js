@@ -1,28 +1,28 @@
-import { initWordsmith } from "./games/wordsmith.js?v=20261217-31";
-import { initLinks } from "./games/links.js?v=20261217-31";
-import { initCrossword } from "./games/crosswords.js?v=20261217-31";
-import { initAtlas } from "./games/atlas.js?v=20261217-31";
-import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261217-31";
-import { clearLocalGameData } from "./local-data.js?v=20261217-31";
-import { cleanShareGrid, formatGameScorecards } from "./share-cards.js?v=20261217-31";
-import { createAutomaticBackup, isSignificantSaveChange } from "./automatic-backup.js?v=20261217-31";
+import { initWordsmith } from "./games/wordsmith.js?v=20261222-33";
+import { initLinks } from "./games/links.js?v=20261222-33";
+import { initCrossword } from "./games/crosswords.js?v=20261222-33";
+import { initAtlas } from "./games/atlas.js?v=20261222-33";
+import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261222-33";
+import { clearLocalGameData } from "./local-data.js?v=20261222-33";
+import { cleanShareGrid, formatGameScorecards } from "./share-cards.js?v=20261222-33";
+import { createAutomaticBackup, isSignificantSaveChange } from "./automatic-backup.js?v=20261222-33";
 import {
   playerScope, playerSaveKey, clearPlayerScope, importSaves, resultDates, readEditionSaves,
   validateEditionSaves, restoreEditionSaves
-} from "./player-saves.js?v=20261217-31";
+} from "./player-saves.js?v=20261222-33";
 
 let firebaseServices;
 let firebaseLoadTimer;
 try {
   firebaseServices = await Promise.race([
-    import("./firebase.js?v=20261217-31"),
+    import("./firebase.js?v=20261222-33"),
     new Promise((_, reject) => {
       firebaseLoadTimer = setTimeout(() => reject(new Error("Firebase SDK timed out.")), 8000);
     })
   ]);
 } catch (error) {
   console.error("Firebase SDK unavailable; using local-only mode:", error);
-  firebaseServices = await import("./firebase-fallback.js?v=20261217-31");
+  firebaseServices = await import("./firebase-fallback.js?v=20261222-33");
 } finally {
   clearTimeout(firebaseLoadTimer);
 }
@@ -1122,8 +1122,8 @@ function showProfileNameState(state) {
   profileNameDescription.textContent = state === "loading"
     ? "Loading your saved display name…"
     : state === "missing"
-      ? "Choose the name other players will see on the leaderboard."
-      : "Your display name appears on the daily leaderboard.";
+      ? "Choose a respectful name other players will see on the leaderboard."
+      : "Choose a respectful display name for the daily leaderboard.";
   usernameInput.disabled = state === "loading" || state === "error";
   saveProfileBtn.disabled = state === "loading" || state === "error";
   retryProfileBtn.classList.toggle("hidden", state !== "error");
@@ -1149,6 +1149,16 @@ async function loadAccountName(user) {
   } catch (error) {
     if (sequence !== profileLoadSequence || currentAuthUser?.uid !== user.uid) return;
     console.error("Could not load the account display name:", error);
+    if (error?.code === "display-name/inappropriate") {
+      setPlayerName("Anonymous");
+      setProfileLabel("Choose name");
+      usernameInput.value = "";
+      showProfileNameState("missing");
+      authMessage.textContent = "Please choose a different display name.";
+      authMessage.classList.add("error");
+      if (!latestMaintenance?.enabled) openModalSafe(profileModal);
+      return;
+    }
     showProfileNameState("error");
     authMessage.textContent = "Could not load your saved name. Check your connection and try again.";
     authMessage.classList.add("error");
@@ -1369,7 +1379,9 @@ document.getElementById("save-profile").addEventListener("click", async () => {
     showToast("Display name saved");
   } catch (error) {
     console.error("Could not save the display name:", error);
-    authMessage.textContent = "Could not save your name to your account. Check your connection and try again.";
+    authMessage.textContent = error?.code === "display-name/inappropriate"
+      ? "Please choose a different display name."
+      : "Could not save your name to your account. Check your connection and try again.";
     authMessage.classList.add("error");
   } finally {
     saveProfileBtn.disabled = profileNameState === "loading" || profileNameState === "error";
