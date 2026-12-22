@@ -1,28 +1,28 @@
-import { initWordsmith } from "./games/wordsmith.js?v=20261222-33";
-import { initLinks } from "./games/links.js?v=20261222-33";
-import { initCrossword } from "./games/crosswords.js?v=20261222-33";
-import { initAtlas } from "./games/atlas.js?v=20261222-33";
-import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261222-33";
-import { clearLocalGameData } from "./local-data.js?v=20261222-33";
-import { cleanShareGrid, formatGameScorecards, formatEvilFullDayCard } from "./share-cards.js?v=20261222-33";
-import { createAutomaticBackup, isSignificantSaveChange } from "./automatic-backup.js?v=20261222-33";
+import { initWordsmith } from "./games/wordsmith.js?v=20261222-34";
+import { initLinks } from "./games/links.js?v=20261222-34";
+import { initCrossword } from "./games/crosswords.js?v=20261222-34";
+import { initAtlas } from "./games/atlas.js?v=20261222-34";
+import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261222-34";
+import { clearLocalGameData } from "./local-data.js?v=20261222-34";
+import { cleanShareGrid, formatGameScorecards, formatEvilFullDayCard } from "./share-cards.js?v=20261222-34";
+import { createAutomaticBackup, isSignificantSaveChange } from "./automatic-backup.js?v=20261222-34";
 import {
   playerScope, playerSaveKey, clearPlayerScope, importSaves, resultDates, readEditionSaves,
   validateEditionSaves, restoreEditionSaves
-} from "./player-saves.js?v=20261222-33";
+} from "./player-saves.js?v=20261222-34";
 
 let firebaseServices;
 let firebaseLoadTimer;
 try {
   firebaseServices = await Promise.race([
-    import("./firebase.js?v=20261222-33"),
+    import("./firebase.js?v=20261222-34"),
     new Promise((_, reject) => {
       firebaseLoadTimer = setTimeout(() => reject(new Error("Firebase SDK timed out.")), 8000);
     })
   ]);
 } catch (error) {
   console.error("Firebase SDK unavailable; using local-only mode:", error);
-  firebaseServices = await import("./firebase-fallback.js?v=20261222-33");
+  firebaseServices = await import("./firebase-fallback.js?v=20261222-34");
 } finally {
   clearTimeout(firebaseLoadTimer);
 }

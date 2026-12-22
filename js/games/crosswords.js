@@ -1,4 +1,4 @@
-import { showToast, recordGameResult, getSavedResults, shareResultText, saveGameState, reportGameStorageError } from "../app.js?v=20261222-33";
+import { showToast, recordGameResult, getSavedResults, shareResultText, saveGameState, reportGameStorageError } from "../app.js?v=20261222-34";
 
 const MODE_LABELS = {
   mini: "The Mini",
