@@ -38,6 +38,9 @@ test("deletion locks block own writes without exposing locks or changing other p
   const score = db => doc(db, "dailyLeaderboard/2026-12-15/entries/alice");
   const entry = { id: "alice", uid: "alice", name: "Alice", totalScore: 100, multiplier: 1 };
   await assertSucceeds(setDoc(profile(alice), { displayName: "Alice" }));
+  await assertFails(setDoc(profile(alice), { displayName: "" }));
+  await assertFails(setDoc(profile(alice), { displayName: "A".repeat(21) }));
+  await assertFails(setDoc(profile(alice), { displayName: 123 }));
   await assertSucceeds(setDoc(score(alice), entry));
   await assertSucceeds(setDoc(doc(google, "players/google-user/profile/settings"), { displayName: "Google" }));
   await assertFails(setDoc(doc(unverified, "players/unverified-user/profile/settings"), { displayName: "Unverified" }));

@@ -20,15 +20,21 @@ service cloud.firestore {
 
     match /players/{uid}/profile/settings {
       allow read: if isSupportedAccount() && request.auth.uid == uid;
-      allow write: if mayWriteOwnData(uid)
+      allow create, update: if mayWriteOwnData(uid)
         && (!("displayName" in request.resource.data) || (
           request.resource.data.displayName is string
           && request.resource.data.displayName.size() > 0
           && request.resource.data.displayName.size() <= 20
         ));
+      allow delete: if mayWriteOwnData(uid);
     }
 
-    match /players/{uid}/{document=**} {
+    match /players/{uid}/progress/{dateStr} {
+      allow read: if isSupportedAccount() && request.auth.uid == uid;
+      allow write: if mayWriteOwnData(uid);
+    }
+
+    match /players/{uid}/days/{dateStr} {
       allow read: if isSupportedAccount() && request.auth.uid == uid;
       allow write: if mayWriteOwnData(uid);
     }
