@@ -32,8 +32,15 @@ test("deletion locks block own writes without exposing locks or changing other p
   const profile = db => doc(db, "players/alice/profile/settings");
   const score = db => doc(db, "dailyLeaderboard/2026-12-15/entries/alice");
   const entry = { id: "alice", uid: "alice", name: "Alice", totalScore: 100, multiplier: 1 };
+  await assertFails(setDoc(score(alice), entry));
+  await assertFails(setDoc(doc(alice, "moderatedNames/alice"), { name: "Alice" }));
+  await environment.withSecurityRulesDisabled(async context => {
+    await setDoc(doc(context.firestore(), "moderatedNames/alice"), { name: "Alice" });
+  });
   await assertSucceeds(setDoc(profile(alice), { displayName: "Alice" }));
   await assertSucceeds(setDoc(score(alice), entry));
+  await assertFails(setDoc(score(alice), { ...entry, name: "Different" }));
+  await assertFails(setDoc(doc(bob, "moderatedNames/alice"), { name: "Different" }));
   await assertSucceeds(setDoc(doc(google, "players/google-user/profile/settings"), { displayName: "Google" }));
   await assertFails(setDoc(doc(guest, "players/guest/profile/settings"), { displayName: "Guest" }));
   await assertFails(setDoc(doc(unsupported, "players/other-user/profile/settings"), { displayName: "Other" }));

@@ -1,28 +1,28 @@
-import { initWordsmith } from "./games/wordsmith.js?v=20261217-31";
-import { initLinks } from "./games/links.js?v=20261217-31";
-import { initCrossword } from "./games/crosswords.js?v=20261217-31";
-import { initAtlas } from "./games/atlas.js?v=20261217-31";
-import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261217-31";
-import { clearLocalGameData } from "./local-data.js?v=20261217-31";
-import { cleanShareGrid, formatGameScorecards } from "./share-cards.js?v=20261217-31";
-import { createAutomaticBackup, isSignificantSaveChange } from "./automatic-backup.js?v=20261217-31";
+import { initWordsmith } from "./games/wordsmith.js?v=20261221-32";
+import { initLinks } from "./games/links.js?v=20261221-32";
+import { initCrossword } from "./games/crosswords.js?v=20261221-32";
+import { initAtlas } from "./games/atlas.js?v=20261221-32";
+import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261221-32";
+import { clearLocalGameData } from "./local-data.js?v=20261221-32";
+import { cleanShareGrid, formatGameScorecards } from "./share-cards.js?v=20261221-32";
+import { createAutomaticBackup, isSignificantSaveChange } from "./automatic-backup.js?v=20261221-32";
 import {
   playerScope, playerSaveKey, clearPlayerScope, importSaves, resultDates, readEditionSaves,
   validateEditionSaves, restoreEditionSaves
-} from "./player-saves.js?v=20261217-31";
+} from "./player-saves.js?v=20261221-32";
 
 let firebaseServices;
 let firebaseLoadTimer;
 try {
   firebaseServices = await Promise.race([
-    import("./firebase.js?v=20261217-31"),
+    import("./firebase.js?v=20261221-32"),
     new Promise((_, reject) => {
       firebaseLoadTimer = setTimeout(() => reject(new Error("Firebase SDK timed out.")), 8000);
     })
   ]);
 } catch (error) {
   console.error("Firebase SDK unavailable; using local-only mode:", error);
-  firebaseServices = await import("./firebase-fallback.js?v=20261217-31");
+  firebaseServices = await import("./firebase-fallback.js?v=20261221-32");
 } finally {
   clearTimeout(firebaseLoadTimer);
 }
@@ -34,6 +34,7 @@ const {
   clearLeaderboardEntries,
   listLeaderboardEntries,
   deleteLeaderboardEntry,
+  hideLeaderboardName,
   checkCloudConnection,
   getMaintenanceStatus,
   subscribeMaintenanceStatus,
@@ -1149,6 +1150,16 @@ async function loadAccountName(user) {
   } catch (error) {
     if (sequence !== profileLoadSequence || currentAuthUser?.uid !== user.uid) return;
     console.error("Could not load the account display name:", error);
+    if (error?.code === "functions/invalid-argument") {
+      setPlayerName("Anonymous");
+      setProfileLabel("Choose name");
+      usernameInput.value = "";
+      showProfileNameState("missing");
+      authMessage.textContent = "Your previous display name can't be used. Choose another name.";
+      authMessage.classList.add("error");
+      if (!latestMaintenance?.enabled) openModalSafe(profileModal);
+      return;
+    }
     showProfileNameState("error");
     authMessage.textContent = "Could not load your saved name. Check your connection and try again.";
     authMessage.classList.add("error");
@@ -1354,10 +1365,10 @@ document.getElementById("save-profile").addEventListener("click", async () => {
   authMessage.textContent = "Saving your name…";
   authMessage.classList.remove("error");
   try {
-    await updateAccountDisplayName(cleanName);
+    const approvedName = await updateAccountDisplayName(cleanName);
     if (currentAuthUser?.uid !== user.uid) throw new Error("The signed-in account changed.");
-    setPlayerName(cleanName);
-    setProfileLabel(cleanName);
+    setPlayerName(approvedName);
+    setProfileLabel(approvedName);
     showProfileNameState("ready");
     const mult = puzzleData?.difficulty?.multiplier || 1.0;
     const results = getSavedResults(activeDate);
@@ -1369,7 +1380,9 @@ document.getElementById("save-profile").addEventListener("click", async () => {
     showToast("Display name saved");
   } catch (error) {
     console.error("Could not save the display name:", error);
-    authMessage.textContent = "Could not save your name to your account. Check your connection and try again.";
+    authMessage.textContent = error?.code === "functions/invalid-argument"
+      ? "Please choose a different name using letters, numbers, spaces, dots, dashes, or underscores."
+      : "Could not save your name to your account. Check your connection and try again.";
     authMessage.classList.add("error");
   } finally {
     saveProfileBtn.disabled = profileNameState === "loading" || profileNameState === "error";
@@ -1744,13 +1757,34 @@ document.getElementById("btn-admin-list-entries").addEventListener("click", asyn
   try {
     const entries = await listLeaderboardEntries(date);
     if (activeDate !== date || !isAdminSessionUnlocked()) return;
-    status.textContent = entries.length ? `Select an entry to delete from ${date}.` : `No cloud entries for ${date}.`;
+    status.textContent = entries.length ? `Manage entries for ${date}.` : `No cloud entries for ${date}.`;
     for (const entry of entries) {
       const row = document.createElement("div");
       row.className = "admin-entry-row";
       const label = document.createElement("span");
       label.textContent = `${entry.name} (${entry.id}) · ${entry.totalScore ?? 0} pts`;
       const remove = document.createElement("button");
+      const hide = document.createElement("button");
+      hide.type = "button";
+      hide.className = "btn-glass";
+      hide.textContent = "Hide name";
+      hide.setAttribute("aria-label", `Hide ${entry.name}'s name`);
+      hide.addEventListener("click", async () => {
+        if (!isAdminSessionUnlocked() || !isMaintenanceOwner()) return closeModalSafe(adminModal);
+        if (!confirm(`Hide ${entry.name}'s name for ${date}? The player must choose another name to submit again.`)) return;
+        hide.disabled = true;
+        status.classList.remove("error");
+        try {
+          await hideLeaderboardName(date, entry.id);
+          label.textContent = `Player (${entry.id}) · ${entry.totalScore ?? 0} pts`;
+          status.textContent = `Name hidden for ${date}.`;
+        } catch (error) {
+          console.error("Could not hide leaderboard name:", error);
+          status.classList.add("error");
+          status.textContent = "Could not hide the name. Check the connection and try again.";
+          hide.disabled = false;
+        }
+      });
       remove.type = "button";
       remove.className = "btn-secondary";
       remove.textContent = "Delete";
@@ -1771,7 +1805,10 @@ document.getElementById("btn-admin-list-entries").addEventListener("click", asyn
           remove.disabled = false;
         }
       });
-      row.append(label, remove);
+      const actions = document.createElement("span");
+      actions.className = "modal-header-actions";
+      actions.append(hide, remove);
+      row.append(label, actions);
       list.appendChild(row);
     }
   } catch (error) {

@@ -60,6 +60,7 @@ function createAccountDeletion({ db, auth, HttpsError, timestamp, clock = Date.n
         }
       }
       await db.recursiveDelete(db.collection("players").doc(uid));
+      await db.collection("moderatedNames").doc(uid).delete();
       try {
         await auth.deleteUser(uid);
       } catch (error) {

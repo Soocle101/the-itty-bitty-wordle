@@ -50,6 +50,8 @@ service cloud.firestore {
         && request.resource.data.name is string
         && request.resource.data.name.size() > 0
         && request.resource.data.name.size() <= 20
+        && exists(/databases/$(database)/documents/moderatedNames/$(uid))
+        && get(/databases/$(database)/documents/moderatedNames/$(uid)).data.name == request.resource.data.name
         && request.resource.data.totalScore is number
         && request.resource.data.totalScore >= 0
         && request.resource.data.totalScore <= 5000

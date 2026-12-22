@@ -30,6 +30,9 @@ function fixture() {
         }
       };
       if (name === "players") return { doc: uid => `players/${uid}` };
+      if (name === "moderatedNames") return {
+        doc: uid => ({ delete: async () => { events.push(["deleteModeration", uid]); } })
+      };
       return {
         async listDocuments() {
           events.push(["list", name]);
@@ -134,7 +137,9 @@ test("deletes only the authenticated player's account-linked current and legacy 
   const deleted = f.events.filter(event => event[0] === "batch").flatMap(event => event[1]);
   assert.ok(deleted.every(ref => ref.endsWith("/entries/alice")));
   assert.ok(deleted.some(ref => ref.startsWith("leaderboards/")));
-  assert.deepEqual(f.events.slice(-3, -1), [["recursiveDelete", "players/alice"], ["deleteUser", "alice"]]);
+  assert.deepEqual(f.events.slice(-4, -1), [
+    ["recursiveDelete", "players/alice"], ["deleteModeration", "alice"], ["deleteUser", "alice"]
+  ]);
   assert.equal(f.events.at(-1)[2].expiresAt.toMillis(), 1800000000000 + 7 * 24 * 60 * 60 * 1000);
 });
 

@@ -164,9 +164,20 @@ export async function getAccountDisplayName(user) {
   if (!snapshot.exists()) return null;
   const name = snapshot.data().displayName;
   if (typeof name !== "string" || !name.trim() || name.trim().length > 20) {
-    throw new Error("The saved display name is invalid.");
+    throw Object.assign(new Error("The saved display name is invalid."), { code: "functions/invalid-argument" });
   }
-  return name.trim();
+  return approveDisplayName(user, name.trim());
+}
+
+async function approveDisplayName(user, name) {
+  const { getFunctions, httpsCallable } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js");
+  if (auth.currentUser?.uid !== user.uid) throw new Error("The signed-in account changed.");
+  const result = await httpsCallable(getFunctions(app, "us-central1"), "approveDisplayName")({
+    expectedUid: user.uid, name
+  });
+  if (auth.currentUser?.uid !== user.uid) throw new Error("The signed-in account changed.");
+  if (typeof result.data?.name !== "string" || !result.data.name) throw new Error("Name approval could not be confirmed.");
+  return result.data.name;
 }
 
 export async function updateAccountDisplayName(name) {
@@ -174,9 +185,7 @@ export async function updateAccountDisplayName(name) {
   const clean = String(name || "").trim();
   if (!user || user.isAnonymous) throw new Error("A signed-in account is required.");
   if (!clean || clean.length > 20) throw new Error("Choose a name of up to 20 characters.");
-  await updateProfile(user, { displayName: clean });
-  if (auth.currentUser?.uid !== user.uid) throw new Error("The signed-in account changed.");
-  await setDoc(doc(db, "players", user.uid, "profile", "settings"), { displayName: clean }, { merge: true });
+  return approveDisplayName(user, clean);
 }
 
 function progressRef(uid, dateStr) {
@@ -451,6 +460,15 @@ export async function deleteLeaderboardEntry(dateStr, uid) {
     delete cached[uid];
     localStorage.setItem(key, JSON.stringify(cached));
   }
+}
+
+export async function hideLeaderboardName(dateStr, uid) {
+  requireLeaderboardOwner(dateStr);
+  if (typeof uid !== "string" || !uid || uid.includes("/")) throw new Error("Invalid player ID.");
+  const { getFunctions, httpsCallable } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js");
+  requireLeaderboardOwner(dateStr);
+  const result = await httpsCallable(getFunctions(app, "us-central1"), "hideLeaderboardName")({ date: dateStr, uid });
+  if (result.data?.hidden !== true) throw new Error("Name moderation could not be confirmed.");
 }
 
 export async function clearLeaderboardEntries(dateStr) {
