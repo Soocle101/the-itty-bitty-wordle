@@ -1,28 +1,28 @@
-import { initWordsmith } from "./games/wordsmith.js?v=20261222-34";
-import { initLinks } from "./games/links.js?v=20261222-34";
-import { initCrossword } from "./games/crosswords.js?v=20261222-34";
-import { initAtlas } from "./games/atlas.js?v=20261222-34";
-import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261222-34";
-import { clearLocalGameData } from "./local-data.js?v=20261222-34";
-import { cleanShareGrid, formatGameScorecards, formatEvilFullDayCard } from "./share-cards.js?v=20261222-34";
-import { createAutomaticBackup, isSignificantSaveChange } from "./automatic-backup.js?v=20261222-34";
+import { initWordsmith } from "./games/wordsmith.js?v=20261222-39";
+import { initLinks } from "./games/links.js?v=20261222-39";
+import { initCrossword } from "./games/crosswords.js?v=20261222-39";
+import { initAtlas } from "./games/atlas.js?v=20261222-39";
+import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261222-39";
+import { clearLocalGameData } from "./local-data.js?v=20261222-39";
+import { cleanShareGrid, formatGameScorecards, formatEvilFullDayCard } from "./share-cards.js?v=20261222-39";
+import { createAutomaticBackup, isSignificantSaveChange } from "./automatic-backup.js?v=20261222-39";
 import {
   playerScope, playerSaveKey, clearPlayerScope, importSaves, resultDates, readEditionSaves,
   validateEditionSaves, restoreEditionSaves
-} from "./player-saves.js?v=20261222-34";
+} from "./player-saves.js?v=20261222-39";
 
 let firebaseServices;
 let firebaseLoadTimer;
 try {
   firebaseServices = await Promise.race([
-    import("./firebase.js?v=20261222-34"),
+    import("./firebase.js?v=20261222-39"),
     new Promise((_, reject) => {
       firebaseLoadTimer = setTimeout(() => reject(new Error("Firebase SDK timed out.")), 8000);
     })
   ]);
 } catch (error) {
   console.error("Firebase SDK unavailable; using local-only mode:", error);
-  firebaseServices = await import("./firebase-fallback.js?v=20261222-34");
+  firebaseServices = await import("./firebase-fallback.js?v=20261222-39");
 } finally {
   clearTimeout(firebaseLoadTimer);
 }
@@ -584,14 +584,30 @@ function renderStatsModal() {
   bodyEl.appendChild(frag);
 }
 
-function computeTotalPoints(gameResults, multiplier = 1.0) {
+function computeEvilMultiplier(baseMult, results, isMercy) {
+  const hostility = isMercy ? 1.0 : 1.25;
+  const dock = Number(results?.daily?.backslideDock || 0);
+  return Math.min(3.0, Math.max(0.5, Number((baseMult * hostility - dock).toFixed(2))));
+}
+
+function computeTotalPoints(gameResults, multiplier = 1.0, isEvil = evilMode) {
   let baseScore = 0;
-  if (gameResults.wordsmith?.solved) baseScore += Math.max(50, 160 - gameResults.wordsmith.guesses * 15);
-  if (gameResults.links?.solved) baseScore += Math.max(60, 150 - gameResults.links.mistakes * 20);
-  if (gameResults.mini?.solved) baseScore += Math.max(50, 150 - Math.floor(gameResults.mini.seconds / 3));
-  if (gameResults.midi?.solved) baseScore += Math.max(75, 200 - Math.floor(gameResults.midi.seconds / 6));
-  if (gameResults.daily?.solved) baseScore += Math.max(100, 300 - Math.floor(gameResults.daily.seconds / 10));
-  if (gameResults.atlas?.solved) baseScore += Math.max(50, 160 - gameResults.atlas.guesses * 12);
+  if (isEvil) {
+    if (gameResults.wordsmith?.solved) baseScore += Math.max(75, 175 - gameResults.wordsmith.guesses * 12);
+    if (gameResults.links?.solved) baseScore += Math.max(75, 165 - gameResults.links.mistakes * 18);
+    if (gameResults.mini?.solved) baseScore += Math.max(75, 175 - Math.floor(gameResults.mini.seconds / 4));
+    if (gameResults.midi?.solved) baseScore += Math.max(100, 225 - Math.floor(gameResults.midi.seconds / 8));
+    if (gameResults.daily?.solved) baseScore += Math.max(125, 325 - Math.floor(gameResults.daily.seconds / 12));
+    if (gameResults.atlas?.solved) baseScore += Math.max(75, 175 - gameResults.atlas.guesses * 8);
+    if (GAME_KEYS.every(k => gameResults[k]?.solved)) baseScore += 150;
+  } else {
+    if (gameResults.wordsmith?.solved) baseScore += Math.max(50, 160 - gameResults.wordsmith.guesses * 15);
+    if (gameResults.links?.solved) baseScore += Math.max(60, 150 - gameResults.links.mistakes * 20);
+    if (gameResults.mini?.solved) baseScore += Math.max(50, 150 - Math.floor(gameResults.mini.seconds / 3));
+    if (gameResults.midi?.solved) baseScore += Math.max(75, 200 - Math.floor(gameResults.midi.seconds / 6));
+    if (gameResults.daily?.solved) baseScore += Math.max(100, 300 - Math.floor(gameResults.daily.seconds / 10));
+    if (gameResults.atlas?.solved) baseScore += Math.max(50, 160 - gameResults.atlas.guesses * 12);
+  }
   return Math.round(baseScore * multiplier);
 }
 
@@ -648,8 +664,7 @@ export async function recordGameResult(gameKey, resultObj) {
     }
   }
   const baseMult = puzzleData?.difficulty?.multiplier || 1.0;
-  const dock = evilMode ? Number(current.daily?.backslideDock || 0) : 0;
-  const mult = Math.max(0.5, Number((baseMult - dock).toFixed(2)));
+  const mult = evilMode ? computeEvilMultiplier(baseMult, current, mercyMode) : baseMult;
   const dnf = evilMode && GAME_KEYS.some(k => current[k] && !current[k].solved);
   const gaslit = evilMode && GAME_KEYS.some(k => Boolean(current[k]?.gaslit));
   try {
@@ -2274,8 +2289,7 @@ document.getElementById("btn-copy-full-day")?.addEventListener("click", async ()
   if (!activeDate) return;
   const results = getSavedResults(activeDate);
   const baseMult = puzzleData?.difficulty?.multiplier || 1.0;
-  const dock = Number(results?.daily?.backslideDock || 0);
-  const mult = Math.max(0.5, Number((baseMult - dock).toFixed(2)));
+  const mult = computeEvilMultiplier(baseMult, results, mercyMode);
   const debtState = readStreakDebt();
   const text = formatEvilFullDayCard(activeDate, results, mult, {
     mercyMode,

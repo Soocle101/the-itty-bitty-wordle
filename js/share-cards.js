@@ -68,16 +68,16 @@ export function formatEvilFullDayCard(date, results = {}, multiplier = 1.0, opti
     ["atlas", "Unknown"]
   ];
   let baseScore = 0;
-  if (results.wordsmith?.solved) baseScore += Math.max(50, 160 - (results.wordsmith.guesses || 6) * 15);
-  if (results.links?.solved) baseScore += Math.max(60, 150 - (results.links.mistakes || 0) * 20);
-  if (results.mini?.solved) baseScore += Math.max(50, 150 - Math.floor((results.mini.seconds || 0) / 3));
-  if (results.midi?.solved) baseScore += Math.max(75, 200 - Math.floor((results.midi.seconds || 0) / 6));
-  if (results.daily?.solved) baseScore += Math.max(100, 300 - Math.floor((results.daily.seconds || 0) / 10));
-  if (results.atlas?.solved) baseScore += Math.max(50, 160 - (results.atlas.guesses || 1) * 12);
+  if (results.wordsmith?.solved) baseScore += Math.max(75, 175 - (results.wordsmith.guesses || 6) * 12);
+  if (results.links?.solved) baseScore += Math.max(75, 165 - (results.links.mistakes || 0) * 18);
+  if (results.mini?.solved) baseScore += Math.max(75, 175 - Math.floor((results.mini.seconds || 0) / 4));
+  if (results.midi?.solved) baseScore += Math.max(100, 225 - Math.floor((results.midi.seconds || 0) / 8));
+  if (results.daily?.solved) baseScore += Math.max(125, 325 - Math.floor((results.daily.seconds || 0) / 12));
+  if (results.atlas?.solved) baseScore += Math.max(75, 175 - (results.atlas.guesses || 1) * 8);
+  const solvedCount = games.filter(([k]) => Boolean(results?.[k]?.solved)).length;
+  if (solvedCount === games.length) baseScore += 150;
   const mult = Number(multiplier) || 1.0;
   const pts = Math.round(baseScore * mult);
-
-  const solvedCount = games.filter(([k]) => Boolean(results?.[k]?.solved)).length;
   const anyGaslit = games.some(([k]) => Boolean(results?.[k]?.gaslit));
   const sweepBadge = solvedCount === games.length ? " 🏆 6/6 SWEEP" : "";
   const mercyTag = options?.mercyMode ? " · 🕊️ Mercy" : "";

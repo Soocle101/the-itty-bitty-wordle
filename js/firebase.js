@@ -327,14 +327,26 @@ export async function signOutAccount() {
   await signOut(auth);
 }
 
-function scoreResultsLocal(gameResults = {}, multiplier = 1.0) {
+function scoreResultsLocal(gameResults = {}, multiplier = 1.0, options = {}) {
+  const isEvil = options?.mode === "evil";
   let base = 0;
-  if (gameResults.wordsmith?.solved) base += Math.max(50, 160 - gameResults.wordsmith.guesses * 15);
-  if (gameResults.links?.solved) base += Math.max(60, 150 - gameResults.links.mistakes * 20);
-  if (gameResults.mini?.solved) base += Math.max(50, 150 - Math.floor(gameResults.mini.seconds / 3));
-  if (gameResults.midi?.solved) base += Math.max(75, 200 - Math.floor(gameResults.midi.seconds / 6));
-  if (gameResults.daily?.solved) base += Math.max(100, 300 - Math.floor(gameResults.daily.seconds / 10));
-  if (gameResults.atlas?.solved) base += Math.max(50, 160 - gameResults.atlas.guesses * 12);
+  if (isEvil) {
+    if (gameResults.wordsmith?.solved) base += Math.max(75, 175 - gameResults.wordsmith.guesses * 12);
+    if (gameResults.links?.solved) base += Math.max(75, 165 - gameResults.links.mistakes * 18);
+    if (gameResults.mini?.solved) base += Math.max(75, 175 - Math.floor(gameResults.mini.seconds / 4));
+    if (gameResults.midi?.solved) base += Math.max(100, 225 - Math.floor(gameResults.midi.seconds / 8));
+    if (gameResults.daily?.solved) base += Math.max(125, 325 - Math.floor(gameResults.daily.seconds / 12));
+    if (gameResults.atlas?.solved) base += Math.max(75, 175 - gameResults.atlas.guesses * 8);
+    const allSix = ["wordsmith", "links", "mini", "midi", "daily", "atlas"].every(k => gameResults[k]?.solved);
+    if (allSix) base += 150;
+  } else {
+    if (gameResults.wordsmith?.solved) base += Math.max(50, 160 - gameResults.wordsmith.guesses * 15);
+    if (gameResults.links?.solved) base += Math.max(60, 150 - gameResults.links.mistakes * 20);
+    if (gameResults.mini?.solved) base += Math.max(50, 150 - Math.floor(gameResults.mini.seconds / 3));
+    if (gameResults.midi?.solved) base += Math.max(75, 200 - Math.floor(gameResults.midi.seconds / 6));
+    if (gameResults.daily?.solved) base += Math.max(100, 300 - Math.floor(gameResults.daily.seconds / 10));
+    if (gameResults.atlas?.solved) base += Math.max(50, 160 - gameResults.atlas.guesses * 12);
+  }
   return Math.round(base * (Number(multiplier) || 1.0));
 }
 
@@ -394,7 +406,7 @@ export async function syncScoreToLeaderboard(dateStr, gameResults = {}, multipli
   const id = getClientId();
   const name = getPlayerName();
   const mult = Number(multiplier) || 1.0;
-  const totalScore = scoreResultsLocal(gameResults, mult);
+  const totalScore = scoreResultsLocal(gameResults, mult, { mode });
 
   const entry = {
     id,
@@ -434,7 +446,7 @@ export async function syncScoreToLeaderboard(dateStr, gameResults = {}, multipli
         } else if (!current && old) combined[game] = old;
         else if (current) combined[game] = current;
       }
-      const merged = { ...entry, ...combined, totalScore: scoreResultsLocal(combined, mult) };
+      const merged = { ...entry, ...combined, totalScore: scoreResultsLocal(combined, mult, { mode }) };
       transaction.set(ref, { ...merged, serverUpdatedAt: serverTimestamp() }, { merge: true });
       return merged;
     });

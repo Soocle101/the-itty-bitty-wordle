@@ -89,6 +89,7 @@ async function loadModule(filePath, linker) {
   }, 1.5, { mercyMode: false, streakDebt: 0 });
   assert.match(sweepCard, /6\/6 SWEEP/);
   assert.match(sweepCard, /×1\.50/);
+  assert.match(sweepCard, /1874 pts/);
 
   const gaslitCard = shareCards.formatEvilFullDayCard("2026-12-22", {
     wordsmith: { solved: false, guesses: 6, gaslit: true },

@@ -1,5 +1,5 @@
-import { recordGameResult, getSavedResults, showToast, shareResultText, saveGameState, reportGameStorageError } from "../app.js?v=20261222-34";
-import { cleanShareGrid, linksGuessRow } from "../share-cards.js?v=20261222-34";
+import { recordGameResult, getSavedResults, showToast, shareResultText, saveGameState, reportGameStorageError } from "../app.js?v=20261222-39";
+import { cleanShareGrid, linksGuessRow } from "../share-cards.js?v=20261222-39";
 
 const MAX_MISTAKES = 4;
 

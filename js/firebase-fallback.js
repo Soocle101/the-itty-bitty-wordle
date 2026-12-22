@@ -127,18 +127,30 @@ export async function syncScoreToLeaderboard(dateStr, gameResults = {}, multipli
   const key = mode === "evil" ? `dc_evil_lb_cache_${dateStr}` : `dc_lb_cache_${dateStr}`;
   const entries = readJson(key, {});
   const id = localClientId();
-  const totalScore = Object.entries(gameResults).reduce((total, [game, result]) => {
-    if (!result?.solved) return total;
-    const points = {
-      wordsmith: Math.max(50, 160 - result.guesses * 15),
-      links: Math.max(60, 150 - result.mistakes * 20),
-      mini: Math.max(50, 150 - Math.floor(result.seconds / 3)),
-      midi: Math.max(75, 200 - Math.floor(result.seconds / 6)),
-      daily: Math.max(100, 300 - Math.floor(result.seconds / 10)),
-      atlas: Math.max(50, 160 - result.guesses * 12)
+  const pointsMap = mode === "evil"
+    ? {
+      wordsmith: result => Math.max(75, 175 - result.guesses * 12),
+      links: result => Math.max(75, 165 - result.mistakes * 18),
+      mini: result => Math.max(75, 175 - Math.floor(result.seconds / 4)),
+      midi: result => Math.max(100, 225 - Math.floor(result.seconds / 8)),
+      daily: result => Math.max(125, 325 - Math.floor(result.seconds / 12)),
+      atlas: result => Math.max(75, 175 - result.guesses * 8)
+    }
+    : {
+      wordsmith: result => Math.max(50, 160 - result.guesses * 15),
+      links: result => Math.max(60, 150 - result.mistakes * 20),
+      mini: result => Math.max(50, 150 - Math.floor(result.seconds / 3)),
+      midi: result => Math.max(75, 200 - Math.floor(result.seconds / 6)),
+      daily: result => Math.max(100, 300 - Math.floor(result.seconds / 10)),
+      atlas: result => Math.max(50, 160 - result.guesses * 12)
     };
-    return total + (points[game] || 0);
+  let totalScore = Object.entries(gameResults).reduce((total, [game, result]) => {
+    if (!result?.solved || !pointsMap[game]) return total;
+    return total + pointsMap[game](result);
   }, 0);
+  if (mode === "evil" && ["wordsmith", "links", "mini", "midi", "daily", "atlas"].every(k => gameResults[k]?.solved)) {
+    totalScore += 150;
+  }
   entries[id] = {
     ...gameResults,
     id,
