@@ -57,3 +57,55 @@ export function formatGameScorecards(date, results) {
   }
   return cards;
 }
+
+export function formatEvilFullDayCard(date, results = {}, multiplier = 1.0, options = {}) {
+  const games = [
+    ["wordsmith", "Absurdle"],
+    ["links", "Unlinked"],
+    ["mini", "Recalled"],
+    ["midi", "Recant"],
+    ["daily", "Rewrite"],
+    ["atlas", "Unknown"]
+  ];
+  let baseScore = 0;
+  if (results.wordsmith?.solved) baseScore += Math.max(50, 160 - (results.wordsmith.guesses || 6) * 15);
+  if (results.links?.solved) baseScore += Math.max(60, 150 - (results.links.mistakes || 0) * 20);
+  if (results.mini?.solved) baseScore += Math.max(50, 150 - Math.floor((results.mini.seconds || 0) / 3));
+  if (results.midi?.solved) baseScore += Math.max(75, 200 - Math.floor((results.midi.seconds || 0) / 6));
+  if (results.daily?.solved) baseScore += Math.max(100, 300 - Math.floor((results.daily.seconds || 0) / 10));
+  if (results.atlas?.solved) baseScore += Math.max(50, 160 - (results.atlas.guesses || 1) * 12);
+  const mult = Number(multiplier) || 1.0;
+  const pts = Math.round(baseScore * mult);
+
+  const solvedCount = games.filter(([k]) => Boolean(results?.[k]?.solved)).length;
+  const anyGaslit = games.some(([k]) => Boolean(results?.[k]?.gaslit));
+  const sweepBadge = solvedCount === games.length ? " 🏆 6/6 SWEEP" : "";
+  const mercyTag = options?.mercyMode ? " · 🕊️ Mercy" : "";
+  const debtTag = Number.isFinite(Number(options?.streakDebt)) && Number(options.streakDebt) > 0
+    ? ` · 💀 Debt: ${Number(options.streakDebt)}`
+    : "";
+
+  const lines = [
+    `😈 the evil bitty (${date})${sweepBadge}`,
+    `⚡ ${pts} pts (×${mult.toFixed(2)})${mercyTag}${debtTag}`,
+    ""
+  ];
+
+  for (const [key, label] of games) {
+    const r = results?.[key];
+    let status = "DNF";
+    if (r?.solved) {
+      if (key === "wordsmith") status = `${r.guesses ?? "?"}/6`;
+      else if (key === "links") status = `${4 - (r.mistakes ?? 0)}/4 lives`;
+      else if (key === "atlas") status = `${r.guesses ?? "?"} ${r.guesses === 1 ? "guess" : "guesses"}`;
+      else status = `⏱️ ${r.seconds ?? 0}s`;
+    } else if (r) {
+      status = r.gaslit ? "DNF · GASLIT" : "DNF";
+    }
+    const gaslitBadge = r?.solved && r?.gaslit ? " (GASLIT)" : "";
+    lines.push(`• ${label}: ${status}${gaslitBadge}`);
+  }
+  if (anyGaslit) lines.push("", "🕯️ Status: GASLIT");
+  return lines.join("\n");
+}
+

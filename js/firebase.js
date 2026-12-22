@@ -14,6 +14,7 @@ import {
   linkWithRedirect,
   reauthenticateWithCredential,
   reauthenticateWithPopup,
+  sendEmailVerification,
   signOut
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
@@ -337,22 +338,26 @@ function scoreResultsLocal(gameResults = {}, multiplier = 1.0) {
   return Math.round(base * (Number(multiplier) || 1.0));
 }
 
-function localLbKey(dateStr) {
-  return `dc_lb_cache_${dateStr}`;
+function leaderboardCollectionName(mode = "normal") {
+  return mode === "evil" ? "evilLeaderboard" : "dailyLeaderboard";
 }
 
-function readLocalLeaderboard(dateStr) {
+function localLbKey(dateStr, mode = "normal") {
+  return mode === "evil" ? `dc_evil_lb_cache_${dateStr}` : `dc_lb_cache_${dateStr}`;
+}
+
+function readLocalLeaderboard(dateStr, mode = "normal") {
   try {
-    const map = JSON.parse(localStorage.getItem(localLbKey(dateStr)) || "{}");
+    const map = JSON.parse(localStorage.getItem(localLbKey(dateStr, mode)) || "{}");
     return Object.values(map);
   } catch (_) {
     return [];
   }
 }
 
-function writeLocalLeaderboardEntry(dateStr, entry) {
+function writeLocalLeaderboardEntry(dateStr, entry, mode = "normal") {
   try {
-    const key = localLbKey(dateStr);
+    const key = localLbKey(dateStr, mode);
     const map = JSON.parse(localStorage.getItem(key) || "{}");
     map[entry.id || getClientId()] = entry;
     localStorage.setItem(key, JSON.stringify(map));
@@ -368,11 +373,16 @@ async function waitForInitialAuth() {
 async function requireAccount() {
   await waitForInitialAuth();
   if (!isSupportedUser(auth.currentUser)) throw new Error("Sign in to an account first.");
+  const isGoogle = Boolean(auth.currentUser?.providerData?.some(provider => provider.providerId === "google.com"));
+  if (!isGoogle && auth.currentUser?.emailVerified === false) {
+    throw new Error("Verify your email address first. Check your inbox or resend the verification email.");
+  }
   return auth.currentUser;
 }
 
-export async function syncScoreToLeaderboard(dateStr, gameResults = {}, multiplier = 1.0) {
+export async function syncScoreToLeaderboard(dateStr, gameResults = {}, multiplier = 1.0, options = {}) {
   if (!dateStr || !Object.keys(gameResults).length) return false;
+  const mode = options?.mode === "evil" ? "evil" : "normal";
   const startingUser = auth.currentUser;
   await requireAccount();
   if (startingUser && auth.currentUser?.uid !== startingUser.uid) {
@@ -392,15 +402,21 @@ export async function syncScoreToLeaderboard(dateStr, gameResults = {}, multipli
     name,
     totalScore,
     multiplier: mult,
+    ...(mode === "evil" ? {
+      mode: "evil",
+      mercyMode: Boolean(options?.mercyMode),
+      dnf: Boolean(options?.dnf),
+      gaslit: Boolean(options?.gaslit)
+    } : {}),
     ...gameResults,
     updatedAt: Date.now()
   };
   const uid = auth.currentUser?.uid;
-  writeLocalLeaderboardEntry(dateStr, entry);
+  writeLocalLeaderboardEntry(dateStr, entry, mode);
 
   try {
     if (!uid) throw new Error("Firebase authentication is unavailable.");
-    const ref = doc(db, "dailyLeaderboard", dateStr, "entries", id);
+    const ref = doc(db, leaderboardCollectionName(mode), dateStr, "entries", id);
     const saved = await runTransaction(db, async transaction => {
       if (auth.currentUser?.uid !== uid) throw new Error("Account changed during score submission.");
       const snapshot = await transaction.get(ref);
@@ -422,7 +438,7 @@ export async function syncScoreToLeaderboard(dateStr, gameResults = {}, multipli
       transaction.set(ref, { ...merged, serverUpdatedAt: serverTimestamp() }, { merge: true });
       return merged;
     });
-    writeLocalLeaderboardEntry(dateStr, saved);
+    writeLocalLeaderboardEntry(dateStr, saved, mode);
     return true;
   } catch (err) {
     console.warn("Firestore leaderboard sync fallback:", err);
@@ -430,16 +446,17 @@ export async function syncScoreToLeaderboard(dateStr, gameResults = {}, multipli
   }
 }
 
-export async function fetchLeaderboard(dateStr) {
+export async function fetchLeaderboard(dateStr, mode = "normal") {
   if (!dateStr) return { rows: [] };
-  const localRows = readLocalLeaderboard(dateStr);
+  const resolvedMode = mode === "evil" ? "evil" : "normal";
+  const localRows = readLocalLeaderboard(dateStr, resolvedMode);
   const byId = new Map();
   localRows.forEach(r => byId.set(r.id || r.name, { ...r, name: safePlayerName(r.name), localOnly: true }));
 
   let cloudAvailable = false;
   try {
     await requireAccount();
-    const snap = await getDocsFromServer(collection(db, "dailyLeaderboard", dateStr, "entries"));
+    const snap = await getDocsFromServer(collection(db, leaderboardCollectionName(resolvedMode), dateStr, "entries"));
     cloudAvailable = true;
     snap.forEach(d => {
       const data = d.data();
@@ -464,9 +481,10 @@ function requireLeaderboardOwner(dateStr) {
   }
 }
 
-export async function listLeaderboardEntries(dateStr) {
+export async function listLeaderboardEntries(dateStr, mode = "normal") {
   requireLeaderboardOwner(dateStr);
-  const snapshot = await getDocsFromServer(collection(db, "dailyLeaderboard", dateStr, "entries"));
+  const resolvedMode = mode === "evil" ? "evil" : "normal";
+  const snapshot = await getDocsFromServer(collection(db, leaderboardCollectionName(resolvedMode), dateStr, "entries"));
   const entries = [];
   snapshot.forEach(entry => {
     const data = entry.data();
@@ -475,11 +493,12 @@ export async function listLeaderboardEntries(dateStr) {
   return entries;
 }
 
-export async function deleteLeaderboardEntry(dateStr, uid) {
+export async function deleteLeaderboardEntry(dateStr, uid, mode = "normal") {
   requireLeaderboardOwner(dateStr);
+  const resolvedMode = mode === "evil" ? "evil" : "normal";
   if (typeof uid !== "string" || !uid || uid.includes("/")) throw new Error("Invalid player ID.");
-  await deleteDoc(doc(db, "dailyLeaderboard", dateStr, "entries", uid));
-  const key = localLbKey(dateStr);
+  await deleteDoc(doc(db, leaderboardCollectionName(resolvedMode), dateStr, "entries", uid));
+  const key = localLbKey(dateStr, resolvedMode);
   const raw = localStorage.getItem(key);
   if (raw) {
     const cached = JSON.parse(raw);
@@ -488,9 +507,10 @@ export async function deleteLeaderboardEntry(dateStr, uid) {
   }
 }
 
-export async function clearLeaderboardEntries(dateStr) {
+export async function clearLeaderboardEntries(dateStr, mode = "normal") {
   requireLeaderboardOwner(dateStr);
-  const entries = collection(db, "dailyLeaderboard", dateStr, "entries");
+  const resolvedMode = mode === "evil" ? "evil" : "normal";
+  const entries = collection(db, leaderboardCollectionName(resolvedMode), dateStr, "entries");
   let deleted = 0;
   while (true) {
     const snapshot = await getDocsFromServer(query(entries, limit(400)));
@@ -500,7 +520,7 @@ export async function clearLeaderboardEntries(dateStr) {
     await batch.commit();
     deleted += snapshot.size;
   }
-  localStorage.removeItem(localLbKey(dateStr));
+  localStorage.removeItem(localLbKey(dateStr, resolvedMode));
   return deleted;
 }
 

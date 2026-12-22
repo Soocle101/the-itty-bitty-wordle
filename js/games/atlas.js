@@ -27,19 +27,31 @@ function compassBearing(lat1, lon1, lat2, lon2) {
   return dirs[Math.round(deg / 45) % 8];
 }
 
-export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${dateStr}`) {
+const OPPOSITE_BEARING = {
+  N: "S", NE: "SW", E: "W", SE: "NW",
+  S: "N", SW: "NE", W: "E", NW: "SE"
+};
+
+export function invertBearing(dir) {
+  return OPPOSITE_BEARING[dir] || dir;
+}
+
+export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${dateStr}`, options = {}) {
   container._atlasAbortCtrl?.abort();
   container._atlasAbortCtrl = new AbortController();
   const { signal } = container._atlasAbortCtrl;
+  const evilMode = Boolean(options?.evilMode);
+  const mercyMode = Boolean(options?.mercyMode);
   const target = puzzle?.target || null;
   const countries = Array.isArray(puzzle?.countries) ? puzzle.countries : [];
   const hintText = target?.hint || "Use distance and bearing to narrow down the location.";
   const savedPrior = getSavedResults(dateStr)?.atlas;
 
   let state = {
-    guesses: [], // { code, name, km, dir }
+    guesses: [], // { code, name, km, dir, inverted? }
     solved: false,
-    hintShown: false
+    hintShown: false,
+    gaslit: false
   };
 
   try {
@@ -59,21 +71,30 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
       code: guess.code,
       name: countryByCode.get(guess.code).name,
       km: Math.max(0, Number(guess.km)),
-      dir: guess.dir
+      dir: guess.dir,
+      inverted: Boolean(guess.inverted)
     }))
     : [];
   state.solved = Boolean(state.solved);
   state.hintShown = Boolean(state.hintShown);
+  state.gaslit = Boolean(state.gaslit);
 
   if (savedPrior?.solved) {
     state.solved = true;
   }
   const guessedCodes = new Set(state.guesses.map(guess => guess.code));
 
+  const titleText = evilMode ? "Unknown" : "Atlas";
+  const introText = evilMode
+    ? (mercyMode
+      ? "Country borders hidden (Mercy Mode: bearings stay true)."
+      : "Country borders hidden. Bearings under 1,500 km may invert every 3rd guess.")
+    : "Find the location using distance and direction.";
+
   container.innerHTML = `
     <div class="game-card atlas-card">
       <div class="game-toolbar">
-        <div class="game-heading"><h2>Atlas</h2><p class="game-intro">Find the location using distance and direction.</p></div>
+        <div class="game-heading"><h2>${titleText}</h2><p class="game-intro">${introText}</p></div>
         <div class="toolbar-actions">
           <button type="button" id="atlas-hint-btn" class="btn-secondary">💡 Hint</button>
           <button type="button" id="atlas-share-btn" class="btn-secondary hidden">Share result</button>
@@ -82,16 +103,17 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
       <div id="atlas-hint-box" class="hint-banner ${state.hintShown ? "" : "hidden"}"></div>
       <div class="atlas-layout">
         <div class="atlas-map-card">
-          <svg id="atlas-map" viewBox="0 0 960 548" role="img" aria-label="World map showing Atlas locations">
+          <svg id="atlas-map" viewBox="0 0 960 548" role="img" aria-label="World map showing ${titleText} locations">
             <defs>
               <linearGradient id="atlas-ocean" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#b9e3f7" />
-                <stop offset="100%" stop-color="#d8eff8" />
+                <stop offset="0%" stop-color="${evilMode ? "#120d16" : "#b9e3f7"}" />
+                <stop offset="100%" stop-color="${evilMode ? "#1e101c" : "#d8eff8"}" />
               </linearGradient>
             </defs>
             <rect class="atlas-ocean" width="960" height="548" rx="22" />
             <g class="atlas-graticule" id="atlas-graticule" aria-hidden="true"></g>
             <g class="atlas-boundaries" id="atlas-boundaries" aria-label="Country boundaries"></g>
+            <g class="atlas-pins" id="atlas-pins" aria-label="Guess pins"></g>
           </svg>
           <div class="atlas-zoom-controls" role="group" aria-label="Map zoom controls">
             <button type="button" class="btn-glass" id="atlas-zoom-in" aria-label="Zoom in">+</button>
@@ -99,7 +121,7 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
             <button type="button" class="btn-glass" id="atlas-zoom-reset">Reset</button>
           </div>
           <div class="atlas-map-legend" aria-label="Map legend">
-            <span>Click or tap a country to guess · Scroll or pinch to zoom</span>
+            <span>${evilMode ? "Borders redacted · Enter a country name to drop a pin" : "Click or tap a country to guess · Scroll or pinch to zoom"}</span>
             <span>Distances are approximate between reference points. Land neighbors are marked as bordering.</span>
             <span class="atlas-accessible-key">Map outlines: dashed = guessed · dotted = close · solid = target</span>
           </div>
@@ -132,6 +154,7 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
   const listEl = container.querySelector("#atlas-list");
   const svgEl = container.querySelector("#atlas-map");
   const boundariesEl = container.querySelector("#atlas-boundaries");
+  const pinsEl = container.querySelector("#atlas-pins");
   const graticuleEl = container.querySelector("#atlas-graticule");
   let boundaryFeatures = null;
   let borderIndex = null;
@@ -152,7 +175,8 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
     saveGameState(storageKey, {
       guesses: state.guesses,
       solved: state.solved,
-      hintShown: state.hintShown
+      hintShown: state.hintShown,
+      ...(evilMode ? { gaslit: state.gaslit } : {})
     });
   }
 
@@ -181,10 +205,12 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
   }
 
   function clientToMap(clientX, clientY) {
+    const ctm = svgEl.getScreenCTM();
+    if (!ctm) return { x: 480, y: 274 };
     const point = svgEl.createSVGPoint();
     point.x = clientX;
     point.y = clientY;
-    return point.matrixTransform(svgEl.getScreenCTM().inverse());
+    return point.matrixTransform(ctm.inverse());
   }
 
   function zoomAt(factor, point) {
@@ -318,7 +344,37 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
     });
   }
 
+  function renderPins() {
+    if (!evilMode || !pinsEl) return;
+    const frag = document.createDocumentFragment();
+    for (const g of state.guesses) {
+      const c = countryByCode.get(g.code);
+      if (!c) continue;
+      const [px, py] = project(c.lon, c.lat);
+      const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      circle.setAttribute("cx", px.toFixed(1));
+      circle.setAttribute("cy", py.toFixed(1));
+      circle.setAttribute("r", g.code === target?.code ? "6" : "4");
+      circle.setAttribute("fill", g.code === target?.code ? "#22c55e" : g.km < 1500 ? "#f97316" : "#ef4444");
+      circle.setAttribute("stroke", "#ffffff");
+      circle.setAttribute("stroke-width", "1.2");
+      const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      label.setAttribute("x", (px + 7).toFixed(1));
+      label.setAttribute("y", (py + 3).toFixed(1));
+      label.setAttribute("font-size", "9");
+      label.setAttribute("fill", "#fecaca");
+      label.textContent = g.name;
+      frag.append(circle, label);
+    }
+    pinsEl.replaceChildren(frag);
+  }
+
   function renderBoundaries() {
+    if (evilMode) {
+      boundariesEl.replaceChildren();
+      renderPins();
+      return;
+    }
     if (!boundaryFeatures) return;
     const guessedByCode = new Map(state.guesses.map(guess => [guess.code, guess]));
     const fragment = document.createDocumentFragment();
@@ -353,6 +409,10 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
   }
 
   function updateCountry(code, guess) {
+    if (evilMode) {
+      renderPins();
+      return;
+    }
     const country = countryPaths.get(code);
     if (!country) return;
     const { path, title, name } = country;
@@ -394,7 +454,8 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
   function buildShareCard() {
     const count = state.guesses.length || savedPrior?.guesses || 0;
     const grid = atlasGuessGrid(state.guesses, target?.code) || formatAtlasShareGrid(savedPrior?.share);
-    return [`🐞 Atlas (${dateStr}) — ${count} ${count === 1 ? "guess" : "guesses"} 🌍`,
+    const prefix = evilMode ? "😈 Unknown" : "🐞 Atlas";
+    return [`${prefix} (${dateStr}) — ${count} ${count === 1 ? "guess" : "guesses"} 🌍`,
       grid || "Guess history unavailable",
       "🟥 <500 km · 🟧 <2,000 km · 🟨 <5,000 km · ⬜ farther · 🟩 found",
       "Distances use country reference points."].join("\n");
@@ -408,12 +469,14 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
     if (guess.code === target?.code) return "🎯 Target";
     if (!borderIndex && !borderLoadFailed) return "Checking borders…";
     if (isBordering(guess.code)) return "Bordering country";
-    const direction = guess.km > 0 ? ` · ${guess.dir}` : "";
+    const shownDir = guess.inverted ? `±${guess.dir}` : guess.dir;
+    const direction = guess.km > 0 ? ` · ${shownDir}` : "";
     const unavailable = !borderIndex?.has(target?.code) || !borderIndex?.has(guess.code);
     return `≈${guess.km.toLocaleString()} km${direction} (reference points${unavailable ? "; border data unavailable" : ""})`;
   }
 
   function render() {
+    if (evilMode) renderPins();
     listEl.innerHTML = "";
     const rank = guess => guess.code === target?.code ? 0 : isBordering(guess.code) ? 1 : 2;
     [...state.guesses].sort((a, b) => rank(a) - rank(b) || a.km - b.km || a.name.localeCompare(b.name)).forEach(g => {
@@ -422,7 +485,7 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
       const name = document.createElement("span");
       const meta = document.createElement("span");
       name.className = "atlas-name";
-      meta.className = "atlas-meta";
+      meta.className = "atlas-meta" + (g.inverted ? " atlas-bearing-flicker" : "");
       name.textContent = g.name;
       meta.textContent = guessDescription(g);
       row.append(name, meta);
@@ -479,9 +542,15 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
     const km = correct
       ? 0
       : haversineKm(match.lat, match.lon, target.lat, target.lon);
-    const dir = correct ? "🎯" : compassBearing(match.lat, match.lon, target.lat, target.lon);
+    let dir = correct ? "🎯" : compassBearing(match.lat, match.lon, target.lat, target.lon);
+    let inverted = false;
+    if (evilMode && !mercyMode && !correct && km < 1500 && (state.guesses.length + 1) % 3 === 0) {
+      dir = invertBearing(dir);
+      inverted = true;
+      state.gaslit = true;
+    }
 
-    const guess = { code: match.code, name: match.name, km, dir };
+    const guess = { code: match.code, name: match.name, km, dir, inverted };
     state.guesses.push(guess);
     guessedCodes.add(match.code);
     inputEl.value = "";
@@ -497,7 +566,12 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
     persistState();
     render();
     if (correct) {
-      await recordGameResult("atlas", { solved: true, guesses: state.guesses.length, share: atlasGuessGrid(state.guesses, target?.code) });
+      await recordGameResult("atlas", {
+        solved: true,
+        guesses: state.guesses.length,
+        ...(evilMode ? { gaslit: state.gaslit } : {}),
+        share: atlasGuessGrid(state.guesses, target?.code)
+      });
     }
   });
 
@@ -505,7 +579,10 @@ export function initAtlas(container, puzzle, dateStr, storageKey = `dc_atlas_${d
   render();
   if (!savedPrior && state.solved && target?.code && state.guesses.at(-1)?.code === target.code) {
     void recordGameResult("atlas", {
-      solved: true, guesses: state.guesses.length, share: atlasGuessGrid(state.guesses, target.code)
+      solved: true,
+      guesses: state.guesses.length,
+      ...(evilMode ? { gaslit: state.gaslit } : {}),
+      share: atlasGuessGrid(state.guesses, target.code)
     });
   }
   loadBoundaries();

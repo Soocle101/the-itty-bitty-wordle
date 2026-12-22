@@ -1,20 +1,21 @@
-const LEGACY_KEY = /^dc_(?:ws|links|atlas|results|cw_(?:mini|midi|daily))_\d{4}-\d{2}-\d{2}$/;
+const LEGACY_KEY = /^dc_(?:evil_)?(?:ws|links|atlas|results|cw_(?:mini|midi|daily))_\d{4}-\d{2}-\d{2}$/;
 const PREFIX = "dc_save_v1:";
 const EDITION_PARTS = ["ws", "links", "atlas", "results", "cw_mini", "cw_midi", "cw_daily"];
 const MAX_SNAPSHOT_SIZE = 200000;
 
-function editionKeys(date) {
+function editionKeys(date, mode = "normal") {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error("Invalid edition date.");
   const parsed = new Date(`${date}T00:00:00Z`);
   if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) {
     throw new Error("Invalid edition date.");
   }
-  return EDITION_PARTS.map(part => `dc_${part}_${date}`);
+  const prefix = mode === "evil" ? "dc_evil_" : "dc_";
+  return EDITION_PARTS.map(part => `${prefix}${part}_${date}`);
 }
 
-export function readEditionSaves(storage, scope, date) {
+export function readEditionSaves(storage, scope, date, mode = "normal") {
   const saves = {};
-  for (const key of editionKeys(date)) {
+  for (const key of editionKeys(date, mode)) {
     const value = storage.getItem(playerSaveKey(scope, key));
     if (value !== null) saves[key] = value;
   }
@@ -71,8 +72,9 @@ export function clearPlayerScope(storage, scope, uid) {
   for (let i = 0; i < storage.length; i++) {
     const key = storage.key(i);
     if ((key?.startsWith(prefix) && LEGACY_KEY.test(key.slice(prefix.length))) ||
-        key?.startsWith(backupPrefix) || key?.startsWith(pausedBackupPrefix)) saves.push(key);
-    else if (/^dc_lb_cache_\d{4}-\d{2}-\d{2}$/.test(key || "")) caches.push(key);
+        key?.startsWith(backupPrefix) || key?.startsWith(pausedBackupPrefix) ||
+        key === `dc_evil_streak_debt_v1:${scope}`) saves.push(key);
+    else if (/^dc_(?:evil_)?lb_cache_\d{4}-\d{2}-\d{2}$/.test(key || "")) caches.push(key);
   }
   for (const key of saves) storage.removeItem(key);
   for (const key of caches) {
@@ -150,8 +152,9 @@ export function importSaves(storage, sourceScope, targetScope) {
   return importedDates;
 }
 
-export function resultDates(storage, scope) {
-  const prefix = `${PREFIX}${scope}:dc_results_`;
+export function resultDates(storage, scope, mode = "normal") {
+  const part = mode === "evil" ? "dc_evil_results_" : "dc_results_";
+  const prefix = `${PREFIX}${scope}:${part}`;
   const dates = [];
   for (let i = 0; i < storage.length; i++) {
     const key = storage.key(i);

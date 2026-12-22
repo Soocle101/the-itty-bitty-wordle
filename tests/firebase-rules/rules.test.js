@@ -15,6 +15,11 @@ test("deletion locks block own writes without exposing locks or changing other p
     firestore: { rules: readFileSync(path.join(__dirname, "../../firestore.rules"), "utf8") }
   });
   const signedIn = uid => environment.authenticatedContext(uid, {
+    email_verified: true,
+    firebase: { sign_in_provider: "password" }
+  }).firestore();
+  const unverified = environment.authenticatedContext("unverified-user", {
+    email_verified: false,
     firebase: { sign_in_provider: "password" }
   }).firestore();
   const alice = signedIn("alice");
@@ -35,6 +40,10 @@ test("deletion locks block own writes without exposing locks or changing other p
   await assertSucceeds(setDoc(profile(alice), { displayName: "Alice" }));
   await assertSucceeds(setDoc(score(alice), entry));
   await assertSucceeds(setDoc(doc(google, "players/google-user/profile/settings"), { displayName: "Google" }));
+  await assertFails(setDoc(doc(unverified, "players/unverified-user/profile/settings"), { displayName: "Unverified" }));
+  await assertFails(setDoc(doc(unverified, "dailyLeaderboard/2026-12-15/entries/unverified-user"), {
+    ...entry, id: "unverified-user", uid: "unverified-user"
+  }));
   await assertFails(setDoc(doc(guest, "players/guest/profile/settings"), { displayName: "Guest" }));
   await assertFails(setDoc(doc(unsupported, "players/other-user/profile/settings"), { displayName: "Other" }));
   await assertFails(getDoc(doc(guest, "players/guest/profile/settings")));
@@ -62,4 +71,18 @@ test("deletion locks block own writes without exposing locks or changing other p
   await assertSucceeds(setDoc(doc(owner, "config/maintenance"), {
     enabled: true, message: "Testing", updatedBy: "LOmSHmx5p7bj4vAA0fzedGX1O6C2"
   }));
+
+  const evilScore = db => doc(db, "evilLeaderboard/2026-12-22/entries/alice");
+  const evilEntry = {
+    id: "alice", uid: "alice", name: "Alice", mode: "evil", mercyMode: false,
+    dnf: false, gaslit: true, totalScore: 450, multiplier: 1.5
+  };
+  await assertSucceeds(setDoc(doc(bob, "evilLeaderboard/2026-12-22/entries/bob"), { ...evilEntry, id: "bob", uid: "bob", name: "Bob" }));
+  await assertFails(setDoc(doc(bob, "evilLeaderboard/2026-12-22/entries/bob"), {
+    id: "bob", uid: "bob", name: "Bob", mercyMode: false, totalScore: 100, multiplier: 1
+  }));
+  await assertFails(setDoc(doc(guest, "evilLeaderboard/2026-12-22/entries/guest"), {
+    ...evilEntry, id: "guest", uid: "guest"
+  }));
+  await assertSucceeds(getDoc(doc(bob, "evilLeaderboard/2026-12-22/entries/bob")));
 });

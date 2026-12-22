@@ -8,9 +8,26 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 
 
+EXPECTED_DIFFICULTY = {
+    0: {"level": 3, "label": "Monday Workup", "multiplier": 1.2},
+    1: {"level": 3, "label": "Tuesday Workup", "multiplier": 1.25},
+    2: {"level": 4, "label": "Wednesday Push", "multiplier": 1.35},
+    3: {"level": 5, "label": "Thursday Peak", "multiplier": 1.5},
+    4: {"level": 5, "label": "Friday Gauntlet", "multiplier": 1.5},
+    5: {"level": 1, "label": "Saturday Reset", "multiplier": 1.0},
+    6: {"level": 2, "label": "Sunday Warmup", "multiplier": 1.1},
+}
+
+
 def validate_edition(data, expected_date):
     if not isinstance(data, dict) or data.get("date") != expected_date:
         raise ValueError(f"Edition date must be {expected_date}")
+    strict_mode = expected_date >= "2026-12-21"
+    if strict_mode:
+        weekday = datetime.fromisoformat(expected_date).weekday()
+        expected_diff = EXPECTED_DIFFICULTY[weekday]
+        if data.get("difficulty") != expected_diff:
+            raise ValueError(f"Edition difficulty {data.get('difficulty')!r} does not match {expected_date} ({expected_diff!r})")
     answer = data.get("wordsmith", {}).get("answer", "")
     if not isinstance(answer, str) or len(answer) != 5 or not answer.isascii() or not answer.isalpha() or not answer.isupper():
         raise ValueError("Invalid Wordsmith answer")
@@ -24,12 +41,14 @@ def validate_edition(data, expected_date):
     target_code = atlas.get("target", {}).get("code")
     if not target_code or not any(country.get("code") == target_code for country in atlas.get("countries", [])):
         raise ValueError("Atlas target is missing from countries")
+    seen_cw_words = set()
     for mode in ("mini", "midi", "daily"):
         puzzle = data.get("crosswords", {}).get(mode, {})
         size = puzzle.get("size")
         grid = puzzle.get("grid", [])
         if not isinstance(size, int) or size <= 0 or len(grid) != size or any(not isinstance(row, str) or len(row) != size for row in grid):
             raise ValueError(f"Invalid {mode} crossword grid")
+        mode_words = set()
         for direction in ("across", "down"):
             clues = puzzle.get(direction)
             if not isinstance(clues, list) or not clues:
@@ -38,9 +57,16 @@ def validate_edition(data, expected_date):
                 row, col, word = clue.get("row"), clue.get("col"), clue.get("answer")
                 if not isinstance(row, int) or not isinstance(col, int) or not isinstance(word, str) or not word:
                     raise ValueError(f"Invalid {mode} {direction} clue")
+                if strict_mode and (word in mode_words or word in seen_cw_words):
+                    raise ValueError(f"Duplicate crossword word {word!r} in {mode}")
+                mode_words.add(word)
+                for field in ("literalClue", "hostileClue"):
+                    if field in clue and (not isinstance(clue[field], str) or not clue[field].strip()):
+                        raise ValueError(f"Invalid {mode} {direction} {field}")
                 cells = [(row + (i if direction == "down" else 0), col + (i if direction == "across" else 0)) for i in range(len(word))]
                 if any(r < 0 or c < 0 or r >= size or c >= size for r, c in cells) or "".join(grid[r][c] for r, c in cells) != word:
                     raise ValueError(f"Invalid {mode} {direction} answer placement")
+        seen_cw_words.update(mode_words)
 
 
 def main():

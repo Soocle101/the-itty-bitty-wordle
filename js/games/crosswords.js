@@ -6,8 +6,17 @@ const MODE_LABELS = {
   daily: "Daily Crossword"
 };
 
-export function initCrossword(container, cwData, modeKey, dateStr, storageKey = `dc_cw_${modeKey}_${dateStr}`) {
+const EVIL_MODE_LABELS = {
+  mini: "Recalled",
+  midi: "Recant",
+  daily: "Rewrite"
+};
+
+export function initCrossword(container, cwData, modeKey, dateStr, storageKey = `dc_cw_${modeKey}_${dateStr}`, options = {}) {
   container._flushCrossword?.();
+  clearInterval(container._evilTimer);
+  const evilMode = Boolean(options?.evilMode);
+  const mercyMode = Boolean(options?.mercyMode);
   const size = cwData.size;
   let state = null;
   try {
@@ -20,22 +29,42 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
       seconds: 0,
       solved: false,
       revealed: false,
-      checksUsed: 0
+      checksUsed: 0,
+      lastEditAt: {},
+      recanted: false,
+      bestPct: 0,
+      backslideCount: 0,
+      backslideDock: 0,
+      gaslit: false
     };
   }
   if (!state.entries || typeof state.entries !== "object") state.entries = {};
   if (!state.pencil || typeof state.pencil !== "object") state.pencil = {};
+  if (!state.lastEditAt || typeof state.lastEditAt !== "object") state.lastEditAt = {};
   state.seconds = Number.isFinite(Number(state.seconds)) ? Math.max(0, Number(state.seconds)) : 0;
   state.solved = Boolean(state.solved);
   state.revealed = Boolean(state.revealed);
+  state.recanted = Boolean(state.recanted);
+  state.bestPct = Number.isFinite(Number(state.bestPct)) ? Number(state.bestPct) : 0;
+  state.backslideCount = Number.isFinite(Number(state.backslideCount)) ? Number(state.backslideCount) : 0;
+  state.backslideDock = Number.isFinite(Number(state.backslideDock)) ? Number(state.backslideDock) : 0;
+  state.gaslit = Boolean(state.gaslit);
 
   const playableCells = new Set();
+  const cellClues = new Map();
+  const addCellClue = (r, c, d, cl) => {
+    const key = `${r},${c}`;
+    playableCells.add(key);
+    if (!cellClues.has(key)) cellClues.set(key, { A: null, D: null });
+    cellClues.get(key)[d] = cl;
+  };
   cwData.across.forEach(cl => {
-    for (let i = 0; i < cl.answer.length; i++) playableCells.add(`${cl.row},${cl.col + i}`);
+    for (let i = 0; i < cl.answer.length; i++) addCellClue(cl.row, cl.col + i, "A", cl);
   });
   cwData.down.forEach(cl => {
-    for (let i = 0; i < cl.answer.length; i++) playableCells.add(`${cl.row + i},${cl.col}`);
+    for (let i = 0; i < cl.answer.length; i++) addCellClue(cl.row + i, cl.col, "D", cl);
   });
+
   const savedPrior = getSavedResults(dateStr)?.[modeKey];
   if (savedPrior?.solved) {
     state.solved = true;
@@ -49,6 +78,40 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
 
   function isBlock(r, c) {
     return cwData.grid[r][c] === "#" || !playableCells.has(`${r},${c}`);
+  }
+
+  function isEntryFilled(d, cl) {
+    if (!cl) return true;
+    for (let i = 0; i < cl.answer.length; i++) {
+      const r = cl.row + (d === "D" ? i : 0);
+      const c = cl.col + (d === "A" ? i : 0);
+      if (!state.entries[`${r},${c}`]) return false;
+    }
+    return true;
+  }
+
+  function isCellUnsettled(key) {
+    if (!evilMode || (modeKey !== "mini" && modeKey !== "midi")) return false;
+    const refs = cellClues.get(key);
+    if (!refs || !refs.A || !refs.D) return false;
+    return !(isEntryFilled("A", refs.A) && isEntryFilled("D", refs.D));
+  }
+
+  function clueTextFor(cl, d) {
+    const literal = cl.literalClue || cl.clue;
+    if (!evilMode || modeKey !== "midi" || !state.recanted || mercyMode) return literal;
+    if (isEntryFilled(d, cl)) return literal;
+    return cl.hostileClue || `Misdirection — ${literal}`;
+  }
+
+  function computeSimilarity() {
+    if (!playableCells.size) return { pct: 100, matches: 0 };
+    let matches = 0;
+    for (const key of playableCells) {
+      const [r, c] = key.split(",").map(Number);
+      if (state.entries[key] === cwData.grid[r][c]) matches++;
+    }
+    return { pct: Math.round((matches / playableCells.size) * 100), matches };
   }
 
   let activeR = 0, activeC = 0, dir = "A";
@@ -71,12 +134,22 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
     return `${m}:${s}`;
   }
 
+  const titleLabel = (evilMode ? EVIL_MODE_LABELS[modeKey] : MODE_LABELS[modeKey]) || "Crossword";
+  const introLabel = evilMode
+    ? (modeKey === "mini"
+      ? "Crossings stay unsettled until both words are filled; idle cells decay."
+      : modeKey === "midi"
+        ? "Check/Reveal may recant unsolved clues. Crossings stay unsettled."
+        : "Blind grid. Track similarity % without backsliding.")
+    : "Fill the grid using the clues.";
+
   container.innerHTML = `
     <div class="cw-shell">
-      <div class="game-heading cw-heading"><h2>${MODE_LABELS[modeKey] || "Crossword"}</h2><p class="game-intro">Fill the grid using the clues.</p></div>
+      <div class="game-heading cw-heading"><h2>${titleLabel}</h2><p class="game-intro">${introLabel}</p></div>
       <input type="text" class="cw-mobile-input" id="cw-kb-proxy-${modeKey}" aria-label="Type crossword letters" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" />
       <div class="cw-toolbar">
         <span class="cw-timer-pill" id="cw-timer-${modeKey}">${formatTime(state.seconds)}</span>
+        ${evilMode && modeKey === "daily" ? `<span class="cw-timer-pill" id="cw-sim-${modeKey}">Match: 0% · Best: 0%</span>` : ""}
         <button id="cw-pencil-${modeKey}">✏️ Pencil: OFF</button>
         <button id="cw-check-${modeKey}">Check Grid</button>
         <button id="cw-reveal-${modeKey}">Reveal</button>
@@ -101,9 +174,11 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
   const acrossEl = container.querySelector(`#cw-across-${modeKey}`);
   const downEl = container.querySelector(`#cw-down-${modeKey}`);
   const barEl = container.querySelector(`#cw-bar-${modeKey}`);
+  const simEl = container.querySelector(`#cw-sim-${modeKey}`);
 
   let pencilMode = false;
   let wrongCells = new Set();
+  let reconcilingBanner = false;
 
   // Build static DOM once, store references for O(1) incremental updates
   const numMap = {};
@@ -143,12 +218,13 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
   gridEl.appendChild(gridFrag);
 
   const clueNodes = new Map();
+  const clueMeta = new Map();
   function buildClueNodes(el, list, d) {
     const frag = document.createDocumentFragment();
     list.forEach(cl => {
       const item = document.createElement("div");
       item.className = "cw-clue-item";
-      item.textContent = `${cl.num}. ${cl.clue}`;
+      item.textContent = `${cl.num}. ${clueTextFor(cl, d)}`;
       item.onclick = () => {
         activeR = cl.row;
         activeC = cl.col;
@@ -157,12 +233,23 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
         render();
       };
       clueNodes.set(`${d}:${cl.num}`, item);
+      clueMeta.set(`${d}:${cl.num}`, { cl, d });
       frag.appendChild(item);
     });
     el.appendChild(frag);
   }
   buildClueNodes(acrossEl, cwData.across, "A");
   buildClueNodes(downEl, cwData.down, "D");
+
+  function refreshClueTexts() {
+    for (const [key, item] of clueNodes) {
+      const meta = clueMeta.get(key);
+      if (meta) {
+        const nextText = `${meta.cl.num}. ${clueTextFor(meta.cl, meta.d)}`;
+        if (item.textContent !== nextText) item.textContent = nextText;
+      }
+    }
+  }
 
   function applySizing() {
     const cellSize = computeCellSize();
@@ -190,8 +277,38 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
     state.seconds++;
     const timerEl = container.querySelector(`#cw-timer-${modeKey}`);
     if (timerEl) timerEl.textContent = formatTime(state.seconds);
+    if (evilMode && modeKey === "midi" && !mercyMode && state.seconds % 25 === 0) {
+      reconcilingBanner = true;
+      render();
+      setTimeout(() => {
+        reconcilingBanner = false;
+        if (container.isConnected) render();
+      }, 1200);
+    }
     if (state.seconds % 5 === 0 && Object.keys(state.entries).length) save();
   }, 1000);
+
+  if (evilMode && (modeKey === "mini" || modeKey === "midi")) {
+    container._evilTimer = setInterval(() => {
+      if (mercyMode || !container.classList.contains("active") || state.solved || state.revealed) return;
+      if (document.querySelector("dialog[open]")) return;
+      const now = Date.now();
+      let decayed = false;
+      for (const key of Object.keys(state.entries)) {
+        const editedAt = Number(state.lastEditAt[key] || 0);
+        if (editedAt > 0 && now - editedAt > 45000) {
+          delete state.entries[key];
+          delete state.lastEditAt[key];
+          state.gaslit = true;
+          decayed = true;
+        }
+      }
+      if (decayed) {
+        save();
+        render();
+      }
+    }, 10000);
+  }
 
   function save() { saveGameState(storageKey, state); }
   container._flushCrossword = () => {
@@ -199,11 +316,14 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
   };
 
   function buildShareText() {
-    const title = MODE_LABELS[modeKey] || "Crossword";
+    const prefix = evilMode ? "😈" : "🐞";
     if (state.revealed) {
-      return `🐞 ${title} (${dateStr})\n🔍 Revealed (${formatTime(state.seconds)})`;
+      return `${prefix} ${titleLabel} (${dateStr})\n🔍 Revealed (${formatTime(state.seconds)})`;
     }
-    return `🐞 ${title} (${dateStr})\n⏱️ Solved in ${formatTime(state.seconds)}`;
+    if (evilMode && !state.solved) {
+      return `${prefix} ${titleLabel} (${dateStr})\n💀 DNF (${formatTime(state.seconds)})`;
+    }
+    return `${prefix} ${titleLabel} (${dateStr})\n⏱️ Solved in ${formatTime(state.seconds)}`;
   }
 
   shareBtn.onclick = () => shareResultText(buildShareText());
@@ -232,12 +352,22 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
 
   function render() {
     const activeClue = getActiveClue();
-    if (state.revealed) {
+    if (reconcilingBanner) {
+      barEl.textContent = "Reconciling crossings...";
+    } else if (state.revealed) {
       barEl.textContent = "Puzzle Revealed — 0 pts (Board locked)";
     } else if (state.solved) {
       barEl.textContent = `✅ Completed in ${formatTime(state.seconds)}!`;
     } else {
-      barEl.textContent = activeClue ? `${activeClue.num}${dir}: ${activeClue.clue}` : "";
+      barEl.textContent = activeClue ? `${activeClue.num}${dir}: ${clueTextFor(activeClue, dir)}` : "";
+    }
+
+    if (evilMode && modeKey === "midi") refreshClueTexts();
+
+    if (simEl) {
+      const { pct } = computeSimilarity();
+      if (pct > state.bestPct) state.bestPct = pct;
+      simEl.textContent = `Match: ${pct}% · Best: ${state.bestPct}%`;
     }
 
     const inWordSet = new Set();
@@ -254,7 +384,8 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
       cell.classList.toggle("in-word", inWordSet.has(key));
       cell.classList.toggle("active", !state.revealed && !state.solved && key === activeKey);
       cell.classList.toggle("pencil", Boolean(state.pencil[key]));
-      cell.classList.toggle("wrong", wrongCells.has(key));
+      cell.classList.toggle("wrong", !evilMode && wrongCells.has(key));
+      cell.classList.toggle("evil-unsettled", isCellUnsettled(key));
       cell.classList.toggle("revealed-cell", Boolean(state.revealed));
       const ch = state.entries[key] || "";
       if (valSpan.textContent !== ch) valSpan.textContent = ch;
@@ -276,6 +407,18 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
     }
   }
 
+  function updateRewriteTelemetry() {
+    if (!evilMode || modeKey !== "daily" || state.revealed) return;
+    const { pct } = computeSimilarity();
+    if (pct > state.bestPct) {
+      state.bestPct = pct;
+    } else if (!mercyMode && state.bestPct - pct > 5) {
+      state.backslideCount += 1;
+      state.backslideDock = Math.min(0.5, Number((state.backslideCount * 0.1).toFixed(2)));
+      state.gaslit = true;
+    }
+  }
+
   async function checkWin() {
     if (state.solved || state.revealed) return;
     for (const key of playableCells) {
@@ -286,15 +429,23 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
     save();
     render();
     showToast(`Solved in ${formatTime(state.seconds)}!`);
-    await recordGameResult(modeKey, { solved: true, revealed: false, seconds: state.seconds });
+    await recordGameResult(modeKey, {
+      solved: true,
+      revealed: false,
+      seconds: state.seconds,
+      ...(evilMode && modeKey === "daily" ? { backslideDock: state.backslideDock } : {}),
+      ...(evilMode ? { gaslit: state.gaslit } : {})
+    });
   }
 
   function applyLetter(ch) {
     if (state.solved || state.revealed) return;
     const k = `${activeR},${activeC}`;
     state.entries[k] = ch.toUpperCase();
+    state.lastEditAt[k] = Date.now();
     state.pencil[k] = pencilMode;
     wrongCells.delete(k);
+    updateRewriteTelemetry();
     step(1);
     save();
     render();
@@ -306,8 +457,10 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
     if (!state.entries[`${activeR},${activeC}`]) step(-1);
     const k = `${activeR},${activeC}`;
     delete state.entries[k];
+    delete state.lastEditAt[k];
     delete state.pencil[k];
     wrongCells.delete(k);
+    updateRewriteTelemetry();
     save();
     render();
   }
@@ -322,6 +475,39 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
     if (state.solved || state.revealed) return;
     state.checksUsed = (state.checksUsed || 0) + 1;
     wrongCells.clear();
+
+    if (evilMode) {
+      if (modeKey === "midi" && !mercyMode) {
+        state.recanted = true;
+        state.gaslit = true;
+        showToast("Unsolved clues recanted.");
+      } else if ((modeKey === "mini" || modeKey === "midi") && !mercyMode && state.checksUsed >= 2) {
+        const activeClue = getActiveClue();
+        if (activeClue) {
+          for (let i = 0; i < activeClue.answer.length; i++) {
+            const r = activeClue.row + (dir === "D" ? i : 0);
+            const c = activeClue.col + (dir === "A" ? i : 0);
+            const key = `${r},${c}`;
+            const refs = cellClues.get(key);
+            const isNonCrossing = !refs?.A || !refs?.D;
+            if (isNonCrossing && state.entries[key]) {
+              const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+              const idx = alphabet.indexOf(state.entries[key]);
+              state.entries[key] = alphabet[(idx + 3) % alphabet.length];
+              state.gaslit = true;
+              break;
+            }
+          }
+        }
+        showToast("Check complete — no errors highlighted.");
+      } else {
+        showToast("Check complete — no errors highlighted.");
+      }
+      save();
+      render();
+      return;
+    }
+
     for (const k of playableCells) {
       const [r, c] = k.split(",").map(Number);
       if (state.entries[k] && state.entries[k] !== cwData.grid[r][c]) {
@@ -338,6 +524,7 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
     state.revealed = true;
     state.solved = false;
     state.pencil = {};
+    if (evilMode && modeKey === "midi" && !mercyMode) state.recanted = true;
     wrongCells.clear();
     for (const k of playableCells) {
       const [r, c] = k.split(",").map(Number);
@@ -388,6 +575,7 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
   if (container._abortCtrl) container._abortCtrl.abort();
   container._abortCtrl = new AbortController();
   const { signal } = container._abortCtrl;
+  signal.addEventListener("abort", () => clearInterval(container._evilTimer));
   window.addEventListener("pagehide", container._flushCrossword, { signal });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) container._flushCrossword();
@@ -426,7 +614,9 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
         return state.entries[key] === cwData.grid[row][col];
       })) {
     void recordGameResult(modeKey, {
-      solved: true, revealed: false, seconds: state.seconds
+      solved: true, revealed: false, seconds: state.seconds,
+      ...(evilMode && modeKey === "daily" ? { backslideDock: state.backslideDock } : {}),
+      ...(evilMode ? { gaslit: state.gaslit } : {})
     });
   }
 }

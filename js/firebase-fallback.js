@@ -117,9 +117,14 @@ export async function signOutAccount() {
   throw authUnavailable();
 }
 
-export async function syncScoreToLeaderboard(dateStr, gameResults = {}, multiplier = 1) {
+export async function resendVerificationEmail() {
+  throw authUnavailable();
+}
+
+export async function syncScoreToLeaderboard(dateStr, gameResults = {}, multiplier = 1, options = {}) {
   if (!dateStr || !Object.keys(gameResults).length) return false;
-  const key = `dc_lb_cache_${dateStr}`;
+  const mode = options?.mode === "evil" ? "evil" : "normal";
+  const key = mode === "evil" ? `dc_evil_lb_cache_${dateStr}` : `dc_lb_cache_${dateStr}`;
   const entries = readJson(key, {});
   const id = localClientId();
   const totalScore = Object.entries(gameResults).reduce((total, [game, result]) => {
@@ -140,6 +145,12 @@ export async function syncScoreToLeaderboard(dateStr, gameResults = {}, multipli
     name: getPlayerName(),
     totalScore: Math.round(totalScore * (Number(multiplier) || 1)),
     multiplier: Number(multiplier) || 1,
+    ...(mode === "evil" ? {
+      mode: "evil",
+      mercyMode: Boolean(options?.mercyMode),
+      dnf: Boolean(options?.dnf),
+      gaslit: Boolean(options?.gaslit)
+    } : {}),
     updatedAt: Date.now()
   };
   try {
@@ -148,8 +159,9 @@ export async function syncScoreToLeaderboard(dateStr, gameResults = {}, multipli
   return false;
 }
 
-export async function fetchLeaderboard(dateStr) {
-  const entries = readJson(`dc_lb_cache_${dateStr}`, {});
+export async function fetchLeaderboard(dateStr, mode = "normal") {
+  const key = mode === "evil" ? `dc_evil_lb_cache_${dateStr}` : `dc_lb_cache_${dateStr}`;
+  const entries = readJson(key, {});
   const rows = Object.values(entries).map(entry => ({ ...entry, localOnly: true }));
   rows.sort((a, b) => (b.totalScore || 0) - (a.totalScore || 0));
   return { rows, cloudAvailable: false };

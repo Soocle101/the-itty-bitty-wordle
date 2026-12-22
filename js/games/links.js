@@ -12,7 +12,9 @@ function shuffleArray(items) {
   return arr;
 }
 
-export function initLinks(container, puzzle, dateStr, storageKey = `dc_links_${dateStr}`) {
+export function initLinks(container, puzzle, dateStr, storageKey = `dc_links_${dateStr}`, options = {}) {
+  const evilMode = Boolean(options?.evilMode);
+  const mercyMode = Boolean(options?.mercyMode);
   const categories = Array.isArray(puzzle?.categories)
     ? puzzle.categories.filter(category =>
       category &&
@@ -25,6 +27,10 @@ export function initLinks(container, puzzle, dateStr, storageKey = `dc_links_${d
   const allWords = categories.flatMap(c => c.words || []);
   const savedPrior = getSavedResults(dateStr)?.links;
 
+  const defaultMimics = evilMode && allWords.length >= 8
+    ? [allWords[1], allWords[5]].filter(Boolean)
+    : [];
+
   let state = {
     order: shuffleArray(allWords),
     selected: [],
@@ -34,7 +40,10 @@ export function initLinks(container, puzzle, dateStr, storageKey = `dc_links_${d
     lost: false,
     shareRows: [],
     hintIndex: 0,
-    activeHint: ""
+    activeHint: "",
+    mimics: defaultMimics,
+    mimicTargets: {},
+    gaslit: false
   };
 
   try {
@@ -71,6 +80,8 @@ export function initLinks(container, puzzle, dateStr, storageKey = `dc_links_${d
     ? state.shareRows.filter(row => cleanShareGrid(row) && [...row].length === 4 && !row.includes("\n")).slice(0, 8)
     : [];
   state.over = Boolean(state.over) || state.lost || state.mistakes >= MAX_MISTAKES;
+  if (!Array.isArray(state.mimics)) state.mimics = defaultMimics;
+  if (!state.mimicTargets || typeof state.mimicTargets !== "object") state.mimicTargets = {};
 
   if (savedPrior?.solved) {
     state.solvedTitles = categories.map(c => c.title);
@@ -83,10 +94,15 @@ export function initLinks(container, puzzle, dateStr, storageKey = `dc_links_${d
     if (state.solvedTitles.length === categories.length) state.solvedTitles = [];
   }
 
+  const titleText = evilMode ? "Unlinked" : "Links";
+  const introText = evilMode
+    ? "Find four groups of four. Colors & titles stay redacted until all 4 are cleared."
+    : "Find four groups of four related words.";
+
   container.innerHTML = `
     <div class="game-card links-card">
       <div class="game-toolbar">
-        <div class="game-heading"><h2>Links</h2><p class="game-intro">Find four groups of four related words.</p></div>
+        <div class="game-heading"><h2>${titleText}</h2><p class="game-intro">${introText}</p></div>
         <div class="toolbar-actions">
           <button type="button" id="links-hint-btn" class="btn-secondary">💡 Hint</button>
           <button type="button" id="links-shuffle-btn" class="btn-secondary">🔀 Shuffle</button>
@@ -128,28 +144,39 @@ export function initLinks(container, puzzle, dateStr, storageKey = `dc_links_${d
       shareRows: state.shareRows,
       historyComplete: state.historyComplete,
       hintIndex: state.hintIndex,
-      activeHint: state.activeHint
+      activeHint: state.activeHint,
+      ...(evilMode ? {
+        mimics: state.mimics,
+        mimicTargets: state.mimicTargets,
+        gaslit: state.gaslit
+      } : {})
     });
   }
 
   function buildShareCard() {
     const livesLeft = Math.max(0, MAX_MISTAKES - state.mistakes);
-    const header = `🐞 Links (${dateStr}) — ${state.solvedTitles.length}/4 groups (${state.lost ? "not solved" : `${livesLeft} lives left`})`;
+    const prefix = evilMode ? "😈 Unlinked" : "🐞 Links";
+    const statusText = state.lost
+      ? (evilMode ? "SEVERED" : "not solved")
+      : `${livesLeft} lives left`;
+    const header = `${prefix} (${dateStr}) — ${state.solvedTitles.length}/4 groups (${statusText})`;
     const history = state.shareRows.join("\n") || cleanShareGrid(savedPrior?.share) || "Guess history unavailable";
     return [header, history, ...(!state.historyComplete && state.shareRows.length ? ["Earlier guesses unavailable"] : [])].join("\n");
   }
 
   function render() {
     const solvedSet = new Set(state.solvedTitles);
+    const allCleared = state.solvedTitles.length === categories.length && !state.lost;
     solvedRowsEl.innerHTML = "";
     categories
       .filter(c => solvedSet.has(c.title))
       .forEach(c => {
         const banner = document.createElement("div");
-        banner.className = `links-solved-banner lvl-${c.level || 1}`;
+        const suppress = evilMode && !allCleared;
+        banner.className = `links-solved-banner ${suppress ? "lvl-1" : `lvl-${c.level || 1}`}`;
         const title = document.createElement("strong");
         const words = document.createElement("span");
-        title.textContent = c.title;
+        title.textContent = suppress ? "GROUP LOCKED · TITLE REDACTED" : c.title;
         words.textContent = (c.words || []).join(", ");
         banner.append(title, words);
         solvedRowsEl.appendChild(banner);
@@ -204,9 +231,9 @@ export function initLinks(container, puzzle, dateStr, storageKey = `dc_links_${d
       submitBtn.disabled = true;
       clearBtn.disabled = true;
       shuffleBtn.disabled = true;
-      statusEl.textContent = state.solvedTitles.length === categories.length && !state.lost
+      statusEl.textContent = allCleared
         ? "All 4 connections matched!"
-        : "Out of mistakes — groups revealed above.";
+        : (evilMode ? "SEVERED — groups revealed above." : "Out of mistakes — groups revealed above.");
     } else {
       shareBtn.classList.add("hidden");
       submitBtn.disabled = state.selected.length !== 4;
@@ -230,12 +257,18 @@ export function initLinks(container, puzzle, dateStr, storageKey = `dc_links_${d
     if (matched) {
       state.solvedTitles.push(matched.title);
       state.selected = [];
-      showToast(`Matched: ${matched.title}`);
-      if (state.solvedTitles.length === categories.length) {
+      const allCleared = state.solvedTitles.length === categories.length;
+      showToast(evilMode && !allCleared ? "Group locked — title redacted." : `Matched: ${matched.title}`);
+      if (allCleared) {
         state.over = true;
         persistState();
         render();
-        await recordGameResult("links", { solved: true, mistakes: state.mistakes, share: state.historyComplete ? state.shareRows.join("\n") : "" });
+        await recordGameResult("links", {
+          solved: true,
+          mistakes: state.mistakes,
+          ...(evilMode ? { gaslit: state.gaslit } : {}),
+          share: state.historyComplete ? state.shareRows.join("\n") : ""
+        });
         return;
       }
       persistState();
@@ -248,15 +281,49 @@ export function initLinks(container, puzzle, dateStr, storageKey = `dc_links_${d
         c.words.filter(w => selSet.has(w)).length === 3
     );
 
+    if (evilMode) {
+      const unsolvedCats = categories.filter(c => !state.solvedTitles.includes(c.title));
+      for (const word of state.selected) {
+        if (state.mimics.includes(word) && unsolvedCats.length > 1) {
+          const nextCat = unsolvedCats.find(c => !c.words.includes(word) && c.title !== state.mimicTargets[word]) || unsolvedCats[0];
+          state.mimicTargets[word] = nextCat.title;
+          state.gaslit = true;
+        }
+      }
+      if (oneAway && !mercyMode && Math.random() < 0.5) {
+        const solvedSet = new Set(state.solvedTitles);
+        const unsolvedIndices = state.order
+          .map((w, idx) => ({ w, idx }))
+          .filter(({ w }) => {
+            const owner = categories.find(c => (c.words || []).includes(w));
+            return !owner || !solvedSet.has(owner.title);
+          });
+        if (unsolvedIndices.length >= 2) {
+          const a = unsolvedIndices[0].idx;
+          const b = unsolvedIndices[unsolvedIndices.length - 1].idx;
+          [state.order[a], state.order[b]] = [state.order[b], state.order[a]];
+          state.gaslit = true;
+          gridEl.classList.remove("evil-swap-shake");
+          void gridEl.offsetWidth;
+          gridEl.classList.add("evil-swap-shake");
+        }
+      }
+    }
+
     state.mistakes += 1;
     state.selected = [];
     if (state.mistakes >= MAX_MISTAKES) {
       state.lost = true;
       state.over = true;
-      showToast("No mistakes left");
+      showToast(evilMode ? "SEVERED" : "No mistakes left");
       persistState();
       render();
-      await recordGameResult("links", { solved: false, mistakes: state.mistakes, share: state.historyComplete ? state.shareRows.join("\n") : "" });
+      await recordGameResult("links", {
+        solved: false,
+        mistakes: state.mistakes,
+        ...(evilMode ? { gaslit: state.gaslit } : {}),
+        share: state.historyComplete ? state.shareRows.join("\n") : ""
+      });
     } else {
       showToast(oneAway ? "One away!" : "Not a match");
       persistState();

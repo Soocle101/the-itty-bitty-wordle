@@ -1,4 +1,5 @@
 import contextlib
+import copy
 import datetime
 import io
 import json
@@ -517,6 +518,17 @@ class EditionIntegrityTests(unittest.TestCase):
         edition["crosswords"]["mini"]["across"][0]["answer"] = "ZZZZZZZZZZZZ"
         with self.assertRaisesRegex(ValueError, "placement"):
             validate_edition(edition, "2026-12-15")
+
+        recent = load_json(ROOT / "data/archive/2026-12-22.json")
+        validate_edition(recent, "2026-12-22")
+        bad_diff = copy.deepcopy(recent)
+        bad_diff["difficulty"] = {"level": 1, "label": "Saturday Reset", "multiplier": 1.0}
+        with self.assertRaisesRegex(ValueError, "difficulty"):
+            validate_edition(bad_diff, "2026-12-22")
+        dup_cw = copy.deepcopy(recent)
+        dup_cw["crosswords"]["midi"]["across"][0]["answer"] = dup_cw["crosswords"]["mini"]["across"][0]["answer"]
+        with self.assertRaisesRegex(ValueError, "Duplicate crossword word"):
+            validate_edition(dup_cw, "2026-12-22")
 
 
 if __name__ == "__main__":

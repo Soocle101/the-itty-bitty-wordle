@@ -4,7 +4,7 @@ import { initCrossword } from "./games/crosswords.js?v=20261222-33";
 import { initAtlas } from "./games/atlas.js?v=20261222-33";
 import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261222-33";
 import { clearLocalGameData } from "./local-data.js?v=20261222-33";
-import { cleanShareGrid, formatGameScorecards } from "./share-cards.js?v=20261222-33";
+import { cleanShareGrid, formatGameScorecards, formatEvilFullDayCard } from "./share-cards.js?v=20261222-33";
 import { createAutomaticBackup, isSignificantSaveChange } from "./automatic-backup.js?v=20261222-33";
 import {
   playerScope, playerSaveKey, clearPlayerScope, importSaves, resultDates, readEditionSaves,
@@ -44,6 +44,7 @@ const {
   signInGoogle,
   finishGoogleRedirect,
   signOutAccount,
+  resendVerificationEmail,
   subscribeAuthState,
   getAccountDisplayName,
   updateAccountDisplayName,
@@ -99,6 +100,167 @@ const GAME_NAMES = {
   daily: "Daily Crossword",
   atlas: "Atlas"
 };
+const EVIL_GAME_NAMES = {
+  wordsmith: "Absurdle",
+  links: "Unlinked",
+  mini: "Recalled",
+  midi: "Recant",
+  daily: "Rewrite",
+  atlas: "Unknown"
+};
+
+function detectInitialEvilMode() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("mode") === "evil") return true;
+    if (window.location.hostname.startsWith("evil.")) return true;
+  } catch (_) {}
+  return false;
+}
+
+function readMercyPref() {
+  try {
+    return localStorage.getItem("dc_evil_mercy") === "1";
+  } catch (_) {
+    return false;
+  }
+}
+
+let evilMode = detectInitialEvilMode();
+let mercyMode = readMercyPref();
+
+export function isEvilMode() {
+  return evilMode;
+}
+
+export function isMercyMode() {
+  return mercyMode;
+}
+
+function modePrefix() {
+  return evilMode ? "dc_evil_" : "dc_";
+}
+
+function modeKey(part, dateStr = activeDate) {
+  return `${modePrefix()}${part}_${dateStr}`;
+}
+
+function activeGameLabel(key) {
+  return (evilMode ? EVIL_GAME_NAMES[key] : GAME_NAMES[key]) || key;
+}
+
+function streakDebtStorageKey(scope = saveScope) {
+  return `dc_evil_streak_debt_v1:${scope}`;
+}
+
+function readStreakDebt(scope = saveScope) {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(streakDebtStorageKey(scope)) || "null");
+    if (parsed && typeof parsed === "object") {
+      return {
+        debt: Math.max(0, Number(parsed.debt) || 0),
+        lastCheckedDate: typeof parsed.lastCheckedDate === "string" ? parsed.lastCheckedDate : null,
+        lastClearedDate: typeof parsed.lastClearedDate === "string" ? parsed.lastClearedDate : null
+      };
+    }
+  } catch (_) {}
+  return { debt: 0, lastCheckedDate: null, lastClearedDate: null };
+}
+
+function writeStreakDebt(state, scope = saveScope) {
+  try {
+    localStorage.setItem(streakDebtStorageKey(scope), JSON.stringify(state));
+  } catch (_) {}
+}
+
+function calendarDaysBetween(fromDate, toDate) {
+  if (!fromDate || !toDate || fromDate >= toDate) return 0;
+  const a = Date.parse(`${fromDate}T00:00:00Z`);
+  const b = Date.parse(`${toDate}T00:00:00Z`);
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return 0;
+  return Math.max(0, Math.round((b - a) / 86400000));
+}
+
+function updateEvilDebtForToday(today = losAngelesToday()) {
+  const st = readStreakDebt();
+  if (st.lastCheckedDate && st.lastCheckedDate < today) {
+    const missed = calendarDaysBetween(st.lastCheckedDate, today);
+    const hadClearOnLast = st.lastClearedDate === st.lastCheckedDate;
+    const added = Math.max(0, missed - (hadClearOnLast ? 1 : 0));
+    if (added > 0) st.debt += added;
+  }
+  st.lastCheckedDate = today;
+  writeStreakDebt(st);
+  return st;
+}
+
+function applyEvilDebtClear(dateStr, solvedCount) {
+  if (!evilMode || solvedCount <= 0) return readStreakDebt();
+  const st = readStreakDebt();
+  if (st.lastClearedDate !== dateStr) {
+    const reduction = solvedCount >= GAME_KEYS.length ? 2 : 1;
+    st.debt = Math.max(0, st.debt - reduction);
+    st.lastClearedDate = dateStr;
+    st.lastCheckedDate = st.lastCheckedDate || dateStr;
+    writeStreakDebt(st);
+  }
+  return st;
+}
+
+function applyModeUI() {
+  document.body.classList.toggle("evil-mode", evilMode);
+  document.body.dataset.mode = evilMode ? "evil" : "normal";
+
+  const logo = document.getElementById("app-logo");
+  const title = document.getElementById("app-title");
+  const subtitle = document.getElementById("app-subtitle");
+  if (logo) logo.textContent = evilMode ? "😈" : "🐞";
+  if (title) title.textContent = evilMode ? "the evil bitty" : "the itty bitty";
+  if (subtitle) subtitle.textContent = evilMode ? "Adversarial edition. Trust nothing." : "Daily puzzles, little wins.";
+
+  const evilBtn = document.getElementById("btn-evil-mode");
+  const evilLabel = document.getElementById("evil-mode-label");
+  const mercyBtn = document.getElementById("btn-mercy-mode");
+  const mercyLabel = document.getElementById("mercy-mode-label");
+  const copyFullDayBtn = document.getElementById("btn-copy-full-day");
+  const evilBadge = document.getElementById("evil-mode-badge");
+  const debtBadge = document.getElementById("evil-debt-badge");
+
+  if (evilBtn) evilBtn.setAttribute("aria-pressed", String(evilMode));
+  if (evilLabel) evilLabel.textContent = evilMode ? "Normal Mode" : "Evil Bitty";
+  if (evilBadge) evilBadge.classList.toggle("hidden", !evilMode);
+  if (mercyBtn) {
+    mercyBtn.classList.toggle("hidden", !evilMode);
+    mercyBtn.setAttribute("aria-pressed", String(mercyMode));
+  }
+  if (mercyLabel) mercyLabel.textContent = mercyMode ? "Mercy: On" : "Mercy: Off";
+  if (copyFullDayBtn) copyFullDayBtn.classList.toggle("hidden", !evilMode);
+  if (debtBadge) {
+    if (evilMode) {
+      const debtState = updateEvilDebtForToday();
+      debtBadge.textContent = `Debt: ${debtState.debt}`;
+      debtBadge.classList.remove("hidden");
+    } else {
+      debtBadge.classList.add("hidden");
+    }
+  }
+
+  document.querySelectorAll("#game-tabs .tab").forEach(tab => {
+    const key = tab.dataset.game;
+    const badge = document.getElementById(`badge-${key}`);
+    const label = activeGameLabel(key);
+    tab.firstChild.textContent = `${label} `;
+    if (badge && !tab.contains(badge)) tab.appendChild(badge);
+  });
+  const picker = document.getElementById("game-picker");
+  if (picker) {
+    for (const opt of picker.options) {
+      if (GAME_KEYS.includes(opt.value)) {
+        opt.textContent = opt.value === "daily" && !evilMode ? "Daily Crossword" : activeGameLabel(opt.value);
+      }
+    }
+  }
+}
 
 // SHA-256 hex digest of your admin passcode.
 const ADMIN_PASSCODE_SHA256 = "c8c8221f11473a726d4d599f07b5aeec723fd7d3165f886fb12f037076be6b59";
@@ -234,8 +396,8 @@ export function saveGameState(key, state) {
     const previous = localStorage.getItem(key);
     const value = JSON.stringify(state);
     localStorage.setItem(key, value);
-    if (identityReady && activeDate && key.startsWith(`dc_save_v1:${saveScope}:`) &&
-        key.endsWith(`_${activeDate}`) && isSignificantSaveChange(key, previous, value)) {
+    if (!evilMode && identityReady && activeDate && key.startsWith(`dc_save_v1:${saveScope}:dc_`) &&
+        !key.includes(":dc_evil_") && key.endsWith(`_${activeDate}`) && isSignificantSaveChange(key, previous, value)) {
       automaticBackup?.changed();
     }
     return true;
@@ -259,7 +421,7 @@ export function getSavedResults(dateStr) {
   if (!dateStr) return {};
   let raw = {};
   try {
-    raw = JSON.parse(localStorage.getItem(playerSaveKey(saveScope, `dc_results_${dateStr}`)) || "{}");
+    raw = JSON.parse(localStorage.getItem(playerSaveKey(saveScope, modeKey("results", dateStr))) || "{}");
   } catch (error) {
     reportGameStorageError(error);
     return {};
@@ -274,7 +436,7 @@ export function getSavedResults(dateStr) {
 
 function getAllRecordedDates() {
   const dates = new Set();
-  for (const dateStr of resultDates(localStorage, saveScope)) {
+  for (const dateStr of resultDates(localStorage, saveScope, evilMode ? "evil" : "normal")) {
     if (isValidDateString(dateStr)) dates.add(dateStr);
   }
   if (activeDate) dates.add(activeDate);
@@ -465,17 +627,36 @@ export async function recordGameResult(gameKey, resultObj) {
     ...(resultObj.guesses !== undefined ? { guesses: boundedNumber(resultObj.guesses, 1, gameKey === "atlas" ? 1000 : 20, 1) } : {}),
     ...(resultObj.mistakes !== undefined ? { mistakes: boundedNumber(resultObj.mistakes, 0, 4, 0) } : {}),
     ...(resultObj.seconds !== undefined ? { seconds: boundedNumber(resultObj.seconds, 1, Number.MAX_SAFE_INTEGER, 1) } : {}),
+    ...(resultObj.backslideDock !== undefined ? { backslideDock: boundedNumber(resultObj.backslideDock, 0, 0.5, 0) } : {}),
+    ...(resultObj.gaslit !== undefined ? { gaslit: Boolean(resultObj.gaslit) } : {}),
     ...(cleanShareGrid(resultObj.share) ? { share: cleanShareGrid(resultObj.share) } : {})
   };
   cleanObj.sig = computeSignature(activeDate, gameKey, cleanObj);
 
   const current = getSavedResults(activeDate);
   current[gameKey] = cleanObj;
-  const savedLocally = saveGameState(playerSaveKey(saveScope, `dc_results_${activeDate}`), current);
+  const savedLocally = saveGameState(playerSaveKey(saveScope, modeKey("results", activeDate)), current);
   updateBadges();
-  const mult = puzzleData?.difficulty?.multiplier || 1.0;
+  if (evilMode) {
+    const solvedCount = GAME_KEYS.filter(k => current[k]?.solved).length;
+    if (solvedCount > 0) {
+      const debtState = applyEvilDebtClear(activeDate, solvedCount);
+      const debtBadge = document.getElementById("evil-debt-badge");
+      if (debtBadge) debtBadge.textContent = `Debt: ${debtState.debt}`;
+    }
+  }
+  const baseMult = puzzleData?.difficulty?.multiplier || 1.0;
+  const dock = evilMode ? Number(current.daily?.backslideDock || 0) : 0;
+  const mult = Math.max(0.5, Number((baseMult - dock).toFixed(2)));
+  const dnf = evilMode && GAME_KEYS.some(k => current[k] && !current[k].solved);
+  const gaslit = evilMode && GAME_KEYS.some(k => Boolean(current[k]?.gaslit));
   try {
-    if (!await syncScoreToLeaderboard(activeDate, current, mult)) {
+    if (!await syncScoreToLeaderboard(activeDate, current, mult, {
+      mode: evilMode ? "evil" : "normal",
+      mercyMode,
+      dnf,
+      gaslit
+    })) {
       showToast(savedLocally ? "Score saved on this device only; cloud leaderboard sync failed." : "Score could not be saved locally or to the cloud.");
     }
   } catch (error) {
@@ -488,20 +669,25 @@ function updateBadges() {
   const res = getSavedResults(activeDate);
   GAME_KEYS.forEach(k => {
     const badge = document.getElementById(`badge-${k}`);
-    if (badge) badge.textContent = res[k]?.solved ? "✅" : "";
+    if (badge) badge.textContent = res[k]?.solved ? "✅" : (res[k] ? "💀" : "");
   });
 }
 
 function mountTab(gameKey) {
   if (!identityReady || !puzzleData || mountedTabs.has(gameKey)) return;
   const el = document.getElementById(`view-${gameKey}`);
+  const modeOpts = {
+    evilMode: typeof evilMode !== "undefined" && Boolean(evilMode),
+    mercyMode: typeof mercyMode !== "undefined" && Boolean(mercyMode)
+  };
+  const keyFor = (part, fallbackPrefix) => (typeof modeKey === "function" ? modeKey(part, activeDate) : `${fallbackPrefix}_${activeDate}`);
   try {
-    if (gameKey === "wordsmith") initWordsmith(el, puzzleData.wordsmith, activeDate, playerSaveKey(saveScope, `dc_ws_${activeDate}`));
-    else if (gameKey === "links") initLinks(el, puzzleData.links, activeDate, playerSaveKey(saveScope, `dc_links_${activeDate}`));
-    else if (gameKey === "mini") initCrossword(el, puzzleData.crosswords.mini, "mini", activeDate, playerSaveKey(saveScope, `dc_cw_mini_${activeDate}`));
-    else if (gameKey === "midi") initCrossword(el, puzzleData.crosswords.midi, "midi", activeDate, playerSaveKey(saveScope, `dc_cw_midi_${activeDate}`));
-    else if (gameKey === "daily") initCrossword(el, puzzleData.crosswords.daily, "daily", activeDate, playerSaveKey(saveScope, `dc_cw_daily_${activeDate}`));
-    else if (gameKey === "atlas") initAtlas(el, puzzleData.atlas, activeDate, playerSaveKey(saveScope, `dc_atlas_${activeDate}`));
+    if (gameKey === "wordsmith") initWordsmith(el, puzzleData.wordsmith, activeDate, playerSaveKey(saveScope, keyFor("ws", "dc_ws")), modeOpts);
+    else if (gameKey === "links") initLinks(el, puzzleData.links, activeDate, playerSaveKey(saveScope, keyFor("links", "dc_links")), modeOpts);
+    else if (gameKey === "mini") initCrossword(el, puzzleData.crosswords.mini, "mini", activeDate, playerSaveKey(saveScope, keyFor("cw_mini", "dc_cw_mini")), modeOpts);
+    else if (gameKey === "midi") initCrossword(el, puzzleData.crosswords.midi, "midi", activeDate, playerSaveKey(saveScope, keyFor("cw_midi", "dc_cw_midi")), modeOpts);
+    else if (gameKey === "daily") initCrossword(el, puzzleData.crosswords.daily, "daily", activeDate, playerSaveKey(saveScope, keyFor("cw_daily", "dc_cw_daily")), modeOpts);
+    else if (gameKey === "atlas") initAtlas(el, puzzleData.atlas, activeDate, playerSaveKey(saveScope, keyFor("atlas", "dc_atlas")), modeOpts);
     else return;
     mountedTabs.add(gameKey);
   } catch (error) {
@@ -534,6 +720,7 @@ function unmountPlayerGames(flush = true) {
     el._atlasAbortCtrl?.abort();
     el._abortCtrl?.abort();
     clearInterval(el._timer);
+    clearInterval(el._evilTimer);
     el.replaceChildren();
   }
   mountedTabs.clear();
@@ -924,7 +1111,7 @@ automaticBackup = createAutomaticBackup({
 
 function setAutomaticBackupContext(waitForChange = false) {
   const user = currentAuthUser;
-  automaticBackup.select(firebaseAvailable && identityReady ? user?.uid : null, saveScope, activeDate, waitForChange);
+  automaticBackup.select(!evilMode && firebaseAvailable && identityReady ? user?.uid : null, saveScope, activeDate, waitForChange);
 }
 window.addEventListener("online", () => automaticBackup.retry());
 document.addEventListener("visibilitychange", () => {
@@ -1237,14 +1424,22 @@ async function runAuthAction(action, successMessage) {
 
 subscribeAuthState(user => {
   document.getElementById("auth-boot-status").classList.add("hidden");
-  const signedIn = Boolean(user && !user.isAnonymous);
+  const isGoogle = Boolean(user?.providerData?.some(provider => provider.providerId === "google.com"));
+  const emailVerified = Boolean(user && (isGoogle || user.emailVerified !== false));
+  const signedIn = Boolean(user && !user.isAnonymous && emailVerified);
+  const verifyBox = document.getElementById("welcome-verify-actions");
+  if (verifyBox) verifyBox.classList.toggle("hidden", !(user && !user.isAnonymous && !emailVerified));
+  if (user && !user.isAnonymous && !emailVerified && welcomeMessage) {
+    welcomeMessage.textContent = "Please verify your email address (check your inbox or spam folder) before playing.";
+    welcomeMessage.classList.remove("error");
+  }
   const identity = signedIn ? `${user.uid}:account` : "none";
   document.documentElement.toggleAttribute("data-account-ready", signedIn);
-  document.getElementById("btn-admin").classList.toggle("hidden", !isMaintenanceOwner(user));
+  document.getElementById("btn-admin").classList.toggle("hidden", !signedIn || !isMaintenanceOwner(user));
   if (identity === currentAuthIdentity) {
     currentAuthUser = user;
     document.getElementById("btn-link-google").classList.toggle(
-      "hidden", !user || user.isAnonymous || user.providerData?.some(provider => provider.providerId === "google.com")
+      "hidden", !signedIn || isGoogle
     );
     return;
   }
@@ -1332,7 +1527,27 @@ document.getElementById("welcome-signup").addEventListener("click", () => {
   }
   emailInput.value = welcomeEmailInput.value;
   passwordInput.value = welcomePasswordInput.value;
-  runAuthAction(() => signUpEmail(welcomeEmailInput.value, welcomePasswordInput.value), "Account created successfully.");
+  runAuthAction(() => signUpEmail(welcomeEmailInput.value, welcomePasswordInput.value), "Account created! Check your email for a verification link.");
+});
+document.getElementById("btn-resend-verification")?.addEventListener("click", async () => {
+  try {
+    await resendVerificationEmail();
+    welcomeMessage.textContent = "Verification email sent! Check your inbox and spam folder.";
+    welcomeMessage.classList.remove("error");
+  } catch (error) {
+    welcomeMessage.textContent = error?.message || "Could not send verification email.";
+    welcomeMessage.classList.add("error");
+  }
+});
+document.getElementById("btn-check-verification")?.addEventListener("click", async () => {
+  try {
+    await currentAuthUser?.reload?.();
+    await currentAuthUser?.getIdToken?.(true);
+    window.location.reload();
+  } catch (error) {
+    welcomeMessage.textContent = error?.message || "Could not refresh verification status.";
+    welcomeMessage.classList.add("error");
+  }
 });
 document.getElementById("welcome-google").addEventListener("click", () => {
   runAuthAction(() => signInGoogle(), "Signed in with Google.");
@@ -1468,6 +1683,10 @@ document.getElementById("btn-leaderboard").addEventListener("click", async () =>
   if (!activeDate) return;
   selectedLeaderboardRow = null;
   document.getElementById("btn-share-all").disabled = true;
+  const lbHeading = document.getElementById("leaderboard-heading");
+  if (lbHeading) {
+    lbHeading.innerHTML = `${evilMode ? "😈 Evil Standings" : "🏆 Daily Standings"} · <span id="lb-date"></span>`;
+  }
   document.getElementById("lb-date").textContent = activeDate;
   const tbody = document.getElementById("lb-body");
   const status = document.getElementById("lb-status");
@@ -1475,7 +1694,7 @@ document.getElementById("btn-leaderboard").addEventListener("click", async () =>
   status.textContent = "Loading standings...";
   openModalSafe(lbModal);
 
-  const { rows, cloudAvailable } = await fetchLeaderboard(activeDate);
+  const { rows, cloudAvailable } = await fetchLeaderboard(activeDate, evilMode ? "evil" : "normal");
   status.textContent = cloudAvailable
     ? "Cloud standings loaded. Entries marked ‘device only’ have not been confirmed in the cloud. Scores are player-reported and not verified."
     : "Cloud standings unavailable. Showing cached scores on this device only. Scores are player-reported and not verified.";
@@ -1496,15 +1715,18 @@ document.getElementById("btn-leaderboard").addEventListener("click", async () =>
       }
       tr.appendChild(cell);
     };
+    const evilTags = evilMode
+      ? `${r.mercyMode ? " · Mercy" : ""}${r.gaslit ? " · GASLIT" : ""}`
+      : "";
     addCell(String(idx + 1));
-    addCell(`${r.name || "Anonymous"}${r.localOnly ? " (device only)" : ""}`, true);
+    addCell(`${r.name || "Anonymous"}${r.localOnly ? " (device only)" : ""}${evilTags}`, true);
     addCell(String(pts), true);
-    addCell(r.wordsmith?.solved ? `${r.wordsmith.guesses}/6` : "—");
-    addCell(r.links?.solved ? `${r.links.mistakes} err` : "—");
-    addCell(r.mini?.solved ? `${r.mini.seconds}s` : "—");
-    addCell(r.midi?.solved ? `${r.midi.seconds}s` : "—");
-    addCell(r.daily?.solved ? `${r.daily.seconds}s` : "—");
-    addCell(r.atlas?.solved ? `${r.atlas.guesses} guesses` : "—");
+    addCell(r.wordsmith?.solved ? `${r.wordsmith.guesses}/6` : (r.wordsmith && evilMode ? "DNF" : "—"));
+    addCell(r.links?.solved ? `${r.links.mistakes} err` : (r.links && evilMode ? "DNF" : "—"));
+    addCell(r.mini?.solved ? `${r.mini.seconds}s` : (r.mini && evilMode ? "DNF" : "—"));
+    addCell(r.midi?.solved ? `${r.midi.seconds}s` : (r.midi && evilMode ? "DNF" : "—"));
+    addCell(r.daily?.solved ? `${r.daily.seconds}s` : (r.daily && evilMode ? "DNF" : "—"));
+    addCell(r.atlas?.solved ? `${r.atlas.guesses} guesses` : (r.atlas && evilMode ? "DNF" : "—"));
     const shareCell = document.createElement("td");
     const shareButton = document.createElement("button");
     shareButton.type = "button";
@@ -1826,9 +2048,9 @@ document.getElementById("btn-admin-clear-today").addEventListener("click", async
       throw new Error("Cloud backup cleared, but account or edition changed. Local progress was not cleared.");
     }
     unmountPlayerGames(false);
-    for (const key of [`dc_results_${date}`, `dc_ws_${date}`, `dc_links_${date}`, `dc_atlas_${date}`,
-      ...["mini", "midi", "daily"].map(m => `dc_cw_${m}_${date}`)]) {
-      localStorage.removeItem(playerSaveKey(scope, key));
+    for (const part of ["results", "ws", "links", "atlas", "cw_mini", "cw_midi", "cw_daily"]) {
+      const k = typeof modeKey === "function" ? modeKey(part, date) : `dc_${part}_${date}`;
+      localStorage.removeItem(playerSaveKey(scope, k));
     }
     reset = true;
     setAutomaticBackupContext(true);
@@ -1861,6 +2083,54 @@ document.getElementById("btn-admin-clear-cache").addEventListener("click", () =>
   renderAdminPanel();
   showToast("Cleared dictionary & edition cache");
 });
+
+document.getElementById("btn-evil-mode")?.addEventListener("click", () => {
+  evilMode = !evilMode;
+  try {
+    const url = new URL(window.location.href);
+    if (evilMode) url.searchParams.set("mode", "evil");
+    else url.searchParams.delete("mode");
+    window.history.replaceState({}, "", url.toString());
+  } catch (_) {}
+  unmountPlayerGames(true);
+  applyModeUI();
+  setAutomaticBackupContext();
+  updateBadges();
+  mountTab(activeTab);
+  showToast(evilMode ? "Evil Bitty activated. Trust nothing." : "Returned to Daily Mode.");
+});
+
+document.getElementById("btn-mercy-mode")?.addEventListener("click", () => {
+  mercyMode = !mercyMode;
+  try {
+    localStorage.setItem("dc_evil_mercy", mercyMode ? "1" : "0");
+  } catch (_) {}
+  unmountPlayerGames(true);
+  applyModeUI();
+  mountTab(activeTab);
+  showToast(mercyMode ? "Mercy Mode ON: retroactive mutations & bearing flips disabled." : "Mercy Mode OFF: full Evil Bitty hostility.");
+});
+
+document.getElementById("btn-copy-full-day")?.addEventListener("click", async () => {
+  if (!activeDate) return;
+  const results = getSavedResults(activeDate);
+  const baseMult = puzzleData?.difficulty?.multiplier || 1.0;
+  const dock = Number(results?.daily?.backslideDock || 0);
+  const mult = Math.max(0.5, Number((baseMult - dock).toFixed(2)));
+  const debtState = readStreakDebt();
+  const text = formatEvilFullDayCard(activeDate, results, mult, {
+    mercyMode,
+    streakDebt: debtState.debt
+  });
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast("Copied Full Day receipt!");
+  } catch (_) {
+    shareResultText(text);
+  }
+});
+
+applyModeUI();
 
 // Initialize Maintenance Status & Edition
 applyMaintenanceView();

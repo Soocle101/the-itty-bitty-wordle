@@ -54,20 +54,31 @@
   <header class="ios-hud">
     <div class="dynamic-island">
       <div class="island-left">
-        <span class="app-icon" role="img" aria-label="Ladybug logo">🐞</span>
+        <span id="app-logo" class="app-icon" role="img" aria-label="Ladybug logo">🐞</span>
         <div class="island-titles">
-          <h1>the itty bitty</h1>
-          <p>Daily puzzles, little wins.</p>
+          <h1 id="app-title">the itty bitty</h1>
+          <p id="app-subtitle">Daily puzzles, little wins.</p>
         </div>
       </div>
 
       <div class="island-meta">
         <span id="edition-date" class="subtitle">Loading...</span>
         <span id="difficulty-badge" class="diff-pill"></span>
+        <span id="evil-mode-badge" class="diff-pill evil-pill hidden">EVIL BITTY</span>
+        <span id="evil-debt-badge" class="diff-pill evil-debt-pill hidden" title="Evil Bitty streak debt">Debt: 0</span>
         <span id="cloud-status" class="subtitle" role="status">Cloud: checking</span>
       </div>
 
       <div class="header-center-actions" role="group" aria-label="Game tools">
+        <button id="btn-evil-mode" type="button" class="glass-chip evil-toggle-chip" aria-pressed="false" title="Switch between Daily and Evil Bitty mode">
+          <span aria-hidden="true">😈</span><span id="evil-mode-label">Evil Bitty</span>
+        </button>
+        <button id="btn-mercy-mode" type="button" class="glass-chip mercy-chip hidden" aria-pressed="false" title="Mercy Mode disables retroactive mutations and bearing flips">
+          <span aria-hidden="true">🕊️</span><span id="mercy-mode-label">Mercy: Off</span>
+        </button>
+        <button id="btn-copy-full-day" type="button" class="glass-chip hidden" title="Copy full Evil Bitty day receipt">
+          <span aria-hidden="true">📋</span><span>Copy Full Day</span>
+        </button>
         <button id="btn-stats" type="button" class="glass-chip" title="Stats and streaks">
           <span aria-hidden="true">🔥</span><span>Stats</span>
         </button>
@@ -204,7 +215,11 @@
           <button type="button" id="welcome-google" class="btn-google"><span aria-hidden="true">G</span> Continue with Google</button>
         </div>
         <p id="welcome-message" class="auth-message" role="status" aria-live="polite"></p>
-        <p class="welcome-footnote">An account is required to play. <a href="privacy.html">Privacy and support</a></p>
+        <div id="welcome-verify-actions" class="welcome-actions hidden">
+          <button type="button" id="btn-resend-verification" class="btn-secondary">Resend verification email</button>
+          <button type="button" id="btn-check-verification" class="btn-primary">I've verified — refresh</button>
+        </div>
+        <p class="welcome-footnote">An account with a verified email is required to play. <a href="privacy.html">Privacy and support</a></p>
       </form>
     </div>
   </dialog>

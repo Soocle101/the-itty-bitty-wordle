@@ -39,7 +39,23 @@ def load_json_pool(filename):
     path = POOLS_DIR / filename
     if not path.exists():
         raise FileNotFoundError(f"Missing required pool file: {path}")
-    return json.loads(path.read_text(encoding="utf-8"))
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if filename == "crossword_bank.json" and isinstance(data, dict):
+        for length in ("3", "4", "5"):
+            tsv_path = POOLS_DIR / f"cw_{length}.tsv"
+            if tsv_path.exists():
+                existing = {item[0] for item in data.get(length, []) if isinstance(item, list) and item}
+                for raw_line in tsv_path.read_text(encoding="utf-8").splitlines():
+                    line = raw_line.strip()
+                    if not line or line.startswith("#"):
+                        continue
+                    parts = line.split("\t", 2)
+                    if len(parts) == 3:
+                        word, level_str, clue = parts[0].strip().upper(), parts[1].strip(), parts[2].strip()
+                        if word not in existing and len(word) == int(length) and word.isalpha() and clue:
+                            data.setdefault(length, []).append([word, int(level_str), clue])
+                            existing.add(word)
+    return data
 
 
 def validate_pools(wordsmith_pool, atlas_pool, links_pool, cw_bank):
@@ -522,6 +538,9 @@ def build_crossword(size, cw_bank, grid_masks, used_words, diff_level, used_grid
         slot_cells.append(cells)
     playable_cells = {cell for cells in slot_cells for cell in cells}
 
+    def make_hostile_clue(word, literal):
+        return f"[Recant] Opposite or misdirection of: {literal} ({len(word)} letters)"
+
     def finish(grid, assigned):
         num = 1
         across, down = [], []
@@ -535,10 +554,12 @@ def build_crossword(size, cw_bank, grid_masks, used_words, diff_level, used_grid
                 if starts_a or starts_d:
                     if starts_a and ("A", r, c) in slot_lookup:
                         w = slot_lookup[("A", r, c)]
-                        across.append({"num": num, "row": r, "col": c, "answer": w, "clue": clues_map[w]})
+                        lit = clues_map[w]
+                        across.append({"num": num, "row": r, "col": c, "answer": w, "clue": lit, "literalClue": lit, "hostileClue": make_hostile_clue(w, lit)})
                     if starts_d and ("D", r, c) in slot_lookup:
                         w = slot_lookup[("D", r, c)]
-                        down.append({"num": num, "row": r, "col": c, "answer": w, "clue": clues_map[w]})
+                        lit = clues_map[w]
+                        down.append({"num": num, "row": r, "col": c, "answer": w, "clue": lit, "literalClue": lit, "hostileClue": make_hostile_clue(w, lit)})
                     num += 1
         used_words.extend(sorted(set(assigned)))
         rows = ["".join(row) for row in grid]
