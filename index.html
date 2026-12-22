@@ -415,6 +415,23 @@
         <p id="admin-clear-status" class="auth-message" role="status" aria-live="polite"></p>
       </div>
       <div class="admin-maint-box">
+        <strong>In-page Ops Center (GitHub Actions &amp; Live Health)</strong>
+        <p class="muted">Check live <code>daily.json</code> &amp; recent GitHub Actions runs without leaving the site. Paste a session-only GitHub token (Actions/Pages write) to trigger runs.</p>
+        <div class="modal-actions">
+          <button id="btn-admin-ops-refresh" type="button" class="btn-glass">🔄 Check Live &amp; Actions</button>
+          <label class="maint-toggle-row" style="margin:0;">
+            <input type="checkbox" id="admin-force-regen" />
+            <span>Force regen</span>
+          </label>
+          <button id="btn-admin-trigger-nightly" type="button" class="btn-secondary">⚡ Run Nightly Puzzles</button>
+          <button id="btn-admin-rebuild-pages" type="button" class="btn-glass">🚀 Rebuild Pages</button>
+        </div>
+        <label class="field-label">Session GitHub PAT (stored in tab memory only)
+          <input type="password" id="admin-gh-pat" autocomplete="off" placeholder="ghp_... or github_pat_... (only needed for triggers)" />
+        </label>
+        <pre class="admin-log" id="admin-ops-status">Click "Check Live &amp; Actions" to load status.</pre>
+      </div>
+      <div class="admin-maint-box">
         <strong>Owner quick links</strong>
         <p class="muted">Direct links to Firebase &amp; GitHub consoles for this project.</p>
         <div class="modal-actions">
@@ -457,6 +474,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="js/app.js?v=20261222-37"></script>
+  <script type="module" src="js/app.js?v=20261222-38"></script>
 </body>
 </html>

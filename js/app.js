@@ -2063,6 +2063,118 @@ document.getElementById("btn-admin-reset-debt")?.addEventListener("click", () =>
   renderAdminPanel();
   showToast("Evil Bitty streak debt reset to 0.");
 });
+
+const ADMIN_GH_PAT_KEY = "dc_admin_gh_pat_v1";
+const opsPatInput = document.getElementById("admin-gh-pat");
+if (opsPatInput) {
+  try { opsPatInput.value = sessionStorage.getItem(ADMIN_GH_PAT_KEY) || ""; } catch (_) {}
+  opsPatInput.addEventListener("input", () => {
+    try {
+      if (opsPatInput.value.trim()) sessionStorage.setItem(ADMIN_GH_PAT_KEY, opsPatInput.value.trim());
+      else sessionStorage.removeItem(ADMIN_GH_PAT_KEY);
+    } catch (_) {}
+  });
+}
+
+function getOpsPat() {
+  const val = opsPatInput?.value?.trim();
+  if (val) return val;
+  try { return sessionStorage.getItem(ADMIN_GH_PAT_KEY) || ""; } catch (_) { return ""; }
+}
+
+document.getElementById("btn-admin-ops-refresh")?.addEventListener("click", async () => {
+  if (!isAdminSessionUnlocked()) return closeModalSafe(adminModal);
+  const out = document.getElementById("admin-ops-status");
+  if (!out) return;
+  out.textContent = "Checking live daily.json and GitHub Actions...";
+  const lines = [];
+  try {
+    const res = await fetch(`data/daily.json?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const d = await res.json();
+    const today = losAngelesToday();
+    lines.push(`Live daily.json: ${d.date} (${d.date === today ? "matches today" : `expected ${today}`})`);
+    lines.push(`Difficulty: ${d.difficulty?.label || "?"} (x${d.difficulty?.multiplier ?? "?"})`);
+    lines.push(`Evil block: ${d.evil ? "present" : "MISSING"}`);
+  } catch (err) {
+    lines.push(`Live daily.json check failed: ${err.message}`);
+  }
+  try {
+    const pat = getOpsPat();
+    const headers = pat ? { Authorization: `Bearer ${pat}` } : {};
+    const runsRes = await fetch("https://api.github.com/repos/Soocle101/the-itty-bitty-wordle/actions/runs?per_page=5", { headers });
+    if (!runsRes.ok) throw new Error(`HTTP ${runsRes.status}`);
+    const runsJson = await runsRes.json();
+    lines.push("", "Recent GitHub Actions runs:");
+    for (const run of (runsJson.workflow_runs || []).slice(0, 5)) {
+      lines.push(`• ${run.name}: ${run.status}${run.conclusion ? ` (${run.conclusion})` : ""} — ${run.created_at}`);
+    }
+  } catch (err) {
+    lines.push("", `GitHub Actions status failed: ${err.message}`);
+  }
+  out.textContent = lines.join("\n");
+});
+
+document.getElementById("btn-admin-trigger-nightly")?.addEventListener("click", async () => {
+  if (!isAdminSessionUnlocked()) return closeModalSafe(adminModal);
+  const out = document.getElementById("admin-ops-status");
+  const pat = getOpsPat();
+  if (!pat) {
+    if (out) out.textContent = "Paste a session GitHub PAT (with Actions write permission) first.";
+    return;
+  }
+  const forceRegen = Boolean(document.getElementById("admin-force-regen")?.checked);
+  if (out) out.textContent = `Dispatching Nightly Daily Puzzles (force_regen=${forceRegen})...`;
+  try {
+    const res = await fetch("https://api.github.com/repos/Soocle101/the-itty-bitty-wordle/actions/workflows/nightly-puzzles.yml/dispatches", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${pat}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ ref: "main", inputs: { force_regen: forceRegen } })
+    });
+    if (res.status === 204) {
+      if (out) out.textContent = `Nightly Daily Puzzles triggered (force_regen=${forceRegen}). Click "Check Live & Actions" in a few seconds.`;
+      showToast("Nightly workflow dispatched!");
+    } else {
+      const txt = await res.text();
+      if (out) out.textContent = `Dispatch failed (HTTP ${res.status}): ${txt}`;
+    }
+  } catch (err) {
+    if (out) out.textContent = `Dispatch error: ${err.message}`;
+  }
+});
+
+document.getElementById("btn-admin-rebuild-pages")?.addEventListener("click", async () => {
+  if (!isAdminSessionUnlocked()) return closeModalSafe(adminModal);
+  const out = document.getElementById("admin-ops-status");
+  const pat = getOpsPat();
+  if (!pat) {
+    if (out) out.textContent = "Paste a session GitHub PAT (with Pages write permission) first.";
+    return;
+  }
+  if (out) out.textContent = "Requesting GitHub Pages rebuild...";
+  try {
+    const res = await fetch("https://api.github.com/repos/Soocle101/the-itty-bitty-wordle/pages/builds", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${pat}`,
+        Accept: "application/vnd.github+json"
+      }
+    });
+    if (res.ok || res.status === 201 || res.status === 202) {
+      if (out) out.textContent = `Pages rebuild requested (HTTP ${res.status}).`;
+      showToast("Pages rebuild requested!");
+    } else {
+      const txt = await res.text();
+      if (out) out.textContent = `Pages rebuild failed (HTTP ${res.status}): ${txt}`;
+    }
+  } catch (err) {
+    if (out) out.textContent = `Pages rebuild error: ${err.message}`;
+  }
+});
 document.getElementById("btn-admin-clear-today").addEventListener("click", async event => {
   if (!isAdminSessionUnlocked()) return closeModalSafe(adminModal);
   const user = currentAuthUser;
