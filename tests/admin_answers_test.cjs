@@ -58,6 +58,10 @@ const actualEdition = JSON.parse(fs.readFileSync("data/daily.json", "utf8"));
 context.puzzleData = actualEdition;
 context.renderAdminPanel();
 assert.equal(nodes.get("admin-answers-date").textContent, `Edition: ${actualEdition.date}`);
+if (actualEdition.evil) {
+  assert.match(content.textContent, /--- EVIL BITTY ---/);
+  assert.match(content.textContent, new RegExp(`Absurdle \\(pool seed\\): ${actualEdition.evil.wordsmith.answer}`));
+}
 assert.ok(content.textContent.includes(`Wordsmith: ${actualEdition.wordsmith.answer}`));
 assert.ok(content.textContent.includes(`Atlas: ${actualEdition.atlas.target.name}`));
 for (const category of actualEdition.links.categories) {

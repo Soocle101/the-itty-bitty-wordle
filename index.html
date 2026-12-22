@@ -400,19 +400,37 @@
       <div class="admin-maint-box">
         <strong>Clear selected edition leaderboard</strong>
         <p class="muted">Deletes all players' submitted leaderboard entries for the selected edition. Local puzzle saves remain and may be submitted again.</p>
+        <label class="field-label">Leaderboard target
+          <select id="admin-lb-mode">
+            <option value="normal">Daily Leaderboard</option>
+            <option value="evil">Evil Bitty Leaderboard</option>
+          </select>
+        </label>
         <button id="btn-admin-clear-leaderboard" type="button" class="btn-secondary">Clear leaderboard entries</button>
         <button id="btn-admin-list-entries" type="button" class="btn-glass">Manage individual entries</button>
         <div id="admin-entry-list"></div>
         <p id="admin-clear-status" class="auth-message" role="status" aria-live="polite"></p>
       </div>
+      <div class="admin-maint-box">
+        <strong>Owner quick links</strong>
+        <p class="muted">Direct links to Firebase &amp; GitHub consoles for this project.</p>
+        <div class="modal-actions">
+          <a class="btn-glass settings-link" href="https://console.firebase.google.com/project/the-itty-bitty-wordle/overview" target="_blank" rel="noopener noreferrer">Firebase Overview</a>
+          <a class="btn-glass settings-link" href="https://console.firebase.google.com/project/the-itty-bitty-wordle/firestore/rules" target="_blank" rel="noopener noreferrer">Firestore Rules</a>
+          <a class="btn-glass settings-link" href="https://console.firebase.google.com/project/the-itty-bitty-wordle/authentication/users" target="_blank" rel="noopener noreferrer">Firebase Auth &amp; Domains</a>
+          <a class="btn-glass settings-link" href="https://github.com/Soocle101/the-itty-bitty-wordle/actions" target="_blank" rel="noopener noreferrer">GitHub Actions</a>
+          <a class="btn-glass settings-link" href="https://github.com/Soocle101/the-itty-bitty-wordle/settings/pages" target="_blank" rel="noopener noreferrer">GitHub Pages &amp; Domain</a>
+        </div>
+      </div>
       <div class="modal-actions">
         <button id="btn-admin-reload-latest" type="button" class="btn-glass">Force Reload Latest</button>
         <button id="btn-admin-clear-today" type="button" class="btn-glass">Reset My Selected Edition</button>
+        <button id="btn-admin-reset-debt" type="button" class="btn-glass">Reset Evil Debt</button>
         <button id="btn-admin-clear-cache" type="button" class="btn-primary">Clear Dict &amp; Cache</button>
       </div>
     </div>
   </dialog>
 
-  <script type="module" src="js/app.js?v=20261222-35"></script>
+  <script type="module" src="js/app.js?v=20261222-36"></script>
 </body>
 </html>

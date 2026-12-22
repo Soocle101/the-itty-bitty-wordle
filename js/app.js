@@ -1772,13 +1772,28 @@ function renderAdminAnswers(data) {
   const categories = data.links.categories.map(category =>
     `${category.title || "Unnamed category"}: ${category.words.join(", ")}`
   );
-  contentEl.textContent = [
+  const lines = [
     `Wordsmith: ${data.wordsmith.answer}`,
     `Atlas: ${data.atlas.target.name || "Answer unavailable"}`,
     "",
     "Links:",
     ...categories
-  ].join("\n");
+  ];
+  if (data.evil) {
+    const evilCategories = (data.evil.links?.categories || []).map(category =>
+      `${category.title || "Unnamed category"}: ${(category.words || []).join(", ")}`
+    );
+    lines.push(
+      "",
+      "--- EVIL BITTY ---",
+      `Absurdle (pool seed): ${data.evil.wordsmith?.answer || "Unavailable"}`,
+      `Unknown: ${data.evil.atlas?.target?.name || "Answer unavailable"}`,
+      "",
+      "Unlinked:",
+      ...evilCategories
+    );
+  }
+  contentEl.textContent = lines.join("\n");
 }
 
 function renderAdminPanel() {
@@ -1800,18 +1815,31 @@ function renderAdminPanel() {
   const dictCached = Boolean(localStorage.getItem("dc_valid_words_v2"));
   const perfActive = document.body.classList.contains("perf-mode");
   const cbActive = document.body.classList.contains("colorblind");
+  const isEvil = typeof evilMode !== "undefined" && Boolean(evilMode);
+  const isMercy = typeof mercyMode !== "undefined" && Boolean(mercyMode);
+  const debtState = typeof readStreakDebt === "function" ? readStreakDebt() : { debt: 0 };
+
+  const lbSelect = document.getElementById("admin-lb-mode");
+  if (lbSelect && !lbSelect.dataset?.userChanged) {
+    lbSelect.value = isEvil ? "evil" : "normal";
+  }
 
   metricsEl.innerHTML = `
     <div class="stat-tile"><div class="stat-value">${activeDate || "—"}</div><div class="stat-label">Edition</div></div>
+    <div class="stat-tile"><div class="stat-value">${isEvil ? "EVIL" : "NORMAL"}</div><div class="stat-label">Mode</div></div>
     <div class="stat-tile"><div class="stat-value">${mountedTabs.size}/6</div><div class="stat-label">Mounted Tabs</div></div>
     <div class="stat-tile"><div class="stat-value">${Math.round(storageBytes / 1024)} KB</div><div class="stat-label">LocalStorage</div></div>
     <div class="stat-tile"><div class="stat-value">${dictCached ? "Ready" : "Cold"}</div><div class="stat-label">Word Bank</div></div>
+    <div class="stat-tile"><div class="stat-value">${debtState.debt}</div><div class="stat-label">Evil Debt</div></div>
     <div class="stat-tile"><div class="stat-value">${perfActive ? "ON" : "OFF"}</div><div class="stat-label">Perf Mode</div></div>
     <div class="stat-tile"><div class="stat-value">${cbActive ? "ON" : "OFF"}</div><div class="stat-label">Colorblind</div></div>
   `;
 
   jsonEl.textContent = JSON.stringify({
     playerName: getPlayerName(),
+    mode: isEvil ? "evil" : "normal",
+    mercyMode: isMercy,
+    evilDebt: debtState.debt,
     activeDate,
     activeTab,
     maintenance: latestMaintenance,
@@ -1944,20 +1972,25 @@ document.getElementById("btn-admin-reload-latest").addEventListener("click", asy
   renderAdminPanel();
   showToast("Reloaded latest edition");
 });
+document.getElementById("admin-lb-mode")?.addEventListener("change", event => {
+  event.currentTarget.dataset.userChanged = "1";
+});
 document.getElementById("btn-admin-clear-leaderboard").addEventListener("click", async event => {
   if (!isAdminSessionUnlocked() || !isMaintenanceOwner()) return closeModalSafe(adminModal);
   if (!activeDate) return showToast("Choose an edition first.");
   const date = activeDate;
-  if (!confirm(`Permanently delete every player's leaderboard entry for ${date}? Local saves remain and players may submit again.`)) return;
+  const lbMode = document.getElementById("admin-lb-mode")?.value || (evilMode ? "evil" : "normal");
+  const lbLabel = lbMode === "evil" ? "Evil Bitty leaderboard" : "Daily leaderboard";
+  if (!confirm(`Permanently delete every player's ${lbLabel} entry for ${date}? Local saves remain and players may submit again.`)) return;
   const button = event.currentTarget;
   const status = document.getElementById("admin-clear-status");
   button.disabled = true;
   status.classList.remove("error");
-  status.textContent = `Clearing leaderboard entries for ${date}…`;
+  status.textContent = `Clearing ${lbLabel} entries for ${date}…`;
   try {
-    const count = await clearLeaderboardEntries(date);
+    const count = await clearLeaderboardEntries(date, lbMode);
     document.getElementById("admin-entry-list").replaceChildren();
-    status.textContent = `Deleted ${count} leaderboard ${count === 1 ? "entry" : "entries"} for ${date}.`;
+    status.textContent = `Deleted ${count} ${lbLabel} ${count === 1 ? "entry" : "entries"} for ${date}.`;
   } catch (error) {
     console.error("Could not clear leaderboard entries:", error);
     status.classList.add("error");
@@ -1970,17 +2003,19 @@ document.getElementById("btn-admin-list-entries").addEventListener("click", asyn
   if (!isAdminSessionUnlocked() || !isMaintenanceOwner()) return closeModalSafe(adminModal);
   if (!activeDate) return showToast("Choose an edition first.");
   const date = activeDate;
+  const lbMode = document.getElementById("admin-lb-mode")?.value || (evilMode ? "evil" : "normal");
+  const lbLabel = lbMode === "evil" ? "Evil Bitty" : "Daily";
   const button = event.currentTarget;
   const status = document.getElementById("admin-clear-status");
   const list = document.getElementById("admin-entry-list");
   button.disabled = true;
   status.classList.remove("error");
-  status.textContent = `Loading entries for ${date}…`;
+  status.textContent = `Loading ${lbLabel} entries for ${date}…`;
   list.replaceChildren();
   try {
-    const entries = await listLeaderboardEntries(date);
+    const entries = await listLeaderboardEntries(date, lbMode);
     if (activeDate !== date || !isAdminSessionUnlocked()) return;
-    status.textContent = entries.length ? `Select an entry to delete from ${date}.` : `No cloud entries for ${date}.`;
+    status.textContent = entries.length ? `Select a ${lbLabel} entry to delete from ${date}.` : `No cloud ${lbLabel} entries for ${date}.`;
     for (const entry of entries) {
       const row = document.createElement("div");
       row.className = "admin-entry-row";
@@ -1993,13 +2028,13 @@ document.getElementById("btn-admin-list-entries").addEventListener("click", asyn
       remove.setAttribute("aria-label", `Delete ${entry.name}'s entry`);
       remove.addEventListener("click", async () => {
         if (!isAdminSessionUnlocked() || !isMaintenanceOwner()) return closeModalSafe(adminModal);
-        if (!confirm(`Delete ${entry.name}'s leaderboard entry for ${date}? Their local save may be submitted again.`)) return;
+        if (!confirm(`Delete ${entry.name}'s ${lbLabel} leaderboard entry for ${date}? Their local save may be submitted again.`)) return;
         remove.disabled = true;
         status.classList.remove("error");
         try {
-          await deleteLeaderboardEntry(date, entry.id);
+          await deleteLeaderboardEntry(date, entry.id, lbMode);
           row.remove();
-          status.textContent = `Deleted ${entry.name}'s entry for ${date}.`;
+          status.textContent = `Deleted ${entry.name}'s ${lbLabel} entry for ${date}.`;
         } catch (error) {
           console.error("Could not delete leaderboard entry:", error);
           status.classList.add("error");
@@ -2017,6 +2052,14 @@ document.getElementById("btn-admin-list-entries").addEventListener("click", asyn
   } finally {
     button.disabled = false;
   }
+});
+document.getElementById("btn-admin-reset-debt")?.addEventListener("click", () => {
+  if (!isAdminSessionUnlocked()) return closeModalSafe(adminModal);
+  writeStreakDebt({ debt: 0, lastCheckedDate: losAngelesToday(), lastClearedDate: null });
+  const debtBadge = document.getElementById("evil-debt-badge");
+  if (debtBadge) debtBadge.textContent = "Debt: 0";
+  renderAdminPanel();
+  showToast("Evil Bitty streak debt reset to 0.");
 });
 document.getElementById("btn-admin-clear-today").addEventListener("click", async event => {
   if (!isAdminSessionUnlocked()) return closeModalSafe(adminModal);
