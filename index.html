@@ -79,6 +79,9 @@
         <button id="btn-copy-full-day" type="button" class="glass-chip hidden" title="Copy full Evil Bitty day receipt">
           <span aria-hidden="true">📋</span><span>Copy Full Day</span>
         </button>
+        <button id="btn-evil-rules" type="button" class="glass-chip hidden" title="How Evil Bitty games work" aria-haspopup="dialog">
+          <span aria-hidden="true">📖</span><span>Rules</span>
+        </button>
         <button id="btn-stats" type="button" class="glass-chip" title="Stats and streaks">
           <span aria-hidden="true">🔥</span><span>Stats</span>
         </button>
@@ -431,6 +434,29 @@
     </div>
   </dialog>
 
-  <script type="module" src="js/app.js?v=20261222-36"></script>
+  <dialog id="modal-evil-rules" class="modal" aria-labelledby="evil-rules-heading">
+    <div class="modal-card wide">
+      <div class="sheet-grabber" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="evil-rules-heading">😈 Evil Bitty — Rules &amp; How-To</h2>
+        <button id="close-evil-rules" type="button" class="btn-glass icon-only" aria-label="Close">✕</button>
+      </div>
+      <div class="scoring-guide-content">
+        <p><strong>Separate &amp; Isolated:</strong> Evil Bitty has its own daily answers, separate <code>dc_evil_*</code> saves, and an isolated Evil leaderboard—your normal daily streaks are never touched.</p>
+        <ul>
+          <li><strong>Absurdle (Wordsmith):</strong> The word pool dynamically shifts to the largest remaining bucket after each guess. One tile per row lies, the keyboard only reflects your latest row, and turn 4 or 5 retroactively retcons an earlier tile with a <code>?</code> shimmer. Win only when 1 candidate remains with no pending retcon; 6 misses = <code>DNF</code>.</li>
+          <li><strong>Unlinked (Links):</strong> Category colors and solved group titles stay redacted (<code>GROUP LOCKED · TITLE REDACTED</code>) until all 4 groups are solved. Mimic words reassign allegiance on wrong guesses, and <code>3/4</code> near-misses have a 50% chance to swap two unsolved tiles. 4 mistakes = <code>SEVERED</code>.</li>
+          <li><strong>Recalled (The Mini):</strong> Crossing cells stay unsettled until both Across and Down words are filled. Cells idle for &gt;45s decay back to blank. Clicking <em>Check</em> reveals no colors and, starting on check #2, may scramble a non-crossing letter.</li>
+          <li><strong>Recant (The Midi):</strong> Inherits Recalled’s unsettled crossings and idle decay, plus brief <em>“Reconciling crossings…”</em> stutters. Clicking <em>Check</em> or <em>Reveal</em> flips remaining unsolved clues to hostile/misdirection wording.</li>
+          <li><strong>Rewrite (Daily):</strong> Blind grid with no wrong-letter highlights. Track your live <code>Match %</code> and <code>Best %</code>—dropping more than 5% from your best flags a backslide and docks your score multiplier.</li>
+          <li><strong>Unknown (Atlas):</strong> Country borders are hidden—navigate by ocean graticule, dropped pins, and distance. Once under 1,500 km, every 3rd guess inverts the displayed 8-wind bearing with a <code>±</code> flicker.</li>
+        </ul>
+        <p><strong>🕊️ Mercy Mode:</strong> Keeps core Evil Bitty pressure (adversarial pools, redacted titles, hidden borders, blind checks) while disabling retroactive retcons, tile swaps, cell decay/scrambles, clue recants, backslide docks, and bearing flips.</p>
+        <p><strong>💀 Streak Debt:</strong> Missing a day in Evil Bitty adds debt; clearing Evil Bitty puzzles reduces it.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/app.js?v=20261222-37"></script>
 </body>
 </html>

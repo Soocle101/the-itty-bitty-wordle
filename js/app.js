@@ -223,6 +223,7 @@ function applyModeUI() {
   const mercyBtn = document.getElementById("btn-mercy-mode");
   const mercyLabel = document.getElementById("mercy-mode-label");
   const copyFullDayBtn = document.getElementById("btn-copy-full-day");
+  const evilRulesBtn = document.getElementById("btn-evil-rules");
   const evilBadge = document.getElementById("evil-mode-badge");
   const debtBadge = document.getElementById("evil-debt-badge");
 
@@ -235,6 +236,7 @@ function applyModeUI() {
   }
   if (mercyLabel) mercyLabel.textContent = mercyMode ? "Mercy: On" : "Mercy: Off";
   if (copyFullDayBtn) copyFullDayBtn.classList.toggle("hidden", !evilMode);
+  if (evilRulesBtn) evilRulesBtn.classList.toggle("hidden", !evilMode);
   if (debtBadge) {
     if (evilMode) {
       const debtState = updateEvilDebtForToday();
@@ -2173,6 +2175,14 @@ document.getElementById("btn-copy-full-day")?.addEventListener("click", async ()
   } catch (_) {
     shareResultText(text);
   }
+});
+
+const evilRulesModal = document.getElementById("modal-evil-rules");
+document.getElementById("btn-evil-rules")?.addEventListener("click", () => {
+  if (evilRulesModal) openModalSafe(evilRulesModal);
+});
+document.getElementById("close-evil-rules")?.addEventListener("click", () => {
+  if (evilRulesModal) closeModalSafe(evilRulesModal);
 });
 
 applyModeUI();
