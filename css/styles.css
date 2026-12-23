@@ -1480,33 +1480,41 @@ html:not([data-account-ready]) body.puzzle-app > :not(#auth-boot-status):not(#ma
 
 /* Evil Bitty Obsidian/Crimson Glass Theme */
 body.evil-mode {
-  --bg-base: #09070b;
-  --glass: #1a1016;
-  --glass-elevated: #140b11;
-  --glass-pill: #24121b;
-  --glass-solid: #160c13;
-  --text: #f7ecef;
-  --text-secondary: #cbb1bc;
+  --bg-base: #07060a;
+  --glass: #16121b;
+  --glass-elevated: #141019;
+  --glass-pill: #2a2033;
+  --glass-solid: #251d2d;
+  --text: #ffffff;
+  --text-secondary: #e2d4dc;
   --primary: #ef4444;
   --on-primary: #ffffff;
-  --primary-container: #5c141c;
-  --on-primary-container: #fecaca;
+  --primary-container: #7f1d1d;
+  --on-primary-container: #fee2e2;
   --ambient-1: #5c141c;
   --ambient-2: #2d0d18;
-  --gray-tile: #332933;
-  --cw-cell-bg: #170f16;
-  --cw-cell-text: #f8fafc;
-  --cw-block-bg: #050307;
-  --cw-grid-line: #5b2d38;
-  --cw-word: #3b121c;
-  --cw-active: #dc2626;
+  --ios-blue: #60a5fa;
+  --ios-green: #22c55e;
+  --ios-yellow: #facc15;
+  --ios-orange: #fb923c;
+  --ios-red: #f87171;
+  --ios-purple: #c084fc;
+  --tile-text-correct: #041d0c;
+  --tile-text-present: #1c1400;
+  --gray-tile: #4b4257;
+  --cw-cell-bg: #1f1927;
+  --cw-cell-text: #ffffff;
+  --cw-block-bg: #050408;
+  --cw-grid-line: #8f4759;
+  --cw-word: #4c1726;
+  --cw-active: #ef4444;
   --cw-active-text: #ffffff;
-  --cw-pencil: #c4a4b0;
+  --cw-pencil: #d8c4ce;
   --cw-wrong: #fca5a5;
   --cw-revealed: #fed7aa;
-  --border-glass: rgba(239, 68, 68, 0.28);
-  --border-subtle: rgba(239, 68, 68, 0.38);
-  background: radial-gradient(circle at top, #1f0a12 0%, #09070b 58%, #050406 100%);
+  --border-glass: rgba(248, 113, 113, 0.36);
+  --border-subtle: rgba(248, 113, 113, 0.55);
+  background: radial-gradient(circle at top, #210b14 0%, #07060a 58%, #040306 100%);
   color: var(--text);
 }
 
@@ -1599,4 +1607,3 @@ body.evil-mode .evil-toggle-chip[aria-pressed="true"] {
   color: #fca5a5;
   font-weight: 700;
 }
-
