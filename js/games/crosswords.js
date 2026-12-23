@@ -293,21 +293,25 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
       if (mercyMode || !container.classList.contains("active") || state.solved || state.revealed) return;
       if (document.querySelector("dialog[open]")) return;
       const now = Date.now();
-      let decayed = false;
+      let oldestKey = null;
+      let oldestAt = Infinity;
       for (const key of Object.keys(state.entries)) {
+        if (!isCellUnsettled(key)) continue;
         const editedAt = Number(state.lastEditAt[key] || 0);
-        if (editedAt > 0 && now - editedAt > 45000) {
-          delete state.entries[key];
-          delete state.lastEditAt[key];
-          state.gaslit = true;
-          decayed = true;
+        if (editedAt > 0 && now - editedAt > 90000 && editedAt < oldestAt) {
+          oldestAt = editedAt;
+          oldestKey = key;
         }
       }
-      if (decayed) {
+      if (oldestKey) {
+        delete state.entries[oldestKey];
+        delete state.lastEditAt[oldestKey];
+        delete state.pencil[oldestKey];
+        state.gaslit = true;
         save();
         render();
       }
-    }, 10000);
+    }, 15000);
   }
 
   function save() { saveGameState(storageKey, state); }
@@ -393,7 +397,9 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
 
     const activeClueKey = activeClue && !state.revealed && !state.solved ? `${dir}:${activeClue.num}` : "";
     for (const [cKey, item] of clueNodes) {
+      const meta = clueMeta.get(cKey);
       item.classList.toggle("active", cKey === activeClueKey);
+      item.classList.toggle("filled", Boolean(meta && isEntryFilled(meta.d, meta.cl)));
     }
 
     updateToolbarState();
