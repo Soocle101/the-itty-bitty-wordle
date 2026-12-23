@@ -1,4 +1,4 @@
-import { showToast, recordGameResult, getSavedResults, shareResultText, saveGameState, reportGameStorageError } from "../app.js?v=20261222-39";
+import { showToast, recordGameResult, getSavedResults, shareResultText, saveGameState, reportGameStorageError } from "../app.js?v=20261222-43";
 
 const MODE_LABELS = {
   mini: "The Mini",
@@ -268,6 +268,8 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
     container.querySelector(`#cw-pencil-${modeKey}`).disabled = locked;
     container.querySelector(`#cw-check-${modeKey}`).disabled = locked;
     container.querySelector(`#cw-reveal-${modeKey}`).disabled = locked;
+    proxyInput.disabled = locked;
+    if (locked && document.activeElement === proxyInput) proxyInput.blur();
     shareBtn.classList.toggle("hidden", !locked);
   }
 
@@ -429,9 +431,11 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
     if (state.solved || state.revealed) return;
     for (const key of playableCells) {
       const [r, c] = key.split(",").map(Number);
-      if (state.entries[key] !== cwData.grid[r][c]) return;
+      if (String(state.entries[key] || "").toUpperCase() !== String(cwData.grid[r][c] || "").toUpperCase()) return;
     }
     state.solved = true;
+    clearInterval(container._timer);
+    clearInterval(container._evilTimer);
     save();
     render();
     showToast(`Solved in ${formatTime(state.seconds)}!`);
@@ -530,6 +534,8 @@ export function initCrossword(container, cwData, modeKey, dateStr, storageKey = 
     state.revealed = true;
     state.solved = false;
     state.pencil = {};
+    clearInterval(container._timer);
+    clearInterval(container._evilTimer);
     if (evilMode && modeKey === "midi" && !mercyMode) state.recanted = true;
     wrongCells.clear();
     for (const k of playableCells) {
