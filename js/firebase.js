@@ -1,3 +1,4 @@
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
   getAuth,
@@ -278,7 +279,11 @@ export async function resetProgressBackup(uid, dateStr, expectedRevision) {
 export async function signInEmail(email, password) {
   await waitForInitialAuth();
   const cleanEmail = String(email || "").trim();
-  return (await signInWithEmailAndPassword(auth, cleanEmail, password)).user;
+  const user = (await signInWithEmailAndPassword(auth, cleanEmail, password)).user;
+  if (user && !isUserEmailVerified(user)) {
+    try { await sendEmailVerification(user); } catch (_) {}
+  }
+  return user;
 }
 
 export function isUserEmailVerified(user = auth.currentUser) {
