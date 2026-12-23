@@ -281,12 +281,31 @@ export async function signInEmail(email, password) {
   return (await signInWithEmailAndPassword(auth, cleanEmail, password)).user;
 }
 
+export function isUserEmailVerified(user = auth.currentUser) {
+  if (!user) return false;
+  if (user.providerData?.some(provider => provider.providerId === "google.com")) return true;
+  return user.emailVerified !== false;
+}
+
+export async function resendVerificationEmail() {
+  await waitForInitialAuth();
+  const user = auth.currentUser;
+  if (!user || user.isAnonymous) throw new Error("Sign in to your account first.");
+  if (isUserEmailVerified(user)) return false;
+  await sendEmailVerification(user);
+  return true;
+}
+
 export async function signUpEmail(email, password, displayName = "") {
   await waitForInitialAuth();
   const cleanEmail = String(email || "").trim();
   const name = String(displayName || "").trim().slice(0, 20);
+  if (name && !isAppropriatePlayerName(name)) {
+    throw Object.assign(new Error("Choose a different display name."), { code: "display-name/inappropriate" });
+  }
   const user = (await createUserWithEmailAndPassword(auth, cleanEmail, password)).user;
   if (name) await updateProfile(user, { displayName: name });
+  await sendEmailVerification(user);
   return user;
 }
 
