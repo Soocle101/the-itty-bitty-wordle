@@ -12,7 +12,8 @@
     "AUNTY",
     "BRAVO",
     "HASTY",
-    "WAIVE"
+    "WAIVE",
+    "VALVE"
   ],
   "atlas": [
     "ITA",
@@ -26,7 +27,8 @@
     "GTM",
     "MDG",
     "RWA",
-    "FSM"
+    "FSM",
+    "WSM"
   ],
   "links": [
     "CHESS PIECES",
@@ -80,7 +82,11 @@
     "SPICES",
     "GEMS AT THE START",
     "SILENT 'K' WORDS",
-    "MUSICAL DYNAMICS"
+    "MUSICAL DYNAMICS",
+    "SPICES",
+    "STARTS WITH A BODY PART",
+    "STARTS WITH A CURRENCY",
+    "ANAGRAMS OF 'STOP'"
   ],
   "cw_words": [
     "SOLO",
@@ -1499,7 +1505,104 @@
     "SKI",
     "THIN",
     "TWO",
-    "WING"
+    "WING",
+    "ABOUT",
+    "ACE",
+    "ADO",
+    "AGE",
+    "AGED",
+    "AGENT",
+    "AGO",
+    "AHA",
+    "ANY",
+    "ARE",
+    "ASK",
+    "ATTIC",
+    "AUDIO",
+    "BAG",
+    "BAR",
+    "BAYOU",
+    "BEGAN",
+    "BIG",
+    "BOLTS",
+    "BUD",
+    "DOG",
+    "DOT",
+    "GAVEL",
+    "GEM",
+    "GYM",
+    "HUE",
+    "ICY",
+    "IRE",
+    "JAR",
+    "JAZZ",
+    "JUST",
+    "KEY",
+    "KNOT",
+    "LOGO",
+    "LURE",
+    "MENU",
+    "NET",
+    "NEXUS",
+    "OBEY",
+    "ORAL",
+    "PET",
+    "PUP",
+    "RED",
+    "RIG",
+    "SAGE",
+    "SPIN",
+    "SUN",
+    "TAN",
+    "VAT",
+    "VEX",
+    "VOW",
+    "WAD",
+    "WENT",
+    "WON",
+    "YEAST",
+    "ZED",
+    "ALL",
+    "ALTO",
+    "AMEN",
+    "ARBOR",
+    "AVID",
+    "BETA",
+    "BONE",
+    "DATA",
+    "DEMO",
+    "EPIC",
+    "EVEN",
+    "FAME",
+    "FILL",
+    "FOR",
+    "ICK",
+    "LOOP",
+    "MINT",
+    "ODDS",
+    "OMEN",
+    "OPEN",
+    "OVEN",
+    "PAL",
+    "PANTS",
+    "PAR",
+    "RENT",
+    "ROOM",
+    "SENT",
+    "TALK",
+    "TEND",
+    "TONE",
+    "WAS",
+    "WAVE",
+    "AIDE",
+    "CASH",
+    "COIL",
+    "HANDY",
+    "HAS",
+    "HONEY",
+    "SEE",
+    "SLY",
+    "WHY"
   ],
   "cw_grids": [
     "##CAT|#SOLO|SCALE|EASY#|ART##",
@@ -1540,12 +1643,15 @@
     "##N#Y|#JADE|BONUS|RING#|ANY##",
     "SPY#HASTE#CAR|ERA#AWARE#ORE|LAW#LAYER#TEE|FY##AY#EI##AD|####L###E####|SOW##CUE##IVY|EWE#BOGGY#TIE|ANT##WHO##SAW|####M###B####|#D##AP#DO##TK|ZIP#MAJOR#RYE|ICE#BLAME#APE|TEN#AMBER#MEN",
     "CLUB#SPA#|RISE#HELD|OVER#EASE|WERE##ROW|###TIP###|DIM##ARID|IDEA#PURE|SLAM#ALOE|HELP#LEND",
-    "##SKI|#SAID|THIN#|WING#|OPT##"
+    "##SKI|#SAID|THIN#|WING#|OPT##",
+    "JAR#BO#JA#VOW|AGE#ABOUT#ARE|ZED#YEAST#TAN|ZD##OY#TI##LT|####U###C####|ASK##BAR##BAG|HUE#AUDIO#ICY|ANY##DOG##GEM|####B###B####|SL##ES#MO##LK|PUP#GAVEL#WON|IRE#AGENT#AGO|NET#NEXUS#DOT",
+    "B#FI#ALTO|EPIC#ROOM|TALK#BONE|ALL##OPEN|###PAR###|DATA##WAS|EVEN#FAME|MINT#OVEN|ODDS#RENT",
+    "##H#W|#CASH|HONEY|AIDE#|SLY##"
   ],
   "cw_layouts": {
-    "5": "##...|#....|....#|....#|...##",
-    "9": "....#...#|....#....|....#....|....##...|###...###|...##....|....#....|....#....|....#....",
-    "13": "...#.....#...|...#.....#...|...#.....#...|..##..#..##..|####.###.####|...##...##...|...#.....#...|...##...##...|####.###.####|#.##..#..##..|...#.....#...|...#.....#...|...#.....#...",
+    "5": "##.#.|#....|.....|....#|...##",
+    "9": ".#..#....|....#....|....#....|...##....|###...###|....##...|....#....|....#....|....#....",
+    "13": "...#..#..#...|...#.....#...|...#.....#...|..##..#..##..|####.###.####|...##...##...|...#.....#...|...##...##...|####.###.####|..##..#..##..|...#.....#...|...#.....#...|...#.....#...",
     "15": "...#...########|...#...#####...|...#...#...#...|####...#...#...|...#####...#...|...#...########|...#...#...#...|####...#...#...|...#...#...#...|...#####...#...|...#...#...####|####...#####...|...#...#...#...|...#...#...#...|...#####...#..."
   },
   "links_puzzles": [
@@ -1559,26 +1665,30 @@
     "DOG BREEDS|GEMS AT THE START|HIDDEN COLORS|WORDS BEFORE 'ROOM'",
     "CHESS PIECES|HOMOPHONES OF NUMBERS|PASTRIES|THINGS WITH TEETH",
     "BIRDS OF PREY|GEMS AT THE START|PASTRIES|WORDS ENDING IN -ONE",
-    "GEMS AT THE START|MUSICAL DYNAMICS|SILENT 'K' WORDS|SPICES"
+    "GEMS AT THE START|MUSICAL DYNAMICS|SILENT 'K' WORDS|SPICES",
+    "ANAGRAMS OF 'STOP'|SPICES|STARTS WITH A BODY PART|STARTS WITH A CURRENCY"
   ],
   "evil_wordsmith": [
     "AVAIL",
     "BLINK",
-    "BULKY"
+    "BULKY",
+    "TABBY"
   ],
   "evil_atlas": [
     "CIV",
     "NER",
-    "TGO"
+    "TGO",
+    "BDI"
   ],
   "evil_links_puzzles": [
     "FLOWERS|SILENT 'K' WORDS|STARTS WITH A CURRENCY|WORDS BEFORE 'LIGHT'",
     "DOUBLE DOUBLE-LETTERS|HOMOPHONES OF NUMBERS|THINGS THAT ARE SHARP|WORDS AFTER 'DEAD'",
-    "HOMOPHONES OF NUMBERS|PASTRIES|STARTS WITH A CURRENCY|WORDS ENDING IN -ONE"
+    "HOMOPHONES OF NUMBERS|PASTRIES|STARTS WITH A CURRENCY|WORDS ENDING IN -ONE",
+    "HOMOPHONES OF LETTERS|SILENT 'K' WORDS|STARTS WITH A MONTH|VERBS FOR SPEAKING"
   ],
   "evil_cw_layouts": {
-    "13": "...#.....#...|...#.....#...|...#.....#...|..##..#..##..|####.###.####|...##...##...|...#.....#...|...##...##...|####.###.####|#.##..#..##..|...#.....#...|...#.....#...|...#.....#...",
-    "9": "....#....|....#...#|....#....|....##...|###...###|...##....|....#....|....#....|....#....",
-    "5": "...##|....#|.....|#....|##..."
+    "13": "....#...#....|....#...#....|...##...##...|#############|.....#.#.....|....#...#....|#..##...##...|....#...#....|.....#.#.....|#############|...##...##...|....#...#....|....#...#....",
+    "9": "....#....|....#....|....#....|...##....|###...###|....##...|....#....|#...#....|....#....",
+    "5": "...##|....#|....#|#....|##..."
   }
 }

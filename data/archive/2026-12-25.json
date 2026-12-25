@@ -1,0 +1,6330 @@
+{
+  "date": "2026-12-25",
+  "difficulty": {
+    "level": 5,
+    "label": "Friday Gauntlet",
+    "multiplier": 1.5
+  },
+  "wordsmith": {
+    "answer": "VALVE",
+    "validWords": [
+      "ABHOR",
+      "ABIDE",
+      "ABODE",
+      "ABORT",
+      "ABOUT",
+      "ABOVE",
+      "ABUSE",
+      "ABYSS",
+      "ACORN",
+      "ACTOR",
+      "ACUTE",
+      "ADAPT",
+      "ADIEU",
+      "ADMIT",
+      "ADOPT",
+      "ADULT",
+      "AEGIS",
+      "AFTER",
+      "AGAIN",
+      "AGATE",
+      "AGAVE",
+      "AGENT",
+      "AGREE",
+      "AHEAD",
+      "AISLE",
+      "ALARM",
+      "ALBUM",
+      "ALERT",
+      "ALIBI",
+      "ALIEN",
+      "ALIGN",
+      "ALIKE",
+      "ALIVE",
+      "ALLEY",
+      "ALLOY",
+      "ALOFT",
+      "ALONG",
+      "ALOOF",
+      "ALPHA",
+      "ALTER",
+      "AMBER",
+      "AMONG",
+      "AMPLE",
+      "ANGEL",
+      "ANGER",
+      "ANGLE",
+      "ANGRY",
+      "ANKLE",
+      "APART",
+      "APNEA",
+      "APPLE",
+      "APRON",
+      "ARBOR",
+      "ARGUE",
+      "ARISE",
+      "ARMOR",
+      "AROSE",
+      "ARRAY",
+      "ARROW",
+      "ARTSY",
+      "ASCOT",
+      "ASHEN",
+      "ASIDE",
+      "ASKED",
+      "ASSET",
+      "ASTER",
+      "ATLAS",
+      "ATTIC",
+      "AUNTY",
+      "AVAIL",
+      "AVERT",
+      "AVOID",
+      "AWAIT",
+      "AWAKE",
+      "AWARD",
+      "AWARE",
+      "AWFUL",
+      "AXIAL",
+      "AXIOM",
+      "BACON",
+      "BADGE",
+      "BADLY",
+      "BAGEL",
+      "BAKER",
+      "BALDY",
+      "BALER",
+      "BALMY",
+      "BANJO",
+      "BARGE",
+      "BARON",
+      "BASAL",
+      "BASIC",
+      "BASIL",
+      "BASIN",
+      "BATCH",
+      "BATON",
+      "BAYOU",
+      "BEACH",
+      "BEARD",
+      "BEAST",
+      "BEEFY",
+      "BEGAN",
+      "BEGIN",
+      "BEGUN",
+      "BEING",
+      "BELCH",
+      "BELIE",
+      "BELLE",
+      "BELOW",
+      "BENCH",
+      "BERET",
+      "BERRY",
+      "BERTH",
+      "BESET",
+      "BETEL",
+      "BEVEL",
+      "BICEP",
+      "BIDDY",
+      "BIGOT",
+      "BILGE",
+      "BILLS",
+      "BILLY",
+      "BINGE",
+      "BINGO",
+      "BIOME",
+      "BIRCH",
+      "BIRDS",
+      "BIRTH",
+      "BISON",
+      "BITER",
+      "BITES",
+      "BITTY",
+      "BLACK",
+      "BLADE",
+      "BLAME",
+      "BLAND",
+      "BLANK",
+      "BLARE",
+      "BLAST",
+      "BLAZE",
+      "BLEAK",
+      "BLEAT",
+      "BLEED",
+      "BLEEP",
+      "BLEND",
+      "BLESS",
+      "BLIMP",
+      "BLIND",
+      "BLINK",
+      "BLISS",
+      "BLITZ",
+      "BLOAT",
+      "BLOCK",
+      "BLOKE",
+      "BLOND",
+      "BLOOD",
+      "BLOOM",
+      "BLOWN",
+      "BLOWS",
+      "BLUER",
+      "BLUES",
+      "BLUFF",
+      "BLUNT",
+      "BLURB",
+      "BLURT",
+      "BLUSH",
+      "BOARD",
+      "BOAST",
+      "BOATS",
+      "BOBBY",
+      "BODED",
+      "BODES",
+      "BOGGY",
+      "BOGUS",
+      "BOILS",
+      "BOLTS",
+      "BOMBS",
+      "BONDS",
+      "BONED",
+      "BONES",
+      "BONEY",
+      "BONGO",
+      "BONUS",
+      "BOOTH",
+      "BOOTS",
+      "BOOTY",
+      "BOOZE",
+      "BOOZY",
+      "BORAX",
+      "BORED",
+      "BORER",
+      "BORNE",
+      "BOSOM",
+      "BOSSY",
+      "BOTCH",
+      "BOUGH",
+      "BOULE",
+      "BOUND",
+      "BOUTS",
+      "BOWED",
+      "BOWEL",
+      "BOWER",
+      "BOWLS",
+      "BOXED",
+      "BOXER",
+      "BOXES",
+      "BRACE",
+      "BRAID",
+      "BRAIN",
+      "BRAKE",
+      "BRAND",
+      "BRASH",
+      "BRASS",
+      "BRAVE",
+      "BRAVO",
+      "BRAWL",
+      "BRAWN",
+      "BREAD",
+      "BREAK",
+      "BREED",
+      "BREVE",
+      "BRIAR",
+      "BRIBE",
+      "BRICK",
+      "BRIDE",
+      "BRIEF",
+      "BRIER",
+      "BRIGS",
+      "BRILL",
+      "BRIMS",
+      "BRINE",
+      "BRING",
+      "BRINK",
+      "BRINY",
+      "BROAD",
+      "BROIL",
+      "BROKE",
+      "BROOD",
+      "BROOK",
+      "BROOM",
+      "BROTH",
+      "BROWN",
+      "BROWS",
+      "BRUIN",
+      "BRUNT",
+      "BUGLE",
+      "BULGE",
+      "BULKY",
+      "BURLY",
+      "BUXOM",
+      "BYLAW",
+      "CABAL",
+      "CACHE",
+      "CAIRN",
+      "CAMEO",
+      "CANAL",
+      "CANDY",
+      "CANNY",
+      "CANON",
+      "CAPER",
+      "CARAT",
+      "CARGO",
+      "CAROL",
+      "CARVE",
+      "CASTE",
+      "CAULK",
+      "CEDAR",
+      "CHAFE",
+      "CHAOS",
+      "CLOVE",
+      "CROWN",
+      "DACHA",
+      "DAFFY",
+      "DAILY",
+      "DAIRY",
+      "DAISY",
+      "DALLY",
+      "DANCE",
+      "DANDY",
+      "DAUNT",
+      "DEALT",
+      "DEBUG",
+      "DEBUT",
+      "DECAL",
+      "DECAY",
+      "DECOR",
+      "DELTA",
+      "EAGER",
+      "EAGLE",
+      "EARLY",
+      "EARTH",
+      "EASEL",
+      "EBONY",
+      "ECLAT",
+      "EDICT",
+      "EERIE",
+      "EGRET",
+      "EIGHT",
+      "EJECT",
+      "ELATE",
+      "ELBOW",
+      "ELDER",
+      "FABLE",
+      "FACET",
+      "FAINT",
+      "FAITH",
+      "FANCY",
+      "FARCE",
+      "FAULT",
+      "FAUNA",
+      "FAVOR",
+      "FEAST",
+      "FEIGN",
+      "FEINT",
+      "FEMUR",
+      "FERAL",
+      "FERRY",
+      "FLAME",
+      "FRUIT",
+      "GABLE",
+      "GAFFE",
+      "GAMMA",
+      "GAMUT",
+      "GAUDY",
+      "GAUGE",
+      "GAUNT",
+      "GAUZE",
+      "GAVEL",
+      "GECKO",
+      "GENIE",
+      "GENRE",
+      "GHOST",
+      "GHOUL",
+      "GIANT",
+      "GLOVE",
+      "GRACE",
+      "HABIT",
+      "HADES",
+      "HALAL",
+      "HALVE",
+      "HANDY",
+      "HAPPY",
+      "HARDY",
+      "HAREM",
+      "HARPY",
+      "HARSH",
+      "HASTE",
+      "HASTY",
+      "HATCH",
+      "HAUNT",
+      "HAVEN",
+      "HONEY",
+      "ICILY",
+      "ICING",
+      "IDEAL",
+      "IDIOM",
+      "IDLER",
+      "IDYLL",
+      "IGLOO",
+      "IMAGE",
+      "IMBUE",
+      "IMPEL",
+      "IMPLY",
+      "INANE",
+      "IVORY",
+      "JADED",
+      "JAPED",
+      "JAUNT",
+      "JAZZY",
+      "JEANS",
+      "JEERS",
+      "JELLY",
+      "JERKY",
+      "JETTY",
+      "JEWEL",
+      "JIFFY",
+      "JINGO",
+      "JUDGE",
+      "KABOB",
+      "KARAT",
+      "KARMA",
+      "KAYAK",
+      "KEBAB",
+      "KHAKI",
+      "KIOSK",
+      "KNACK",
+      "KNAVE",
+      "KNEAD",
+      "KNEEL",
+      "KNELL",
+      "KNIFE",
+      "LABEL",
+      "LABOR",
+      "LADLE",
+      "LANCE",
+      "LAPEL",
+      "LAPSE",
+      "LARGE",
+      "LARVA",
+      "LASER",
+      "LATCH",
+      "LATER",
+      "LATEX",
+      "LATHE",
+      "LATTE",
+      "LAUGH",
+      "LAYER",
+      "LEMON",
+      "LIVER",
+      "LUNAR",
+      "MACAW",
+      "MACHO",
+      "MACRO",
+      "MADAM",
+      "MAGIC",
+      "MAGMA",
+      "MAIZE",
+      "MAJOR",
+      "MAKER",
+      "MAMBA",
+      "MANGA",
+      "MANGO",
+      "MANIA",
+      "MANIC",
+      "MANNA",
+      "MANOR",
+      "MAPLE",
+      "MARCH",
+      "MERRY",
+      "METAL",
+      "MOTOR",
+      "MOUSE",
+      "NACRE",
+      "NADIR",
+      "NAIVE",
+      "NAKED",
+      "NANNY",
+      "NASTY",
+      "NATAL",
+      "NAVAL",
+      "NAVEL",
+      "NEIGH",
+      "NEONS",
+      "NEWTS",
+      "NEXUS",
+      "NICHE",
+      "NURSE",
+      "OASIS",
+      "OBESE",
+      "OCCUR",
+      "OCEAN",
+      "OCHRE",
+      "OCTET",
+      "OFTEN",
+      "OLIVE",
+      "OMEGA",
+      "ONION",
+      "ONSET",
+      "OPALS",
+      "ORBIT",
+      "PACED",
+      "PADDY",
+      "PAGAN",
+      "PAINT",
+      "PALMY",
+      "PANDA",
+      "PANEL",
+      "PANIC",
+      "PANSY",
+      "PANTS",
+      "PAPAL",
+      "PAPER",
+      "PARKA",
+      "PARRY",
+      "PARSE",
+      "PARTY",
+      "PEACH",
+      "PEARL",
+      "PIANO",
+      "PILOT",
+      "PLANT",
+      "PLATE",
+      "PRIDE",
+      "QUACK",
+      "QUAFF",
+      "QUAIL",
+      "QUAKE",
+      "QUALM",
+      "QUARK",
+      "QUART",
+      "QUASH",
+      "RABBI",
+      "RABID",
+      "RACER",
+      "RADAR",
+      "RADIO",
+      "RALLY",
+      "RANCH",
+      "RANGE",
+      "RANGY",
+      "RAPID",
+      "RAVEN",
+      "RELAY",
+      "RIVER",
+      "ROUND",
+      "SABLE",
+      "SABRE",
+      "SAINT",
+      "SALAD",
+      "SALON",
+      "SALSA",
+      "SALTY",
+      "SALVE",
+      "SALVO",
+      "SAMBA",
+      "SANDY",
+      "SATED",
+      "SATIN",
+      "SATYR",
+      "SAUCE",
+      "SAUNA",
+      "SAUTE",
+      "SCALE",
+      "SHINE",
+      "SLOPE",
+      "STAIR",
+      "STEAM",
+      "STORM",
+      "SUGAR",
+      "TABBY",
+      "TABLE",
+      "TABOO",
+      "TACIT",
+      "TACKY",
+      "TANGO",
+      "TANGY",
+      "TAPER",
+      "TAPIR",
+      "TARDY",
+      "TAROT",
+      "TARRY",
+      "TIGER",
+      "TOAST",
+      "TOUCH",
+      "TRACK",
+      "TRUCK",
+      "UDDER",
+      "ULCER",
+      "ULTRA",
+      "UMBER",
+      "UMBRA",
+      "UNAPT",
+      "UNARM",
+      "UNBAR",
+      "UNCLE",
+      "UNDER",
+      "URBAN",
+      "VAGUE",
+      "VALET",
+      "VALID",
+      "VALOR",
+      "VALUE",
+      "VALVE",
+      "VAPID",
+      "VAPOR",
+      "VAULT",
+      "WAFER",
+      "WAGER",
+      "WAGON",
+      "WAIST",
+      "WAIVE",
+      "WAKEN",
+      "WALTZ",
+      "WHALE",
+      "WHEAT",
+      "WITCH",
+      "XENON",
+      "XERIC",
+      "XEROX",
+      "XYLEM",
+      "YACHT",
+      "YAHOO",
+      "YEARN",
+      "YEAST",
+      "YIELD",
+      "YODEL",
+      "YUCCA",
+      "ZEBRA",
+      "ZESTY",
+      "ZLOTY"
+    ]
+  },
+  "links": {
+    "categories": [
+      {
+        "level": 3,
+        "title": "SPICES",
+        "words": [
+          "CUMIN",
+          "PAPRIKA",
+          "CINNAMON",
+          "TURMERIC"
+        ],
+        "hint": "Flavorings made from seeds, bark, or roots."
+      },
+      {
+        "level": 4,
+        "title": "STARTS WITH A BODY PART",
+        "words": [
+          "HANDSOME",
+          "LEGEND",
+          "ARMPIT",
+          "HEADWAY"
+        ],
+        "hint": "Look at the opening letters of each word."
+      },
+      {
+        "level": 4,
+        "title": "STARTS WITH A CURRENCY",
+        "words": [
+          "EUROPA",
+          "YENNING",
+          "FRANCINE",
+          "POUNDED"
+        ],
+        "hint": "Opening letters spell a currency name."
+      },
+      {
+        "level": 4,
+        "title": "ANAGRAMS OF 'STOP'",
+        "words": [
+          "POTS",
+          "TOPS",
+          "SPOT",
+          "OPTS"
+        ],
+        "hint": "Rearrange the letters of STOP."
+      }
+    ]
+  },
+  "crosswords": {
+    "mini": {
+      "size": 5,
+      "grid": [
+        "##H#W",
+        "#CASH",
+        "HONEY",
+        "AIDE#",
+        "SLY##"
+      ],
+      "across": [
+        {
+          "num": 3,
+          "row": 1,
+          "col": 1,
+          "answer": "CASH",
+          "clue": "Paper bills and coins",
+          "literalClue": "Paper bills and coins",
+          "hostileClue": "[Recant] Opposite or misdirection of: Paper bills and coins (4 letters)"
+        },
+        {
+          "num": 5,
+          "row": 2,
+          "col": 0,
+          "answer": "HONEY",
+          "clue": "Sweet substance made by bees",
+          "literalClue": "Sweet substance made by bees",
+          "hostileClue": "[Recant] Opposite or misdirection of: Sweet substance made by bees (5 letters)"
+        },
+        {
+          "num": 6,
+          "row": 3,
+          "col": 0,
+          "answer": "AIDE",
+          "clue": "Trusted assistant",
+          "literalClue": "Trusted assistant",
+          "hostileClue": "[Recant] Opposite or misdirection of: Trusted assistant (4 letters)"
+        },
+        {
+          "num": 7,
+          "row": 4,
+          "col": 0,
+          "answer": "SLY",
+          "clue": "Cleverly secretive",
+          "literalClue": "Cleverly secretive",
+          "hostileClue": "[Recant] Opposite or misdirection of: Cleverly secretive (3 letters)"
+        }
+      ],
+      "down": [
+        {
+          "num": 1,
+          "row": 0,
+          "col": 2,
+          "answer": "HANDY",
+          "clue": "Convenient or skilled with tools",
+          "literalClue": "Convenient or skilled with tools",
+          "hostileClue": "[Recant] Opposite or misdirection of: Convenient or skilled with tools (5 letters)"
+        },
+        {
+          "num": 2,
+          "row": 0,
+          "col": 4,
+          "answer": "WHY",
+          "clue": "For what reason",
+          "literalClue": "For what reason",
+          "hostileClue": "[Recant] Opposite or misdirection of: For what reason (3 letters)"
+        },
+        {
+          "num": 3,
+          "row": 1,
+          "col": 1,
+          "answer": "COIL",
+          "clue": "Spiral or loop of wire or rope",
+          "literalClue": "Spiral or loop of wire or rope",
+          "hostileClue": "[Recant] Opposite or misdirection of: Spiral or loop of wire or rope (4 letters)"
+        },
+        {
+          "num": 4,
+          "row": 1,
+          "col": 3,
+          "answer": "SEE",
+          "clue": "Look at",
+          "literalClue": "Look at",
+          "hostileClue": "[Recant] Opposite or misdirection of: Look at (3 letters)"
+        },
+        {
+          "num": 5,
+          "row": 2,
+          "col": 0,
+          "answer": "HAS",
+          "clue": "Possesses",
+          "literalClue": "Possesses",
+          "hostileClue": "[Recant] Opposite or misdirection of: Possesses (3 letters)"
+        }
+      ]
+    },
+    "midi": {
+      "size": 9,
+      "grid": [
+        "B#FI#ALTO",
+        "EPIC#ROOM",
+        "TALK#BONE",
+        "ALL##OPEN",
+        "###PAR###",
+        "DATA##WAS",
+        "EVEN#FAME",
+        "MINT#OVEN",
+        "ODDS#RENT"
+      ],
+      "across": [
+        {
+          "num": 4,
+          "row": 0,
+          "col": 5,
+          "answer": "ALTO",
+          "clue": "Lower female choir voice",
+          "literalClue": "Lower female choir voice",
+          "hostileClue": "[Recant] Opposite or misdirection of: Lower female choir voice (4 letters)"
+        },
+        {
+          "num": 8,
+          "row": 1,
+          "col": 0,
+          "answer": "EPIC",
+          "clue": "Grand heroic tale",
+          "literalClue": "Grand heroic tale",
+          "hostileClue": "[Recant] Opposite or misdirection of: Grand heroic tale (4 letters)"
+        },
+        {
+          "num": 10,
+          "row": 1,
+          "col": 5,
+          "answer": "ROOM",
+          "clue": "Chamber",
+          "literalClue": "Chamber",
+          "hostileClue": "[Recant] Opposite or misdirection of: Chamber (4 letters)"
+        },
+        {
+          "num": 11,
+          "row": 2,
+          "col": 0,
+          "answer": "TALK",
+          "clue": "Converse",
+          "literalClue": "Converse",
+          "hostileClue": "[Recant] Opposite or misdirection of: Converse (4 letters)"
+        },
+        {
+          "num": 12,
+          "row": 2,
+          "col": 5,
+          "answer": "BONE",
+          "clue": "Skeleton piece",
+          "literalClue": "Skeleton piece",
+          "hostileClue": "[Recant] Opposite or misdirection of: Skeleton piece (4 letters)"
+        },
+        {
+          "num": 13,
+          "row": 3,
+          "col": 0,
+          "answer": "ALL",
+          "clue": "The whole amount",
+          "literalClue": "The whole amount",
+          "hostileClue": "[Recant] Opposite or misdirection of: The whole amount (3 letters)"
+        },
+        {
+          "num": 14,
+          "row": 3,
+          "col": 5,
+          "answer": "OPEN",
+          "clue": "Unlocked",
+          "literalClue": "Unlocked",
+          "hostileClue": "[Recant] Opposite or misdirection of: Unlocked (4 letters)"
+        },
+        {
+          "num": 15,
+          "row": 4,
+          "col": 3,
+          "answer": "PAR",
+          "clue": "Standard number of strokes on a golf hole",
+          "literalClue": "Standard number of strokes on a golf hole",
+          "hostileClue": "[Recant] Opposite or misdirection of: Standard number of strokes on a golf hole (3 letters)"
+        },
+        {
+          "num": 16,
+          "row": 5,
+          "col": 0,
+          "answer": "DATA",
+          "clue": "Analytics facts and figures",
+          "literalClue": "Analytics facts and figures",
+          "hostileClue": "[Recant] Opposite or misdirection of: Analytics facts and figures (4 letters)"
+        },
+        {
+          "num": 19,
+          "row": 5,
+          "col": 6,
+          "answer": "WAS",
+          "clue": "Past tense of 'be'",
+          "literalClue": "Past tense of 'be'",
+          "hostileClue": "[Recant] Opposite or misdirection of: Past tense of 'be' (3 letters)"
+        },
+        {
+          "num": 22,
+          "row": 6,
+          "col": 0,
+          "answer": "EVEN",
+          "clue": "Flat or divisible by two",
+          "literalClue": "Flat or divisible by two",
+          "hostileClue": "[Recant] Opposite or misdirection of: Flat or divisible by two (4 letters)"
+        },
+        {
+          "num": 23,
+          "row": 6,
+          "col": 5,
+          "answer": "FAME",
+          "clue": "Public renown",
+          "literalClue": "Public renown",
+          "hostileClue": "[Recant] Opposite or misdirection of: Public renown (4 letters)"
+        },
+        {
+          "num": 24,
+          "row": 7,
+          "col": 0,
+          "answer": "MINT",
+          "clue": "Mojito herb or coin factory",
+          "literalClue": "Mojito herb or coin factory",
+          "hostileClue": "[Recant] Opposite or misdirection of: Mojito herb or coin factory (4 letters)"
+        },
+        {
+          "num": 25,
+          "row": 7,
+          "col": 5,
+          "answer": "OVEN",
+          "clue": "Baking chamber",
+          "literalClue": "Baking chamber",
+          "hostileClue": "[Recant] Opposite or misdirection of: Baking chamber (4 letters)"
+        },
+        {
+          "num": 26,
+          "row": 8,
+          "col": 0,
+          "answer": "ODDS",
+          "clue": "Probability ratio",
+          "literalClue": "Probability ratio",
+          "hostileClue": "[Recant] Opposite or misdirection of: Probability ratio (4 letters)"
+        },
+        {
+          "num": 27,
+          "row": 8,
+          "col": 5,
+          "answer": "RENT",
+          "clue": "Apartment lease",
+          "literalClue": "Apartment lease",
+          "hostileClue": "[Recant] Opposite or misdirection of: Apartment lease (4 letters)"
+        }
+      ],
+      "down": [
+        {
+          "num": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "BETA",
+          "clue": "Second Greek letter",
+          "literalClue": "Second Greek letter",
+          "hostileClue": "[Recant] Opposite or misdirection of: Second Greek letter (4 letters)"
+        },
+        {
+          "num": 2,
+          "row": 0,
+          "col": 2,
+          "answer": "FILL",
+          "clue": "Top off",
+          "literalClue": "Top off",
+          "hostileClue": "[Recant] Opposite or misdirection of: Top off (4 letters)"
+        },
+        {
+          "num": 3,
+          "row": 0,
+          "col": 3,
+          "answer": "ICK",
+          "clue": "Expression of disgust",
+          "literalClue": "Expression of disgust",
+          "hostileClue": "[Recant] Opposite or misdirection of: Expression of disgust (3 letters)"
+        },
+        {
+          "num": 4,
+          "row": 0,
+          "col": 5,
+          "answer": "ARBOR",
+          "clue": "Shaded garden structure",
+          "literalClue": "Shaded garden structure",
+          "hostileClue": "[Recant] Opposite or misdirection of: Shaded garden structure (5 letters)"
+        },
+        {
+          "num": 5,
+          "row": 0,
+          "col": 6,
+          "answer": "LOOP",
+          "clue": "Closed circuit",
+          "literalClue": "Closed circuit",
+          "hostileClue": "[Recant] Opposite or misdirection of: Closed circuit (4 letters)"
+        },
+        {
+          "num": 6,
+          "row": 0,
+          "col": 7,
+          "answer": "TONE",
+          "clue": "Musical pitch",
+          "literalClue": "Musical pitch",
+          "hostileClue": "[Recant] Opposite or misdirection of: Musical pitch (4 letters)"
+        },
+        {
+          "num": 7,
+          "row": 0,
+          "col": 8,
+          "answer": "OMEN",
+          "clue": "Prophetic sign",
+          "literalClue": "Prophetic sign",
+          "hostileClue": "[Recant] Opposite or misdirection of: Prophetic sign (4 letters)"
+        },
+        {
+          "num": 9,
+          "row": 1,
+          "col": 1,
+          "answer": "PAL",
+          "clue": "Close friend",
+          "literalClue": "Close friend",
+          "hostileClue": "[Recant] Opposite or misdirection of: Close friend (3 letters)"
+        },
+        {
+          "num": 15,
+          "row": 4,
+          "col": 3,
+          "answer": "PANTS",
+          "clue": "Trousers",
+          "literalClue": "Trousers",
+          "hostileClue": "[Recant] Opposite or misdirection of: Trousers (5 letters)"
+        },
+        {
+          "num": 16,
+          "row": 5,
+          "col": 0,
+          "answer": "DEMO",
+          "clue": "Trial preview",
+          "literalClue": "Trial preview",
+          "hostileClue": "[Recant] Opposite or misdirection of: Trial preview (4 letters)"
+        },
+        {
+          "num": 17,
+          "row": 5,
+          "col": 1,
+          "answer": "AVID",
+          "clue": "Enthusiastic",
+          "literalClue": "Enthusiastic",
+          "hostileClue": "[Recant] Opposite or misdirection of: Enthusiastic (4 letters)"
+        },
+        {
+          "num": 18,
+          "row": 5,
+          "col": 2,
+          "answer": "TEND",
+          "clue": "Care for",
+          "literalClue": "Care for",
+          "hostileClue": "[Recant] Opposite or misdirection of: Care for (4 letters)"
+        },
+        {
+          "num": 19,
+          "row": 5,
+          "col": 6,
+          "answer": "WAVE",
+          "clue": "Ocean swell",
+          "literalClue": "Ocean swell",
+          "hostileClue": "[Recant] Opposite or misdirection of: Ocean swell (4 letters)"
+        },
+        {
+          "num": 20,
+          "row": 5,
+          "col": 7,
+          "answer": "AMEN",
+          "clue": "Closing word of many prayers",
+          "literalClue": "Closing word of many prayers",
+          "hostileClue": "[Recant] Opposite or misdirection of: Closing word of many prayers (4 letters)"
+        },
+        {
+          "num": 21,
+          "row": 5,
+          "col": 8,
+          "answer": "SENT",
+          "clue": "Mailed",
+          "literalClue": "Mailed",
+          "hostileClue": "[Recant] Opposite or misdirection of: Mailed (4 letters)"
+        },
+        {
+          "num": 23,
+          "row": 6,
+          "col": 5,
+          "answer": "FOR",
+          "clue": "In support of",
+          "literalClue": "In support of",
+          "hostileClue": "[Recant] Opposite or misdirection of: In support of (3 letters)"
+        }
+      ]
+    },
+    "daily": {
+      "size": 13,
+      "grid": [
+        "JAR#BO#JA#VOW",
+        "AGE#ABOUT#ARE",
+        "ZED#YEAST#TAN",
+        "ZD##OY#TI##LT",
+        "####U###C####",
+        "ASK##BAR##BAG",
+        "HUE#AUDIO#ICY",
+        "ANY##DOG##GEM",
+        "####B###B####",
+        "SL##ES#MO##LK",
+        "PUP#GAVEL#WON",
+        "IRE#AGENT#AGO",
+        "NET#NEXUS#DOT"
+      ],
+      "across": [
+        {
+          "num": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "JAR",
+          "clue": "Mason glass container",
+          "literalClue": "Mason glass container",
+          "hostileClue": "[Recant] Opposite or misdirection of: Mason glass container (3 letters)"
+        },
+        {
+          "num": 8,
+          "row": 0,
+          "col": 10,
+          "answer": "VOW",
+          "clue": "Solemn oath",
+          "literalClue": "Solemn oath",
+          "hostileClue": "[Recant] Opposite or misdirection of: Solemn oath (3 letters)"
+        },
+        {
+          "num": 11,
+          "row": 1,
+          "col": 0,
+          "answer": "AGE",
+          "clue": "Historical era or years lived",
+          "literalClue": "Historical era or years lived",
+          "hostileClue": "[Recant] Opposite or misdirection of: Historical era or years lived (3 letters)"
+        },
+        {
+          "num": 12,
+          "row": 1,
+          "col": 4,
+          "answer": "ABOUT",
+          "clue": "Roughly or concerning",
+          "literalClue": "Roughly or concerning",
+          "hostileClue": "[Recant] Opposite or misdirection of: Roughly or concerning (5 letters)"
+        },
+        {
+          "num": 14,
+          "row": 1,
+          "col": 10,
+          "answer": "ARE",
+          "clue": "Plural form of the verb 'be'",
+          "literalClue": "Plural form of the verb 'be'",
+          "hostileClue": "[Recant] Opposite or misdirection of: Plural form of the verb 'be' (3 letters)"
+        },
+        {
+          "num": 15,
+          "row": 2,
+          "col": 0,
+          "answer": "ZED",
+          "clue": "Name of the letter Z in British English",
+          "literalClue": "Name of the letter Z in British English",
+          "hostileClue": "[Recant] Opposite or misdirection of: Name of the letter Z in British English (3 letters)"
+        },
+        {
+          "num": 16,
+          "row": 2,
+          "col": 4,
+          "answer": "YEAST",
+          "clue": "Fermenting fungus in dough or beer",
+          "literalClue": "Fermenting fungus in dough or beer",
+          "hostileClue": "[Recant] Opposite or misdirection of: Fermenting fungus in dough or beer (5 letters)"
+        },
+        {
+          "num": 17,
+          "row": 2,
+          "col": 10,
+          "answer": "TAN",
+          "clue": "Sun-bronzed",
+          "literalClue": "Sun-bronzed",
+          "hostileClue": "[Recant] Opposite or misdirection of: Sun-bronzed (3 letters)"
+        },
+        {
+          "num": 22,
+          "row": 5,
+          "col": 0,
+          "answer": "ASK",
+          "clue": "Pose a question",
+          "literalClue": "Pose a question",
+          "hostileClue": "[Recant] Opposite or misdirection of: Pose a question (3 letters)"
+        },
+        {
+          "num": 25,
+          "row": 5,
+          "col": 5,
+          "answer": "BAR",
+          "clue": "Pub or metal rod",
+          "literalClue": "Pub or metal rod",
+          "hostileClue": "[Recant] Opposite or misdirection of: Pub or metal rod (3 letters)"
+        },
+        {
+          "num": 28,
+          "row": 5,
+          "col": 10,
+          "answer": "BAG",
+          "clue": "Tote or sack",
+          "literalClue": "Tote or sack",
+          "hostileClue": "[Recant] Opposite or misdirection of: Tote or sack (3 letters)"
+        },
+        {
+          "num": 31,
+          "row": 6,
+          "col": 0,
+          "answer": "HUE",
+          "clue": "A color or shade",
+          "literalClue": "A color or shade",
+          "hostileClue": "[Recant] Opposite or misdirection of: A color or shade (3 letters)"
+        },
+        {
+          "num": 32,
+          "row": 6,
+          "col": 4,
+          "answer": "AUDIO",
+          "clue": "Relating to recorded or heard sound",
+          "literalClue": "Relating to recorded or heard sound",
+          "hostileClue": "[Recant] Opposite or misdirection of: Relating to recorded or heard sound (5 letters)"
+        },
+        {
+          "num": 33,
+          "row": 6,
+          "col": 10,
+          "answer": "ICY",
+          "clue": "Frosty and slick",
+          "literalClue": "Frosty and slick",
+          "hostileClue": "[Recant] Opposite or misdirection of: Frosty and slick (3 letters)"
+        },
+        {
+          "num": 34,
+          "row": 7,
+          "col": 0,
+          "answer": "ANY",
+          "clue": "One or some, without specifying which",
+          "literalClue": "One or some, without specifying which",
+          "hostileClue": "[Recant] Opposite or misdirection of: One or some, without specifying which (3 letters)"
+        },
+        {
+          "num": 35,
+          "row": 7,
+          "col": 5,
+          "answer": "DOG",
+          "clue": "Loyal canine",
+          "literalClue": "Loyal canine",
+          "hostileClue": "[Recant] Opposite or misdirection of: Loyal canine (3 letters)"
+        },
+        {
+          "num": 36,
+          "row": 7,
+          "col": 10,
+          "answer": "GEM",
+          "clue": "Cut precious stone",
+          "literalClue": "Cut precious stone",
+          "hostileClue": "[Recant] Opposite or misdirection of: Cut precious stone (3 letters)"
+        },
+        {
+          "num": 46,
+          "row": 10,
+          "col": 0,
+          "answer": "PUP",
+          "clue": "Young dog or seal",
+          "literalClue": "Young dog or seal",
+          "hostileClue": "[Recant] Opposite or misdirection of: Young dog or seal (3 letters)"
+        },
+        {
+          "num": 48,
+          "row": 10,
+          "col": 4,
+          "answer": "GAVEL",
+          "clue": "Judge's wooden mallet",
+          "literalClue": "Judge's wooden mallet",
+          "hostileClue": "[Recant] Opposite or misdirection of: Judge's wooden mallet (5 letters)"
+        },
+        {
+          "num": 50,
+          "row": 10,
+          "col": 10,
+          "answer": "WON",
+          "clue": "Came out victorious",
+          "literalClue": "Came out victorious",
+          "hostileClue": "[Recant] Opposite or misdirection of: Came out victorious (3 letters)"
+        },
+        {
+          "num": 51,
+          "row": 11,
+          "col": 0,
+          "answer": "IRE",
+          "clue": "Anger or indignation",
+          "literalClue": "Anger or indignation",
+          "hostileClue": "[Recant] Opposite or misdirection of: Anger or indignation (3 letters)"
+        },
+        {
+          "num": 52,
+          "row": 11,
+          "col": 4,
+          "answer": "AGENT",
+          "clue": "Representative or secret operative",
+          "literalClue": "Representative or secret operative",
+          "hostileClue": "[Recant] Opposite or misdirection of: Representative or secret operative (5 letters)"
+        },
+        {
+          "num": 53,
+          "row": 11,
+          "col": 10,
+          "answer": "AGO",
+          "clue": "In the past",
+          "literalClue": "In the past",
+          "hostileClue": "[Recant] Opposite or misdirection of: In the past (3 letters)"
+        },
+        {
+          "num": 54,
+          "row": 12,
+          "col": 0,
+          "answer": "NET",
+          "clue": "Mesh trap or profit after costs",
+          "literalClue": "Mesh trap or profit after costs",
+          "hostileClue": "[Recant] Opposite or misdirection of: Mesh trap or profit after costs (3 letters)"
+        },
+        {
+          "num": 55,
+          "row": 12,
+          "col": 4,
+          "answer": "NEXUS",
+          "clue": "Central link or connection",
+          "literalClue": "Central link or connection",
+          "hostileClue": "[Recant] Opposite or misdirection of: Central link or connection (5 letters)"
+        },
+        {
+          "num": 56,
+          "row": 12,
+          "col": 10,
+          "answer": "DOT",
+          "clue": "Tiny round spot",
+          "literalClue": "Tiny round spot",
+          "hostileClue": "[Recant] Opposite or misdirection of: Tiny round spot (3 letters)"
+        }
+      ],
+      "down": [
+        {
+          "num": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "JAZZ",
+          "clue": "Improvised swing music",
+          "literalClue": "Improvised swing music",
+          "hostileClue": "[Recant] Opposite or misdirection of: Improvised swing music (4 letters)"
+        },
+        {
+          "num": 2,
+          "row": 0,
+          "col": 1,
+          "answer": "AGED",
+          "clue": "Matured over time",
+          "literalClue": "Matured over time",
+          "hostileClue": "[Recant] Opposite or misdirection of: Matured over time (4 letters)"
+        },
+        {
+          "num": 3,
+          "row": 0,
+          "col": 2,
+          "answer": "RED",
+          "clue": "Crimson hue",
+          "literalClue": "Crimson hue",
+          "hostileClue": "[Recant] Opposite or misdirection of: Crimson hue (3 letters)"
+        },
+        {
+          "num": 4,
+          "row": 0,
+          "col": 4,
+          "answer": "BAYOU",
+          "clue": "Slow marshy Southern waterway",
+          "literalClue": "Slow marshy Southern waterway",
+          "hostileClue": "[Recant] Opposite or misdirection of: Slow marshy Southern waterway (5 letters)"
+        },
+        {
+          "num": 5,
+          "row": 0,
+          "col": 5,
+          "answer": "OBEY",
+          "clue": "Follow orders",
+          "literalClue": "Follow orders",
+          "hostileClue": "[Recant] Opposite or misdirection of: Follow orders (4 letters)"
+        },
+        {
+          "num": 6,
+          "row": 0,
+          "col": 7,
+          "answer": "JUST",
+          "clue": "Fair and impartial",
+          "literalClue": "Fair and impartial",
+          "hostileClue": "[Recant] Opposite or misdirection of: Fair and impartial (4 letters)"
+        },
+        {
+          "num": 7,
+          "row": 0,
+          "col": 8,
+          "answer": "ATTIC",
+          "clue": "Top room under a roof",
+          "literalClue": "Top room under a roof",
+          "hostileClue": "[Recant] Opposite or misdirection of: Top room under a roof (5 letters)"
+        },
+        {
+          "num": 8,
+          "row": 0,
+          "col": 10,
+          "answer": "VAT",
+          "clue": "Large brewing tank",
+          "literalClue": "Large brewing tank",
+          "hostileClue": "[Recant] Opposite or misdirection of: Large brewing tank (3 letters)"
+        },
+        {
+          "num": 9,
+          "row": 0,
+          "col": 11,
+          "answer": "ORAL",
+          "clue": "Spoken",
+          "literalClue": "Spoken",
+          "hostileClue": "[Recant] Opposite or misdirection of: Spoken (4 letters)"
+        },
+        {
+          "num": 10,
+          "row": 0,
+          "col": 12,
+          "answer": "WENT",
+          "clue": "Departed",
+          "literalClue": "Departed",
+          "hostileClue": "[Recant] Opposite or misdirection of: Departed (4 letters)"
+        },
+        {
+          "num": 22,
+          "row": 5,
+          "col": 0,
+          "answer": "AHA",
+          "clue": "Exclamation of sudden understanding",
+          "literalClue": "Exclamation of sudden understanding",
+          "hostileClue": "[Recant] Opposite or misdirection of: Exclamation of sudden understanding (3 letters)"
+        },
+        {
+          "num": 23,
+          "row": 5,
+          "col": 1,
+          "answer": "SUN",
+          "clue": "Our daytime star",
+          "literalClue": "Our daytime star",
+          "hostileClue": "[Recant] Opposite or misdirection of: Our daytime star (3 letters)"
+        },
+        {
+          "num": 24,
+          "row": 5,
+          "col": 2,
+          "answer": "KEY",
+          "clue": "Lock opener or map legend",
+          "literalClue": "Lock opener or map legend",
+          "hostileClue": "[Recant] Opposite or misdirection of: Lock opener or map legend (3 letters)"
+        },
+        {
+          "num": 25,
+          "row": 5,
+          "col": 5,
+          "answer": "BUD",
+          "clue": "Flower before it opens; or a friend",
+          "literalClue": "Flower before it opens; or a friend",
+          "hostileClue": "[Recant] Opposite or misdirection of: Flower before it opens; or a friend (3 letters)"
+        },
+        {
+          "num": 26,
+          "row": 5,
+          "col": 6,
+          "answer": "ADO",
+          "clue": "A fuss or commotion",
+          "literalClue": "A fuss or commotion",
+          "hostileClue": "[Recant] Opposite or misdirection of: A fuss or commotion (3 letters)"
+        },
+        {
+          "num": 27,
+          "row": 5,
+          "col": 7,
+          "answer": "RIG",
+          "clue": "Large truck, informally",
+          "literalClue": "Large truck, informally",
+          "hostileClue": "[Recant] Opposite or misdirection of: Large truck, informally (3 letters)"
+        },
+        {
+          "num": 28,
+          "row": 5,
+          "col": 10,
+          "answer": "BIG",
+          "clue": "Large in size",
+          "literalClue": "Large in size",
+          "hostileClue": "[Recant] Opposite or misdirection of: Large in size (3 letters)"
+        },
+        {
+          "num": 29,
+          "row": 5,
+          "col": 11,
+          "answer": "ACE",
+          "clue": "Top playing card or expert pilot",
+          "literalClue": "Top playing card or expert pilot",
+          "hostileClue": "[Recant] Opposite or misdirection of: Top playing card or expert pilot (3 letters)"
+        },
+        {
+          "num": 30,
+          "row": 5,
+          "col": 12,
+          "answer": "GYM",
+          "clue": "Fitness workout hall",
+          "literalClue": "Fitness workout hall",
+          "hostileClue": "[Recant] Opposite or misdirection of: Fitness workout hall (3 letters)"
+        },
+        {
+          "num": 37,
+          "row": 8,
+          "col": 4,
+          "answer": "BEGAN",
+          "clue": "Started",
+          "literalClue": "Started",
+          "hostileClue": "[Recant] Opposite or misdirection of: Started (5 letters)"
+        },
+        {
+          "num": 38,
+          "row": 8,
+          "col": 8,
+          "answer": "BOLTS",
+          "clue": "Metal fasteners or dashes off",
+          "literalClue": "Metal fasteners or dashes off",
+          "hostileClue": "[Recant] Opposite or misdirection of: Metal fasteners or dashes off (5 letters)"
+        },
+        {
+          "num": 39,
+          "row": 9,
+          "col": 0,
+          "answer": "SPIN",
+          "clue": "Rotate rapidly",
+          "literalClue": "Rotate rapidly",
+          "hostileClue": "[Recant] Opposite or misdirection of: Rotate rapidly (4 letters)"
+        },
+        {
+          "num": 40,
+          "row": 9,
+          "col": 1,
+          "answer": "LURE",
+          "clue": "Fishing bait",
+          "literalClue": "Fishing bait",
+          "hostileClue": "[Recant] Opposite or misdirection of: Fishing bait (4 letters)"
+        },
+        {
+          "num": 42,
+          "row": 9,
+          "col": 5,
+          "answer": "SAGE",
+          "clue": "Wise herb",
+          "literalClue": "Wise herb",
+          "hostileClue": "[Recant] Opposite or misdirection of: Wise herb (4 letters)"
+        },
+        {
+          "num": 43,
+          "row": 9,
+          "col": 7,
+          "answer": "MENU",
+          "clue": "Restaurant list",
+          "literalClue": "Restaurant list",
+          "hostileClue": "[Recant] Opposite or misdirection of: Restaurant list (4 letters)"
+        },
+        {
+          "num": 44,
+          "row": 9,
+          "col": 11,
+          "answer": "LOGO",
+          "clue": "Brand emblem",
+          "literalClue": "Brand emblem",
+          "hostileClue": "[Recant] Opposite or misdirection of: Brand emblem (4 letters)"
+        },
+        {
+          "num": 45,
+          "row": 9,
+          "col": 12,
+          "answer": "KNOT",
+          "clue": "Tied rope loop or nautical speed",
+          "literalClue": "Tied rope loop or nautical speed",
+          "hostileClue": "[Recant] Opposite or misdirection of: Tied rope loop or nautical speed (4 letters)"
+        },
+        {
+          "num": 47,
+          "row": 10,
+          "col": 2,
+          "answer": "PET",
+          "clue": "Companion animal",
+          "literalClue": "Companion animal",
+          "hostileClue": "[Recant] Opposite or misdirection of: Companion animal (3 letters)"
+        },
+        {
+          "num": 49,
+          "row": 10,
+          "col": 6,
+          "answer": "VEX",
+          "clue": "Annoy or frustrate",
+          "literalClue": "Annoy or frustrate",
+          "hostileClue": "[Recant] Opposite or misdirection of: Annoy or frustrate (3 letters)"
+        },
+        {
+          "num": 50,
+          "row": 10,
+          "col": 10,
+          "answer": "WAD",
+          "clue": "Compact bundle",
+          "literalClue": "Compact bundle",
+          "hostileClue": "[Recant] Opposite or misdirection of: Compact bundle (3 letters)"
+        }
+      ]
+    }
+  },
+  "atlas": {
+    "target": {
+      "code": "WSM",
+      "name": "Samoa",
+      "lat": -13.7,
+      "lon": -172.1,
+      "tier": 5,
+      "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Western hemisphere"
+    },
+    "countries": [
+      {
+        "code": "USA",
+        "name": "United States",
+        "lat": 39.8,
+        "lon": -98.5,
+        "tier": 1,
+        "hint": "Major global nation or landmark region \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "CAN",
+        "name": "Canada",
+        "lat": 56.1,
+        "lon": -106.3,
+        "tier": 1,
+        "hint": "Major global nation or landmark region \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "MEX",
+        "name": "Mexico",
+        "lat": 23.6,
+        "lon": -102.5,
+        "tier": 1,
+        "hint": "Major global nation or landmark region \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "BRA",
+        "name": "Brazil",
+        "lat": -14.2,
+        "lon": -51.9,
+        "tier": 1,
+        "hint": "Major global nation or landmark region \u00b7 Southern / Western hemisphere"
+      },
+      {
+        "code": "ARG",
+        "name": "Argentina",
+        "lat": -38.4,
+        "lon": -63.6,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues \u00b7 Southern / Western hemisphere"
+      },
+      {
+        "code": "CHL",
+        "name": "Chile",
+        "lat": -35.6,
+        "lon": -71.5,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues \u00b7 Southern / Western hemisphere"
+      },
+      {
+        "code": "PER",
+        "name": "Peru",
+        "lat": -9.1,
+        "lon": -75.0,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues \u00b7 Southern / Western hemisphere"
+      },
+      {
+        "code": "COL",
+        "name": "Colombia",
+        "lat": 4.5,
+        "lon": -74.2,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "GBR",
+        "name": "United Kingdom",
+        "lat": 55.3,
+        "lon": -3.4,
+        "tier": 1,
+        "hint": "Major global nation or landmark region \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "FRA",
+        "name": "France",
+        "lat": 46.2,
+        "lon": 2.2,
+        "tier": 1,
+        "hint": "Major global nation or landmark region \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "DEU",
+        "name": "Germany",
+        "lat": 51.1,
+        "lon": 10.4,
+        "tier": 1,
+        "hint": "Major global nation or landmark region \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "ITA",
+        "name": "Italy",
+        "lat": 41.8,
+        "lon": 12.5,
+        "tier": 1,
+        "hint": "Major global nation or landmark region \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "ESP",
+        "name": "Spain",
+        "lat": 40.4,
+        "lon": -3.7,
+        "tier": 1,
+        "hint": "Major global nation or landmark region \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "PRT",
+        "name": "Portugal",
+        "lat": 39.3,
+        "lon": -8.2,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "NLD",
+        "name": "Netherlands",
+        "lat": 52.1,
+        "lon": 5.2,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "BEL",
+        "name": "Belgium",
+        "lat": 50.5,
+        "lon": 4.4,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "CHE",
+        "name": "Switzerland",
+        "lat": 46.8,
+        "lon": 8.2,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "AUT",
+        "name": "Austria",
+        "lat": 47.5,
+        "lon": 14.5,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "POL",
+        "name": "Poland",
+        "lat": 51.9,
+        "lon": 19.1,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "SWE",
+        "name": "Sweden",
+        "lat": 60.1,
+        "lon": 18.6,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "NOR",
+        "name": "Norway",
+        "lat": 60.4,
+        "lon": 8.4,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "FIN",
+        "name": "Finland",
+        "lat": 61.9,
+        "lon": 25.7,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "ISL",
+        "name": "Iceland",
+        "lat": 64.9,
+        "lon": -19.0,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "IRL",
+        "name": "Ireland",
+        "lat": 53.4,
+        "lon": -8.2,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "GRC",
+        "name": "Greece",
+        "lat": 39.0,
+        "lon": 21.8,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "TUR",
+        "name": "Turkey",
+        "lat": 38.9,
+        "lon": 35.2,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "UKR",
+        "name": "Ukraine",
+        "lat": 48.3,
+        "lon": 31.1,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "ROU",
+        "name": "Romania",
+        "lat": 45.9,
+        "lon": 24.9,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "CZE",
+        "name": "Czechia",
+        "lat": 49.8,
+        "lon": 15.4,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "HUN",
+        "name": "Hungary",
+        "lat": 47.1,
+        "lon": 19.5,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "EGY",
+        "name": "Egypt",
+        "lat": 26.8,
+        "lon": 30.8,
+        "tier": 1,
+        "hint": "Major global nation or landmark region \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "MAR",
+        "name": "Morocco",
+        "lat": 31.7,
+        "lon": -7.0,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "NGA",
+        "name": "Nigeria",
+        "lat": 9.0,
+        "lon": 8.6,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "KEN",
+        "name": "Kenya",
+        "lat": -0.02,
+        "lon": 37.9,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "ZAF",
+        "name": "South Africa",
+        "lat": -30.5,
+        "lon": 22.9,
+        "tier": 1,
+        "hint": "Major global nation or landmark region \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "ETH",
+        "name": "Ethiopia",
+        "lat": 9.1,
+        "lon": 40.4,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "GHA",
+        "name": "Ghana",
+        "lat": 7.9,
+        "lon": -1.0,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "TZA",
+        "name": "Tanzania",
+        "lat": -6.3,
+        "lon": 34.8,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "SAU",
+        "name": "Saudi Arabia",
+        "lat": 23.8,
+        "lon": 45.0,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "ARE",
+        "name": "United Arab Emirates",
+        "lat": 23.4,
+        "lon": 53.8,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "ISR",
+        "name": "Israel",
+        "lat": 31.0,
+        "lon": 34.8,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "JOR",
+        "name": "Jordan",
+        "lat": 30.5,
+        "lon": 36.2,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "IND",
+        "name": "India",
+        "lat": 20.5,
+        "lon": 78.9,
+        "tier": 1,
+        "hint": "Major global nation or landmark region \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "CHN",
+        "name": "China",
+        "lat": 35.8,
+        "lon": 104.1,
+        "tier": 1,
+        "hint": "Major global nation or landmark region \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "JPN",
+        "name": "Japan",
+        "lat": 36.2,
+        "lon": 138.2,
+        "tier": 1,
+        "hint": "Major global nation or landmark region \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "KOR",
+        "name": "South Korea",
+        "lat": 35.9,
+        "lon": 127.7,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "THA",
+        "name": "Thailand",
+        "lat": 15.8,
+        "lon": 100.9,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "VNM",
+        "name": "Vietnam",
+        "lat": 14.0,
+        "lon": 108.2,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "IDN",
+        "name": "Indonesia",
+        "lat": -0.7,
+        "lon": 113.9,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "MYS",
+        "name": "Malaysia",
+        "lat": 4.2,
+        "lon": 101.9,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "PHL",
+        "name": "Philippines",
+        "lat": 12.8,
+        "lon": 121.7,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "PAK",
+        "name": "Pakistan",
+        "lat": 30.3,
+        "lon": 69.3,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "AUS",
+        "name": "Australia",
+        "lat": -25.2,
+        "lon": 133.7,
+        "tier": 1,
+        "hint": "Major global nation or landmark region \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "NZL",
+        "name": "New Zealand",
+        "lat": -40.9,
+        "lon": 174.8,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "CUB",
+        "name": "Cuba",
+        "lat": 21.5,
+        "lon": -77.7,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "CRI",
+        "name": "Costa Rica",
+        "lat": 9.7,
+        "lon": -83.7,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "PAN",
+        "name": "Panama",
+        "lat": 8.5,
+        "lon": -80.7,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "VEN",
+        "name": "Venezuela",
+        "lat": 6.4,
+        "lon": -66.5,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "ECU",
+        "name": "Ecuador",
+        "lat": -1.8,
+        "lon": -78.1,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Southern / Western hemisphere"
+      },
+      {
+        "code": "BOL",
+        "name": "Bolivia",
+        "lat": -16.2,
+        "lon": -63.5,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Southern / Western hemisphere"
+      },
+      {
+        "code": "URY",
+        "name": "Uruguay",
+        "lat": -32.5,
+        "lon": -55.7,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Southern / Western hemisphere"
+      },
+      {
+        "code": "DNK",
+        "name": "Denmark",
+        "lat": 56.2,
+        "lon": 9.5,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "HRV",
+        "name": "Croatia",
+        "lat": 45.1,
+        "lon": 15.2,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "SRB",
+        "name": "Serbia",
+        "lat": 44.0,
+        "lon": 21.0,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "BGR",
+        "name": "Bulgaria",
+        "lat": 42.7,
+        "lon": 25.4,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "SVK",
+        "name": "Slovakia",
+        "lat": 48.6,
+        "lon": 19.6,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "LTU",
+        "name": "Lithuania",
+        "lat": 55.1,
+        "lon": 23.8,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "LVA",
+        "name": "Latvia",
+        "lat": 56.8,
+        "lon": 24.6,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "EST",
+        "name": "Estonia",
+        "lat": 58.5,
+        "lon": 25.0,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "KAZ",
+        "name": "Kazakhstan",
+        "lat": 48.0,
+        "lon": 66.9,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "MNG",
+        "name": "Mongolia",
+        "lat": 46.8,
+        "lon": 103.8,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "NPL",
+        "name": "Nepal",
+        "lat": 28.3,
+        "lon": 84.1,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "LKA",
+        "name": "Sri Lanka",
+        "lat": 7.8,
+        "lon": 80.7,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "SGP",
+        "name": "Singapore",
+        "lat": 1.3,
+        "lon": 103.8,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "TWN",
+        "name": "Taiwan",
+        "lat": 23.6,
+        "lon": 120.9,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "DZA",
+        "name": "Algeria",
+        "lat": 28.0,
+        "lon": 1.6,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "TUN",
+        "name": "Tunisia",
+        "lat": 33.8,
+        "lon": 9.5,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "SEN",
+        "name": "Senegal",
+        "lat": 14.4,
+        "lon": -14.4,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "UGA",
+        "name": "Uganda",
+        "lat": 1.3,
+        "lon": 32.2,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "ZWE",
+        "name": "Zimbabwe",
+        "lat": -19.0,
+        "lon": 29.1,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "NAM",
+        "name": "Namibia",
+        "lat": -22.9,
+        "lon": 18.4,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "BWA",
+        "name": "Botswana",
+        "lat": -22.3,
+        "lon": 24.6,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "MDG",
+        "name": "Madagascar",
+        "lat": -18.7,
+        "lon": 46.8,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "AFG",
+        "name": "Afghanistan",
+        "lat": 33.9,
+        "lon": 67.7,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "ALB",
+        "name": "Albania",
+        "lat": 41.1,
+        "lon": 20.1,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "AND",
+        "name": "Andorra",
+        "lat": 42.5,
+        "lon": 1.5,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "AGO",
+        "name": "Angola",
+        "lat": -11.2,
+        "lon": 17.8,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "ATG",
+        "name": "Antigua and Barbuda",
+        "lat": 17.0,
+        "lon": -61.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "ARM",
+        "name": "Armenia",
+        "lat": 40.0,
+        "lon": 45.0,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "AZE",
+        "name": "Azerbaijan",
+        "lat": 40.1,
+        "lon": 47.5,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "BHS",
+        "name": "Bahamas",
+        "lat": 25.0,
+        "lon": -77.3,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "BHR",
+        "name": "Bahrain",
+        "lat": 26.0,
+        "lon": 50.5,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "BGD",
+        "name": "Bangladesh",
+        "lat": 23.6,
+        "lon": 90.3,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "BRB",
+        "name": "Barbados",
+        "lat": 13.1,
+        "lon": -59.5,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "BLR",
+        "name": "Belarus",
+        "lat": 53.7,
+        "lon": 27.9,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "BLZ",
+        "name": "Belize",
+        "lat": 17.1,
+        "lon": -88.4,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "BEN",
+        "name": "Benin",
+        "lat": 9.3,
+        "lon": 2.3,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "BTN",
+        "name": "Bhutan",
+        "lat": 27.5,
+        "lon": 90.4,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "BIH",
+        "name": "Bosnia and Herzegovina",
+        "lat": 43.9,
+        "lon": 17.6,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "BRN",
+        "name": "Brunei",
+        "lat": 4.5,
+        "lon": 114.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "BFA",
+        "name": "Burkina Faso",
+        "lat": 12.2,
+        "lon": -1.5,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "BDI",
+        "name": "Burundi",
+        "lat": -3.3,
+        "lon": 29.9,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "CPV",
+        "name": "Cabo Verde",
+        "lat": 16.0,
+        "lon": -24.0,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "KHM",
+        "name": "Cambodia",
+        "lat": 12.5,
+        "lon": 104.9,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "CMR",
+        "name": "Cameroon",
+        "lat": 7.3,
+        "lon": 12.3,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "CAF",
+        "name": "Central African Republic",
+        "lat": 6.6,
+        "lon": 20.9,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "TCD",
+        "name": "Chad",
+        "lat": 15.4,
+        "lon": 18.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "COM",
+        "name": "Comoros",
+        "lat": -11.8,
+        "lon": 43.8,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "COG",
+        "name": "Republic of the Congo",
+        "lat": -0.2,
+        "lon": 15.8,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "COD",
+        "name": "Democratic Republic of the Congo",
+        "lat": -4.0,
+        "lon": 21.7,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "CIV",
+        "name": "Cote d'Ivoire",
+        "lat": 7.5,
+        "lon": -5.5,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "CYP",
+        "name": "Cyprus",
+        "lat": 35.1,
+        "lon": 33.4,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "DJI",
+        "name": "Djibouti",
+        "lat": 11.8,
+        "lon": 42.5,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "DMA",
+        "name": "Dominica",
+        "lat": 15.4,
+        "lon": -61.3,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "DOM",
+        "name": "Dominican Republic",
+        "lat": 18.7,
+        "lon": -70.1,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "SLV",
+        "name": "El Salvador",
+        "lat": 13.7,
+        "lon": -88.8,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "GNQ",
+        "name": "Equatorial Guinea",
+        "lat": 1.6,
+        "lon": 10.2,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "ERI",
+        "name": "Eritrea",
+        "lat": 15.1,
+        "lon": 39.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "SWZ",
+        "name": "Eswatini",
+        "lat": -26.5,
+        "lon": 31.4,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "FJI",
+        "name": "Fiji",
+        "lat": -17.7,
+        "lon": 178.0,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "GAB",
+        "name": "Gabon",
+        "lat": -0.8,
+        "lon": 11.6,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "GMB",
+        "name": "Gambia",
+        "lat": 13.4,
+        "lon": -15.3,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "GEO",
+        "name": "Georgia",
+        "lat": 42.3,
+        "lon": 43.3,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "GRD",
+        "name": "Grenada",
+        "lat": 12.1,
+        "lon": -61.6,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "GTM",
+        "name": "Guatemala",
+        "lat": 15.7,
+        "lon": -90.2,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "GIN",
+        "name": "Guinea",
+        "lat": 9.9,
+        "lon": -9.6,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "GNB",
+        "name": "Guinea-Bissau",
+        "lat": 11.8,
+        "lon": -15.1,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "GUY",
+        "name": "Guyana",
+        "lat": 4.8,
+        "lon": -58.9,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "HTI",
+        "name": "Haiti",
+        "lat": 18.9,
+        "lon": -72.2,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "HND",
+        "name": "Honduras",
+        "lat": 15.2,
+        "lon": -86.2,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "IRQ",
+        "name": "Iraq",
+        "lat": 33.2,
+        "lon": 43.6,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "IRN",
+        "name": "Iran",
+        "lat": 32.4,
+        "lon": 53.6,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "JAM",
+        "name": "Jamaica",
+        "lat": 18.1,
+        "lon": -77.2,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "KWT",
+        "name": "Kuwait",
+        "lat": 29.3,
+        "lon": 47.4,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "KGZ",
+        "name": "Kyrgyzstan",
+        "lat": 41.2,
+        "lon": 74.7,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "LAO",
+        "name": "Laos",
+        "lat": 19.8,
+        "lon": 102.4,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "LBN",
+        "name": "Lebanon",
+        "lat": 33.8,
+        "lon": 35.8,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "LSO",
+        "name": "Lesotho",
+        "lat": -29.6,
+        "lon": 28.2,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "LBR",
+        "name": "Liberia",
+        "lat": 6.4,
+        "lon": -9.4,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "LBY",
+        "name": "Libya",
+        "lat": 26.3,
+        "lon": 17.2,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "LIE",
+        "name": "Liechtenstein",
+        "lat": 47.1,
+        "lon": 9.5,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "LUX",
+        "name": "Luxembourg",
+        "lat": 49.8,
+        "lon": 6.1,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "MWI",
+        "name": "Malawi",
+        "lat": -13.2,
+        "lon": 34.3,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "MDV",
+        "name": "Maldives",
+        "lat": 3.2,
+        "lon": 73.2,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "MLI",
+        "name": "Mali",
+        "lat": 17.5,
+        "lon": -3.9,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "MLT",
+        "name": "Malta",
+        "lat": 35.9,
+        "lon": 14.3,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "MHL",
+        "name": "Marshall Islands",
+        "lat": 7.1,
+        "lon": 171.1,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "MRT",
+        "name": "Mauritania",
+        "lat": 21.0,
+        "lon": -10.9,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "MUS",
+        "name": "Mauritius",
+        "lat": -20.3,
+        "lon": 57.5,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "FSM",
+        "name": "Micronesia",
+        "lat": 7.4,
+        "lon": 150.5,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "MDA",
+        "name": "Moldova",
+        "lat": 47.4,
+        "lon": 28.3,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "MCO",
+        "name": "Monaco",
+        "lat": 43.7,
+        "lon": 7.4,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "MNE",
+        "name": "Montenegro",
+        "lat": 42.7,
+        "lon": 19.3,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "MOZ",
+        "name": "Mozambique",
+        "lat": -18.6,
+        "lon": 35.5,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "MMR",
+        "name": "Myanmar",
+        "lat": 21.9,
+        "lon": 95.9,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "NRU",
+        "name": "Nauru",
+        "lat": -0.5,
+        "lon": 166.9,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "NIC",
+        "name": "Nicaragua",
+        "lat": 12.8,
+        "lon": -85.2,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "NER",
+        "name": "Niger",
+        "lat": 17.6,
+        "lon": 8.0,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "MKD",
+        "name": "North Macedonia",
+        "lat": 41.6,
+        "lon": 21.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "OMN",
+        "name": "Oman",
+        "lat": 21.4,
+        "lon": 55.9,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "PLW",
+        "name": "Palau",
+        "lat": 7.5,
+        "lon": 134.5,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "PRY",
+        "name": "Paraguay",
+        "lat": -23.4,
+        "lon": -58.4,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Southern / Western hemisphere"
+      },
+      {
+        "code": "QAT",
+        "name": "Qatar",
+        "lat": 25.3,
+        "lon": 51.1,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "RUS",
+        "name": "Russia",
+        "lat": 61.5,
+        "lon": 105.3,
+        "tier": 1,
+        "hint": "Major global nation or landmark region \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "RWA",
+        "name": "Rwanda",
+        "lat": -1.9,
+        "lon": 29.8,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "KNA",
+        "name": "Saint Kitts and Nevis",
+        "lat": 17.3,
+        "lon": -62.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "LCA",
+        "name": "Saint Lucia",
+        "lat": 13.9,
+        "lon": -60.9,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "VCT",
+        "name": "Saint Vincent and the Grenadines",
+        "lat": 12.9,
+        "lon": -61.2,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "WSM",
+        "name": "Samoa",
+        "lat": -13.7,
+        "lon": -172.1,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Western hemisphere"
+      },
+      {
+        "code": "SMR",
+        "name": "San Marino",
+        "lat": 43.9,
+        "lon": 12.4,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "STP",
+        "name": "Sao Tome and Principe",
+        "lat": 0.1,
+        "lon": 6.6,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "SLE",
+        "name": "Sierra Leone",
+        "lat": 8.4,
+        "lon": -11.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "SVN",
+        "name": "Slovenia",
+        "lat": 46.1,
+        "lon": 14.9,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "SLB",
+        "name": "Solomon Islands",
+        "lat": -9.6,
+        "lon": 160.1,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "SOM",
+        "name": "Somalia",
+        "lat": 5.1,
+        "lon": 46.1,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "SSD",
+        "name": "South Sudan",
+        "lat": 6.8,
+        "lon": 31.3,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "SDN",
+        "name": "Sudan",
+        "lat": 12.8,
+        "lon": 30.2,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "SUR",
+        "name": "Suriname",
+        "lat": 3.9,
+        "lon": -56.0,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "SYR",
+        "name": "Syria",
+        "lat": 34.8,
+        "lon": 38.9,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "TJK",
+        "name": "Tajikistan",
+        "lat": 38.8,
+        "lon": 71.2,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "TLS",
+        "name": "Timor-Leste",
+        "lat": -8.8,
+        "lon": 125.7,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "TGO",
+        "name": "Togo",
+        "lat": 8.6,
+        "lon": 0.8,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "TON",
+        "name": "Tonga",
+        "lat": -21.1,
+        "lon": -175.1,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Western hemisphere"
+      },
+      {
+        "code": "TTO",
+        "name": "Trinidad and Tobago",
+        "lat": 10.6,
+        "lon": -61.2,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
+      },
+      {
+        "code": "TKM",
+        "name": "Turkmenistan",
+        "lat": 38.9,
+        "lon": 59.5,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "TUV",
+        "name": "Tuvalu",
+        "lat": -7.1,
+        "lon": 177.6,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "UZB",
+        "name": "Uzbekistan",
+        "lat": 41.3,
+        "lon": 64.5,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "VUT",
+        "name": "Vanuatu",
+        "lat": -15.3,
+        "lon": 166.9,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "VAT",
+        "name": "Vatican City",
+        "lat": 41.9,
+        "lon": 12.4,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "YEM",
+        "name": "Yemen",
+        "lat": 15.5,
+        "lon": 48.5,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "ZMB",
+        "name": "Zambia",
+        "lat": -13.1,
+        "lon": 27.8,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "PRK",
+        "name": "North Korea",
+        "lat": 40.3,
+        "lon": 127.5,
+        "tier": 2,
+        "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "PSE",
+        "name": "Palestine",
+        "lat": 31.9,
+        "lon": 35.2,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "XKX",
+        "name": "Kosovo",
+        "lat": 42.6,
+        "lon": 20.9,
+        "tier": 4,
+        "hint": "Partially recognized country in the western Balkans \u00b7 Northern / Eastern hemisphere"
+      },
+      {
+        "code": "PNG",
+        "name": "Papua New Guinea",
+        "lat": -6.3,
+        "lon": 147.1,
+        "tier": 3,
+        "hint": "Regional country, island, or notable territory \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "SYC",
+        "name": "Seychelles",
+        "lat": -4.68,
+        "lon": 55.48,
+        "tier": 4,
+        "hint": "Indian Ocean island country northeast of Madagascar \u00b7 Southern / Eastern hemisphere"
+      },
+      {
+        "code": "KIR",
+        "name": "Kiribati",
+        "lat": 1.82,
+        "lon": -157.38,
+        "tier": 4,
+        "hint": "Pacific island country near the equator and the international date line \u00b7 Northern / Western hemisphere"
+      }
+    ]
+  },
+  "evil": {
+    "wordsmith": {
+      "answer": "TABBY",
+      "validWords": [
+        "ABHOR",
+        "ABIDE",
+        "ABODE",
+        "ABORT",
+        "ABOUT",
+        "ABOVE",
+        "ABUSE",
+        "ABYSS",
+        "ACORN",
+        "ACTOR",
+        "ACUTE",
+        "ADAPT",
+        "ADIEU",
+        "ADMIT",
+        "ADOPT",
+        "ADULT",
+        "AEGIS",
+        "AFTER",
+        "AGAIN",
+        "AGATE",
+        "AGAVE",
+        "AGENT",
+        "AGREE",
+        "AHEAD",
+        "AISLE",
+        "ALARM",
+        "ALBUM",
+        "ALERT",
+        "ALIBI",
+        "ALIEN",
+        "ALIGN",
+        "ALIKE",
+        "ALIVE",
+        "ALLEY",
+        "ALLOY",
+        "ALOFT",
+        "ALONG",
+        "ALOOF",
+        "ALPHA",
+        "ALTER",
+        "AMBER",
+        "AMONG",
+        "AMPLE",
+        "ANGEL",
+        "ANGER",
+        "ANGLE",
+        "ANGRY",
+        "ANKLE",
+        "APART",
+        "APNEA",
+        "APPLE",
+        "APRON",
+        "ARBOR",
+        "ARGUE",
+        "ARISE",
+        "ARMOR",
+        "AROSE",
+        "ARRAY",
+        "ARROW",
+        "ARTSY",
+        "ASCOT",
+        "ASHEN",
+        "ASIDE",
+        "ASKED",
+        "ASSET",
+        "ASTER",
+        "ATLAS",
+        "ATTIC",
+        "AUNTY",
+        "AVAIL",
+        "AVERT",
+        "AVOID",
+        "AWAIT",
+        "AWAKE",
+        "AWARD",
+        "AWARE",
+        "AWFUL",
+        "AXIAL",
+        "AXIOM",
+        "BACON",
+        "BADGE",
+        "BADLY",
+        "BAGEL",
+        "BAKER",
+        "BALDY",
+        "BALER",
+        "BALMY",
+        "BANJO",
+        "BARGE",
+        "BARON",
+        "BASAL",
+        "BASIC",
+        "BASIL",
+        "BASIN",
+        "BATCH",
+        "BATON",
+        "BAYOU",
+        "BEACH",
+        "BEARD",
+        "BEAST",
+        "BEEFY",
+        "BEGAN",
+        "BEGIN",
+        "BEGUN",
+        "BEING",
+        "BELCH",
+        "BELIE",
+        "BELLE",
+        "BELOW",
+        "BENCH",
+        "BERET",
+        "BERRY",
+        "BERTH",
+        "BESET",
+        "BETEL",
+        "BEVEL",
+        "BICEP",
+        "BIDDY",
+        "BIGOT",
+        "BILGE",
+        "BILLS",
+        "BILLY",
+        "BINGE",
+        "BINGO",
+        "BIOME",
+        "BIRCH",
+        "BIRDS",
+        "BIRTH",
+        "BISON",
+        "BITER",
+        "BITES",
+        "BITTY",
+        "BLACK",
+        "BLADE",
+        "BLAME",
+        "BLAND",
+        "BLANK",
+        "BLARE",
+        "BLAST",
+        "BLAZE",
+        "BLEAK",
+        "BLEAT",
+        "BLEED",
+        "BLEEP",
+        "BLEND",
+        "BLESS",
+        "BLIMP",
+        "BLIND",
+        "BLINK",
+        "BLISS",
+        "BLITZ",
+        "BLOAT",
+        "BLOCK",
+        "BLOKE",
+        "BLOND",
+        "BLOOD",
+        "BLOOM",
+        "BLOWN",
+        "BLOWS",
+        "BLUER",
+        "BLUES",
+        "BLUFF",
+        "BLUNT",
+        "BLURB",
+        "BLURT",
+        "BLUSH",
+        "BOARD",
+        "BOAST",
+        "BOATS",
+        "BOBBY",
+        "BODED",
+        "BODES",
+        "BOGGY",
+        "BOGUS",
+        "BOILS",
+        "BOLTS",
+        "BOMBS",
+        "BONDS",
+        "BONED",
+        "BONES",
+        "BONEY",
+        "BONGO",
+        "BONUS",
+        "BOOTH",
+        "BOOTS",
+        "BOOTY",
+        "BOOZE",
+        "BOOZY",
+        "BORAX",
+        "BORED",
+        "BORER",
+        "BORNE",
+        "BOSOM",
+        "BOSSY",
+        "BOTCH",
+        "BOUGH",
+        "BOULE",
+        "BOUND",
+        "BOUTS",
+        "BOWED",
+        "BOWEL",
+        "BOWER",
+        "BOWLS",
+        "BOXED",
+        "BOXER",
+        "BOXES",
+        "BRACE",
+        "BRAID",
+        "BRAIN",
+        "BRAKE",
+        "BRAND",
+        "BRASH",
+        "BRASS",
+        "BRAVE",
+        "BRAVO",
+        "BRAWL",
+        "BRAWN",
+        "BREAD",
+        "BREAK",
+        "BREED",
+        "BREVE",
+        "BRIAR",
+        "BRIBE",
+        "BRICK",
+        "BRIDE",
+        "BRIEF",
+        "BRIER",
+        "BRIGS",
+        "BRILL",
+        "BRIMS",
+        "BRINE",
+        "BRING",
+        "BRINK",
+        "BRINY",
+        "BROAD",
+        "BROIL",
+        "BROKE",
+        "BROOD",
+        "BROOK",
+        "BROOM",
+        "BROTH",
+        "BROWN",
+        "BROWS",
+        "BRUIN",
+        "BRUNT",
+        "BUGLE",
+        "BULGE",
+        "BULKY",
+        "BURLY",
+        "BUXOM",
+        "BYLAW",
+        "CABAL",
+        "CACHE",
+        "CAIRN",
+        "CAMEO",
+        "CANAL",
+        "CANDY",
+        "CANNY",
+        "CANON",
+        "CAPER",
+        "CARAT",
+        "CARGO",
+        "CAROL",
+        "CARVE",
+        "CASTE",
+        "CAULK",
+        "CEDAR",
+        "CHAFE",
+        "CHAOS",
+        "CLOVE",
+        "CROWN",
+        "DACHA",
+        "DAFFY",
+        "DAILY",
+        "DAIRY",
+        "DAISY",
+        "DALLY",
+        "DANCE",
+        "DANDY",
+        "DAUNT",
+        "DEALT",
+        "DEBUG",
+        "DEBUT",
+        "DECAL",
+        "DECAY",
+        "DECOR",
+        "DELTA",
+        "EAGER",
+        "EAGLE",
+        "EARLY",
+        "EARTH",
+        "EASEL",
+        "EBONY",
+        "ECLAT",
+        "EDICT",
+        "EERIE",
+        "EGRET",
+        "EIGHT",
+        "EJECT",
+        "ELATE",
+        "ELBOW",
+        "ELDER",
+        "FABLE",
+        "FACET",
+        "FAINT",
+        "FAITH",
+        "FANCY",
+        "FARCE",
+        "FAULT",
+        "FAUNA",
+        "FAVOR",
+        "FEAST",
+        "FEIGN",
+        "FEINT",
+        "FEMUR",
+        "FERAL",
+        "FERRY",
+        "FLAME",
+        "FRUIT",
+        "GABLE",
+        "GAFFE",
+        "GAMMA",
+        "GAMUT",
+        "GAUDY",
+        "GAUGE",
+        "GAUNT",
+        "GAUZE",
+        "GAVEL",
+        "GECKO",
+        "GENIE",
+        "GENRE",
+        "GHOST",
+        "GHOUL",
+        "GIANT",
+        "GLOVE",
+        "GRACE",
+        "HABIT",
+        "HADES",
+        "HALAL",
+        "HALVE",
+        "HANDY",
+        "HAPPY",
+        "HARDY",
+        "HAREM",
+        "HARPY",
+        "HARSH",
+        "HASTE",
+        "HASTY",
+        "HATCH",
+        "HAUNT",
+        "HAVEN",
+        "HONEY",
+        "ICILY",
+        "ICING",
+        "IDEAL",
+        "IDIOM",
+        "IDLER",
+        "IDYLL",
+        "IGLOO",
+        "IMAGE",
+        "IMBUE",
+        "IMPEL",
+        "IMPLY",
+        "INANE",
+        "IVORY",
+        "JADED",
+        "JAPED",
+        "JAUNT",
+        "JAZZY",
+        "JEANS",
+        "JEERS",
+        "JELLY",
+        "JERKY",
+        "JETTY",
+        "JEWEL",
+        "JIFFY",
+        "JINGO",
+        "JUDGE",
+        "KABOB",
+        "KARAT",
+        "KARMA",
+        "KAYAK",
+        "KEBAB",
+        "KHAKI",
+        "KIOSK",
+        "KNACK",
+        "KNAVE",
+        "KNEAD",
+        "KNEEL",
+        "KNELL",
+        "KNIFE",
+        "LABEL",
+        "LABOR",
+        "LADLE",
+        "LANCE",
+        "LAPEL",
+        "LAPSE",
+        "LARGE",
+        "LARVA",
+        "LASER",
+        "LATCH",
+        "LATER",
+        "LATEX",
+        "LATHE",
+        "LATTE",
+        "LAUGH",
+        "LAYER",
+        "LEMON",
+        "LIVER",
+        "LUNAR",
+        "MACAW",
+        "MACHO",
+        "MACRO",
+        "MADAM",
+        "MAGIC",
+        "MAGMA",
+        "MAIZE",
+        "MAJOR",
+        "MAKER",
+        "MAMBA",
+        "MANGA",
+        "MANGO",
+        "MANIA",
+        "MANIC",
+        "MANNA",
+        "MANOR",
+        "MAPLE",
+        "MARCH",
+        "MERRY",
+        "METAL",
+        "MOTOR",
+        "MOUSE",
+        "NACRE",
+        "NADIR",
+        "NAIVE",
+        "NAKED",
+        "NANNY",
+        "NASTY",
+        "NATAL",
+        "NAVAL",
+        "NAVEL",
+        "NEIGH",
+        "NEONS",
+        "NEWTS",
+        "NEXUS",
+        "NICHE",
+        "NURSE",
+        "OASIS",
+        "OBESE",
+        "OCCUR",
+        "OCEAN",
+        "OCHRE",
+        "OCTET",
+        "OFTEN",
+        "OLIVE",
+        "OMEGA",
+        "ONION",
+        "ONSET",
+        "OPALS",
+        "ORBIT",
+        "PACED",
+        "PADDY",
+        "PAGAN",
+        "PAINT",
+        "PALMY",
+        "PANDA",
+        "PANEL",
+        "PANIC",
+        "PANSY",
+        "PANTS",
+        "PAPAL",
+        "PAPER",
+        "PARKA",
+        "PARRY",
+        "PARSE",
+        "PARTY",
+        "PEACH",
+        "PEARL",
+        "PIANO",
+        "PILOT",
+        "PLANT",
+        "PLATE",
+        "PRIDE",
+        "QUACK",
+        "QUAFF",
+        "QUAIL",
+        "QUAKE",
+        "QUALM",
+        "QUARK",
+        "QUART",
+        "QUASH",
+        "RABBI",
+        "RABID",
+        "RACER",
+        "RADAR",
+        "RADIO",
+        "RALLY",
+        "RANCH",
+        "RANGE",
+        "RANGY",
+        "RAPID",
+        "RAVEN",
+        "RELAY",
+        "RIVER",
+        "ROUND",
+        "SABLE",
+        "SABRE",
+        "SAINT",
+        "SALAD",
+        "SALON",
+        "SALSA",
+        "SALTY",
+        "SALVE",
+        "SALVO",
+        "SAMBA",
+        "SANDY",
+        "SATED",
+        "SATIN",
+        "SATYR",
+        "SAUCE",
+        "SAUNA",
+        "SAUTE",
+        "SCALE",
+        "SHINE",
+        "SLOPE",
+        "STAIR",
+        "STEAM",
+        "STORM",
+        "SUGAR",
+        "TABBY",
+        "TABLE",
+        "TABOO",
+        "TACIT",
+        "TACKY",
+        "TANGO",
+        "TANGY",
+        "TAPER",
+        "TAPIR",
+        "TARDY",
+        "TAROT",
+        "TARRY",
+        "TIGER",
+        "TOAST",
+        "TOUCH",
+        "TRACK",
+        "TRUCK",
+        "UDDER",
+        "ULCER",
+        "ULTRA",
+        "UMBER",
+        "UMBRA",
+        "UNAPT",
+        "UNARM",
+        "UNBAR",
+        "UNCLE",
+        "UNDER",
+        "URBAN",
+        "VAGUE",
+        "VALET",
+        "VALID",
+        "VALOR",
+        "VALUE",
+        "VALVE",
+        "VAPID",
+        "VAPOR",
+        "VAULT",
+        "WAFER",
+        "WAGER",
+        "WAGON",
+        "WAIST",
+        "WAIVE",
+        "WAKEN",
+        "WALTZ",
+        "WHALE",
+        "WHEAT",
+        "WITCH",
+        "XENON",
+        "XERIC",
+        "XEROX",
+        "XYLEM",
+        "YACHT",
+        "YAHOO",
+        "YEARN",
+        "YEAST",
+        "YIELD",
+        "YODEL",
+        "YUCCA",
+        "ZEBRA",
+        "ZESTY",
+        "ZLOTY"
+      ]
+    },
+    "links": {
+      "categories": [
+        {
+          "level": 3,
+          "title": "VERBS FOR SPEAKING",
+          "words": [
+            "SAY",
+            "TELL",
+            "WHISPER",
+            "SHOUT"
+          ],
+          "hint": "Ways to communicate words aloud."
+        },
+        {
+          "level": 4,
+          "title": "SILENT 'K' WORDS",
+          "words": [
+            "KNEE",
+            "KNACK",
+            "KNEAD",
+            "KNOB"
+          ],
+          "hint": "Each begins with a silent K."
+        },
+        {
+          "level": 4,
+          "title": "HOMOPHONES OF LETTERS",
+          "words": [
+            "ARE",
+            "BEE",
+            "SEA",
+            "WHY"
+          ],
+          "hint": "Sounds like a single letter (R, B, C, Y)."
+        },
+        {
+          "level": 4,
+          "title": "STARTS WITH A MONTH",
+          "words": [
+            "MARCHING",
+            "MAYBE",
+            "JUNEAU",
+            "AUGUSTINE"
+          ],
+          "hint": "Look at the beginning of each word."
+        }
+      ]
+    },
+    "crosswords": {
+      "mini": {
+        "size": 5,
+        "grid": [
+          "ZEN##",
+          "AXIS#",
+          "PICK#",
+          "#THIS",
+          "##END"
+        ],
+        "across": [
+          {
+            "num": 1,
+            "row": 0,
+            "col": 0,
+            "answer": "ZEN",
+            "clue": "Calm mindful state",
+            "literalClue": "Calm mindful state",
+            "hostileClue": "[Recant] Opposite or misdirection of: Calm mindful state (3 letters)"
+          },
+          {
+            "num": 4,
+            "row": 1,
+            "col": 0,
+            "answer": "AXIS",
+            "clue": "Graph coordinate line",
+            "literalClue": "Graph coordinate line",
+            "hostileClue": "[Recant] Opposite or misdirection of: Graph coordinate line (4 letters)"
+          },
+          {
+            "num": 6,
+            "row": 2,
+            "col": 0,
+            "answer": "PICK",
+            "clue": "Select",
+            "literalClue": "Select",
+            "hostileClue": "[Recant] Opposite or misdirection of: Select (4 letters)"
+          },
+          {
+            "num": 7,
+            "row": 3,
+            "col": 1,
+            "answer": "THIS",
+            "clue": "Right here",
+            "literalClue": "Right here",
+            "hostileClue": "[Recant] Opposite or misdirection of: Right here (4 letters)"
+          },
+          {
+            "num": 9,
+            "row": 4,
+            "col": 2,
+            "answer": "END",
+            "clue": "Finish line",
+            "literalClue": "Finish line",
+            "hostileClue": "[Recant] Opposite or misdirection of: Finish line (3 letters)"
+          }
+        ],
+        "down": [
+          {
+            "num": 1,
+            "row": 0,
+            "col": 0,
+            "answer": "ZAP",
+            "clue": "Hit with electric spark",
+            "literalClue": "Hit with electric spark",
+            "hostileClue": "[Recant] Opposite or misdirection of: Hit with electric spark (3 letters)"
+          },
+          {
+            "num": 2,
+            "row": 0,
+            "col": 1,
+            "answer": "EXIT",
+            "clue": "Way out",
+            "literalClue": "Way out",
+            "hostileClue": "[Recant] Opposite or misdirection of: Way out (4 letters)"
+          },
+          {
+            "num": 3,
+            "row": 0,
+            "col": 2,
+            "answer": "NICHE",
+            "clue": "Specialized role or wall recess",
+            "literalClue": "Specialized role or wall recess",
+            "hostileClue": "[Recant] Opposite or misdirection of: Specialized role or wall recess (5 letters)"
+          },
+          {
+            "num": 5,
+            "row": 1,
+            "col": 3,
+            "answer": "SKIN",
+            "clue": "Epidermis",
+            "literalClue": "Epidermis",
+            "hostileClue": "[Recant] Opposite or misdirection of: Epidermis (4 letters)"
+          }
+        ]
+      },
+      "midi": {
+        "size": 9,
+        "grid": [
+          "ARCH#PAID",
+          "CARE#ALSO",
+          "ITEM#ROLL",
+          "DEW##REEL",
+          "###SAY###",
+          "SOFA##ROW",
+          "UNIT#DIVE",
+          "#CRY#IDEA",
+          "DEER#PERK"
+        ],
+        "across": [
+          {
+            "num": 1,
+            "row": 0,
+            "col": 0,
+            "answer": "ARCH",
+            "clue": "Curved bridge span",
+            "literalClue": "Curved bridge span",
+            "hostileClue": "[Recant] Opposite or misdirection of: Curved bridge span (4 letters)"
+          },
+          {
+            "num": 5,
+            "row": 0,
+            "col": 5,
+            "answer": "PAID",
+            "clue": "Settled",
+            "literalClue": "Settled",
+            "hostileClue": "[Recant] Opposite or misdirection of: Settled (4 letters)"
+          },
+          {
+            "num": 9,
+            "row": 1,
+            "col": 0,
+            "answer": "CARE",
+            "clue": "Tend with kindness",
+            "literalClue": "Tend with kindness",
+            "hostileClue": "[Recant] Opposite or misdirection of: Tend with kindness (4 letters)"
+          },
+          {
+            "num": 10,
+            "row": 1,
+            "col": 5,
+            "answer": "ALSO",
+            "clue": "In addition",
+            "literalClue": "In addition",
+            "hostileClue": "[Recant] Opposite or misdirection of: In addition (4 letters)"
+          },
+          {
+            "num": 11,
+            "row": 2,
+            "col": 0,
+            "answer": "ITEM",
+            "clue": "List entry",
+            "literalClue": "List entry",
+            "hostileClue": "[Recant] Opposite or misdirection of: List entry (4 letters)"
+          },
+          {
+            "num": 12,
+            "row": 2,
+            "col": 5,
+            "answer": "ROLL",
+            "clue": "Dinner bread",
+            "literalClue": "Dinner bread",
+            "hostileClue": "[Recant] Opposite or misdirection of: Dinner bread (4 letters)"
+          },
+          {
+            "num": 13,
+            "row": 3,
+            "col": 0,
+            "answer": "DEW",
+            "clue": "Morning grass moisture",
+            "literalClue": "Morning grass moisture",
+            "hostileClue": "[Recant] Opposite or misdirection of: Morning grass moisture (3 letters)"
+          },
+          {
+            "num": 14,
+            "row": 3,
+            "col": 5,
+            "answer": "REEL",
+            "clue": "Fishing spool",
+            "literalClue": "Fishing spool",
+            "hostileClue": "[Recant] Opposite or misdirection of: Fishing spool (4 letters)"
+          },
+          {
+            "num": 15,
+            "row": 4,
+            "col": 3,
+            "answer": "SAY",
+            "clue": "Speak or express",
+            "literalClue": "Speak or express",
+            "hostileClue": "[Recant] Opposite or misdirection of: Speak or express (3 letters)"
+          },
+          {
+            "num": 16,
+            "row": 5,
+            "col": 0,
+            "answer": "SOFA",
+            "clue": "Living room couch",
+            "literalClue": "Living room couch",
+            "hostileClue": "[Recant] Opposite or misdirection of: Living room couch (4 letters)"
+          },
+          {
+            "num": 19,
+            "row": 5,
+            "col": 6,
+            "answer": "ROW",
+            "clue": "Line of seats or oar stroke",
+            "literalClue": "Line of seats or oar stroke",
+            "hostileClue": "[Recant] Opposite or misdirection of: Line of seats or oar stroke (3 letters)"
+          },
+          {
+            "num": 22,
+            "row": 6,
+            "col": 0,
+            "answer": "UNIT",
+            "clue": "Module",
+            "literalClue": "Module",
+            "hostileClue": "[Recant] Opposite or misdirection of: Module (4 letters)"
+          },
+          {
+            "num": 23,
+            "row": 6,
+            "col": 5,
+            "answer": "DIVE",
+            "clue": "Headfirst plunge",
+            "literalClue": "Headfirst plunge",
+            "hostileClue": "[Recant] Opposite or misdirection of: Headfirst plunge (4 letters)"
+          },
+          {
+            "num": 24,
+            "row": 7,
+            "col": 1,
+            "answer": "CRY",
+            "clue": "Shed tears",
+            "literalClue": "Shed tears",
+            "hostileClue": "[Recant] Opposite or misdirection of: Shed tears (3 letters)"
+          },
+          {
+            "num": 25,
+            "row": 7,
+            "col": 5,
+            "answer": "IDEA",
+            "clue": "Bright concept",
+            "literalClue": "Bright concept",
+            "hostileClue": "[Recant] Opposite or misdirection of: Bright concept (4 letters)"
+          },
+          {
+            "num": 26,
+            "row": 8,
+            "col": 0,
+            "answer": "DEER",
+            "clue": "Antlered woodland mammal",
+            "literalClue": "Antlered woodland mammal",
+            "hostileClue": "[Recant] Opposite or misdirection of: Antlered woodland mammal (4 letters)"
+          },
+          {
+            "num": 27,
+            "row": 8,
+            "col": 5,
+            "answer": "PERK",
+            "clue": "Job benefit",
+            "literalClue": "Job benefit",
+            "hostileClue": "[Recant] Opposite or misdirection of: Job benefit (4 letters)"
+          }
+        ],
+        "down": [
+          {
+            "num": 1,
+            "row": 0,
+            "col": 0,
+            "answer": "ACID",
+            "clue": "pH below 7",
+            "literalClue": "pH below 7",
+            "hostileClue": "[Recant] Opposite or misdirection of: pH below 7 (4 letters)"
+          },
+          {
+            "num": 2,
+            "row": 0,
+            "col": 1,
+            "answer": "RATE",
+            "clue": "Speed or fee",
+            "literalClue": "Speed or fee",
+            "hostileClue": "[Recant] Opposite or misdirection of: Speed or fee (4 letters)"
+          },
+          {
+            "num": 3,
+            "row": 0,
+            "col": 2,
+            "answer": "CREW",
+            "clue": "Ship or film team",
+            "literalClue": "Ship or film team",
+            "hostileClue": "[Recant] Opposite or misdirection of: Ship or film team (4 letters)"
+          },
+          {
+            "num": 4,
+            "row": 0,
+            "col": 3,
+            "answer": "HEM",
+            "clue": "Folded edge of fabric",
+            "literalClue": "Folded edge of fabric",
+            "hostileClue": "[Recant] Opposite or misdirection of: Folded edge of fabric (3 letters)"
+          },
+          {
+            "num": 5,
+            "row": 0,
+            "col": 5,
+            "answer": "PARRY",
+            "clue": "Deflect or ward off a blow",
+            "literalClue": "Deflect or ward off a blow",
+            "hostileClue": "[Recant] Opposite or misdirection of: Deflect or ward off a blow (5 letters)"
+          },
+          {
+            "num": 6,
+            "row": 0,
+            "col": 6,
+            "answer": "ALOE",
+            "clue": "Soothing succulent gel",
+            "literalClue": "Soothing succulent gel",
+            "hostileClue": "[Recant] Opposite or misdirection of: Soothing succulent gel (4 letters)"
+          },
+          {
+            "num": 7,
+            "row": 0,
+            "col": 7,
+            "answer": "ISLE",
+            "clue": "Small island",
+            "literalClue": "Small island",
+            "hostileClue": "[Recant] Opposite or misdirection of: Small island (4 letters)"
+          },
+          {
+            "num": 8,
+            "row": 0,
+            "col": 8,
+            "answer": "DOLL",
+            "clue": "Toy figure",
+            "literalClue": "Toy figure",
+            "hostileClue": "[Recant] Opposite or misdirection of: Toy figure (4 letters)"
+          },
+          {
+            "num": 15,
+            "row": 4,
+            "col": 3,
+            "answer": "SATYR",
+            "clue": "Goat-legged myth woodland spirit",
+            "literalClue": "Goat-legged myth woodland spirit",
+            "hostileClue": "[Recant] Opposite or misdirection of: Goat-legged myth woodland spirit (5 letters)"
+          },
+          {
+            "num": 17,
+            "row": 5,
+            "col": 1,
+            "answer": "ONCE",
+            "clue": "One single time",
+            "literalClue": "One single time",
+            "hostileClue": "[Recant] Opposite or misdirection of: One single time (4 letters)"
+          },
+          {
+            "num": 18,
+            "row": 5,
+            "col": 2,
+            "answer": "FIRE",
+            "clue": "Blazing flames",
+            "literalClue": "Blazing flames",
+            "hostileClue": "[Recant] Opposite or misdirection of: Blazing flames (4 letters)"
+          },
+          {
+            "num": 19,
+            "row": 5,
+            "col": 6,
+            "answer": "RIDE",
+            "clue": "Commute",
+            "literalClue": "Commute",
+            "hostileClue": "[Recant] Opposite or misdirection of: Commute (4 letters)"
+          },
+          {
+            "num": 20,
+            "row": 5,
+            "col": 7,
+            "answer": "OVER",
+            "clue": "Finished",
+            "literalClue": "Finished",
+            "hostileClue": "[Recant] Opposite or misdirection of: Finished (4 letters)"
+          },
+          {
+            "num": 21,
+            "row": 5,
+            "col": 8,
+            "answer": "WEAK",
+            "clue": "Frail",
+            "literalClue": "Frail",
+            "hostileClue": "[Recant] Opposite or misdirection of: Frail (4 letters)"
+          },
+          {
+            "num": 23,
+            "row": 6,
+            "col": 5,
+            "answer": "DIP",
+            "clue": "Briefly put into liquid",
+            "literalClue": "Briefly put into liquid",
+            "hostileClue": "[Recant] Opposite or misdirection of: Briefly put into liquid (3 letters)"
+          }
+        ]
+      },
+      "daily": {
+        "size": 13,
+        "grid": [
+          "SAID#IVY#FEET",
+          "PINK#LIE#ZERO",
+          "ARK##LET##LAW",
+          "#############",
+          "KARMA#D#SAMBA",
+          "SPAN#WEB#HARM",
+          "#NL##ICE##JOB",
+          "TELL#GOD#JOKE",
+          "KAYAK#R#BORER",
+          "#############",
+          "GUY##NEW##COW",
+          "USED#AWE#JUNE",
+          "TEST#GET#DEED"
+        ],
+        "across": [
+          {
+            "num": 1,
+            "row": 0,
+            "col": 0,
+            "answer": "SAID",
+            "clue": "Spoke aloud",
+            "literalClue": "Spoke aloud",
+            "hostileClue": "[Recant] Opposite or misdirection of: Spoke aloud (4 letters)"
+          },
+          {
+            "num": 5,
+            "row": 0,
+            "col": 5,
+            "answer": "IVY",
+            "clue": "Climbing wall vine",
+            "literalClue": "Climbing wall vine",
+            "hostileClue": "[Recant] Opposite or misdirection of: Climbing wall vine (3 letters)"
+          },
+          {
+            "num": 8,
+            "row": 0,
+            "col": 9,
+            "answer": "FEET",
+            "clue": "12-inch units",
+            "literalClue": "12-inch units",
+            "hostileClue": "[Recant] Opposite or misdirection of: 12-inch units (4 letters)"
+          },
+          {
+            "num": 12,
+            "row": 1,
+            "col": 0,
+            "answer": "PINK",
+            "clue": "Rosy hue",
+            "literalClue": "Rosy hue",
+            "hostileClue": "[Recant] Opposite or misdirection of: Rosy hue (4 letters)"
+          },
+          {
+            "num": 13,
+            "row": 1,
+            "col": 5,
+            "answer": "LIE",
+            "clue": "Recline or tell an untruth",
+            "literalClue": "Recline or tell an untruth",
+            "hostileClue": "[Recant] Opposite or misdirection of: Recline or tell an untruth (3 letters)"
+          },
+          {
+            "num": 14,
+            "row": 1,
+            "col": 9,
+            "answer": "ZERO",
+            "clue": "Nil",
+            "literalClue": "Nil",
+            "hostileClue": "[Recant] Opposite or misdirection of: Nil (4 letters)"
+          },
+          {
+            "num": 15,
+            "row": 2,
+            "col": 0,
+            "answer": "ARK",
+            "clue": "Noah's large biblical vessel",
+            "literalClue": "Noah's large biblical vessel",
+            "hostileClue": "[Recant] Opposite or misdirection of: Noah's large biblical vessel (3 letters)"
+          },
+          {
+            "num": 16,
+            "row": 2,
+            "col": 5,
+            "answer": "LET",
+            "clue": "Allow to do",
+            "literalClue": "Allow to do",
+            "hostileClue": "[Recant] Opposite or misdirection of: Allow to do (3 letters)"
+          },
+          {
+            "num": 17,
+            "row": 2,
+            "col": 10,
+            "answer": "LAW",
+            "clue": "Enforced statute",
+            "literalClue": "Enforced statute",
+            "hostileClue": "[Recant] Opposite or misdirection of: Enforced statute (3 letters)"
+          },
+          {
+            "num": 18,
+            "row": 4,
+            "col": 0,
+            "answer": "KARMA",
+            "clue": "Moral cause and effect",
+            "literalClue": "Moral cause and effect",
+            "hostileClue": "[Recant] Opposite or misdirection of: Moral cause and effect (5 letters)"
+          },
+          {
+            "num": 23,
+            "row": 4,
+            "col": 8,
+            "answer": "SAMBA",
+            "clue": "Lively Brazilian dance and rhythm",
+            "literalClue": "Lively Brazilian dance and rhythm",
+            "hostileClue": "[Recant] Opposite or misdirection of: Lively Brazilian dance and rhythm (5 letters)"
+          },
+          {
+            "num": 28,
+            "row": 5,
+            "col": 0,
+            "answer": "SPAN",
+            "clue": "Bridge length",
+            "literalClue": "Bridge length",
+            "hostileClue": "[Recant] Opposite or misdirection of: Bridge length (4 letters)"
+          },
+          {
+            "num": 29,
+            "row": 5,
+            "col": 5,
+            "answer": "WEB",
+            "clue": "Spider snare or internet",
+            "literalClue": "Spider snare or internet",
+            "hostileClue": "[Recant] Opposite or misdirection of: Spider snare or internet (3 letters)"
+          },
+          {
+            "num": 31,
+            "row": 5,
+            "col": 9,
+            "answer": "HARM",
+            "clue": "Injury",
+            "literalClue": "Injury",
+            "hostileClue": "[Recant] Opposite or misdirection of: Injury (4 letters)"
+          },
+          {
+            "num": 33,
+            "row": 6,
+            "col": 5,
+            "answer": "ICE",
+            "clue": "Frozen water",
+            "literalClue": "Frozen water",
+            "hostileClue": "[Recant] Opposite or misdirection of: Frozen water (3 letters)"
+          },
+          {
+            "num": 34,
+            "row": 6,
+            "col": 10,
+            "answer": "JOB",
+            "clue": "Paid occupation",
+            "literalClue": "Paid occupation",
+            "hostileClue": "[Recant] Opposite or misdirection of: Paid occupation (3 letters)"
+          },
+          {
+            "num": 35,
+            "row": 7,
+            "col": 0,
+            "answer": "TELL",
+            "clue": "Inform",
+            "literalClue": "Inform",
+            "hostileClue": "[Recant] Opposite or misdirection of: Inform (4 letters)"
+          },
+          {
+            "num": 37,
+            "row": 7,
+            "col": 5,
+            "answer": "GOD",
+            "clue": "Deity",
+            "literalClue": "Deity",
+            "hostileClue": "[Recant] Opposite or misdirection of: Deity (3 letters)"
+          },
+          {
+            "num": 38,
+            "row": 7,
+            "col": 9,
+            "answer": "JOKE",
+            "clue": "Punchline setup",
+            "literalClue": "Punchline setup",
+            "hostileClue": "[Recant] Opposite or misdirection of: Punchline setup (4 letters)"
+          },
+          {
+            "num": 39,
+            "row": 8,
+            "col": 0,
+            "answer": "KAYAK",
+            "clue": "Narrow covered canoe with double blade",
+            "literalClue": "Narrow covered canoe with double blade",
+            "hostileClue": "[Recant] Opposite or misdirection of: Narrow covered canoe with double blade (5 letters)"
+          },
+          {
+            "num": 40,
+            "row": 8,
+            "col": 8,
+            "answer": "BORER",
+            "clue": "Wood-boring insect or drill",
+            "literalClue": "Wood-boring insect or drill",
+            "hostileClue": "[Recant] Opposite or misdirection of: Wood-boring insect or drill (5 letters)"
+          },
+          {
+            "num": 41,
+            "row": 10,
+            "col": 0,
+            "answer": "GUY",
+            "clue": "Man, informally",
+            "literalClue": "Man, informally",
+            "hostileClue": "[Recant] Opposite or misdirection of: Man, informally (3 letters)"
+          },
+          {
+            "num": 44,
+            "row": 10,
+            "col": 5,
+            "answer": "NEW",
+            "clue": "Fresh and unused",
+            "literalClue": "Fresh and unused",
+            "hostileClue": "[Recant] Opposite or misdirection of: Fresh and unused (3 letters)"
+          },
+          {
+            "num": 47,
+            "row": 10,
+            "col": 10,
+            "answer": "COW",
+            "clue": "Dairy farm animal",
+            "literalClue": "Dairy farm animal",
+            "hostileClue": "[Recant] Opposite or misdirection of: Dairy farm animal (3 letters)"
+          },
+          {
+            "num": 50,
+            "row": 11,
+            "col": 0,
+            "answer": "USED",
+            "clue": "Pre-owned",
+            "literalClue": "Pre-owned",
+            "hostileClue": "[Recant] Opposite or misdirection of: Pre-owned (4 letters)"
+          },
+          {
+            "num": 52,
+            "row": 11,
+            "col": 5,
+            "answer": "AWE",
+            "clue": "Reverent wonder",
+            "literalClue": "Reverent wonder",
+            "hostileClue": "[Recant] Opposite or misdirection of: Reverent wonder (3 letters)"
+          },
+          {
+            "num": 53,
+            "row": 11,
+            "col": 9,
+            "answer": "JUNE",
+            "clue": "Sixth calendar month",
+            "literalClue": "Sixth calendar month",
+            "hostileClue": "[Recant] Opposite or misdirection of: Sixth calendar month (4 letters)"
+          },
+          {
+            "num": 54,
+            "row": 12,
+            "col": 0,
+            "answer": "TEST",
+            "clue": "Exam",
+            "literalClue": "Exam",
+            "hostileClue": "[Recant] Opposite or misdirection of: Exam (4 letters)"
+          },
+          {
+            "num": 55,
+            "row": 12,
+            "col": 5,
+            "answer": "GET",
+            "clue": "Obtain or receive",
+            "literalClue": "Obtain or receive",
+            "hostileClue": "[Recant] Opposite or misdirection of: Obtain or receive (3 letters)"
+          },
+          {
+            "num": 56,
+            "row": 12,
+            "col": 9,
+            "answer": "DEED",
+            "clue": "An action or legal document",
+            "literalClue": "An action or legal document",
+            "hostileClue": "[Recant] Opposite or misdirection of: An action or legal document (4 letters)"
+          }
+        ],
+        "down": [
+          {
+            "num": 1,
+            "row": 0,
+            "col": 0,
+            "answer": "SPA",
+            "clue": "Relaxation resort",
+            "literalClue": "Relaxation resort",
+            "hostileClue": "[Recant] Opposite or misdirection of: Relaxation resort (3 letters)"
+          },
+          {
+            "num": 2,
+            "row": 0,
+            "col": 1,
+            "answer": "AIR",
+            "clue": "Breathable atmosphere",
+            "literalClue": "Breathable atmosphere",
+            "hostileClue": "[Recant] Opposite or misdirection of: Breathable atmosphere (3 letters)"
+          },
+          {
+            "num": 3,
+            "row": 0,
+            "col": 2,
+            "answer": "INK",
+            "clue": "Pen or printer fluid",
+            "literalClue": "Pen or printer fluid",
+            "hostileClue": "[Recant] Opposite or misdirection of: Pen or printer fluid (3 letters)"
+          },
+          {
+            "num": 5,
+            "row": 0,
+            "col": 5,
+            "answer": "ILL",
+            "clue": "Unwell",
+            "literalClue": "Unwell",
+            "hostileClue": "[Recant] Opposite or misdirection of: Unwell (3 letters)"
+          },
+          {
+            "num": 6,
+            "row": 0,
+            "col": 6,
+            "answer": "VIE",
+            "clue": "Compete eagerly",
+            "literalClue": "Compete eagerly",
+            "hostileClue": "[Recant] Opposite or misdirection of: Compete eagerly (3 letters)"
+          },
+          {
+            "num": 7,
+            "row": 0,
+            "col": 7,
+            "answer": "YET",
+            "clue": "Up to now",
+            "literalClue": "Up to now",
+            "hostileClue": "[Recant] Opposite or misdirection of: Up to now (3 letters)"
+          },
+          {
+            "num": 9,
+            "row": 0,
+            "col": 10,
+            "answer": "EEL",
+            "clue": "Snake-like fish",
+            "literalClue": "Snake-like fish",
+            "hostileClue": "[Recant] Opposite or misdirection of: Snake-like fish (3 letters)"
+          },
+          {
+            "num": 10,
+            "row": 0,
+            "col": 11,
+            "answer": "ERA",
+            "clue": "Major historical period",
+            "literalClue": "Major historical period",
+            "hostileClue": "[Recant] Opposite or misdirection of: Major historical period (3 letters)"
+          },
+          {
+            "num": 11,
+            "row": 0,
+            "col": 12,
+            "answer": "TOW",
+            "clue": "Haul behind a vehicle",
+            "literalClue": "Haul behind a vehicle",
+            "hostileClue": "[Recant] Opposite or misdirection of: Haul behind a vehicle (3 letters)"
+          },
+          {
+            "num": 19,
+            "row": 4,
+            "col": 1,
+            "answer": "APNEA",
+            "clue": "Temporary pause in breathing",
+            "literalClue": "Temporary pause in breathing",
+            "hostileClue": "[Recant] Opposite or misdirection of: Temporary pause in breathing (5 letters)"
+          },
+          {
+            "num": 20,
+            "row": 4,
+            "col": 2,
+            "answer": "RALLY",
+            "clue": "Come together or rebound",
+            "literalClue": "Come together or rebound",
+            "hostileClue": "[Recant] Opposite or misdirection of: Come together or rebound (5 letters)"
+          },
+          {
+            "num": 22,
+            "row": 4,
+            "col": 6,
+            "answer": "DECOR",
+            "clue": "Room styling and furnishings",
+            "literalClue": "Room styling and furnishings",
+            "hostileClue": "[Recant] Opposite or misdirection of: Room styling and furnishings (5 letters)"
+          },
+          {
+            "num": 25,
+            "row": 4,
+            "col": 10,
+            "answer": "MAJOR",
+            "clue": "Greater, military rank, or main study",
+            "literalClue": "Greater, military rank, or main study",
+            "hostileClue": "[Recant] Opposite or misdirection of: Greater, military rank, or main study (5 letters)"
+          },
+          {
+            "num": 26,
+            "row": 4,
+            "col": 11,
+            "answer": "BROKE",
+            "clue": "Penniless or fractured",
+            "literalClue": "Penniless or fractured",
+            "hostileClue": "[Recant] Opposite or misdirection of: Penniless or fractured (5 letters)"
+          },
+          {
+            "num": 27,
+            "row": 4,
+            "col": 12,
+            "answer": "AMBER",
+            "clue": "Warm golden hue or fossilized resin",
+            "literalClue": "Warm golden hue or fossilized resin",
+            "hostileClue": "[Recant] Opposite or misdirection of: Warm golden hue or fossilized resin (5 letters)"
+          },
+          {
+            "num": 29,
+            "row": 5,
+            "col": 5,
+            "answer": "WIG",
+            "clue": "Artificial hairpiece",
+            "literalClue": "Artificial hairpiece",
+            "hostileClue": "[Recant] Opposite or misdirection of: Artificial hairpiece (3 letters)"
+          },
+          {
+            "num": 30,
+            "row": 5,
+            "col": 7,
+            "answer": "BED",
+            "clue": "Mattress frame or garden plot",
+            "literalClue": "Mattress frame or garden plot",
+            "hostileClue": "[Recant] Opposite or misdirection of: Mattress frame or garden plot (3 letters)"
+          },
+          {
+            "num": 41,
+            "row": 10,
+            "col": 0,
+            "answer": "GUT",
+            "clue": "Digestive tract",
+            "literalClue": "Digestive tract",
+            "hostileClue": "[Recant] Opposite or misdirection of: Digestive tract (3 letters)"
+          },
+          {
+            "num": 42,
+            "row": 10,
+            "col": 1,
+            "answer": "USE",
+            "clue": "Put to work",
+            "literalClue": "Put to work",
+            "hostileClue": "[Recant] Opposite or misdirection of: Put to work (3 letters)"
+          },
+          {
+            "num": 43,
+            "row": 10,
+            "col": 2,
+            "answer": "YES",
+            "clue": "Affirmative reply",
+            "literalClue": "Affirmative reply",
+            "hostileClue": "[Recant] Opposite or misdirection of: Affirmative reply (3 letters)"
+          },
+          {
+            "num": 44,
+            "row": 10,
+            "col": 5,
+            "answer": "NAG",
+            "clue": "Repeatedly remind or complain",
+            "literalClue": "Repeatedly remind or complain",
+            "hostileClue": "[Recant] Opposite or misdirection of: Repeatedly remind or complain (3 letters)"
+          },
+          {
+            "num": 45,
+            "row": 10,
+            "col": 6,
+            "answer": "EWE",
+            "clue": "Adult female sheep",
+            "literalClue": "Adult female sheep",
+            "hostileClue": "[Recant] Opposite or misdirection of: Adult female sheep (3 letters)"
+          },
+          {
+            "num": 46,
+            "row": 10,
+            "col": 7,
+            "answer": "WET",
+            "clue": "Soaked with water",
+            "literalClue": "Soaked with water",
+            "hostileClue": "[Recant] Opposite or misdirection of: Soaked with water (3 letters)"
+          },
+          {
+            "num": 47,
+            "row": 10,
+            "col": 10,
+            "answer": "CUE",
+            "clue": "Signal to begin",
+            "literalClue": "Signal to begin",
+            "hostileClue": "[Recant] Opposite or misdirection of: Signal to begin (3 letters)"
+          },
+          {
+            "num": 48,
+            "row": 10,
+            "col": 11,
+            "answer": "ONE",
+            "clue": "Single unit",
+            "literalClue": "Single unit",
+            "hostileClue": "[Recant] Opposite or misdirection of: Single unit (3 letters)"
+          },
+          {
+            "num": 49,
+            "row": 10,
+            "col": 12,
+            "answer": "WED",
+            "clue": "Marry",
+            "literalClue": "Marry",
+            "hostileClue": "[Recant] Opposite or misdirection of: Marry (3 letters)"
+          }
+        ]
+      }
+    },
+    "atlas": {
+      "target": {
+        "code": "BDI",
+        "name": "Burundi",
+        "lat": -3.3,
+        "lon": 29.9,
+        "tier": 5,
+        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
+      },
+      "countries": [
+        {
+          "code": "USA",
+          "name": "United States",
+          "lat": 39.8,
+          "lon": -98.5,
+          "tier": 1,
+          "hint": "Major global nation or landmark region \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "CAN",
+          "name": "Canada",
+          "lat": 56.1,
+          "lon": -106.3,
+          "tier": 1,
+          "hint": "Major global nation or landmark region \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "MEX",
+          "name": "Mexico",
+          "lat": 23.6,
+          "lon": -102.5,
+          "tier": 1,
+          "hint": "Major global nation or landmark region \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "BRA",
+          "name": "Brazil",
+          "lat": -14.2,
+          "lon": -51.9,
+          "tier": 1,
+          "hint": "Major global nation or landmark region \u00b7 Southern / Western hemisphere"
+        },
+        {
+          "code": "ARG",
+          "name": "Argentina",
+          "lat": -38.4,
+          "lon": -63.6,
+          "tier": 2,
+          "hint": "Recognizable country with clear geographic cues \u00b7 Southern / Western hemisphere"
+        },
+        {
+          "code": "CHL",
+          "name": "Chile",
+          "lat": -35.6,
+          "lon": -71.5,
+          "tier": 2,
+          "hint": "Recognizable country with clear geographic cues \u00b7 Southern / Western hemisphere"
+        },
+        {
+          "code": "PER",
+          "name": "Peru",
+          "lat": -9.1,
+          "lon": -75.0,
+          "tier": 2,
+          "hint": "Recognizable country with clear geographic cues \u00b7 Southern / Western hemisphere"
+        },
+        {
+          "code": "COL",
+          "name": "Colombia",
+          "lat": 4.5,
+          "lon": -74.2,
+          "tier": 2,
+          "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "GBR",
+          "name": "United Kingdom",
+          "lat": 55.3,
+          "lon": -3.4,
+          "tier": 1,
+          "hint": "Major global nation or landmark region \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "FRA",
+          "name": "France",
+          "lat": 46.2,
+          "lon": 2.2,
+          "tier": 1,
+          "hint": "Major global nation or landmark region \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "DEU",
+          "name": "Germany",
+          "lat": 51.1,
+          "lon": 10.4,
+          "tier": 1,
+          "hint": "Major global nation or landmark region \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "ITA",
+          "name": "Italy",
+          "lat": 41.8,
+          "lon": 12.5,
+          "tier": 1,
+          "hint": "Major global nation or landmark region \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "ESP",
+          "name": "Spain",
+          "lat": 40.4,
+          "lon": -3.7,
+          "tier": 1,
+          "hint": "Major global nation or landmark region \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "PRT",
+          "name": "Portugal",
+          "lat": 39.3,
+          "lon": -8.2,
+          "tier": 2,
+          "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "NLD",
+          "name": "Netherlands",
+          "lat": 52.1,
+          "lon": 5.2,
+          "tier": 2,
+          "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "BEL",
+          "name": "Belgium",
+          "lat": 50.5,
+          "lon": 4.4,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "CHE",
+          "name": "Switzerland",
+          "lat": 46.8,
+          "lon": 8.2,
+          "tier": 2,
+          "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "AUT",
+          "name": "Austria",
+          "lat": 47.5,
+          "lon": 14.5,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "POL",
+          "name": "Poland",
+          "lat": 51.9,
+          "lon": 19.1,
+          "tier": 2,
+          "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "SWE",
+          "name": "Sweden",
+          "lat": 60.1,
+          "lon": 18.6,
+          "tier": 2,
+          "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "NOR",
+          "name": "Norway",
+          "lat": 60.4,
+          "lon": 8.4,
+          "tier": 2,
+          "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "FIN",
+          "name": "Finland",
+          "lat": 61.9,
+          "lon": 25.7,
+          "tier": 2,
+          "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "ISL",
+          "name": "Iceland",
+          "lat": 64.9,
+          "lon": -19.0,
+          "tier": 2,
+          "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "IRL",
+          "name": "Ireland",
+          "lat": 53.4,
+          "lon": -8.2,
+          "tier": 2,
+          "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "GRC",
+          "name": "Greece",
+          "lat": 39.0,
+          "lon": 21.8,
+          "tier": 2,
+          "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "TUR",
+          "name": "Turkey",
+          "lat": 38.9,
+          "lon": 35.2,
+          "tier": 2,
+          "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "UKR",
+          "name": "Ukraine",
+          "lat": 48.3,
+          "lon": 31.1,
+          "tier": 2,
+          "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "ROU",
+          "name": "Romania",
+          "lat": 45.9,
+          "lon": 24.9,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "CZE",
+          "name": "Czechia",
+          "lat": 49.8,
+          "lon": 15.4,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "HUN",
+          "name": "Hungary",
+          "lat": 47.1,
+          "lon": 19.5,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "EGY",
+          "name": "Egypt",
+          "lat": 26.8,
+          "lon": 30.8,
+          "tier": 1,
+          "hint": "Major global nation or landmark region \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "MAR",
+          "name": "Morocco",
+          "lat": 31.7,
+          "lon": -7.0,
+          "tier": 2,
+          "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "NGA",
+          "name": "Nigeria",
+          "lat": 9.0,
+          "lon": 8.6,
+          "tier": 2,
+          "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "KEN",
+          "name": "Kenya",
+          "lat": -0.02,
+          "lon": 37.9,
+          "tier": 2,
+          "hint": "Recognizable country with clear geographic cues \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "ZAF",
+          "name": "South Africa",
+          "lat": -30.5,
+          "lon": 22.9,
+          "tier": 1,
+          "hint": "Major global nation or landmark region \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "ETH",
+          "name": "Ethiopia",
+          "lat": 9.1,
+          "lon": 40.4,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "GHA",
+          "name": "Ghana",
+          "lat": 7.9,
+          "lon": -1.0,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "TZA",
+          "name": "Tanzania",
+          "lat": -6.3,
+          "lon": 34.8,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "SAU",
+          "name": "Saudi Arabia",
+          "lat": 23.8,
+          "lon": 45.0,
+          "tier": 2,
+          "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "ARE",
+          "name": "United Arab Emirates",
+          "lat": 23.4,
+          "lon": 53.8,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "ISR",
+          "name": "Israel",
+          "lat": 31.0,
+          "lon": 34.8,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "JOR",
+          "name": "Jordan",
+          "lat": 30.5,
+          "lon": 36.2,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "IND",
+          "name": "India",
+          "lat": 20.5,
+          "lon": 78.9,
+          "tier": 1,
+          "hint": "Major global nation or landmark region \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "CHN",
+          "name": "China",
+          "lat": 35.8,
+          "lon": 104.1,
+          "tier": 1,
+          "hint": "Major global nation or landmark region \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "JPN",
+          "name": "Japan",
+          "lat": 36.2,
+          "lon": 138.2,
+          "tier": 1,
+          "hint": "Major global nation or landmark region \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "KOR",
+          "name": "South Korea",
+          "lat": 35.9,
+          "lon": 127.7,
+          "tier": 2,
+          "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "THA",
+          "name": "Thailand",
+          "lat": 15.8,
+          "lon": 100.9,
+          "tier": 2,
+          "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "VNM",
+          "name": "Vietnam",
+          "lat": 14.0,
+          "lon": 108.2,
+          "tier": 2,
+          "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "IDN",
+          "name": "Indonesia",
+          "lat": -0.7,
+          "lon": 113.9,
+          "tier": 2,
+          "hint": "Recognizable country with clear geographic cues \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "MYS",
+          "name": "Malaysia",
+          "lat": 4.2,
+          "lon": 101.9,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "PHL",
+          "name": "Philippines",
+          "lat": 12.8,
+          "lon": 121.7,
+          "tier": 2,
+          "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "PAK",
+          "name": "Pakistan",
+          "lat": 30.3,
+          "lon": 69.3,
+          "tier": 2,
+          "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "AUS",
+          "name": "Australia",
+          "lat": -25.2,
+          "lon": 133.7,
+          "tier": 1,
+          "hint": "Major global nation or landmark region \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "NZL",
+          "name": "New Zealand",
+          "lat": -40.9,
+          "lon": 174.8,
+          "tier": 2,
+          "hint": "Recognizable country with clear geographic cues \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "CUB",
+          "name": "Cuba",
+          "lat": 21.5,
+          "lon": -77.7,
+          "tier": 2,
+          "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "CRI",
+          "name": "Costa Rica",
+          "lat": 9.7,
+          "lon": -83.7,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "PAN",
+          "name": "Panama",
+          "lat": 8.5,
+          "lon": -80.7,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "VEN",
+          "name": "Venezuela",
+          "lat": 6.4,
+          "lon": -66.5,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "ECU",
+          "name": "Ecuador",
+          "lat": -1.8,
+          "lon": -78.1,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Southern / Western hemisphere"
+        },
+        {
+          "code": "BOL",
+          "name": "Bolivia",
+          "lat": -16.2,
+          "lon": -63.5,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Southern / Western hemisphere"
+        },
+        {
+          "code": "URY",
+          "name": "Uruguay",
+          "lat": -32.5,
+          "lon": -55.7,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Southern / Western hemisphere"
+        },
+        {
+          "code": "DNK",
+          "name": "Denmark",
+          "lat": 56.2,
+          "lon": 9.5,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "HRV",
+          "name": "Croatia",
+          "lat": 45.1,
+          "lon": 15.2,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "SRB",
+          "name": "Serbia",
+          "lat": 44.0,
+          "lon": 21.0,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "BGR",
+          "name": "Bulgaria",
+          "lat": 42.7,
+          "lon": 25.4,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "SVK",
+          "name": "Slovakia",
+          "lat": 48.6,
+          "lon": 19.6,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "LTU",
+          "name": "Lithuania",
+          "lat": 55.1,
+          "lon": 23.8,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "LVA",
+          "name": "Latvia",
+          "lat": 56.8,
+          "lon": 24.6,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "EST",
+          "name": "Estonia",
+          "lat": 58.5,
+          "lon": 25.0,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "KAZ",
+          "name": "Kazakhstan",
+          "lat": 48.0,
+          "lon": 66.9,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "MNG",
+          "name": "Mongolia",
+          "lat": 46.8,
+          "lon": 103.8,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "NPL",
+          "name": "Nepal",
+          "lat": 28.3,
+          "lon": 84.1,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "LKA",
+          "name": "Sri Lanka",
+          "lat": 7.8,
+          "lon": 80.7,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "SGP",
+          "name": "Singapore",
+          "lat": 1.3,
+          "lon": 103.8,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "TWN",
+          "name": "Taiwan",
+          "lat": 23.6,
+          "lon": 120.9,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "DZA",
+          "name": "Algeria",
+          "lat": 28.0,
+          "lon": 1.6,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "TUN",
+          "name": "Tunisia",
+          "lat": 33.8,
+          "lon": 9.5,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "SEN",
+          "name": "Senegal",
+          "lat": 14.4,
+          "lon": -14.4,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "UGA",
+          "name": "Uganda",
+          "lat": 1.3,
+          "lon": 32.2,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "ZWE",
+          "name": "Zimbabwe",
+          "lat": -19.0,
+          "lon": 29.1,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "NAM",
+          "name": "Namibia",
+          "lat": -22.9,
+          "lon": 18.4,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "BWA",
+          "name": "Botswana",
+          "lat": -22.3,
+          "lon": 24.6,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "MDG",
+          "name": "Madagascar",
+          "lat": -18.7,
+          "lon": 46.8,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "AFG",
+          "name": "Afghanistan",
+          "lat": 33.9,
+          "lon": 67.7,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "ALB",
+          "name": "Albania",
+          "lat": 41.1,
+          "lon": 20.1,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "AND",
+          "name": "Andorra",
+          "lat": 42.5,
+          "lon": 1.5,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "AGO",
+          "name": "Angola",
+          "lat": -11.2,
+          "lon": 17.8,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "ATG",
+          "name": "Antigua and Barbuda",
+          "lat": 17.0,
+          "lon": -61.7,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "ARM",
+          "name": "Armenia",
+          "lat": 40.0,
+          "lon": 45.0,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "AZE",
+          "name": "Azerbaijan",
+          "lat": 40.1,
+          "lon": 47.5,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "BHS",
+          "name": "Bahamas",
+          "lat": 25.0,
+          "lon": -77.3,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "BHR",
+          "name": "Bahrain",
+          "lat": 26.0,
+          "lon": 50.5,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "BGD",
+          "name": "Bangladesh",
+          "lat": 23.6,
+          "lon": 90.3,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "BRB",
+          "name": "Barbados",
+          "lat": 13.1,
+          "lon": -59.5,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "BLR",
+          "name": "Belarus",
+          "lat": 53.7,
+          "lon": 27.9,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "BLZ",
+          "name": "Belize",
+          "lat": 17.1,
+          "lon": -88.4,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "BEN",
+          "name": "Benin",
+          "lat": 9.3,
+          "lon": 2.3,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "BTN",
+          "name": "Bhutan",
+          "lat": 27.5,
+          "lon": 90.4,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "BIH",
+          "name": "Bosnia and Herzegovina",
+          "lat": 43.9,
+          "lon": 17.6,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "BRN",
+          "name": "Brunei",
+          "lat": 4.5,
+          "lon": 114.7,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "BFA",
+          "name": "Burkina Faso",
+          "lat": 12.2,
+          "lon": -1.5,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "BDI",
+          "name": "Burundi",
+          "lat": -3.3,
+          "lon": 29.9,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "CPV",
+          "name": "Cabo Verde",
+          "lat": 16.0,
+          "lon": -24.0,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "KHM",
+          "name": "Cambodia",
+          "lat": 12.5,
+          "lon": 104.9,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "CMR",
+          "name": "Cameroon",
+          "lat": 7.3,
+          "lon": 12.3,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "CAF",
+          "name": "Central African Republic",
+          "lat": 6.6,
+          "lon": 20.9,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "TCD",
+          "name": "Chad",
+          "lat": 15.4,
+          "lon": 18.7,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "COM",
+          "name": "Comoros",
+          "lat": -11.8,
+          "lon": 43.8,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "COG",
+          "name": "Republic of the Congo",
+          "lat": -0.2,
+          "lon": 15.8,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "COD",
+          "name": "Democratic Republic of the Congo",
+          "lat": -4.0,
+          "lon": 21.7,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "CIV",
+          "name": "Cote d'Ivoire",
+          "lat": 7.5,
+          "lon": -5.5,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "CYP",
+          "name": "Cyprus",
+          "lat": 35.1,
+          "lon": 33.4,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "DJI",
+          "name": "Djibouti",
+          "lat": 11.8,
+          "lon": 42.5,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "DMA",
+          "name": "Dominica",
+          "lat": 15.4,
+          "lon": -61.3,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "DOM",
+          "name": "Dominican Republic",
+          "lat": 18.7,
+          "lon": -70.1,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "SLV",
+          "name": "El Salvador",
+          "lat": 13.7,
+          "lon": -88.8,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "GNQ",
+          "name": "Equatorial Guinea",
+          "lat": 1.6,
+          "lon": 10.2,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "ERI",
+          "name": "Eritrea",
+          "lat": 15.1,
+          "lon": 39.7,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "SWZ",
+          "name": "Eswatini",
+          "lat": -26.5,
+          "lon": 31.4,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "FJI",
+          "name": "Fiji",
+          "lat": -17.7,
+          "lon": 178.0,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "GAB",
+          "name": "Gabon",
+          "lat": -0.8,
+          "lon": 11.6,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "GMB",
+          "name": "Gambia",
+          "lat": 13.4,
+          "lon": -15.3,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "GEO",
+          "name": "Georgia",
+          "lat": 42.3,
+          "lon": 43.3,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "GRD",
+          "name": "Grenada",
+          "lat": 12.1,
+          "lon": -61.6,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "GTM",
+          "name": "Guatemala",
+          "lat": 15.7,
+          "lon": -90.2,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "GIN",
+          "name": "Guinea",
+          "lat": 9.9,
+          "lon": -9.6,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "GNB",
+          "name": "Guinea-Bissau",
+          "lat": 11.8,
+          "lon": -15.1,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "GUY",
+          "name": "Guyana",
+          "lat": 4.8,
+          "lon": -58.9,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "HTI",
+          "name": "Haiti",
+          "lat": 18.9,
+          "lon": -72.2,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "HND",
+          "name": "Honduras",
+          "lat": 15.2,
+          "lon": -86.2,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "IRQ",
+          "name": "Iraq",
+          "lat": 33.2,
+          "lon": 43.6,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "IRN",
+          "name": "Iran",
+          "lat": 32.4,
+          "lon": 53.6,
+          "tier": 2,
+          "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "JAM",
+          "name": "Jamaica",
+          "lat": 18.1,
+          "lon": -77.2,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "KWT",
+          "name": "Kuwait",
+          "lat": 29.3,
+          "lon": 47.4,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "KGZ",
+          "name": "Kyrgyzstan",
+          "lat": 41.2,
+          "lon": 74.7,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "LAO",
+          "name": "Laos",
+          "lat": 19.8,
+          "lon": 102.4,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "LBN",
+          "name": "Lebanon",
+          "lat": 33.8,
+          "lon": 35.8,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "LSO",
+          "name": "Lesotho",
+          "lat": -29.6,
+          "lon": 28.2,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "LBR",
+          "name": "Liberia",
+          "lat": 6.4,
+          "lon": -9.4,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "LBY",
+          "name": "Libya",
+          "lat": 26.3,
+          "lon": 17.2,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "LIE",
+          "name": "Liechtenstein",
+          "lat": 47.1,
+          "lon": 9.5,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "LUX",
+          "name": "Luxembourg",
+          "lat": 49.8,
+          "lon": 6.1,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "MWI",
+          "name": "Malawi",
+          "lat": -13.2,
+          "lon": 34.3,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "MDV",
+          "name": "Maldives",
+          "lat": 3.2,
+          "lon": 73.2,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "MLI",
+          "name": "Mali",
+          "lat": 17.5,
+          "lon": -3.9,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "MLT",
+          "name": "Malta",
+          "lat": 35.9,
+          "lon": 14.3,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "MHL",
+          "name": "Marshall Islands",
+          "lat": 7.1,
+          "lon": 171.1,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "MRT",
+          "name": "Mauritania",
+          "lat": 21.0,
+          "lon": -10.9,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "MUS",
+          "name": "Mauritius",
+          "lat": -20.3,
+          "lon": 57.5,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "FSM",
+          "name": "Micronesia",
+          "lat": 7.4,
+          "lon": 150.5,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "MDA",
+          "name": "Moldova",
+          "lat": 47.4,
+          "lon": 28.3,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "MCO",
+          "name": "Monaco",
+          "lat": 43.7,
+          "lon": 7.4,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "MNE",
+          "name": "Montenegro",
+          "lat": 42.7,
+          "lon": 19.3,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "MOZ",
+          "name": "Mozambique",
+          "lat": -18.6,
+          "lon": 35.5,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "MMR",
+          "name": "Myanmar",
+          "lat": 21.9,
+          "lon": 95.9,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "NRU",
+          "name": "Nauru",
+          "lat": -0.5,
+          "lon": 166.9,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "NIC",
+          "name": "Nicaragua",
+          "lat": 12.8,
+          "lon": -85.2,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "NER",
+          "name": "Niger",
+          "lat": 17.6,
+          "lon": 8.0,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "MKD",
+          "name": "North Macedonia",
+          "lat": 41.6,
+          "lon": 21.7,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "OMN",
+          "name": "Oman",
+          "lat": 21.4,
+          "lon": 55.9,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "PLW",
+          "name": "Palau",
+          "lat": 7.5,
+          "lon": 134.5,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "PRY",
+          "name": "Paraguay",
+          "lat": -23.4,
+          "lon": -58.4,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Southern / Western hemisphere"
+        },
+        {
+          "code": "QAT",
+          "name": "Qatar",
+          "lat": 25.3,
+          "lon": 51.1,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "RUS",
+          "name": "Russia",
+          "lat": 61.5,
+          "lon": 105.3,
+          "tier": 1,
+          "hint": "Major global nation or landmark region \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "RWA",
+          "name": "Rwanda",
+          "lat": -1.9,
+          "lon": 29.8,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "KNA",
+          "name": "Saint Kitts and Nevis",
+          "lat": 17.3,
+          "lon": -62.7,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "LCA",
+          "name": "Saint Lucia",
+          "lat": 13.9,
+          "lon": -60.9,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "VCT",
+          "name": "Saint Vincent and the Grenadines",
+          "lat": 12.9,
+          "lon": -61.2,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "WSM",
+          "name": "Samoa",
+          "lat": -13.7,
+          "lon": -172.1,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Western hemisphere"
+        },
+        {
+          "code": "SMR",
+          "name": "San Marino",
+          "lat": 43.9,
+          "lon": 12.4,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "STP",
+          "name": "Sao Tome and Principe",
+          "lat": 0.1,
+          "lon": 6.6,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "SLE",
+          "name": "Sierra Leone",
+          "lat": 8.4,
+          "lon": -11.7,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "SVN",
+          "name": "Slovenia",
+          "lat": 46.1,
+          "lon": 14.9,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "SLB",
+          "name": "Solomon Islands",
+          "lat": -9.6,
+          "lon": 160.1,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "SOM",
+          "name": "Somalia",
+          "lat": 5.1,
+          "lon": 46.1,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "SSD",
+          "name": "South Sudan",
+          "lat": 6.8,
+          "lon": 31.3,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "SDN",
+          "name": "Sudan",
+          "lat": 12.8,
+          "lon": 30.2,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "SUR",
+          "name": "Suriname",
+          "lat": 3.9,
+          "lon": -56.0,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "SYR",
+          "name": "Syria",
+          "lat": 34.8,
+          "lon": 38.9,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "TJK",
+          "name": "Tajikistan",
+          "lat": 38.8,
+          "lon": 71.2,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "TLS",
+          "name": "Timor-Leste",
+          "lat": -8.8,
+          "lon": 125.7,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "TGO",
+          "name": "Togo",
+          "lat": 8.6,
+          "lon": 0.8,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "TON",
+          "name": "Tonga",
+          "lat": -21.1,
+          "lon": -175.1,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Western hemisphere"
+        },
+        {
+          "code": "TTO",
+          "name": "Trinidad and Tobago",
+          "lat": 10.6,
+          "lon": -61.2,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Western hemisphere"
+        },
+        {
+          "code": "TKM",
+          "name": "Turkmenistan",
+          "lat": 38.9,
+          "lon": 59.5,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "TUV",
+          "name": "Tuvalu",
+          "lat": -7.1,
+          "lon": 177.6,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "UZB",
+          "name": "Uzbekistan",
+          "lat": 41.3,
+          "lon": 64.5,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "VUT",
+          "name": "Vanuatu",
+          "lat": -15.3,
+          "lon": 166.9,
+          "tier": 5,
+          "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "VAT",
+          "name": "Vatican City",
+          "lat": 41.9,
+          "lon": 12.4,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "YEM",
+          "name": "Yemen",
+          "lat": 15.5,
+          "lon": 48.5,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "ZMB",
+          "name": "Zambia",
+          "lat": -13.1,
+          "lon": 27.8,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "PRK",
+          "name": "North Korea",
+          "lat": 40.3,
+          "lon": 127.5,
+          "tier": 2,
+          "hint": "Recognizable country with clear geographic cues \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "PSE",
+          "name": "Palestine",
+          "lat": 31.9,
+          "lon": 35.2,
+          "tier": 4,
+          "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "XKX",
+          "name": "Kosovo",
+          "lat": 42.6,
+          "lon": 20.9,
+          "tier": 4,
+          "hint": "Partially recognized country in the western Balkans \u00b7 Northern / Eastern hemisphere"
+        },
+        {
+          "code": "PNG",
+          "name": "Papua New Guinea",
+          "lat": -6.3,
+          "lon": 147.1,
+          "tier": 3,
+          "hint": "Regional country, island, or notable territory \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "SYC",
+          "name": "Seychelles",
+          "lat": -4.68,
+          "lon": 55.48,
+          "tier": 4,
+          "hint": "Indian Ocean island country northeast of Madagascar \u00b7 Southern / Eastern hemisphere"
+        },
+        {
+          "code": "KIR",
+          "name": "Kiribati",
+          "lat": 1.82,
+          "lon": -157.38,
+          "tier": 4,
+          "hint": "Pacific island country near the equator and the international date line \u00b7 Northern / Western hemisphere"
+        }
+      ]
+    }
+  }
+}
