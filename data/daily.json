@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "difficulty": {
-    "level": 5,
-    "label": "Friday Gauntlet",
-    "multiplier": 1.5
+    "level": 1,
+    "label": "Saturday Reset",
+    "multiplier": 1.0
   },
   "wordsmith": {
-    "answer": "VALVE",
+    "answer": "BINGE",
     "validWords": [
       "ABHOR",
       "ABIDE",
@@ -603,48 +603,48 @@
   "links": {
     "categories": [
       {
+        "level": 1,
+        "title": "KITCHEN TOOLS",
+        "words": [
+          "SPATULA",
+          "LADLE",
+          "WHISK",
+          "TONGS"
+        ],
+        "hint": "Hand tools used to prepare or serve food."
+      },
+      {
+        "level": 1,
+        "title": "FASTENERS",
+        "words": [
+          "NAIL",
+          "SCREW",
+          "BOLT",
+          "RIVET"
+        ],
+        "hint": "Hardware used to join materials."
+      },
+      {
+        "level": 2,
+        "title": "PLANETS WITHOUT KNOWN RINGS",
+        "words": [
+          "MERCURY",
+          "VENUS",
+          "EARTH",
+          "MARS"
+        ],
+        "hint": "The four inner planets, none of which has a known ring system."
+      },
+      {
         "level": 3,
-        "title": "SPICES",
+        "title": "WORDS BEFORE 'WORK'",
         "words": [
-          "CUMIN",
-          "PAPRIKA",
-          "CINNAMON",
-          "TURMERIC"
+          "FIRE",
+          "CLOCK",
+          "NET",
+          "PATCH"
         ],
-        "hint": "Flavorings made from seeds, bark, or roots."
-      },
-      {
-        "level": 4,
-        "title": "STARTS WITH A BODY PART",
-        "words": [
-          "HANDSOME",
-          "LEGEND",
-          "ARMPIT",
-          "HEADWAY"
-        ],
-        "hint": "Look at the opening letters of each word."
-      },
-      {
-        "level": 4,
-        "title": "STARTS WITH A CURRENCY",
-        "words": [
-          "EUROPA",
-          "YENNING",
-          "FRANCINE",
-          "POUNDED"
-        ],
-        "hint": "Opening letters spell a currency name."
-      },
-      {
-        "level": 4,
-        "title": "ANAGRAMS OF 'STOP'",
-        "words": [
-          "POTS",
-          "TOPS",
-          "SPOT",
-          "OPTS"
-        ],
-        "hint": "Rearrange the letters of STOP."
+        "hint": "Put 'WORK' right after each word."
       }
     ]
   },
@@ -652,655 +652,664 @@
     "mini": {
       "size": 5,
       "grid": [
-        "##H#W",
-        "#CASH",
-        "HONEY",
-        "AIDE#",
-        "SLY##"
+        "ITS##",
+        "LEAN#",
+        "LATE#",
+        "#REAL",
+        "##DRY"
       ],
       "across": [
         {
-          "num": 3,
-          "row": 1,
-          "col": 1,
-          "answer": "CASH",
-          "clue": "Paper bills and coins",
-          "literalClue": "Paper bills and coins",
-          "hostileClue": "[Recant] Opposite or misdirection of: Paper bills and coins (4 letters)"
+          "num": 1,
+          "row": 0,
+          "col": 0,
+          "answer": "ITS",
+          "clue": "Belonging to it",
+          "literalClue": "Belonging to it",
+          "hostileClue": "[Recant] Opposite or misdirection of: Belonging to it (3 letters)"
         },
         {
-          "num": 5,
-          "row": 2,
+          "num": 4,
+          "row": 1,
           "col": 0,
-          "answer": "HONEY",
-          "clue": "Sweet substance made by bees",
-          "literalClue": "Sweet substance made by bees",
-          "hostileClue": "[Recant] Opposite or misdirection of: Sweet substance made by bees (5 letters)"
+          "answer": "LEAN",
+          "clue": "Tilt slightly",
+          "literalClue": "Tilt slightly",
+          "hostileClue": "[Recant] Opposite or misdirection of: Tilt slightly (4 letters)"
         },
         {
           "num": 6,
-          "row": 3,
+          "row": 2,
           "col": 0,
-          "answer": "AIDE",
-          "clue": "Trusted assistant",
-          "literalClue": "Trusted assistant",
-          "hostileClue": "[Recant] Opposite or misdirection of: Trusted assistant (4 letters)"
+          "answer": "LATE",
+          "clue": "Past due",
+          "literalClue": "Past due",
+          "hostileClue": "[Recant] Opposite or misdirection of: Past due (4 letters)"
         },
         {
           "num": 7,
+          "row": 3,
+          "col": 1,
+          "answer": "REAL",
+          "clue": "Authentic",
+          "literalClue": "Authentic",
+          "hostileClue": "[Recant] Opposite or misdirection of: Authentic (4 letters)"
+        },
+        {
+          "num": 9,
           "row": 4,
-          "col": 0,
-          "answer": "SLY",
-          "clue": "Cleverly secretive",
-          "literalClue": "Cleverly secretive",
-          "hostileClue": "[Recant] Opposite or misdirection of: Cleverly secretive (3 letters)"
+          "col": 2,
+          "answer": "DRY",
+          "clue": "Arid or free of moisture",
+          "literalClue": "Arid or free of moisture",
+          "hostileClue": "[Recant] Opposite or misdirection of: Arid or free of moisture (3 letters)"
         }
       ],
       "down": [
         {
           "num": 1,
           "row": 0,
-          "col": 2,
-          "answer": "HANDY",
-          "clue": "Convenient or skilled with tools",
-          "literalClue": "Convenient or skilled with tools",
-          "hostileClue": "[Recant] Opposite or misdirection of: Convenient or skilled with tools (5 letters)"
+          "col": 0,
+          "answer": "ILL",
+          "clue": "Unwell",
+          "literalClue": "Unwell",
+          "hostileClue": "[Recant] Opposite or misdirection of: Unwell (3 letters)"
         },
         {
           "num": 2,
           "row": 0,
-          "col": 4,
-          "answer": "WHY",
-          "clue": "For what reason",
-          "literalClue": "For what reason",
-          "hostileClue": "[Recant] Opposite or misdirection of: For what reason (3 letters)"
+          "col": 1,
+          "answer": "TEAR",
+          "clue": "Rip",
+          "literalClue": "Rip",
+          "hostileClue": "[Recant] Opposite or misdirection of: Rip (4 letters)"
         },
         {
           "num": 3,
-          "row": 1,
-          "col": 1,
-          "answer": "COIL",
-          "clue": "Spiral or loop of wire or rope",
-          "literalClue": "Spiral or loop of wire or rope",
-          "hostileClue": "[Recant] Opposite or misdirection of: Spiral or loop of wire or rope (4 letters)"
-        },
-        {
-          "num": 4,
-          "row": 1,
-          "col": 3,
-          "answer": "SEE",
-          "clue": "Look at",
-          "literalClue": "Look at",
-          "hostileClue": "[Recant] Opposite or misdirection of: Look at (3 letters)"
+          "row": 0,
+          "col": 2,
+          "answer": "SATED",
+          "clue": "Fully satisfied with food or drink",
+          "literalClue": "Fully satisfied with food or drink",
+          "hostileClue": "[Recant] Opposite or misdirection of: Fully satisfied with food or drink (5 letters)"
         },
         {
           "num": 5,
-          "row": 2,
-          "col": 0,
-          "answer": "HAS",
-          "clue": "Possesses",
-          "literalClue": "Possesses",
-          "hostileClue": "[Recant] Opposite or misdirection of: Possesses (3 letters)"
+          "row": 1,
+          "col": 3,
+          "answer": "NEAR",
+          "clue": "Close by",
+          "literalClue": "Close by",
+          "hostileClue": "[Recant] Opposite or misdirection of: Close by (4 letters)"
         }
       ]
     },
     "midi": {
       "size": 9,
       "grid": [
-        "B#FI#ALTO",
-        "EPIC#ROOM",
-        "TALK#BONE",
-        "ALL##OPEN",
-        "###PAR###",
-        "DATA##WAS",
-        "EVEN#FAME",
-        "MINT#OVEN",
-        "ODDS#RENT"
+        "#ARC#TASK",
+        "SCAR#IRON",
+        "KITE#PILE",
+        "IDEA##DOE",
+        "###MOB###",
+        "USE##ICON",
+        "SOAP#LONE",
+        "ELSE#LACE",
+        "DEEP#SLED"
       ],
       "across": [
+        {
+          "num": 1,
+          "row": 0,
+          "col": 1,
+          "answer": "ARC",
+          "clue": "Curved path or circle segment",
+          "literalClue": "Curved path or circle segment",
+          "hostileClue": "[Recant] Opposite or misdirection of: Curved path or circle segment (3 letters)"
+        },
         {
           "num": 4,
           "row": 0,
           "col": 5,
-          "answer": "ALTO",
-          "clue": "Lower female choir voice",
-          "literalClue": "Lower female choir voice",
-          "hostileClue": "[Recant] Opposite or misdirection of: Lower female choir voice (4 letters)"
+          "answer": "TASK",
+          "clue": "Action item",
+          "literalClue": "Action item",
+          "hostileClue": "[Recant] Opposite or misdirection of: Action item (4 letters)"
         },
         {
           "num": 8,
           "row": 1,
           "col": 0,
-          "answer": "EPIC",
-          "clue": "Grand heroic tale",
-          "literalClue": "Grand heroic tale",
-          "hostileClue": "[Recant] Opposite or misdirection of: Grand heroic tale (4 letters)"
+          "answer": "SCAR",
+          "clue": "Healed mark",
+          "literalClue": "Healed mark",
+          "hostileClue": "[Recant] Opposite or misdirection of: Healed mark (4 letters)"
+        },
+        {
+          "num": 9,
+          "row": 1,
+          "col": 5,
+          "answer": "IRON",
+          "clue": "Clothes presser or heavy metal",
+          "literalClue": "Clothes presser or heavy metal",
+          "hostileClue": "[Recant] Opposite or misdirection of: Clothes presser or heavy metal (4 letters)"
         },
         {
           "num": 10,
-          "row": 1,
-          "col": 5,
-          "answer": "ROOM",
-          "clue": "Chamber",
-          "literalClue": "Chamber",
-          "hostileClue": "[Recant] Opposite or misdirection of: Chamber (4 letters)"
+          "row": 2,
+          "col": 0,
+          "answer": "KITE",
+          "clue": "String-flown wind toy",
+          "literalClue": "String-flown wind toy",
+          "hostileClue": "[Recant] Opposite or misdirection of: String-flown wind toy (4 letters)"
         },
         {
           "num": 11,
           "row": 2,
-          "col": 0,
-          "answer": "TALK",
-          "clue": "Converse",
-          "literalClue": "Converse",
-          "hostileClue": "[Recant] Opposite or misdirection of: Converse (4 letters)"
+          "col": 5,
+          "answer": "PILE",
+          "clue": "Neat stack",
+          "literalClue": "Neat stack",
+          "hostileClue": "[Recant] Opposite or misdirection of: Neat stack (4 letters)"
         },
         {
           "num": 12,
-          "row": 2,
-          "col": 5,
-          "answer": "BONE",
-          "clue": "Skeleton piece",
-          "literalClue": "Skeleton piece",
-          "hostileClue": "[Recant] Opposite or misdirection of: Skeleton piece (4 letters)"
+          "row": 3,
+          "col": 0,
+          "answer": "IDEA",
+          "clue": "Bright concept",
+          "literalClue": "Bright concept",
+          "hostileClue": "[Recant] Opposite or misdirection of: Bright concept (4 letters)"
         },
         {
           "num": 13,
           "row": 3,
-          "col": 0,
-          "answer": "ALL",
-          "clue": "The whole amount",
-          "literalClue": "The whole amount",
-          "hostileClue": "[Recant] Opposite or misdirection of: The whole amount (3 letters)"
+          "col": 6,
+          "answer": "DOE",
+          "clue": "Female deer",
+          "literalClue": "Female deer",
+          "hostileClue": "[Recant] Opposite or misdirection of: Female deer (3 letters)"
         },
         {
           "num": 14,
-          "row": 3,
-          "col": 5,
-          "answer": "OPEN",
-          "clue": "Unlocked",
-          "literalClue": "Unlocked",
-          "hostileClue": "[Recant] Opposite or misdirection of: Unlocked (4 letters)"
-        },
-        {
-          "num": 15,
           "row": 4,
           "col": 3,
-          "answer": "PAR",
-          "clue": "Standard number of strokes on a golf hole",
-          "literalClue": "Standard number of strokes on a golf hole",
-          "hostileClue": "[Recant] Opposite or misdirection of: Standard number of strokes on a golf hole (3 letters)"
+          "answer": "MOB",
+          "clue": "Rowdy crowd",
+          "literalClue": "Rowdy crowd",
+          "hostileClue": "[Recant] Opposite or misdirection of: Rowdy crowd (3 letters)"
         },
         {
           "num": 16,
           "row": 5,
           "col": 0,
-          "answer": "DATA",
-          "clue": "Analytics facts and figures",
-          "literalClue": "Analytics facts and figures",
-          "hostileClue": "[Recant] Opposite or misdirection of: Analytics facts and figures (4 letters)"
+          "answer": "USE",
+          "clue": "Put to work",
+          "literalClue": "Put to work",
+          "hostileClue": "[Recant] Opposite or misdirection of: Put to work (3 letters)"
         },
         {
           "num": 19,
           "row": 5,
-          "col": 6,
-          "answer": "WAS",
-          "clue": "Past tense of 'be'",
-          "literalClue": "Past tense of 'be'",
-          "hostileClue": "[Recant] Opposite or misdirection of: Past tense of 'be' (3 letters)"
-        },
-        {
-          "num": 22,
-          "row": 6,
-          "col": 0,
-          "answer": "EVEN",
-          "clue": "Flat or divisible by two",
-          "literalClue": "Flat or divisible by two",
-          "hostileClue": "[Recant] Opposite or misdirection of: Flat or divisible by two (4 letters)"
+          "col": 5,
+          "answer": "ICON",
+          "clue": "App screen symbol",
+          "literalClue": "App screen symbol",
+          "hostileClue": "[Recant] Opposite or misdirection of: App screen symbol (4 letters)"
         },
         {
           "num": 23,
           "row": 6,
-          "col": 5,
-          "answer": "FAME",
-          "clue": "Public renown",
-          "literalClue": "Public renown",
-          "hostileClue": "[Recant] Opposite or misdirection of: Public renown (4 letters)"
-        },
-        {
-          "num": 24,
-          "row": 7,
           "col": 0,
-          "answer": "MINT",
-          "clue": "Mojito herb or coin factory",
-          "literalClue": "Mojito herb or coin factory",
-          "hostileClue": "[Recant] Opposite or misdirection of: Mojito herb or coin factory (4 letters)"
+          "answer": "SOAP",
+          "clue": "Cleanser bar",
+          "literalClue": "Cleanser bar",
+          "hostileClue": "[Recant] Opposite or misdirection of: Cleanser bar (4 letters)"
         },
         {
           "num": 25,
-          "row": 7,
+          "row": 6,
           "col": 5,
-          "answer": "OVEN",
-          "clue": "Baking chamber",
-          "literalClue": "Baking chamber",
-          "hostileClue": "[Recant] Opposite or misdirection of: Baking chamber (4 letters)"
+          "answer": "LONE",
+          "clue": "Solitary",
+          "literalClue": "Solitary",
+          "hostileClue": "[Recant] Opposite or misdirection of: Solitary (4 letters)"
         },
         {
           "num": 26,
-          "row": 8,
+          "row": 7,
           "col": 0,
-          "answer": "ODDS",
-          "clue": "Probability ratio",
-          "literalClue": "Probability ratio",
-          "hostileClue": "[Recant] Opposite or misdirection of: Probability ratio (4 letters)"
+          "answer": "ELSE",
+          "clue": "Otherwise",
+          "literalClue": "Otherwise",
+          "hostileClue": "[Recant] Opposite or misdirection of: Otherwise (4 letters)"
         },
         {
           "num": 27,
+          "row": 7,
+          "col": 5,
+          "answer": "LACE",
+          "clue": "Sneaker string",
+          "literalClue": "Sneaker string",
+          "hostileClue": "[Recant] Opposite or misdirection of: Sneaker string (4 letters)"
+        },
+        {
+          "num": 28,
+          "row": 8,
+          "col": 0,
+          "answer": "DEEP",
+          "clue": "Extending far down",
+          "literalClue": "Extending far down",
+          "hostileClue": "[Recant] Opposite or misdirection of: Extending far down (4 letters)"
+        },
+        {
+          "num": 29,
           "row": 8,
           "col": 5,
-          "answer": "RENT",
-          "clue": "Apartment lease",
-          "literalClue": "Apartment lease",
-          "hostileClue": "[Recant] Opposite or misdirection of: Apartment lease (4 letters)"
+          "answer": "SLED",
+          "clue": "Snow glider",
+          "literalClue": "Snow glider",
+          "hostileClue": "[Recant] Opposite or misdirection of: Snow glider (4 letters)"
         }
       ],
       "down": [
         {
           "num": 1,
           "row": 0,
-          "col": 0,
-          "answer": "BETA",
-          "clue": "Second Greek letter",
-          "literalClue": "Second Greek letter",
-          "hostileClue": "[Recant] Opposite or misdirection of: Second Greek letter (4 letters)"
+          "col": 1,
+          "answer": "ACID",
+          "clue": "pH below 7",
+          "literalClue": "pH below 7",
+          "hostileClue": "[Recant] Opposite or misdirection of: pH below 7 (4 letters)"
         },
         {
           "num": 2,
           "row": 0,
           "col": 2,
-          "answer": "FILL",
-          "clue": "Top off",
-          "literalClue": "Top off",
-          "hostileClue": "[Recant] Opposite or misdirection of: Top off (4 letters)"
+          "answer": "RATE",
+          "clue": "Speed or fee",
+          "literalClue": "Speed or fee",
+          "hostileClue": "[Recant] Opposite or misdirection of: Speed or fee (4 letters)"
         },
         {
           "num": 3,
           "row": 0,
           "col": 3,
-          "answer": "ICK",
-          "clue": "Expression of disgust",
-          "literalClue": "Expression of disgust",
-          "hostileClue": "[Recant] Opposite or misdirection of: Expression of disgust (3 letters)"
+          "answer": "CREAM",
+          "clue": "Thick dairy product",
+          "literalClue": "Thick dairy product",
+          "hostileClue": "[Recant] Opposite or misdirection of: Thick dairy product (5 letters)"
         },
         {
           "num": 4,
           "row": 0,
           "col": 5,
-          "answer": "ARBOR",
-          "clue": "Shaded garden structure",
-          "literalClue": "Shaded garden structure",
-          "hostileClue": "[Recant] Opposite or misdirection of: Shaded garden structure (5 letters)"
+          "answer": "TIP",
+          "clue": "Gratuity or pointed end",
+          "literalClue": "Gratuity or pointed end",
+          "hostileClue": "[Recant] Opposite or misdirection of: Gratuity or pointed end (3 letters)"
         },
         {
           "num": 5,
           "row": 0,
           "col": 6,
-          "answer": "LOOP",
-          "clue": "Closed circuit",
-          "literalClue": "Closed circuit",
-          "hostileClue": "[Recant] Opposite or misdirection of: Closed circuit (4 letters)"
+          "answer": "ARID",
+          "clue": "Desert-dry",
+          "literalClue": "Desert-dry",
+          "hostileClue": "[Recant] Opposite or misdirection of: Desert-dry (4 letters)"
         },
         {
           "num": 6,
           "row": 0,
           "col": 7,
-          "answer": "TONE",
-          "clue": "Musical pitch",
-          "literalClue": "Musical pitch",
-          "hostileClue": "[Recant] Opposite or misdirection of: Musical pitch (4 letters)"
+          "answer": "SOLO",
+          "clue": "Flying alone",
+          "literalClue": "Flying alone",
+          "hostileClue": "[Recant] Opposite or misdirection of: Flying alone (4 letters)"
         },
         {
           "num": 7,
           "row": 0,
           "col": 8,
-          "answer": "OMEN",
-          "clue": "Prophetic sign",
-          "literalClue": "Prophetic sign",
-          "hostileClue": "[Recant] Opposite or misdirection of: Prophetic sign (4 letters)"
+          "answer": "KNEE",
+          "clue": "Leg hinge joint",
+          "literalClue": "Leg hinge joint",
+          "hostileClue": "[Recant] Opposite or misdirection of: Leg hinge joint (4 letters)"
         },
         {
-          "num": 9,
+          "num": 8,
           "row": 1,
-          "col": 1,
-          "answer": "PAL",
-          "clue": "Close friend",
-          "literalClue": "Close friend",
-          "hostileClue": "[Recant] Opposite or misdirection of: Close friend (3 letters)"
+          "col": 0,
+          "answer": "SKI",
+          "clue": "Snow gliding runner",
+          "literalClue": "Snow gliding runner",
+          "hostileClue": "[Recant] Opposite or misdirection of: Snow gliding runner (3 letters)"
         },
         {
           "num": 15,
           "row": 4,
-          "col": 3,
-          "answer": "PANTS",
-          "clue": "Trousers",
-          "literalClue": "Trousers",
-          "hostileClue": "[Recant] Opposite or misdirection of: Trousers (5 letters)"
+          "col": 5,
+          "answer": "BILLS",
+          "clue": "Invoices, beaks, or bank notes",
+          "literalClue": "Invoices, beaks, or bank notes",
+          "hostileClue": "[Recant] Opposite or misdirection of: Invoices, beaks, or bank notes (5 letters)"
         },
         {
           "num": 16,
           "row": 5,
           "col": 0,
-          "answer": "DEMO",
-          "clue": "Trial preview",
-          "literalClue": "Trial preview",
-          "hostileClue": "[Recant] Opposite or misdirection of: Trial preview (4 letters)"
+          "answer": "USED",
+          "clue": "Pre-owned",
+          "literalClue": "Pre-owned",
+          "hostileClue": "[Recant] Opposite or misdirection of: Pre-owned (4 letters)"
         },
         {
           "num": 17,
           "row": 5,
           "col": 1,
-          "answer": "AVID",
-          "clue": "Enthusiastic",
-          "literalClue": "Enthusiastic",
-          "hostileClue": "[Recant] Opposite or misdirection of: Enthusiastic (4 letters)"
+          "answer": "SOLE",
+          "clue": "Shoe bottom",
+          "literalClue": "Shoe bottom",
+          "hostileClue": "[Recant] Opposite or misdirection of: Shoe bottom (4 letters)"
         },
         {
           "num": 18,
           "row": 5,
           "col": 2,
-          "answer": "TEND",
-          "clue": "Care for",
-          "literalClue": "Care for",
-          "hostileClue": "[Recant] Opposite or misdirection of: Care for (4 letters)"
-        },
-        {
-          "num": 19,
-          "row": 5,
-          "col": 6,
-          "answer": "WAVE",
-          "clue": "Ocean swell",
-          "literalClue": "Ocean swell",
-          "hostileClue": "[Recant] Opposite or misdirection of: Ocean swell (4 letters)"
+          "answer": "EASE",
+          "clue": "Comfort and simplicity",
+          "literalClue": "Comfort and simplicity",
+          "hostileClue": "[Recant] Opposite or misdirection of: Comfort and simplicity (4 letters)"
         },
         {
           "num": 20,
           "row": 5,
-          "col": 7,
-          "answer": "AMEN",
-          "clue": "Closing word of many prayers",
-          "literalClue": "Closing word of many prayers",
-          "hostileClue": "[Recant] Opposite or misdirection of: Closing word of many prayers (4 letters)"
+          "col": 6,
+          "answer": "COAL",
+          "clue": "Black fossil fuel",
+          "literalClue": "Black fossil fuel",
+          "hostileClue": "[Recant] Opposite or misdirection of: Black fossil fuel (4 letters)"
         },
         {
           "num": 21,
           "row": 5,
-          "col": 8,
-          "answer": "SENT",
-          "clue": "Mailed",
-          "literalClue": "Mailed",
-          "hostileClue": "[Recant] Opposite or misdirection of: Mailed (4 letters)"
+          "col": 7,
+          "answer": "ONCE",
+          "clue": "One single time",
+          "literalClue": "One single time",
+          "hostileClue": "[Recant] Opposite or misdirection of: One single time (4 letters)"
         },
         {
-          "num": 23,
+          "num": 22,
+          "row": 5,
+          "col": 8,
+          "answer": "NEED",
+          "clue": "Require",
+          "literalClue": "Require",
+          "hostileClue": "[Recant] Opposite or misdirection of: Require (4 letters)"
+        },
+        {
+          "num": 24,
           "row": 6,
-          "col": 5,
-          "answer": "FOR",
-          "clue": "In support of",
-          "literalClue": "In support of",
-          "hostileClue": "[Recant] Opposite or misdirection of: In support of (3 letters)"
+          "col": 3,
+          "answer": "PEP",
+          "clue": "Energy and liveliness",
+          "literalClue": "Energy and liveliness",
+          "hostileClue": "[Recant] Opposite or misdirection of: Energy and liveliness (3 letters)"
         }
       ]
     },
     "daily": {
       "size": 13,
       "grid": [
-        "JAR#BO#JA#VOW",
-        "AGE#ABOUT#ARE",
-        "ZED#YEAST#TAN",
-        "ZD##OY#TI##LT",
-        "####U###C####",
-        "ASK##BAR##BAG",
-        "HUE#AUDIO#ICY",
-        "ANY##DOG##GEM",
-        "####B###B####",
-        "SL##ES#MO##LK",
-        "PUP#GAVEL#WON",
-        "IRE#AGENT#AGO",
-        "NET#NEXUS#DOT"
+        "ANT#BREAK#DUE",
+        "MAR#YEARN#END",
+        "IVY#LATTE#WIG",
+        "DY##AD#SL##TE",
+        "####W###L####",
+        "BAD##CAP##HEM",
+        "EWE#HOTEL#ORE",
+        "TEN##TEA##PAN",
+        "####R###Y####",
+        "EM##AF#GO##RS",
+        "VET#BODED#OUT",
+        "EMU#BRINE#ALE",
+        "#OB#IMPEL#FEW"
       ],
       "across": [
         {
           "num": 1,
           "row": 0,
           "col": 0,
-          "answer": "JAR",
-          "clue": "Mason glass container",
-          "literalClue": "Mason glass container",
-          "hostileClue": "[Recant] Opposite or misdirection of: Mason glass container (3 letters)"
+          "answer": "ANT",
+          "clue": "Colony insect",
+          "literalClue": "Colony insect",
+          "hostileClue": "[Recant] Opposite or misdirection of: Colony insect (3 letters)"
         },
         {
-          "num": 8,
+          "num": 4,
+          "row": 0,
+          "col": 4,
+          "answer": "BREAK",
+          "clue": "Crack, rest pause, or dawn",
+          "literalClue": "Crack, rest pause, or dawn",
+          "hostileClue": "[Recant] Opposite or misdirection of: Crack, rest pause, or dawn (5 letters)"
+        },
+        {
+          "num": 9,
           "row": 0,
           "col": 10,
-          "answer": "VOW",
-          "clue": "Solemn oath",
-          "literalClue": "Solemn oath",
-          "hostileClue": "[Recant] Opposite or misdirection of: Solemn oath (3 letters)"
-        },
-        {
-          "num": 11,
-          "row": 1,
-          "col": 0,
-          "answer": "AGE",
-          "clue": "Historical era or years lived",
-          "literalClue": "Historical era or years lived",
-          "hostileClue": "[Recant] Opposite or misdirection of: Historical era or years lived (3 letters)"
+          "answer": "DUE",
+          "clue": "Owed or expected",
+          "literalClue": "Owed or expected",
+          "hostileClue": "[Recant] Opposite or misdirection of: Owed or expected (3 letters)"
         },
         {
           "num": 12,
           "row": 1,
+          "col": 0,
+          "answer": "MAR",
+          "clue": "Damage or spoil",
+          "literalClue": "Damage or spoil",
+          "hostileClue": "[Recant] Opposite or misdirection of: Damage or spoil (3 letters)"
+        },
+        {
+          "num": 13,
+          "row": 1,
           "col": 4,
-          "answer": "ABOUT",
-          "clue": "Roughly or concerning",
-          "literalClue": "Roughly or concerning",
-          "hostileClue": "[Recant] Opposite or misdirection of: Roughly or concerning (5 letters)"
+          "answer": "YEARN",
+          "clue": "Long deeply for",
+          "literalClue": "Long deeply for",
+          "hostileClue": "[Recant] Opposite or misdirection of: Long deeply for (5 letters)"
         },
         {
           "num": 14,
           "row": 1,
           "col": 10,
-          "answer": "ARE",
-          "clue": "Plural form of the verb 'be'",
-          "literalClue": "Plural form of the verb 'be'",
-          "hostileClue": "[Recant] Opposite or misdirection of: Plural form of the verb 'be' (3 letters)"
+          "answer": "END",
+          "clue": "Finish line",
+          "literalClue": "Finish line",
+          "hostileClue": "[Recant] Opposite or misdirection of: Finish line (3 letters)"
         },
         {
           "num": 15,
           "row": 2,
           "col": 0,
-          "answer": "ZED",
-          "clue": "Name of the letter Z in British English",
-          "literalClue": "Name of the letter Z in British English",
-          "hostileClue": "[Recant] Opposite or misdirection of: Name of the letter Z in British English (3 letters)"
+          "answer": "IVY",
+          "clue": "Climbing wall vine",
+          "literalClue": "Climbing wall vine",
+          "hostileClue": "[Recant] Opposite or misdirection of: Climbing wall vine (3 letters)"
         },
         {
           "num": 16,
           "row": 2,
           "col": 4,
-          "answer": "YEAST",
-          "clue": "Fermenting fungus in dough or beer",
-          "literalClue": "Fermenting fungus in dough or beer",
-          "hostileClue": "[Recant] Opposite or misdirection of: Fermenting fungus in dough or beer (5 letters)"
+          "answer": "LATTE",
+          "clue": "Espresso with steamed milk",
+          "literalClue": "Espresso with steamed milk",
+          "hostileClue": "[Recant] Opposite or misdirection of: Espresso with steamed milk (5 letters)"
         },
         {
           "num": 17,
           "row": 2,
           "col": 10,
-          "answer": "TAN",
-          "clue": "Sun-bronzed",
-          "literalClue": "Sun-bronzed",
-          "hostileClue": "[Recant] Opposite or misdirection of: Sun-bronzed (3 letters)"
+          "answer": "WIG",
+          "clue": "Artificial hairpiece",
+          "literalClue": "Artificial hairpiece",
+          "hostileClue": "[Recant] Opposite or misdirection of: Artificial hairpiece (3 letters)"
         },
         {
           "num": 22,
           "row": 5,
           "col": 0,
-          "answer": "ASK",
-          "clue": "Pose a question",
-          "literalClue": "Pose a question",
-          "hostileClue": "[Recant] Opposite or misdirection of: Pose a question (3 letters)"
+          "answer": "BAD",
+          "clue": "Naughty or spoiled",
+          "literalClue": "Naughty or spoiled",
+          "hostileClue": "[Recant] Opposite or misdirection of: Naughty or spoiled (3 letters)"
         },
         {
           "num": 25,
           "row": 5,
           "col": 5,
-          "answer": "BAR",
-          "clue": "Pub or metal rod",
-          "literalClue": "Pub or metal rod",
-          "hostileClue": "[Recant] Opposite or misdirection of: Pub or metal rod (3 letters)"
+          "answer": "CAP",
+          "clue": "Brimmed hat or bottle lid",
+          "literalClue": "Brimmed hat or bottle lid",
+          "hostileClue": "[Recant] Opposite or misdirection of: Brimmed hat or bottle lid (3 letters)"
         },
         {
           "num": 28,
           "row": 5,
           "col": 10,
-          "answer": "BAG",
-          "clue": "Tote or sack",
-          "literalClue": "Tote or sack",
-          "hostileClue": "[Recant] Opposite or misdirection of: Tote or sack (3 letters)"
+          "answer": "HEM",
+          "clue": "Folded edge of fabric",
+          "literalClue": "Folded edge of fabric",
+          "hostileClue": "[Recant] Opposite or misdirection of: Folded edge of fabric (3 letters)"
         },
         {
           "num": 31,
           "row": 6,
           "col": 0,
-          "answer": "HUE",
-          "clue": "A color or shade",
-          "literalClue": "A color or shade",
-          "hostileClue": "[Recant] Opposite or misdirection of: A color or shade (3 letters)"
+          "answer": "EWE",
+          "clue": "Adult female sheep",
+          "literalClue": "Adult female sheep",
+          "hostileClue": "[Recant] Opposite or misdirection of: Adult female sheep (3 letters)"
         },
         {
           "num": 32,
           "row": 6,
           "col": 4,
-          "answer": "AUDIO",
-          "clue": "Relating to recorded or heard sound",
-          "literalClue": "Relating to recorded or heard sound",
-          "hostileClue": "[Recant] Opposite or misdirection of: Relating to recorded or heard sound (5 letters)"
+          "answer": "HOTEL",
+          "clue": "Lodging establishment for travelers",
+          "literalClue": "Lodging establishment for travelers",
+          "hostileClue": "[Recant] Opposite or misdirection of: Lodging establishment for travelers (5 letters)"
         },
         {
           "num": 33,
           "row": 6,
           "col": 10,
-          "answer": "ICY",
-          "clue": "Frosty and slick",
-          "literalClue": "Frosty and slick",
-          "hostileClue": "[Recant] Opposite or misdirection of: Frosty and slick (3 letters)"
+          "answer": "ORE",
+          "clue": "Metal-bearing rock",
+          "literalClue": "Metal-bearing rock",
+          "hostileClue": "[Recant] Opposite or misdirection of: Metal-bearing rock (3 letters)"
         },
         {
           "num": 34,
           "row": 7,
           "col": 0,
-          "answer": "ANY",
-          "clue": "One or some, without specifying which",
-          "literalClue": "One or some, without specifying which",
-          "hostileClue": "[Recant] Opposite or misdirection of: One or some, without specifying which (3 letters)"
+          "answer": "TEN",
+          "clue": "Decade count",
+          "literalClue": "Decade count",
+          "hostileClue": "[Recant] Opposite or misdirection of: Decade count (3 letters)"
         },
         {
           "num": 35,
           "row": 7,
           "col": 5,
-          "answer": "DOG",
-          "clue": "Loyal canine",
-          "literalClue": "Loyal canine",
-          "hostileClue": "[Recant] Opposite or misdirection of: Loyal canine (3 letters)"
+          "answer": "TEA",
+          "clue": "Steeped leaf drink",
+          "literalClue": "Steeped leaf drink",
+          "hostileClue": "[Recant] Opposite or misdirection of: Steeped leaf drink (3 letters)"
         },
         {
           "num": 36,
           "row": 7,
           "col": 10,
-          "answer": "GEM",
-          "clue": "Cut precious stone",
-          "literalClue": "Cut precious stone",
-          "hostileClue": "[Recant] Opposite or misdirection of: Cut precious stone (3 letters)"
+          "answer": "PAN",
+          "clue": "Skillet",
+          "literalClue": "Skillet",
+          "hostileClue": "[Recant] Opposite or misdirection of: Skillet (3 letters)"
         },
         {
           "num": 46,
           "row": 10,
           "col": 0,
-          "answer": "PUP",
-          "clue": "Young dog or seal",
-          "literalClue": "Young dog or seal",
-          "hostileClue": "[Recant] Opposite or misdirection of: Young dog or seal (3 letters)"
+          "answer": "VET",
+          "clue": "Animal doctor",
+          "literalClue": "Animal doctor",
+          "hostileClue": "[Recant] Opposite or misdirection of: Animal doctor (3 letters)"
         },
         {
           "num": 48,
           "row": 10,
           "col": 4,
-          "answer": "GAVEL",
-          "clue": "Judge's wooden mallet",
-          "literalClue": "Judge's wooden mallet",
-          "hostileClue": "[Recant] Opposite or misdirection of: Judge's wooden mallet (5 letters)"
+          "answer": "BODED",
+          "clue": "Portended",
+          "literalClue": "Portended",
+          "hostileClue": "[Recant] Opposite or misdirection of: Portended (5 letters)"
         },
         {
           "num": 50,
           "row": 10,
           "col": 10,
-          "answer": "WON",
-          "clue": "Came out victorious",
-          "literalClue": "Came out victorious",
-          "hostileClue": "[Recant] Opposite or misdirection of: Came out victorious (3 letters)"
+          "answer": "OUT",
+          "clue": "Not inside",
+          "literalClue": "Not inside",
+          "hostileClue": "[Recant] Opposite or misdirection of: Not inside (3 letters)"
         },
         {
           "num": 51,
           "row": 11,
           "col": 0,
-          "answer": "IRE",
-          "clue": "Anger or indignation",
-          "literalClue": "Anger or indignation",
-          "hostileClue": "[Recant] Opposite or misdirection of: Anger or indignation (3 letters)"
+          "answer": "EMU",
+          "clue": "Large flightless Australian bird",
+          "literalClue": "Large flightless Australian bird",
+          "hostileClue": "[Recant] Opposite or misdirection of: Large flightless Australian bird (3 letters)"
         },
         {
           "num": 52,
           "row": 11,
           "col": 4,
-          "answer": "AGENT",
-          "clue": "Representative or secret operative",
-          "literalClue": "Representative or secret operative",
-          "hostileClue": "[Recant] Opposite or misdirection of: Representative or secret operative (5 letters)"
+          "answer": "BRINE",
+          "clue": "Salt water",
+          "literalClue": "Salt water",
+          "hostileClue": "[Recant] Opposite or misdirection of: Salt water (5 letters)"
         },
         {
           "num": 53,
           "row": 11,
           "col": 10,
-          "answer": "AGO",
-          "clue": "In the past",
-          "literalClue": "In the past",
-          "hostileClue": "[Recant] Opposite or misdirection of: In the past (3 letters)"
-        },
-        {
-          "num": 54,
-          "row": 12,
-          "col": 0,
-          "answer": "NET",
-          "clue": "Mesh trap or profit after costs",
-          "literalClue": "Mesh trap or profit after costs",
-          "hostileClue": "[Recant] Opposite or misdirection of: Mesh trap or profit after costs (3 letters)"
+          "answer": "ALE",
+          "clue": "Brewed alcoholic drink",
+          "literalClue": "Brewed alcoholic drink",
+          "hostileClue": "[Recant] Opposite or misdirection of: Brewed alcoholic drink (3 letters)"
         },
         {
           "num": 55,
           "row": 12,
           "col": 4,
-          "answer": "NEXUS",
-          "clue": "Central link or connection",
-          "literalClue": "Central link or connection",
-          "hostileClue": "[Recant] Opposite or misdirection of: Central link or connection (5 letters)"
+          "answer": "IMPEL",
+          "clue": "Drive or urge onward",
+          "literalClue": "Drive or urge onward",
+          "hostileClue": "[Recant] Opposite or misdirection of: Drive or urge onward (5 letters)"
         },
         {
           "num": 56,
           "row": 12,
           "col": 10,
-          "answer": "DOT",
-          "clue": "Tiny round spot",
-          "literalClue": "Tiny round spot",
-          "hostileClue": "[Recant] Opposite or misdirection of: Tiny round spot (3 letters)"
+          "answer": "FEW",
+          "clue": "Not many",
+          "literalClue": "Not many",
+          "hostileClue": "[Recant] Opposite or misdirection of: Not many (3 letters)"
         }
       ],
       "down": [
@@ -1308,283 +1317,292 @@
           "num": 1,
           "row": 0,
           "col": 0,
-          "answer": "JAZZ",
-          "clue": "Improvised swing music",
-          "literalClue": "Improvised swing music",
-          "hostileClue": "[Recant] Opposite or misdirection of: Improvised swing music (4 letters)"
+          "answer": "AMID",
+          "clue": "Surrounded by",
+          "literalClue": "Surrounded by",
+          "hostileClue": "[Recant] Opposite or misdirection of: Surrounded by (4 letters)"
         },
         {
           "num": 2,
           "row": 0,
           "col": 1,
-          "answer": "AGED",
-          "clue": "Matured over time",
-          "literalClue": "Matured over time",
-          "hostileClue": "[Recant] Opposite or misdirection of: Matured over time (4 letters)"
+          "answer": "NAVY",
+          "clue": "Seagoing military branch",
+          "literalClue": "Seagoing military branch",
+          "hostileClue": "[Recant] Opposite or misdirection of: Seagoing military branch (4 letters)"
         },
         {
           "num": 3,
           "row": 0,
           "col": 2,
-          "answer": "RED",
-          "clue": "Crimson hue",
-          "literalClue": "Crimson hue",
-          "hostileClue": "[Recant] Opposite or misdirection of: Crimson hue (3 letters)"
+          "answer": "TRY",
+          "clue": "Make an attempt",
+          "literalClue": "Make an attempt",
+          "hostileClue": "[Recant] Opposite or misdirection of: Make an attempt (3 letters)"
         },
         {
           "num": 4,
           "row": 0,
           "col": 4,
-          "answer": "BAYOU",
-          "clue": "Slow marshy Southern waterway",
-          "literalClue": "Slow marshy Southern waterway",
-          "hostileClue": "[Recant] Opposite or misdirection of: Slow marshy Southern waterway (5 letters)"
+          "answer": "BYLAW",
+          "clue": "Organization or town rule",
+          "literalClue": "Organization or town rule",
+          "hostileClue": "[Recant] Opposite or misdirection of: Organization or town rule (5 letters)"
         },
         {
           "num": 5,
           "row": 0,
           "col": 5,
-          "answer": "OBEY",
-          "clue": "Follow orders",
-          "literalClue": "Follow orders",
-          "hostileClue": "[Recant] Opposite or misdirection of: Follow orders (4 letters)"
+          "answer": "READ",
+          "clue": "Peruse a book",
+          "literalClue": "Peruse a book",
+          "hostileClue": "[Recant] Opposite or misdirection of: Peruse a book (4 letters)"
         },
         {
           "num": 6,
           "row": 0,
-          "col": 7,
-          "answer": "JUST",
-          "clue": "Fair and impartial",
-          "literalClue": "Fair and impartial",
-          "hostileClue": "[Recant] Opposite or misdirection of: Fair and impartial (4 letters)"
+          "col": 6,
+          "answer": "EAT",
+          "clue": "Consume food",
+          "literalClue": "Consume food",
+          "hostileClue": "[Recant] Opposite or misdirection of: Consume food (3 letters)"
         },
         {
           "num": 7,
           "row": 0,
-          "col": 8,
-          "answer": "ATTIC",
-          "clue": "Top room under a roof",
-          "literalClue": "Top room under a roof",
-          "hostileClue": "[Recant] Opposite or misdirection of: Top room under a roof (5 letters)"
+          "col": 7,
+          "answer": "ARTS",
+          "clue": "Fine ___",
+          "literalClue": "Fine ___",
+          "hostileClue": "[Recant] Opposite or misdirection of: Fine ___ (4 letters)"
         },
         {
           "num": 8,
           "row": 0,
-          "col": 10,
-          "answer": "VAT",
-          "clue": "Large brewing tank",
-          "literalClue": "Large brewing tank",
-          "hostileClue": "[Recant] Opposite or misdirection of: Large brewing tank (3 letters)"
+          "col": 8,
+          "answer": "KNELL",
+          "clue": "Slow bell toll or sign of ending",
+          "literalClue": "Slow bell toll or sign of ending",
+          "hostileClue": "[Recant] Opposite or misdirection of: Slow bell toll or sign of ending (5 letters)"
         },
         {
           "num": 9,
           "row": 0,
-          "col": 11,
-          "answer": "ORAL",
-          "clue": "Spoken",
-          "literalClue": "Spoken",
-          "hostileClue": "[Recant] Opposite or misdirection of: Spoken (4 letters)"
+          "col": 10,
+          "answer": "DEW",
+          "clue": "Morning grass moisture",
+          "literalClue": "Morning grass moisture",
+          "hostileClue": "[Recant] Opposite or misdirection of: Morning grass moisture (3 letters)"
         },
         {
           "num": 10,
           "row": 0,
+          "col": 11,
+          "answer": "UNIT",
+          "clue": "Module",
+          "literalClue": "Module",
+          "hostileClue": "[Recant] Opposite or misdirection of: Module (4 letters)"
+        },
+        {
+          "num": 11,
+          "row": 0,
           "col": 12,
-          "answer": "WENT",
-          "clue": "Departed",
-          "literalClue": "Departed",
-          "hostileClue": "[Recant] Opposite or misdirection of: Departed (4 letters)"
+          "answer": "EDGE",
+          "clue": "Outer rim",
+          "literalClue": "Outer rim",
+          "hostileClue": "[Recant] Opposite or misdirection of: Outer rim (4 letters)"
         },
         {
           "num": 22,
           "row": 5,
           "col": 0,
-          "answer": "AHA",
-          "clue": "Exclamation of sudden understanding",
-          "literalClue": "Exclamation of sudden understanding",
-          "hostileClue": "[Recant] Opposite or misdirection of: Exclamation of sudden understanding (3 letters)"
+          "answer": "BET",
+          "clue": "Wager",
+          "literalClue": "Wager",
+          "hostileClue": "[Recant] Opposite or misdirection of: Wager (3 letters)"
         },
         {
           "num": 23,
           "row": 5,
           "col": 1,
-          "answer": "SUN",
-          "clue": "Our daytime star",
-          "literalClue": "Our daytime star",
-          "hostileClue": "[Recant] Opposite or misdirection of: Our daytime star (3 letters)"
+          "answer": "AWE",
+          "clue": "Reverent wonder",
+          "literalClue": "Reverent wonder",
+          "hostileClue": "[Recant] Opposite or misdirection of: Reverent wonder (3 letters)"
         },
         {
           "num": 24,
           "row": 5,
           "col": 2,
-          "answer": "KEY",
-          "clue": "Lock opener or map legend",
-          "literalClue": "Lock opener or map legend",
-          "hostileClue": "[Recant] Opposite or misdirection of: Lock opener or map legend (3 letters)"
+          "answer": "DEN",
+          "clue": "Fox burrow or cozy study",
+          "literalClue": "Fox burrow or cozy study",
+          "hostileClue": "[Recant] Opposite or misdirection of: Fox burrow or cozy study (3 letters)"
         },
         {
           "num": 25,
           "row": 5,
           "col": 5,
-          "answer": "BUD",
-          "clue": "Flower before it opens; or a friend",
-          "literalClue": "Flower before it opens; or a friend",
-          "hostileClue": "[Recant] Opposite or misdirection of: Flower before it opens; or a friend (3 letters)"
+          "answer": "COT",
+          "clue": "Small portable bed",
+          "literalClue": "Small portable bed",
+          "hostileClue": "[Recant] Opposite or misdirection of: Small portable bed (3 letters)"
         },
         {
           "num": 26,
           "row": 5,
           "col": 6,
-          "answer": "ADO",
-          "clue": "A fuss or commotion",
-          "literalClue": "A fuss or commotion",
-          "hostileClue": "[Recant] Opposite or misdirection of: A fuss or commotion (3 letters)"
+          "answer": "ATE",
+          "clue": "Finished a meal",
+          "literalClue": "Finished a meal",
+          "hostileClue": "[Recant] Opposite or misdirection of: Finished a meal (3 letters)"
         },
         {
           "num": 27,
           "row": 5,
           "col": 7,
-          "answer": "RIG",
-          "clue": "Large truck, informally",
-          "literalClue": "Large truck, informally",
-          "hostileClue": "[Recant] Opposite or misdirection of: Large truck, informally (3 letters)"
+          "answer": "PEA",
+          "clue": "Green pod seed",
+          "literalClue": "Green pod seed",
+          "hostileClue": "[Recant] Opposite or misdirection of: Green pod seed (3 letters)"
         },
         {
           "num": 28,
           "row": 5,
           "col": 10,
-          "answer": "BIG",
-          "clue": "Large in size",
-          "literalClue": "Large in size",
-          "hostileClue": "[Recant] Opposite or misdirection of: Large in size (3 letters)"
+          "answer": "HOP",
+          "clue": "Short jump",
+          "literalClue": "Short jump",
+          "hostileClue": "[Recant] Opposite or misdirection of: Short jump (3 letters)"
         },
         {
           "num": 29,
           "row": 5,
           "col": 11,
-          "answer": "ACE",
-          "clue": "Top playing card or expert pilot",
-          "literalClue": "Top playing card or expert pilot",
-          "hostileClue": "[Recant] Opposite or misdirection of: Top playing card or expert pilot (3 letters)"
+          "answer": "ERA",
+          "clue": "Major historical period",
+          "literalClue": "Major historical period",
+          "hostileClue": "[Recant] Opposite or misdirection of: Major historical period (3 letters)"
         },
         {
           "num": 30,
           "row": 5,
           "col": 12,
-          "answer": "GYM",
-          "clue": "Fitness workout hall",
-          "literalClue": "Fitness workout hall",
-          "hostileClue": "[Recant] Opposite or misdirection of: Fitness workout hall (3 letters)"
+          "answer": "MEN",
+          "clue": "Adult male people",
+          "literalClue": "Adult male people",
+          "hostileClue": "[Recant] Opposite or misdirection of: Adult male people (3 letters)"
         },
         {
           "num": 37,
           "row": 8,
           "col": 4,
-          "answer": "BEGAN",
-          "clue": "Started",
-          "literalClue": "Started",
-          "hostileClue": "[Recant] Opposite or misdirection of: Started (5 letters)"
+          "answer": "RABBI",
+          "clue": "Jewish scholar and spiritual leader",
+          "literalClue": "Jewish scholar and spiritual leader",
+          "hostileClue": "[Recant] Opposite or misdirection of: Jewish scholar and spiritual leader (5 letters)"
         },
         {
           "num": 38,
           "row": 8,
           "col": 8,
-          "answer": "BOLTS",
-          "clue": "Metal fasteners or dashes off",
-          "literalClue": "Metal fasteners or dashes off",
-          "hostileClue": "[Recant] Opposite or misdirection of: Metal fasteners or dashes off (5 letters)"
+          "answer": "YODEL",
+          "clue": "Sing with quick voice breaks",
+          "literalClue": "Sing with quick voice breaks",
+          "hostileClue": "[Recant] Opposite or misdirection of: Sing with quick voice breaks (5 letters)"
         },
         {
           "num": 39,
           "row": 9,
           "col": 0,
-          "answer": "SPIN",
-          "clue": "Rotate rapidly",
-          "literalClue": "Rotate rapidly",
-          "hostileClue": "[Recant] Opposite or misdirection of: Rotate rapidly (4 letters)"
+          "answer": "EVE",
+          "clue": "Night before a holiday",
+          "literalClue": "Night before a holiday",
+          "hostileClue": "[Recant] Opposite or misdirection of: Night before a holiday (3 letters)"
         },
         {
           "num": 40,
           "row": 9,
           "col": 1,
-          "answer": "LURE",
-          "clue": "Fishing bait",
-          "literalClue": "Fishing bait",
-          "hostileClue": "[Recant] Opposite or misdirection of: Fishing bait (4 letters)"
+          "answer": "MEMO",
+          "clue": "Office note",
+          "literalClue": "Office note",
+          "hostileClue": "[Recant] Opposite or misdirection of: Office note (4 letters)"
         },
         {
           "num": 42,
           "row": 9,
           "col": 5,
-          "answer": "SAGE",
-          "clue": "Wise herb",
-          "literalClue": "Wise herb",
-          "hostileClue": "[Recant] Opposite or misdirection of: Wise herb (4 letters)"
+          "answer": "FORM",
+          "clue": "Shape or application sheet",
+          "literalClue": "Shape or application sheet",
+          "hostileClue": "[Recant] Opposite or misdirection of: Shape or application sheet (4 letters)"
         },
         {
           "num": 43,
           "row": 9,
           "col": 7,
-          "answer": "MENU",
-          "clue": "Restaurant list",
-          "literalClue": "Restaurant list",
-          "hostileClue": "[Recant] Opposite or misdirection of: Restaurant list (4 letters)"
+          "answer": "GENE",
+          "clue": "DNA heredity unit",
+          "literalClue": "DNA heredity unit",
+          "hostileClue": "[Recant] Opposite or misdirection of: DNA heredity unit (4 letters)"
         },
         {
           "num": 44,
           "row": 9,
           "col": 11,
-          "answer": "LOGO",
-          "clue": "Brand emblem",
-          "literalClue": "Brand emblem",
-          "hostileClue": "[Recant] Opposite or misdirection of: Brand emblem (4 letters)"
+          "answer": "RULE",
+          "clue": "Regulation",
+          "literalClue": "Regulation",
+          "hostileClue": "[Recant] Opposite or misdirection of: Regulation (4 letters)"
         },
         {
           "num": 45,
           "row": 9,
           "col": 12,
-          "answer": "KNOT",
-          "clue": "Tied rope loop or nautical speed",
-          "literalClue": "Tied rope loop or nautical speed",
-          "hostileClue": "[Recant] Opposite or misdirection of: Tied rope loop or nautical speed (4 letters)"
+          "answer": "STEW",
+          "clue": "Hearty slow-cooked dish",
+          "literalClue": "Hearty slow-cooked dish",
+          "hostileClue": "[Recant] Opposite or misdirection of: Hearty slow-cooked dish (4 letters)"
         },
         {
           "num": 47,
           "row": 10,
           "col": 2,
-          "answer": "PET",
-          "clue": "Companion animal",
-          "literalClue": "Companion animal",
-          "hostileClue": "[Recant] Opposite or misdirection of: Companion animal (3 letters)"
+          "answer": "TUB",
+          "clue": "Soaking bath",
+          "literalClue": "Soaking bath",
+          "hostileClue": "[Recant] Opposite or misdirection of: Soaking bath (3 letters)"
         },
         {
           "num": 49,
           "row": 10,
           "col": 6,
-          "answer": "VEX",
-          "clue": "Annoy or frustrate",
-          "literalClue": "Annoy or frustrate",
-          "hostileClue": "[Recant] Opposite or misdirection of: Annoy or frustrate (3 letters)"
+          "answer": "DIP",
+          "clue": "Briefly put into liquid",
+          "literalClue": "Briefly put into liquid",
+          "hostileClue": "[Recant] Opposite or misdirection of: Briefly put into liquid (3 letters)"
         },
         {
           "num": 50,
           "row": 10,
           "col": 10,
-          "answer": "WAD",
-          "clue": "Compact bundle",
-          "literalClue": "Compact bundle",
-          "hostileClue": "[Recant] Opposite or misdirection of: Compact bundle (3 letters)"
+          "answer": "OAF",
+          "clue": "Clumsy or foolish person",
+          "literalClue": "Clumsy or foolish person",
+          "hostileClue": "[Recant] Opposite or misdirection of: Clumsy or foolish person (3 letters)"
         }
       ]
     }
   },
   "atlas": {
     "target": {
-      "code": "WSM",
-      "name": "Samoa",
-      "lat": -13.7,
-      "lon": -172.1,
-      "tier": 5,
-      "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Western hemisphere"
+      "code": "ZAF",
+      "name": "South Africa",
+      "lat": -30.5,
+      "lon": 22.9,
+      "tier": 1,
+      "hint": "Major global nation or landmark region \u00b7 Southern / Eastern hemisphere"
     },
     "countries": [
       {
@@ -3167,7 +3185,7 @@
   },
   "evil": {
     "wordsmith": {
-      "answer": "TABBY",
+      "answer": "PANSY",
       "validWords": [
         "ABHOR",
         "ABIDE",
@@ -3764,48 +3782,48 @@
     "links": {
       "categories": [
         {
+          "level": 2,
+          "title": "POSITIVE EMOTIONS",
+          "words": [
+            "JOY",
+            "PRIDE",
+            "RELIEF",
+            "CONTENTMENT"
+          ],
+          "hint": "Pleasant feelings or states of mind."
+        },
+        {
           "level": 3,
-          "title": "VERBS FOR SPEAKING",
+          "title": "MONTHS HIDDEN IN WORDS",
           "words": [
-            "SAY",
-            "TELL",
-            "WHISPER",
-            "SHOUT"
-          ],
-          "hint": "Ways to communicate words aloud."
-        },
-        {
-          "level": 4,
-          "title": "SILENT 'K' WORDS",
-          "words": [
-            "KNEE",
-            "KNACK",
-            "KNEAD",
-            "KNOB"
-          ],
-          "hint": "Each begins with a silent K."
-        },
-        {
-          "level": 4,
-          "title": "HOMOPHONES OF LETTERS",
-          "words": [
-            "ARE",
-            "BEE",
-            "SEA",
-            "WHY"
-          ],
-          "hint": "Sounds like a single letter (R, B, C, Y)."
-        },
-        {
-          "level": 4,
-          "title": "STARTS WITH A MONTH",
-          "words": [
-            "MARCHING",
-            "MAYBE",
-            "JUNEAU",
+            "MAYHEM",
+            "MARCHED",
+            "JUNEBUG",
             "AUGUSTINE"
           ],
-          "hint": "Look at the beginning of each word."
+          "hint": "A month name appears consecutively inside each word."
+        },
+        {
+          "level": 4,
+          "title": "DOUBLE DOUBLE-LETTERS",
+          "words": [
+            "BOOKKEEPER",
+            "BALLOONED",
+            "COFFEEHOUSE",
+            "ASSASSIN"
+          ],
+          "hint": "Words featuring two pairs of doubled letters."
+        },
+        {
+          "level": 4,
+          "title": "HOMOPHONES OF NUMBERS",
+          "words": [
+            "WON",
+            "ATE",
+            "FOR",
+            "TOO"
+          ],
+          "hint": "Sounds like a number (One, Eight, Four, Two)."
         }
       ]
     },
@@ -3813,264 +3831,255 @@
       "mini": {
         "size": 5,
         "grid": [
-          "ZEN##",
-          "AXIS#",
-          "PICK#",
-          "#THIS",
-          "##END"
+          "ARM##",
+          "HEAT#",
+          "#SNOW",
+          "#TIRE",
+          "##AND"
         ],
         "across": [
           {
             "num": 1,
             "row": 0,
             "col": 0,
-            "answer": "ZEN",
-            "clue": "Calm mindful state",
-            "literalClue": "Calm mindful state",
-            "hostileClue": "[Recant] Opposite or misdirection of: Calm mindful state (3 letters)"
+            "answer": "ARM",
+            "clue": "Upper limb or weapon",
+            "literalClue": "Upper limb or weapon",
+            "hostileClue": "[Recant] Opposite or misdirection of: Upper limb or weapon (3 letters)"
           },
           {
             "num": 4,
             "row": 1,
             "col": 0,
-            "answer": "AXIS",
-            "clue": "Graph coordinate line",
-            "literalClue": "Graph coordinate line",
-            "hostileClue": "[Recant] Opposite or misdirection of: Graph coordinate line (4 letters)"
+            "answer": "HEAT",
+            "clue": "Warmth",
+            "literalClue": "Warmth",
+            "hostileClue": "[Recant] Opposite or misdirection of: Warmth (4 letters)"
           },
           {
             "num": 6,
             "row": 2,
-            "col": 0,
-            "answer": "PICK",
-            "clue": "Select",
-            "literalClue": "Select",
-            "hostileClue": "[Recant] Opposite or misdirection of: Select (4 letters)"
+            "col": 1,
+            "answer": "SNOW",
+            "clue": "Winter flakes",
+            "literalClue": "Winter flakes",
+            "hostileClue": "[Recant] Opposite or misdirection of: Winter flakes (4 letters)"
           },
           {
-            "num": 7,
+            "num": 8,
             "row": 3,
             "col": 1,
-            "answer": "THIS",
-            "clue": "Right here",
-            "literalClue": "Right here",
-            "hostileClue": "[Recant] Opposite or misdirection of: Right here (4 letters)"
+            "answer": "TIRE",
+            "clue": "Rubber wheel tread",
+            "literalClue": "Rubber wheel tread",
+            "hostileClue": "[Recant] Opposite or misdirection of: Rubber wheel tread (4 letters)"
           },
           {
             "num": 9,
             "row": 4,
             "col": 2,
-            "answer": "END",
-            "clue": "Finish line",
-            "literalClue": "Finish line",
-            "hostileClue": "[Recant] Opposite or misdirection of: Finish line (3 letters)"
+            "answer": "AND",
+            "clue": "Word joining equal items",
+            "literalClue": "Word joining equal items",
+            "hostileClue": "[Recant] Opposite or misdirection of: Word joining equal items (3 letters)"
           }
         ],
         "down": [
           {
-            "num": 1,
-            "row": 0,
-            "col": 0,
-            "answer": "ZAP",
-            "clue": "Hit with electric spark",
-            "literalClue": "Hit with electric spark",
-            "hostileClue": "[Recant] Opposite or misdirection of: Hit with electric spark (3 letters)"
-          },
-          {
             "num": 2,
             "row": 0,
             "col": 1,
-            "answer": "EXIT",
-            "clue": "Way out",
-            "literalClue": "Way out",
-            "hostileClue": "[Recant] Opposite or misdirection of: Way out (4 letters)"
+            "answer": "REST",
+            "clue": "Relax",
+            "literalClue": "Relax",
+            "hostileClue": "[Recant] Opposite or misdirection of: Relax (4 letters)"
           },
           {
             "num": 3,
             "row": 0,
             "col": 2,
-            "answer": "NICHE",
-            "clue": "Specialized role or wall recess",
-            "literalClue": "Specialized role or wall recess",
-            "hostileClue": "[Recant] Opposite or misdirection of: Specialized role or wall recess (5 letters)"
+            "answer": "MANIA",
+            "clue": "Intense craze or obsession",
+            "literalClue": "Intense craze or obsession",
+            "hostileClue": "[Recant] Opposite or misdirection of: Intense craze or obsession (5 letters)"
           },
           {
             "num": 5,
             "row": 1,
             "col": 3,
-            "answer": "SKIN",
-            "clue": "Epidermis",
-            "literalClue": "Epidermis",
-            "hostileClue": "[Recant] Opposite or misdirection of: Epidermis (4 letters)"
+            "answer": "TORN",
+            "clue": "Ripped",
+            "literalClue": "Ripped",
+            "hostileClue": "[Recant] Opposite or misdirection of: Ripped (4 letters)"
+          },
+          {
+            "num": 7,
+            "row": 2,
+            "col": 4,
+            "answer": "WED",
+            "clue": "Marry",
+            "literalClue": "Marry",
+            "hostileClue": "[Recant] Opposite or misdirection of: Marry (3 letters)"
           }
         ]
       },
       "midi": {
         "size": 9,
         "grid": [
-          "ARCH#PAID",
-          "CARE#ALSO",
-          "ITEM#ROLL",
-          "DEW##REEL",
-          "###SAY###",
-          "SOFA##ROW",
-          "UNIT#DIVE",
-          "#CRY#IDEA",
-          "DEER#PERK"
+          "CREW#ODDS",
+          "LOVE#FEAT",
+          "USER#FATE",
+          "BERET#RAM",
+          "####E####",
+          "MAP#EGRET",
+          "LION#LIVE",
+          "#DUO#OPEN",
+          "HERD#WENT"
         ],
         "across": [
           {
             "num": 1,
             "row": 0,
             "col": 0,
-            "answer": "ARCH",
-            "clue": "Curved bridge span",
-            "literalClue": "Curved bridge span",
-            "hostileClue": "[Recant] Opposite or misdirection of: Curved bridge span (4 letters)"
+            "answer": "CREW",
+            "clue": "Ship or film team",
+            "literalClue": "Ship or film team",
+            "hostileClue": "[Recant] Opposite or misdirection of: Ship or film team (4 letters)"
           },
           {
             "num": 5,
             "row": 0,
             "col": 5,
-            "answer": "PAID",
-            "clue": "Settled",
-            "literalClue": "Settled",
-            "hostileClue": "[Recant] Opposite or misdirection of: Settled (4 letters)"
+            "answer": "ODDS",
+            "clue": "Probability ratio",
+            "literalClue": "Probability ratio",
+            "hostileClue": "[Recant] Opposite or misdirection of: Probability ratio (4 letters)"
           },
           {
             "num": 9,
             "row": 1,
             "col": 0,
-            "answer": "CARE",
-            "clue": "Tend with kindness",
-            "literalClue": "Tend with kindness",
-            "hostileClue": "[Recant] Opposite or misdirection of: Tend with kindness (4 letters)"
+            "answer": "LOVE",
+            "clue": "Deep affection",
+            "literalClue": "Deep affection",
+            "hostileClue": "[Recant] Opposite or misdirection of: Deep affection (4 letters)"
           },
           {
             "num": 10,
             "row": 1,
             "col": 5,
-            "answer": "ALSO",
-            "clue": "In addition",
-            "literalClue": "In addition",
-            "hostileClue": "[Recant] Opposite or misdirection of: In addition (4 letters)"
+            "answer": "FEAT",
+            "clue": "Notable achievement",
+            "literalClue": "Notable achievement",
+            "hostileClue": "[Recant] Opposite or misdirection of: Notable achievement (4 letters)"
           },
           {
             "num": 11,
             "row": 2,
             "col": 0,
-            "answer": "ITEM",
-            "clue": "List entry",
-            "literalClue": "List entry",
-            "hostileClue": "[Recant] Opposite or misdirection of: List entry (4 letters)"
+            "answer": "USER",
+            "clue": "Account holder",
+            "literalClue": "Account holder",
+            "hostileClue": "[Recant] Opposite or misdirection of: Account holder (4 letters)"
           },
           {
             "num": 12,
             "row": 2,
             "col": 5,
-            "answer": "ROLL",
-            "clue": "Dinner bread",
-            "literalClue": "Dinner bread",
-            "hostileClue": "[Recant] Opposite or misdirection of: Dinner bread (4 letters)"
+            "answer": "FATE",
+            "clue": "Destiny",
+            "literalClue": "Destiny",
+            "hostileClue": "[Recant] Opposite or misdirection of: Destiny (4 letters)"
           },
           {
             "num": 13,
             "row": 3,
             "col": 0,
-            "answer": "DEW",
-            "clue": "Morning grass moisture",
-            "literalClue": "Morning grass moisture",
-            "hostileClue": "[Recant] Opposite or misdirection of: Morning grass moisture (3 letters)"
-          },
-          {
-            "num": 14,
-            "row": 3,
-            "col": 5,
-            "answer": "REEL",
-            "clue": "Fishing spool",
-            "literalClue": "Fishing spool",
-            "hostileClue": "[Recant] Opposite or misdirection of: Fishing spool (4 letters)"
+            "answer": "BERET",
+            "clue": "Soft round flat cap",
+            "literalClue": "Soft round flat cap",
+            "hostileClue": "[Recant] Opposite or misdirection of: Soft round flat cap (5 letters)"
           },
           {
             "num": 15,
-            "row": 4,
-            "col": 3,
-            "answer": "SAY",
-            "clue": "Speak or express",
-            "literalClue": "Speak or express",
-            "hostileClue": "[Recant] Opposite or misdirection of: Speak or express (3 letters)"
+            "row": 3,
+            "col": 6,
+            "answer": "RAM",
+            "clue": "Male sheep or computer memory",
+            "literalClue": "Male sheep or computer memory",
+            "hostileClue": "[Recant] Opposite or misdirection of: Male sheep or computer memory (3 letters)"
           },
           {
             "num": 16,
             "row": 5,
             "col": 0,
-            "answer": "SOFA",
-            "clue": "Living room couch",
-            "literalClue": "Living room couch",
-            "hostileClue": "[Recant] Opposite or misdirection of: Living room couch (4 letters)"
+            "answer": "MAP",
+            "clue": "Chart of roads or terrain",
+            "literalClue": "Chart of roads or terrain",
+            "hostileClue": "[Recant] Opposite or misdirection of: Chart of roads or terrain (3 letters)"
           },
           {
             "num": 19,
             "row": 5,
-            "col": 6,
-            "answer": "ROW",
-            "clue": "Line of seats or oar stroke",
-            "literalClue": "Line of seats or oar stroke",
-            "hostileClue": "[Recant] Opposite or misdirection of: Line of seats or oar stroke (3 letters)"
-          },
-          {
-            "num": 22,
-            "row": 6,
-            "col": 0,
-            "answer": "UNIT",
-            "clue": "Module",
-            "literalClue": "Module",
-            "hostileClue": "[Recant] Opposite or misdirection of: Module (4 letters)"
-          },
-          {
-            "num": 23,
-            "row": 6,
-            "col": 5,
-            "answer": "DIVE",
-            "clue": "Headfirst plunge",
-            "literalClue": "Headfirst plunge",
-            "hostileClue": "[Recant] Opposite or misdirection of: Headfirst plunge (4 letters)"
+            "col": 4,
+            "answer": "EGRET",
+            "clue": "White heron-like wading bird",
+            "literalClue": "White heron-like wading bird",
+            "hostileClue": "[Recant] Opposite or misdirection of: White heron-like wading bird (5 letters)"
           },
           {
             "num": 24,
-            "row": 7,
-            "col": 1,
-            "answer": "CRY",
-            "clue": "Shed tears",
-            "literalClue": "Shed tears",
-            "hostileClue": "[Recant] Opposite or misdirection of: Shed tears (3 letters)"
-          },
-          {
-            "num": 25,
-            "row": 7,
-            "col": 5,
-            "answer": "IDEA",
-            "clue": "Bright concept",
-            "literalClue": "Bright concept",
-            "hostileClue": "[Recant] Opposite or misdirection of: Bright concept (4 letters)"
+            "row": 6,
+            "col": 0,
+            "answer": "LION",
+            "clue": "Savanna big cat",
+            "literalClue": "Savanna big cat",
+            "hostileClue": "[Recant] Opposite or misdirection of: Savanna big cat (4 letters)"
           },
           {
             "num": 26,
-            "row": 8,
-            "col": 0,
-            "answer": "DEER",
-            "clue": "Antlered woodland mammal",
-            "literalClue": "Antlered woodland mammal",
-            "hostileClue": "[Recant] Opposite or misdirection of: Antlered woodland mammal (4 letters)"
+            "row": 6,
+            "col": 5,
+            "answer": "LIVE",
+            "clue": "Broadcast in real time",
+            "literalClue": "Broadcast in real time",
+            "hostileClue": "[Recant] Opposite or misdirection of: Broadcast in real time (4 letters)"
           },
           {
             "num": 27,
+            "row": 7,
+            "col": 1,
+            "answer": "DUO",
+            "clue": "Pair of performers",
+            "literalClue": "Pair of performers",
+            "hostileClue": "[Recant] Opposite or misdirection of: Pair of performers (3 letters)"
+          },
+          {
+            "num": 28,
+            "row": 7,
+            "col": 5,
+            "answer": "OPEN",
+            "clue": "Unlocked",
+            "literalClue": "Unlocked",
+            "hostileClue": "[Recant] Opposite or misdirection of: Unlocked (4 letters)"
+          },
+          {
+            "num": 29,
+            "row": 8,
+            "col": 0,
+            "answer": "HERD",
+            "clue": "Cattle group",
+            "literalClue": "Cattle group",
+            "hostileClue": "[Recant] Opposite or misdirection of: Cattle group (4 letters)"
+          },
+          {
+            "num": 30,
             "row": 8,
             "col": 5,
-            "answer": "PERK",
-            "clue": "Job benefit",
-            "literalClue": "Job benefit",
-            "hostileClue": "[Recant] Opposite or misdirection of: Job benefit (4 letters)"
+            "answer": "WENT",
+            "clue": "Departed",
+            "literalClue": "Departed",
+            "hostileClue": "[Recant] Opposite or misdirection of: Departed (4 letters)"
           }
         ],
         "down": [
@@ -4078,273 +4087,282 @@
             "num": 1,
             "row": 0,
             "col": 0,
-            "answer": "ACID",
-            "clue": "pH below 7",
-            "literalClue": "pH below 7",
-            "hostileClue": "[Recant] Opposite or misdirection of: pH below 7 (4 letters)"
+            "answer": "CLUB",
+            "clue": "Golf iron or social group",
+            "literalClue": "Golf iron or social group",
+            "hostileClue": "[Recant] Opposite or misdirection of: Golf iron or social group (4 letters)"
           },
           {
             "num": 2,
             "row": 0,
             "col": 1,
-            "answer": "RATE",
-            "clue": "Speed or fee",
-            "literalClue": "Speed or fee",
-            "hostileClue": "[Recant] Opposite or misdirection of: Speed or fee (4 letters)"
+            "answer": "ROSE",
+            "clue": "Thorny bloom",
+            "literalClue": "Thorny bloom",
+            "hostileClue": "[Recant] Opposite or misdirection of: Thorny bloom (4 letters)"
           },
           {
             "num": 3,
             "row": 0,
             "col": 2,
-            "answer": "CREW",
-            "clue": "Ship or film team",
-            "literalClue": "Ship or film team",
-            "hostileClue": "[Recant] Opposite or misdirection of: Ship or film team (4 letters)"
+            "answer": "EVER",
+            "clue": "At any time",
+            "literalClue": "At any time",
+            "hostileClue": "[Recant] Opposite or misdirection of: At any time (4 letters)"
           },
           {
             "num": 4,
             "row": 0,
             "col": 3,
-            "answer": "HEM",
-            "clue": "Folded edge of fabric",
-            "literalClue": "Folded edge of fabric",
-            "hostileClue": "[Recant] Opposite or misdirection of: Folded edge of fabric (3 letters)"
+            "answer": "WERE",
+            "clue": "Existed",
+            "literalClue": "Existed",
+            "hostileClue": "[Recant] Opposite or misdirection of: Existed (4 letters)"
           },
           {
             "num": 5,
             "row": 0,
             "col": 5,
-            "answer": "PARRY",
-            "clue": "Deflect or ward off a blow",
-            "literalClue": "Deflect or ward off a blow",
-            "hostileClue": "[Recant] Opposite or misdirection of: Deflect or ward off a blow (5 letters)"
+            "answer": "OFF",
+            "clue": "Not operating",
+            "literalClue": "Not operating",
+            "hostileClue": "[Recant] Opposite or misdirection of: Not operating (3 letters)"
           },
           {
             "num": 6,
             "row": 0,
             "col": 6,
-            "answer": "ALOE",
-            "clue": "Soothing succulent gel",
-            "literalClue": "Soothing succulent gel",
-            "hostileClue": "[Recant] Opposite or misdirection of: Soothing succulent gel (4 letters)"
+            "answer": "DEAR",
+            "clue": "Cherished",
+            "literalClue": "Cherished",
+            "hostileClue": "[Recant] Opposite or misdirection of: Cherished (4 letters)"
           },
           {
             "num": 7,
             "row": 0,
             "col": 7,
-            "answer": "ISLE",
-            "clue": "Small island",
-            "literalClue": "Small island",
-            "hostileClue": "[Recant] Opposite or misdirection of: Small island (4 letters)"
+            "answer": "DATA",
+            "clue": "Analytics facts and figures",
+            "literalClue": "Analytics facts and figures",
+            "hostileClue": "[Recant] Opposite or misdirection of: Analytics facts and figures (4 letters)"
           },
           {
             "num": 8,
             "row": 0,
             "col": 8,
-            "answer": "DOLL",
-            "clue": "Toy figure",
-            "literalClue": "Toy figure",
-            "hostileClue": "[Recant] Opposite or misdirection of: Toy figure (4 letters)"
+            "answer": "STEM",
+            "clue": "Flower stalk",
+            "literalClue": "Flower stalk",
+            "hostileClue": "[Recant] Opposite or misdirection of: Flower stalk (4 letters)"
           },
           {
-            "num": 15,
-            "row": 4,
-            "col": 3,
-            "answer": "SATYR",
-            "clue": "Goat-legged myth woodland spirit",
-            "literalClue": "Goat-legged myth woodland spirit",
-            "hostileClue": "[Recant] Opposite or misdirection of: Goat-legged myth woodland spirit (5 letters)"
+            "num": 14,
+            "row": 3,
+            "col": 4,
+            "answer": "TEE",
+            "clue": "Small peg used to support a golf ball",
+            "literalClue": "Small peg used to support a golf ball",
+            "hostileClue": "[Recant] Opposite or misdirection of: Small peg used to support a golf ball (3 letters)"
           },
           {
             "num": 17,
             "row": 5,
             "col": 1,
-            "answer": "ONCE",
-            "clue": "One single time",
-            "literalClue": "One single time",
-            "hostileClue": "[Recant] Opposite or misdirection of: One single time (4 letters)"
+            "answer": "AIDE",
+            "clue": "Trusted assistant",
+            "literalClue": "Trusted assistant",
+            "hostileClue": "[Recant] Opposite or misdirection of: Trusted assistant (4 letters)"
           },
           {
             "num": 18,
             "row": 5,
             "col": 2,
-            "answer": "FIRE",
-            "clue": "Blazing flames",
-            "literalClue": "Blazing flames",
-            "hostileClue": "[Recant] Opposite or misdirection of: Blazing flames (4 letters)"
-          },
-          {
-            "num": 19,
-            "row": 5,
-            "col": 6,
-            "answer": "RIDE",
-            "clue": "Commute",
-            "literalClue": "Commute",
-            "hostileClue": "[Recant] Opposite or misdirection of: Commute (4 letters)"
+            "answer": "POUR",
+            "clue": "Decant liquid",
+            "literalClue": "Decant liquid",
+            "hostileClue": "[Recant] Opposite or misdirection of: Decant liquid (4 letters)"
           },
           {
             "num": 20,
             "row": 5,
-            "col": 7,
-            "answer": "OVER",
-            "clue": "Finished",
-            "literalClue": "Finished",
-            "hostileClue": "[Recant] Opposite or misdirection of: Finished (4 letters)"
+            "col": 5,
+            "answer": "GLOW",
+            "clue": "Warm steady light",
+            "literalClue": "Warm steady light",
+            "hostileClue": "[Recant] Opposite or misdirection of: Warm steady light (4 letters)"
           },
           {
             "num": 21,
             "row": 5,
-            "col": 8,
-            "answer": "WEAK",
-            "clue": "Frail",
-            "literalClue": "Frail",
-            "hostileClue": "[Recant] Opposite or misdirection of: Frail (4 letters)"
+            "col": 6,
+            "answer": "RIPE",
+            "clue": "Ready to harvest",
+            "literalClue": "Ready to harvest",
+            "hostileClue": "[Recant] Opposite or misdirection of: Ready to harvest (4 letters)"
+          },
+          {
+            "num": 22,
+            "row": 5,
+            "col": 7,
+            "answer": "EVEN",
+            "clue": "Flat or divisible by two",
+            "literalClue": "Flat or divisible by two",
+            "hostileClue": "[Recant] Opposite or misdirection of: Flat or divisible by two (4 letters)"
           },
           {
             "num": 23,
+            "row": 5,
+            "col": 8,
+            "answer": "TENT",
+            "clue": "Camping shelter",
+            "literalClue": "Camping shelter",
+            "hostileClue": "[Recant] Opposite or misdirection of: Camping shelter (4 letters)"
+          },
+          {
+            "num": 25,
             "row": 6,
-            "col": 5,
-            "answer": "DIP",
-            "clue": "Briefly put into liquid",
-            "literalClue": "Briefly put into liquid",
-            "hostileClue": "[Recant] Opposite or misdirection of: Briefly put into liquid (3 letters)"
+            "col": 3,
+            "answer": "NOD",
+            "clue": "Head-dip agreement",
+            "literalClue": "Head-dip agreement",
+            "hostileClue": "[Recant] Opposite or misdirection of: Head-dip agreement (3 letters)"
           }
         ]
       },
       "daily": {
         "size": 13,
         "grid": [
-          "SAID#IVY#FEET",
-          "PINK#LIE#ZERO",
-          "ARK##LET##LAW",
+          "ECHO#BIG#HOST",
+          "YOUR#ACE#AREA",
+          "EGG##GYM##BAR",
           "#############",
-          "KARMA#D#SAMBA",
-          "SPAN#WEB#HARM",
-          "#NL##ICE##JOB",
-          "TELL#GOD#JOKE",
-          "KAYAK#R#BORER",
+          "SABLE#N#YUCCA",
+          "ALOE#YAM#HARM",
+          "LOW##ADO##BIB",
+          "ANEW#KID#NAME",
+          "DELTA#R#BALER",
           "#############",
-          "GUY##NEW##COW",
-          "USED#AWE#JUNE",
-          "TEST#GET#DEED"
+          "TAG##WET##ZOO",
+          "ORAL#AGO#VEIN",
+          "WEST#SOY#IDLE"
         ],
         "across": [
           {
             "num": 1,
             "row": 0,
             "col": 0,
-            "answer": "SAID",
-            "clue": "Spoke aloud",
-            "literalClue": "Spoke aloud",
-            "hostileClue": "[Recant] Opposite or misdirection of: Spoke aloud (4 letters)"
+            "answer": "ECHO",
+            "clue": "Canyon sound bounce",
+            "literalClue": "Canyon sound bounce",
+            "hostileClue": "[Recant] Opposite or misdirection of: Canyon sound bounce (4 letters)"
           },
           {
             "num": 5,
             "row": 0,
             "col": 5,
-            "answer": "IVY",
-            "clue": "Climbing wall vine",
-            "literalClue": "Climbing wall vine",
-            "hostileClue": "[Recant] Opposite or misdirection of: Climbing wall vine (3 letters)"
+            "answer": "BIG",
+            "clue": "Large in size",
+            "literalClue": "Large in size",
+            "hostileClue": "[Recant] Opposite or misdirection of: Large in size (3 letters)"
           },
           {
             "num": 8,
             "row": 0,
             "col": 9,
-            "answer": "FEET",
-            "clue": "12-inch units",
-            "literalClue": "12-inch units",
-            "hostileClue": "[Recant] Opposite or misdirection of: 12-inch units (4 letters)"
+            "answer": "HOST",
+            "clue": "Party organizer",
+            "literalClue": "Party organizer",
+            "hostileClue": "[Recant] Opposite or misdirection of: Party organizer (4 letters)"
           },
           {
             "num": 12,
             "row": 1,
             "col": 0,
-            "answer": "PINK",
-            "clue": "Rosy hue",
-            "literalClue": "Rosy hue",
-            "hostileClue": "[Recant] Opposite or misdirection of: Rosy hue (4 letters)"
+            "answer": "YOUR",
+            "clue": "Belonging to you",
+            "literalClue": "Belonging to you",
+            "hostileClue": "[Recant] Opposite or misdirection of: Belonging to you (4 letters)"
           },
           {
             "num": 13,
             "row": 1,
             "col": 5,
-            "answer": "LIE",
-            "clue": "Recline or tell an untruth",
-            "literalClue": "Recline or tell an untruth",
-            "hostileClue": "[Recant] Opposite or misdirection of: Recline or tell an untruth (3 letters)"
+            "answer": "ACE",
+            "clue": "Top playing card or expert pilot",
+            "literalClue": "Top playing card or expert pilot",
+            "hostileClue": "[Recant] Opposite or misdirection of: Top playing card or expert pilot (3 letters)"
           },
           {
             "num": 14,
             "row": 1,
             "col": 9,
-            "answer": "ZERO",
-            "clue": "Nil",
-            "literalClue": "Nil",
-            "hostileClue": "[Recant] Opposite or misdirection of: Nil (4 letters)"
+            "answer": "AREA",
+            "clue": "Region or length times width",
+            "literalClue": "Region or length times width",
+            "hostileClue": "[Recant] Opposite or misdirection of: Region or length times width (4 letters)"
           },
           {
             "num": 15,
             "row": 2,
             "col": 0,
-            "answer": "ARK",
-            "clue": "Noah's large biblical vessel",
-            "literalClue": "Noah's large biblical vessel",
-            "hostileClue": "[Recant] Opposite or misdirection of: Noah's large biblical vessel (3 letters)"
+            "answer": "EGG",
+            "clue": "Omelet starter",
+            "literalClue": "Omelet starter",
+            "hostileClue": "[Recant] Opposite or misdirection of: Omelet starter (3 letters)"
           },
           {
             "num": 16,
             "row": 2,
             "col": 5,
-            "answer": "LET",
-            "clue": "Allow to do",
-            "literalClue": "Allow to do",
-            "hostileClue": "[Recant] Opposite or misdirection of: Allow to do (3 letters)"
+            "answer": "GYM",
+            "clue": "Fitness workout hall",
+            "literalClue": "Fitness workout hall",
+            "hostileClue": "[Recant] Opposite or misdirection of: Fitness workout hall (3 letters)"
           },
           {
             "num": 17,
             "row": 2,
             "col": 10,
-            "answer": "LAW",
-            "clue": "Enforced statute",
-            "literalClue": "Enforced statute",
-            "hostileClue": "[Recant] Opposite or misdirection of: Enforced statute (3 letters)"
+            "answer": "BAR",
+            "clue": "Pub or metal rod",
+            "literalClue": "Pub or metal rod",
+            "hostileClue": "[Recant] Opposite or misdirection of: Pub or metal rod (3 letters)"
           },
           {
             "num": 18,
             "row": 4,
             "col": 0,
-            "answer": "KARMA",
-            "clue": "Moral cause and effect",
-            "literalClue": "Moral cause and effect",
-            "hostileClue": "[Recant] Opposite or misdirection of: Moral cause and effect (5 letters)"
+            "answer": "SABLE",
+            "clue": "Dark marten fur or heraldic black",
+            "literalClue": "Dark marten fur or heraldic black",
+            "hostileClue": "[Recant] Opposite or misdirection of: Dark marten fur or heraldic black (5 letters)"
           },
           {
             "num": 23,
             "row": 4,
             "col": 8,
-            "answer": "SAMBA",
-            "clue": "Lively Brazilian dance and rhythm",
-            "literalClue": "Lively Brazilian dance and rhythm",
-            "hostileClue": "[Recant] Opposite or misdirection of: Lively Brazilian dance and rhythm (5 letters)"
+            "answer": "YUCCA",
+            "clue": "Desert plant with sword leaves",
+            "literalClue": "Desert plant with sword leaves",
+            "hostileClue": "[Recant] Opposite or misdirection of: Desert plant with sword leaves (5 letters)"
           },
           {
             "num": 28,
             "row": 5,
             "col": 0,
-            "answer": "SPAN",
-            "clue": "Bridge length",
-            "literalClue": "Bridge length",
-            "hostileClue": "[Recant] Opposite or misdirection of: Bridge length (4 letters)"
+            "answer": "ALOE",
+            "clue": "Soothing succulent gel",
+            "literalClue": "Soothing succulent gel",
+            "hostileClue": "[Recant] Opposite or misdirection of: Soothing succulent gel (4 letters)"
           },
           {
             "num": 29,
             "row": 5,
             "col": 5,
-            "answer": "WEB",
-            "clue": "Spider snare or internet",
-            "literalClue": "Spider snare or internet",
-            "hostileClue": "[Recant] Opposite or misdirection of: Spider snare or internet (3 letters)"
+            "answer": "YAM",
+            "clue": "Sweet orange tuber",
+            "literalClue": "Sweet orange tuber",
+            "hostileClue": "[Recant] Opposite or misdirection of: Sweet orange tuber (3 letters)"
           },
           {
             "num": 31,
@@ -4356,148 +4374,157 @@
             "hostileClue": "[Recant] Opposite or misdirection of: Injury (4 letters)"
           },
           {
+            "num": 32,
+            "row": 6,
+            "col": 0,
+            "answer": "LOW",
+            "clue": "Close to ground",
+            "literalClue": "Close to ground",
+            "hostileClue": "[Recant] Opposite or misdirection of: Close to ground (3 letters)"
+          },
+          {
             "num": 33,
             "row": 6,
             "col": 5,
-            "answer": "ICE",
-            "clue": "Frozen water",
-            "literalClue": "Frozen water",
-            "hostileClue": "[Recant] Opposite or misdirection of: Frozen water (3 letters)"
+            "answer": "ADO",
+            "clue": "A fuss or commotion",
+            "literalClue": "A fuss or commotion",
+            "hostileClue": "[Recant] Opposite or misdirection of: A fuss or commotion (3 letters)"
           },
           {
             "num": 34,
             "row": 6,
             "col": 10,
-            "answer": "JOB",
-            "clue": "Paid occupation",
-            "literalClue": "Paid occupation",
-            "hostileClue": "[Recant] Opposite or misdirection of: Paid occupation (3 letters)"
+            "answer": "BIB",
+            "clue": "Garment protecting a baby's clothes",
+            "literalClue": "Garment protecting a baby's clothes",
+            "hostileClue": "[Recant] Opposite or misdirection of: Garment protecting a baby's clothes (3 letters)"
           },
           {
             "num": 35,
             "row": 7,
             "col": 0,
-            "answer": "TELL",
-            "clue": "Inform",
-            "literalClue": "Inform",
-            "hostileClue": "[Recant] Opposite or misdirection of: Inform (4 letters)"
+            "answer": "ANEW",
+            "clue": "All over again",
+            "literalClue": "All over again",
+            "hostileClue": "[Recant] Opposite or misdirection of: All over again (4 letters)"
           },
           {
             "num": 37,
             "row": 7,
             "col": 5,
-            "answer": "GOD",
-            "clue": "Deity",
-            "literalClue": "Deity",
-            "hostileClue": "[Recant] Opposite or misdirection of: Deity (3 letters)"
+            "answer": "KID",
+            "clue": "Child or young goat",
+            "literalClue": "Child or young goat",
+            "hostileClue": "[Recant] Opposite or misdirection of: Child or young goat (3 letters)"
           },
           {
             "num": 38,
             "row": 7,
             "col": 9,
-            "answer": "JOKE",
-            "clue": "Punchline setup",
-            "literalClue": "Punchline setup",
-            "hostileClue": "[Recant] Opposite or misdirection of: Punchline setup (4 letters)"
+            "answer": "NAME",
+            "clue": "Title",
+            "literalClue": "Title",
+            "hostileClue": "[Recant] Opposite or misdirection of: Title (4 letters)"
           },
           {
             "num": 39,
             "row": 8,
             "col": 0,
-            "answer": "KAYAK",
-            "clue": "Narrow covered canoe with double blade",
-            "literalClue": "Narrow covered canoe with double blade",
-            "hostileClue": "[Recant] Opposite or misdirection of: Narrow covered canoe with double blade (5 letters)"
+            "answer": "DELTA",
+            "clue": "River mouth fan or math symbol",
+            "literalClue": "River mouth fan or math symbol",
+            "hostileClue": "[Recant] Opposite or misdirection of: River mouth fan or math symbol (5 letters)"
           },
           {
             "num": 40,
             "row": 8,
             "col": 8,
-            "answer": "BORER",
-            "clue": "Wood-boring insect or drill",
-            "literalClue": "Wood-boring insect or drill",
-            "hostileClue": "[Recant] Opposite or misdirection of: Wood-boring insect or drill (5 letters)"
+            "answer": "BALER",
+            "clue": "Hay or scrap bundling machine",
+            "literalClue": "Hay or scrap bundling machine",
+            "hostileClue": "[Recant] Opposite or misdirection of: Hay or scrap bundling machine (5 letters)"
           },
           {
             "num": 41,
             "row": 10,
             "col": 0,
-            "answer": "GUY",
-            "clue": "Man, informally",
-            "literalClue": "Man, informally",
-            "hostileClue": "[Recant] Opposite or misdirection of: Man, informally (3 letters)"
+            "answer": "TAG",
+            "clue": "Price label or chase game",
+            "literalClue": "Price label or chase game",
+            "hostileClue": "[Recant] Opposite or misdirection of: Price label or chase game (3 letters)"
           },
           {
             "num": 44,
             "row": 10,
             "col": 5,
-            "answer": "NEW",
-            "clue": "Fresh and unused",
-            "literalClue": "Fresh and unused",
-            "hostileClue": "[Recant] Opposite or misdirection of: Fresh and unused (3 letters)"
+            "answer": "WET",
+            "clue": "Soaked with water",
+            "literalClue": "Soaked with water",
+            "hostileClue": "[Recant] Opposite or misdirection of: Soaked with water (3 letters)"
           },
           {
             "num": 47,
             "row": 10,
             "col": 10,
-            "answer": "COW",
-            "clue": "Dairy farm animal",
-            "literalClue": "Dairy farm animal",
-            "hostileClue": "[Recant] Opposite or misdirection of: Dairy farm animal (3 letters)"
+            "answer": "ZOO",
+            "clue": "Wildlife park",
+            "literalClue": "Wildlife park",
+            "hostileClue": "[Recant] Opposite or misdirection of: Wildlife park (3 letters)"
           },
           {
             "num": 50,
             "row": 11,
             "col": 0,
-            "answer": "USED",
-            "clue": "Pre-owned",
-            "literalClue": "Pre-owned",
-            "hostileClue": "[Recant] Opposite or misdirection of: Pre-owned (4 letters)"
+            "answer": "ORAL",
+            "clue": "Spoken",
+            "literalClue": "Spoken",
+            "hostileClue": "[Recant] Opposite or misdirection of: Spoken (4 letters)"
           },
           {
             "num": 52,
             "row": 11,
             "col": 5,
-            "answer": "AWE",
-            "clue": "Reverent wonder",
-            "literalClue": "Reverent wonder",
-            "hostileClue": "[Recant] Opposite or misdirection of: Reverent wonder (3 letters)"
+            "answer": "AGO",
+            "clue": "In the past",
+            "literalClue": "In the past",
+            "hostileClue": "[Recant] Opposite or misdirection of: In the past (3 letters)"
           },
           {
             "num": 53,
             "row": 11,
             "col": 9,
-            "answer": "JUNE",
-            "clue": "Sixth calendar month",
-            "literalClue": "Sixth calendar month",
-            "hostileClue": "[Recant] Opposite or misdirection of: Sixth calendar month (4 letters)"
+            "answer": "VEIN",
+            "clue": "Blood vessel",
+            "literalClue": "Blood vessel",
+            "hostileClue": "[Recant] Opposite or misdirection of: Blood vessel (4 letters)"
           },
           {
             "num": 54,
             "row": 12,
             "col": 0,
-            "answer": "TEST",
-            "clue": "Exam",
-            "literalClue": "Exam",
-            "hostileClue": "[Recant] Opposite or misdirection of: Exam (4 letters)"
+            "answer": "WEST",
+            "clue": "Sunset direction",
+            "literalClue": "Sunset direction",
+            "hostileClue": "[Recant] Opposite or misdirection of: Sunset direction (4 letters)"
           },
           {
             "num": 55,
             "row": 12,
             "col": 5,
-            "answer": "GET",
-            "clue": "Obtain or receive",
-            "literalClue": "Obtain or receive",
-            "hostileClue": "[Recant] Opposite or misdirection of: Obtain or receive (3 letters)"
+            "answer": "SOY",
+            "clue": "Tofu bean",
+            "literalClue": "Tofu bean",
+            "hostileClue": "[Recant] Opposite or misdirection of: Tofu bean (3 letters)"
           },
           {
             "num": 56,
             "row": 12,
             "col": 9,
-            "answer": "DEED",
-            "clue": "An action or legal document",
-            "literalClue": "An action or legal document",
-            "hostileClue": "[Recant] Opposite or misdirection of: An action or legal document (4 letters)"
+            "answer": "IDLE",
+            "clue": "Engine running in neutral",
+            "literalClue": "Engine running in neutral",
+            "hostileClue": "[Recant] Opposite or misdirection of: Engine running in neutral (4 letters)"
           }
         ],
         "down": [
@@ -4505,127 +4532,136 @@
             "num": 1,
             "row": 0,
             "col": 0,
-            "answer": "SPA",
-            "clue": "Relaxation resort",
-            "literalClue": "Relaxation resort",
-            "hostileClue": "[Recant] Opposite or misdirection of: Relaxation resort (3 letters)"
+            "answer": "EYE",
+            "clue": "Organ of sight",
+            "literalClue": "Organ of sight",
+            "hostileClue": "[Recant] Opposite or misdirection of: Organ of sight (3 letters)"
           },
           {
             "num": 2,
             "row": 0,
             "col": 1,
-            "answer": "AIR",
-            "clue": "Breathable atmosphere",
-            "literalClue": "Breathable atmosphere",
-            "hostileClue": "[Recant] Opposite or misdirection of: Breathable atmosphere (3 letters)"
+            "answer": "COG",
+            "clue": "Gearwheel tooth",
+            "literalClue": "Gearwheel tooth",
+            "hostileClue": "[Recant] Opposite or misdirection of: Gearwheel tooth (3 letters)"
           },
           {
             "num": 3,
             "row": 0,
             "col": 2,
-            "answer": "INK",
-            "clue": "Pen or printer fluid",
-            "literalClue": "Pen or printer fluid",
-            "hostileClue": "[Recant] Opposite or misdirection of: Pen or printer fluid (3 letters)"
+            "answer": "HUG",
+            "clue": "Warm embrace",
+            "literalClue": "Warm embrace",
+            "hostileClue": "[Recant] Opposite or misdirection of: Warm embrace (3 letters)"
           },
           {
             "num": 5,
             "row": 0,
             "col": 5,
-            "answer": "ILL",
-            "clue": "Unwell",
-            "literalClue": "Unwell",
-            "hostileClue": "[Recant] Opposite or misdirection of: Unwell (3 letters)"
+            "answer": "BAG",
+            "clue": "Tote or sack",
+            "literalClue": "Tote or sack",
+            "hostileClue": "[Recant] Opposite or misdirection of: Tote or sack (3 letters)"
           },
           {
             "num": 6,
             "row": 0,
             "col": 6,
-            "answer": "VIE",
-            "clue": "Compete eagerly",
-            "literalClue": "Compete eagerly",
-            "hostileClue": "[Recant] Opposite or misdirection of: Compete eagerly (3 letters)"
+            "answer": "ICY",
+            "clue": "Frosty and slick",
+            "literalClue": "Frosty and slick",
+            "hostileClue": "[Recant] Opposite or misdirection of: Frosty and slick (3 letters)"
           },
           {
             "num": 7,
             "row": 0,
             "col": 7,
-            "answer": "YET",
-            "clue": "Up to now",
-            "literalClue": "Up to now",
-            "hostileClue": "[Recant] Opposite or misdirection of: Up to now (3 letters)"
+            "answer": "GEM",
+            "clue": "Cut precious stone",
+            "literalClue": "Cut precious stone",
+            "hostileClue": "[Recant] Opposite or misdirection of: Cut precious stone (3 letters)"
           },
           {
             "num": 9,
             "row": 0,
             "col": 10,
-            "answer": "EEL",
-            "clue": "Snake-like fish",
-            "literalClue": "Snake-like fish",
-            "hostileClue": "[Recant] Opposite or misdirection of: Snake-like fish (3 letters)"
+            "answer": "ORB",
+            "clue": "Glowing sphere",
+            "literalClue": "Glowing sphere",
+            "hostileClue": "[Recant] Opposite or misdirection of: Glowing sphere (3 letters)"
           },
           {
             "num": 10,
             "row": 0,
             "col": 11,
-            "answer": "ERA",
-            "clue": "Major historical period",
-            "literalClue": "Major historical period",
-            "hostileClue": "[Recant] Opposite or misdirection of: Major historical period (3 letters)"
+            "answer": "SEA",
+            "clue": "Saltwater body",
+            "literalClue": "Saltwater body",
+            "hostileClue": "[Recant] Opposite or misdirection of: Saltwater body (3 letters)"
           },
           {
             "num": 11,
             "row": 0,
             "col": 12,
-            "answer": "TOW",
-            "clue": "Haul behind a vehicle",
-            "literalClue": "Haul behind a vehicle",
-            "hostileClue": "[Recant] Opposite or misdirection of: Haul behind a vehicle (3 letters)"
+            "answer": "TAR",
+            "clue": "Dark road pitch",
+            "literalClue": "Dark road pitch",
+            "hostileClue": "[Recant] Opposite or misdirection of: Dark road pitch (3 letters)"
+          },
+          {
+            "num": 18,
+            "row": 4,
+            "col": 0,
+            "answer": "SALAD",
+            "clue": "Tossed greens or cold mix",
+            "literalClue": "Tossed greens or cold mix",
+            "hostileClue": "[Recant] Opposite or misdirection of: Tossed greens or cold mix (5 letters)"
           },
           {
             "num": 19,
             "row": 4,
             "col": 1,
-            "answer": "APNEA",
-            "clue": "Temporary pause in breathing",
-            "literalClue": "Temporary pause in breathing",
-            "hostileClue": "[Recant] Opposite or misdirection of: Temporary pause in breathing (5 letters)"
+            "answer": "ALONE",
+            "clue": "Not accompanied by others",
+            "literalClue": "Not accompanied by others",
+            "hostileClue": "[Recant] Opposite or misdirection of: Not accompanied by others (5 letters)"
           },
           {
             "num": 20,
             "row": 4,
             "col": 2,
-            "answer": "RALLY",
-            "clue": "Come together or rebound",
-            "literalClue": "Come together or rebound",
-            "hostileClue": "[Recant] Opposite or misdirection of: Come together or rebound (5 letters)"
+            "answer": "BOWEL",
+            "clue": "Intestine",
+            "literalClue": "Intestine",
+            "hostileClue": "[Recant] Opposite or misdirection of: Intestine (5 letters)"
           },
           {
             "num": 22,
             "row": 4,
             "col": 6,
-            "answer": "DECOR",
-            "clue": "Room styling and furnishings",
-            "literalClue": "Room styling and furnishings",
-            "hostileClue": "[Recant] Opposite or misdirection of: Room styling and furnishings (5 letters)"
+            "answer": "NADIR",
+            "clue": "Lowest point or rock bottom",
+            "literalClue": "Lowest point or rock bottom",
+            "hostileClue": "[Recant] Opposite or misdirection of: Lowest point or rock bottom (5 letters)"
           },
           {
             "num": 25,
             "row": 4,
             "col": 10,
-            "answer": "MAJOR",
-            "clue": "Greater, military rank, or main study",
-            "literalClue": "Greater, military rank, or main study",
-            "hostileClue": "[Recant] Opposite or misdirection of: Greater, military rank, or main study (5 letters)"
+            "answer": "CABAL",
+            "clue": "Secretive plotting group",
+            "literalClue": "Secretive plotting group",
+            "hostileClue": "[Recant] Opposite or misdirection of: Secretive plotting group (5 letters)"
           },
           {
             "num": 26,
             "row": 4,
             "col": 11,
-            "answer": "BROKE",
-            "clue": "Penniless or fractured",
-            "literalClue": "Penniless or fractured",
-            "hostileClue": "[Recant] Opposite or misdirection of: Penniless or fractured (5 letters)"
+            "answer": "CRIME",
+            "clue": "Act prohibited by law",
+            "literalClue": "Act prohibited by law",
+            "hostileClue": "[Recant] Opposite or misdirection of: Act prohibited by law (5 letters)"
           },
           {
             "num": 27,
@@ -4640,112 +4676,112 @@
             "num": 29,
             "row": 5,
             "col": 5,
-            "answer": "WIG",
-            "clue": "Artificial hairpiece",
-            "literalClue": "Artificial hairpiece",
-            "hostileClue": "[Recant] Opposite or misdirection of: Artificial hairpiece (3 letters)"
+            "answer": "YAK",
+            "clue": "Shaggy Tibetan ox",
+            "literalClue": "Shaggy Tibetan ox",
+            "hostileClue": "[Recant] Opposite or misdirection of: Shaggy Tibetan ox (3 letters)"
           },
           {
             "num": 30,
             "row": 5,
             "col": 7,
-            "answer": "BED",
-            "clue": "Mattress frame or garden plot",
-            "literalClue": "Mattress frame or garden plot",
-            "hostileClue": "[Recant] Opposite or misdirection of: Mattress frame or garden plot (3 letters)"
+            "answer": "MOD",
+            "clue": "Game modification",
+            "literalClue": "Game modification",
+            "hostileClue": "[Recant] Opposite or misdirection of: Game modification (3 letters)"
           },
           {
             "num": 41,
             "row": 10,
             "col": 0,
-            "answer": "GUT",
-            "clue": "Digestive tract",
-            "literalClue": "Digestive tract",
-            "hostileClue": "[Recant] Opposite or misdirection of: Digestive tract (3 letters)"
+            "answer": "TOW",
+            "clue": "Haul behind a vehicle",
+            "literalClue": "Haul behind a vehicle",
+            "hostileClue": "[Recant] Opposite or misdirection of: Haul behind a vehicle (3 letters)"
           },
           {
             "num": 42,
             "row": 10,
             "col": 1,
-            "answer": "USE",
-            "clue": "Put to work",
-            "literalClue": "Put to work",
-            "hostileClue": "[Recant] Opposite or misdirection of: Put to work (3 letters)"
+            "answer": "ARE",
+            "clue": "Plural form of the verb 'be'",
+            "literalClue": "Plural form of the verb 'be'",
+            "hostileClue": "[Recant] Opposite or misdirection of: Plural form of the verb 'be' (3 letters)"
           },
           {
             "num": 43,
             "row": 10,
             "col": 2,
-            "answer": "YES",
-            "clue": "Affirmative reply",
-            "literalClue": "Affirmative reply",
-            "hostileClue": "[Recant] Opposite or misdirection of: Affirmative reply (3 letters)"
+            "answer": "GAS",
+            "clue": "Fuel or vapor",
+            "literalClue": "Fuel or vapor",
+            "hostileClue": "[Recant] Opposite or misdirection of: Fuel or vapor (3 letters)"
           },
           {
             "num": 44,
             "row": 10,
             "col": 5,
-            "answer": "NAG",
-            "clue": "Repeatedly remind or complain",
-            "literalClue": "Repeatedly remind or complain",
-            "hostileClue": "[Recant] Opposite or misdirection of: Repeatedly remind or complain (3 letters)"
+            "answer": "WAS",
+            "clue": "Past tense of 'be'",
+            "literalClue": "Past tense of 'be'",
+            "hostileClue": "[Recant] Opposite or misdirection of: Past tense of 'be' (3 letters)"
           },
           {
             "num": 45,
             "row": 10,
             "col": 6,
-            "answer": "EWE",
-            "clue": "Adult female sheep",
-            "literalClue": "Adult female sheep",
-            "hostileClue": "[Recant] Opposite or misdirection of: Adult female sheep (3 letters)"
+            "answer": "EGO",
+            "clue": "A person's sense of self",
+            "literalClue": "A person's sense of self",
+            "hostileClue": "[Recant] Opposite or misdirection of: A person's sense of self (3 letters)"
           },
           {
             "num": 46,
             "row": 10,
             "col": 7,
-            "answer": "WET",
-            "clue": "Soaked with water",
-            "literalClue": "Soaked with water",
-            "hostileClue": "[Recant] Opposite or misdirection of: Soaked with water (3 letters)"
+            "answer": "TOY",
+            "clue": "Child's plaything",
+            "literalClue": "Child's plaything",
+            "hostileClue": "[Recant] Opposite or misdirection of: Child's plaything (3 letters)"
           },
           {
             "num": 47,
             "row": 10,
             "col": 10,
-            "answer": "CUE",
-            "clue": "Signal to begin",
-            "literalClue": "Signal to begin",
-            "hostileClue": "[Recant] Opposite or misdirection of: Signal to begin (3 letters)"
+            "answer": "ZED",
+            "clue": "Name of the letter Z in British English",
+            "literalClue": "Name of the letter Z in British English",
+            "hostileClue": "[Recant] Opposite or misdirection of: Name of the letter Z in British English (3 letters)"
           },
           {
             "num": 48,
             "row": 10,
             "col": 11,
-            "answer": "ONE",
-            "clue": "Single unit",
-            "literalClue": "Single unit",
-            "hostileClue": "[Recant] Opposite or misdirection of: Single unit (3 letters)"
+            "answer": "OIL",
+            "clue": "Engine lubricant or olive press",
+            "literalClue": "Engine lubricant or olive press",
+            "hostileClue": "[Recant] Opposite or misdirection of: Engine lubricant or olive press (3 letters)"
           },
           {
             "num": 49,
             "row": 10,
             "col": 12,
-            "answer": "WED",
-            "clue": "Marry",
-            "literalClue": "Marry",
-            "hostileClue": "[Recant] Opposite or misdirection of: Marry (3 letters)"
+            "answer": "ONE",
+            "clue": "Single unit",
+            "literalClue": "Single unit",
+            "hostileClue": "[Recant] Opposite or misdirection of: Single unit (3 letters)"
           }
         ]
       }
     },
     "atlas": {
       "target": {
-        "code": "BDI",
-        "name": "Burundi",
-        "lat": -3.3,
-        "lon": 29.9,
-        "tier": 5,
-        "hint": "Deep-cut island, archipelago, or remote territory \u00b7 Southern / Eastern hemisphere"
+        "code": "BIH",
+        "name": "Bosnia and Herzegovina",
+        "lat": 43.9,
+        "lon": 17.6,
+        "tier": 4,
+        "hint": "Smaller nation, island group, or territory \u00b7 Northern / Eastern hemisphere"
       },
       "countries": [
         {
