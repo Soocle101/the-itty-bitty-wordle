@@ -15,7 +15,8 @@
     "WAIVE",
     "VALVE",
     "BINGE",
-    "BERTH"
+    "BERTH",
+    "AXIOM"
   ],
   "atlas": [
     "ITA",
@@ -32,7 +33,8 @@
     "FSM",
     "WSM",
     "ZAF",
-    "IRN"
+    "IRN",
+    "AFG"
   ],
   "links": [
     "CHESS PIECES",
@@ -98,7 +100,11 @@
     "COFFEE DRINKS",
     "PLANETS",
     "OCEAN MAMMALS",
-    "WORDS BEFORE 'SHOT'"
+    "WORDS BEFORE 'SHOT'",
+    "DOG BREEDS",
+    "SPORTS EQUIPMENT",
+    "WORDS BEFORE 'LIGHT'",
+    "GEMS AT THE START"
   ],
   "cw_words": [
     "SOLO",
@@ -1839,7 +1845,106 @@
     "OVEN",
     "OVER",
     "RISE",
-    "XENON"
+    "XENON",
+    "AGED",
+    "ALE",
+    "ALTO",
+    "ANGRY",
+    "ARTS",
+    "AWE",
+    "BAT",
+    "BET",
+    "BISON",
+    "BLEAK",
+    "BOW",
+    "BYLAW",
+    "CLAM",
+    "DEN",
+    "DEW",
+    "DIE",
+    "DUO",
+    "DUTY",
+    "EAT",
+    "EGG",
+    "EGO",
+    "ERA",
+    "EWE",
+    "EYE",
+    "FAT",
+    "FED",
+    "FREE",
+    "GET",
+    "HER",
+    "HOT",
+    "HOTEL",
+    "IDYLL",
+    "INTO",
+    "ITS",
+    "KNEAD",
+    "LATTE",
+    "LEAD",
+    "LOG",
+    "LOW",
+    "MOB",
+    "OAT",
+    "ORE",
+    "POSE",
+    "QUASH",
+    "RED",
+    "RID",
+    "RUB",
+    "SOLO",
+    "STEEL",
+    "TAD",
+    "TAG",
+    "TEA",
+    "TEN",
+    "TOAD",
+    "USE",
+    "WEB",
+    "YEARN",
+    "ACID",
+    "ALSO",
+    "ARTSY",
+    "AVID",
+    "BACK",
+    "BETA",
+    "CELL",
+    "COAT",
+    "DEEP",
+    "EARN",
+    "ELSE",
+    "EVEN",
+    "HALL",
+    "HAM",
+    "ISLE",
+    "KNEE",
+    "LADLE",
+    "LAY",
+    "LESS",
+    "LOT",
+    "MEET",
+    "OATH",
+    "PALE",
+    "PEP",
+    "PLOT",
+    "ROSE",
+    "SHY",
+    "STAY",
+    "STEP",
+    "TALE",
+    "TILE",
+    "TRAY",
+    "ARID",
+    "CARE",
+    "CASE",
+    "GEL",
+    "HABIT",
+    "HUG",
+    "LABEL",
+    "LAP",
+    "PET",
+    "USED"
   ],
   "cw_grids": [
     "##CAT|#SOLO|SCALE|EASY#|ART##",
@@ -1889,12 +1994,15 @@
     "ITS##|LEAN#|LATE#|#REAL|##DRY",
     "##SPY#BRASH#SPA|##ARE#RADIO#EAR|##GOT#AMONG#ELM|###############|WRAP#DOOR##ATOM|HUGE#INFO##MODE|OMEN#DEFT##POET|###############|AHA#FIT#ASH#PUT|RUN#ICE#FEE#AGO|KEY#RYE#TAN#THE|###############|EVIL##HAUL#TIER|LINE##ACRE#AREA|FANG##SEND#BELT",
     "STAR#BOSS|PINE#UPON|AMEN#DEMO|NEWTS#NEW|####K####|BIN#YAHOO|IDOL#RAIN|ALOE#MILL|SENT#YR#Y",
-    "FOX##|OVER#|GENIE|#NOSE|##NE#"
+    "FOX##|OVER#|GENIE|#NOSE|##NE#",
+    "A#E#BLEAK#BAT|LOG#YEARN#EGO|TAG#LATTE#TEA|OT##AD#SA##DD|####W###D####|HOT##RUB##FED|ERA#BISON#AWE|RED##DEW##TEN|####Q###I####|CS##UI#FD##DP|LOW#ANGRY#DUO|ALE#STEEL#ITS|MOB#HOTEL#EYE",
+    "LESS#BACK|OATH#EVEN|TRAY#TILE|#NY#LADLE|####A####|ARTSY#HAM|COAT#PALE|ISLE#ELSE|DEEP#PLOT",
+    "##HUG|#CASE|LABEL|ARID#|PET##"
   ],
   "cw_layouts": {
-    "5": "...##|....#|.....|#....|##..#",
-    "9": "....#....|....#....|....#....|.....#...|####.####|...#.....|....#....|....#....|....#..#.",
-    "13": "...#.....#...|...#.....#...|...#.....#...|..##..#..##..|####.###.####|...##...##...|...#.....#...|...##...##...|####.###.####|..##..#..##..|...#.....#...|...#.....#...|#..#.....#...",
+    "5": "##...|#....|.....|....#|...##",
+    "9": "....#....|....#....|....#....|#..#.....|####.####|.....#...|....#....|....#....|....#....",
+    "13": ".#.#.....#...|...#.....#...|...#.....#...|..##..#..##..|####.###.####|...##...##...|...#.....#...|...##...##...|####.###.####|..##..#..##..|...#.....#...|...#.....#...|...#.....#...",
     "15": "##...#.....#...|##...#.....#...|##...#.....#...|###############|....#....##....|....#....##....|....#....##....|###############|...#...#...#...|...#...#...#...|...#...#...#...|###############|....##....#....|....##....#....|....##....#...."
   },
   "links_puzzles": [
@@ -1911,7 +2019,8 @@
     "GEMS AT THE START|MUSICAL DYNAMICS|SILENT 'K' WORDS|SPICES",
     "ANAGRAMS OF 'STOP'|SPICES|STARTS WITH A BODY PART|STARTS WITH A CURRENCY",
     "FASTENERS|KITCHEN TOOLS|PLANETS WITHOUT KNOWN RINGS|WORDS BEFORE 'WORK'",
-    "COFFEE DRINKS|OCEAN MAMMALS|PLANETS|WORDS BEFORE 'SHOT'"
+    "COFFEE DRINKS|OCEAN MAMMALS|PLANETS|WORDS BEFORE 'SHOT'",
+    "DOG BREEDS|GEMS AT THE START|SPORTS EQUIPMENT|WORDS BEFORE 'LIGHT'"
   ],
   "evil_wordsmith": [
     "AVAIL",
@@ -1919,7 +2028,8 @@
     "BULKY",
     "TABBY",
     "PANSY",
-    "BOOTY"
+    "BOOTY",
+    "BLANK"
   ],
   "evil_atlas": [
     "CIV",
@@ -1927,7 +2037,8 @@
     "TGO",
     "BDI",
     "BIH",
-    "GIN"
+    "GIN",
+    "ALB"
   ],
   "evil_links_puzzles": [
     "FLOWERS|SILENT 'K' WORDS|STARTS WITH A CURRENCY|WORDS BEFORE 'LIGHT'",
@@ -1935,12 +2046,13 @@
     "HOMOPHONES OF NUMBERS|PASTRIES|STARTS WITH A CURRENCY|WORDS ENDING IN -ONE",
     "HOMOPHONES OF LETTERS|SILENT 'K' WORDS|STARTS WITH A MONTH|VERBS FOR SPEAKING",
     "DOUBLE DOUBLE-LETTERS|HOMOPHONES OF NUMBERS|MONTHS HIDDEN IN WORDS|POSITIVE EMOTIONS",
-    "HOMOPHONES OF LETTERS|THINGS WITH KEYS|WINTER OLYMPIC SPORTS|WORDS ENDING IN -RAB"
+    "HOMOPHONES OF LETTERS|THINGS WITH KEYS|WINTER OLYMPIC SPORTS|WORDS ENDING IN -RAB",
+    "CAMPING GEAR|WORDS BEFORE 'MARK'|WORDS ENDING IN -ONE|WORDS ENDING IN -OWL"
   ],
   "evil_cw_layouts": {
-    "13": "....#...#....|....#...#....|...##...##...|#############|.....#.#.....|....#...#....|...##...##...|....#...#....|.....#.#.....|#############|...##...##...|....#...#....|....#...#....",
-    "9": "....#....|....#....|....#....|....##...|###...###|...##....|....#....|....#....|..#.#....",
-    "5": "##...|.....|.....|....#|...##",
+    "13": "#...#...#....|....#...#....|...##...##...|#############|.....#.#.....|....#...#....|...##...##...|....#...#....|.....#.#.....|#############|...##...##...|....#...#....|....#...#....",
+    "9": "....#....|....#....|....#....|....##...|###...###|...##....|....#....|....#....|....#....",
+    "5": "...##|....#|.....|#....|##...",
     "15": "#....#....#....|#....#....#....|#....#....#....|###############|######.....#...|######.....#...|######.....#...|###############|...#########...|...#########...|...#########...|###############|....#....##....|....#....##....|....#....##...."
   }
 }
