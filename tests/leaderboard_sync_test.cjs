@@ -14,6 +14,7 @@ const assert = require("node:assert/strict");
     wordsmith: { solved: true, guesses: 2 }
   };
   let fail = false;
+  let cloudRows = null;
   const mock = {
     initializeApp: () => ({}), getAuth: () => auth, getFirestore: () => ({}),
     GoogleAuthProvider: class { setCustomParameters() {} },
@@ -29,7 +30,8 @@ const assert = require("node:assert/strict");
     },
     getDocsFromServer: async () => {
       if (fail) throw new Error("offline");
-      return { forEach: callback => cloud && callback({ id: "alice", data: () => cloud }) };
+      return { forEach: callback => (cloudRows || (cloud ? [{ id: "alice", data: cloud }] : []))
+        .forEach(row => callback({ id: row.id, data: () => row.data })) };
     }
   };
   const source = fs.readFileSync("js/firebase.js", "utf8");
@@ -64,6 +66,28 @@ const assert = require("node:assert/strict");
   assert.equal(online.rows[0].localOnly, false);
   cloud.name = "sh1t";
   assert.equal((await api.fetchLeaderboard("2026-12-15")).rows[0].name, "Anonymous");
+  cache.set("dc_lb_cache_2026-12-15", JSON.stringify({
+    legacy: { uid: "alice", name: "Alice", totalScore: 10 },
+    bob: { id: "bob", uid: "bob", name: "Alice", totalScore: 20 },
+    carol: { name: "Carol", totalScore: 30 }
+  }));
+  cloudRows = [
+    { id: "alice", data: { uid: "alice", name: "Alice", totalScore: 40 } },
+    { id: "old-alice", data: { uid: "alice", name: "Alice", totalScore: 10 } },
+    { id: "dave", data: { uid: "dave", name: "Alice", totalScore: 50 } }
+  ];
+  for (const rows of [cloudRows, [...cloudRows].reverse()]) {
+    cloudRows = rows;
+    const result = await api.fetchLeaderboard("2026-12-15");
+    assert.equal(result.rows.length, 4);
+    assert.equal(result.rows.find(row => row.uid === "alice").id, "alice");
+    assert.equal(result.rows.find(row => row.id === "carol").localOnly, true);
+    assert.equal(result.rows.filter(row => row.name === "Alice").length, 3);
+  }
+  cache.set("dc_evil_lb_cache_2026-12-15", JSON.stringify({
+    evil: { uid: "alice", name: "Alice", totalScore: 5 }
+  }));
+  assert.equal((await api.fetchLeaderboard("2026-12-15", "evil")).rows.length, 2);
   fail = true;
   assert.equal(await api.syncScoreToLeaderboard("2026-12-15", {
     atlas: { solved: true, guesses: 2 }

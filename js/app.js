@@ -1,28 +1,28 @@
-import { initWordsmith } from "./games/wordsmith.js?v=20261222-39";
-import { initLinks } from "./games/links.js?v=20261222-39";
-import { initCrossword } from "./games/crosswords.js?v=20261222-39";
-import { initAtlas } from "./games/atlas.js?v=20261222-39";
-import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261222-39";
-import { clearLocalGameData } from "./local-data.js?v=20261222-39";
-import { cleanShareGrid, formatGameScorecards, formatEvilFullDayCard } from "./share-cards.js?v=20261222-39";
-import { createAutomaticBackup, isSignificantSaveChange } from "./automatic-backup.js?v=20261222-39";
+import { initWordsmith } from "./games/wordsmith.js?v=20261230-40";
+import { initLinks } from "./games/links.js?v=20261230-40";
+import { initCrossword } from "./games/crosswords.js?v=20261230-40";
+import { initAtlas } from "./games/atlas.js?v=20261230-40";
+import { clearWordsmithDictionaryCache } from "./wordsmith-dictionary.js?v=20261230-40";
+import { clearLocalGameData } from "./local-data.js?v=20261230-40";
+import { cleanShareGrid, formatGameScorecards, formatEvilFullDayCard } from "./share-cards.js?v=20261230-40";
+import { createAutomaticBackup, isSignificantSaveChange } from "./automatic-backup.js?v=20261230-40";
 import {
   playerScope, playerSaveKey, clearPlayerScope, importSaves, resultDates, readEditionSaves,
   validateEditionSaves, restoreEditionSaves
-} from "./player-saves.js?v=20261222-39";
+} from "./player-saves.js?v=20261230-40";
 
 let firebaseServices;
 let firebaseLoadTimer;
 try {
   firebaseServices = await Promise.race([
-    import("./firebase.js?v=20261222-39"),
+    import("./firebase.js?v=20261230-40"),
     new Promise((_, reject) => {
       firebaseLoadTimer = setTimeout(() => reject(new Error("Firebase SDK timed out.")), 8000);
     })
   ]);
 } catch (error) {
   console.error("Firebase SDK unavailable; using local-only mode:", error);
-  firebaseServices = await import("./firebase-fallback.js?v=20261222-39");
+  firebaseServices = await import("./firebase-fallback.js?v=20261230-40");
 } finally {
   clearTimeout(firebaseLoadTimer);
 }
@@ -1664,6 +1664,10 @@ signOutButton.addEventListener("click", async () => {
 
 // Leaderboard Modal (Per-Player Scorecard Share)
 const lbModal = document.getElementById("modal-leaderboard");
+let leaderboardLoadSequence = 0;
+lbModal.addEventListener("close", () => {
+  if (!lbModal.open) leaderboardLoadSequence++;
+});
 document.getElementById("close-lb").addEventListener("click", () => closeModalSafe(lbModal));
 
 function shareSpecificPlayer(rowObj) {
@@ -1700,6 +1704,10 @@ document.getElementById("btn-share-all").addEventListener("click", () => {
 
 document.getElementById("btn-leaderboard").addEventListener("click", async () => {
   if (!activeDate) return;
+  const loadSequence = ++leaderboardLoadSequence;
+  const date = activeDate;
+  const mode = evilMode ? "evil" : "normal";
+  const identity = currentAuthIdentity;
   selectedLeaderboardRow = null;
   document.getElementById("btn-share-all").disabled = true;
   const lbHeading = document.getElementById("leaderboard-heading");
@@ -1713,7 +1721,12 @@ document.getElementById("btn-leaderboard").addEventListener("click", async () =>
   status.textContent = "Loading standings...";
   openModalSafe(lbModal);
 
-  const { rows, cloudAvailable } = await fetchLeaderboard(activeDate, evilMode ? "evil" : "normal");
+  const { rows, cloudAvailable } = await fetchLeaderboard(date, mode);
+  if (loadSequence !== leaderboardLoadSequence || !lbModal.open) return;
+  if (activeDate !== date || (evilMode ? "evil" : "normal") !== mode || currentAuthIdentity !== identity) {
+    status.textContent = "The selected edition, mode, or account changed. Close and reopen standings.";
+    return;
+  }
   status.textContent = cloudAvailable
     ? "Cloud standings loaded. Entries marked ‘device only’ have not been confirmed in the cloud. Scores are player-reported and not verified."
     : "Cloud standings unavailable. Showing cached scores on this device only. Scores are player-reported and not verified.";

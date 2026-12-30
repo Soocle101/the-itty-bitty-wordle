@@ -385,7 +385,7 @@ function localLbKey(dateStr, mode = "normal") {
 function readLocalLeaderboard(dateStr, mode = "normal") {
   try {
     const map = JSON.parse(localStorage.getItem(localLbKey(dateStr, mode)) || "{}");
-    return Object.values(map);
+    return Object.entries(map).map(([id, entry]) => ({ ...entry, id: entry.id || id }));
   } catch (_) {
     return [];
   }
@@ -487,7 +487,7 @@ export async function fetchLeaderboard(dateStr, mode = "normal") {
   const resolvedMode = mode === "evil" ? "evil" : "normal";
   const localRows = readLocalLeaderboard(dateStr, resolvedMode);
   const byId = new Map();
-  localRows.forEach(r => byId.set(r.id || r.name, { ...r, name: safePlayerName(r.name), localOnly: true }));
+  localRows.forEach(r => byId.set(r.uid || r.id, { ...r, name: safePlayerName(r.name), localOnly: true }));
 
   let cloudAvailable = false;
   try {
@@ -496,7 +496,11 @@ export async function fetchLeaderboard(dateStr, mode = "normal") {
     cloudAvailable = true;
     snap.forEach(d => {
       const data = d.data();
-      byId.set(d.id, { ...data, id: d.id, name: safePlayerName(data.name), localOnly: false });
+      const key = data.uid || d.id;
+      const existing = byId.get(key);
+      if (existing && !existing.localOnly && d.id !== key &&
+          (existing.id === key || existing.id < d.id)) return;
+      byId.set(key, { ...data, id: d.id, name: safePlayerName(data.name), localOnly: false });
     });
   } catch (err) {
     console.warn("Firestore leaderboard read fallback:", err);
